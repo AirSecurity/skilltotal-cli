@@ -1,0 +1,136 @@
+> `@air-security/scanner` is an alias of [`@air-security/skilltotal`](https://www.npmjs.com/package/@air-security/skilltotal): the same CLI and version, published together. Either name works with `npx`.
+
+# SkillTotal CLI
+
+`@air-security/skilltotal` is SkillTotal by AIR on the command line: AIR's security verdict on AI-agent
+add-ons (skills, MCP servers, plugins). `@air-security/scanner` is the same CLI under a second name.
+
+```sh
+npx @air-security/skilltotal check https://github.com/anthropics/skills/tree/main/skills/pdf
+npx @air-security/skilltotal check owner/repo          # every add-on in a repository, worst first
+npx @air-security/skilltotal check pdf --type skill     # by name
+npx @air-security/skilltotal report owner/repo/path     # the whole public report: every finding
+npx @air-security/skilltotal check owner/repo --json    # for agents: the answer plus "guidance"
+```
+
+`check` and `report` read SkillTotal's existing public reports. They never start a scan and never send
+a file, and they need no key (a small per-IP limit applies). With `SKILLTOTAL_API_KEY` set to an API key
+(SkillTotal > API keys) each call counts as one of your plan's lookups, at your plan's rate limit.
+
+- **What they print**: the verdict (Safe, Potential risk, Unsafe, Malicious), the decision (allow, review,
+  block), the risk counts, the top findings and the report's link. A link that holds several add-ons lists
+  them worst first, with the repository's own verdict. A name several add-ons share lists them all.
+- **Not checked is never a pass.** An add-on SkillTotal has no public report for, or a type public scans
+  don't read, says so and links the page where you can scan it.
+- **`--json`** prints the API's answer with `guidance`, the same as SkillTotal's MCP server gives:
+  `proceed`, `ask_user`, `do_not_install` or `not_checked`.
+- **Exit codes**: 1 when the decision is block, else 0. With `--strict`, anything but a plain allow
+  (review, not checked, a shared name) exits 1 too. 2 is a bad option or an input SkillTotal can't look
+  up; 3 is the API couldn't be used.
+
+The API behind them is documented at https://skilltotal.com/openapi.json and
+https://skilltotal.com/developers. The rest of this page is `skilltotal scan`.
+
+## `skilltotal scan`: your organization's policy in any CI
+
+`skilltotal scan` checks the agent add-ons in a checkout (skills, MCP servers, plugins, hooks, rules)
+against your organization's SkillTotal policy, from any CI that can run a command: GitLab, Jenkins,
+CircleCI, Buildkite, a laptop. On GitHub, use the App and the Action instead: they need no key and check
+every pull request on their own.
+
+```sh
+export SKILLTOTAL_API_KEY=st_live_...   # an organization service key
+npx --yes @air-security/skilltotal scan            # the current folder
+npx --yes @air-security/skilltotal scan path/to/repo --sarif skilltotal.sarif
+```
+
+`scan` is in preview and sits behind the `ci-watch` flag (R33). Ask AIR to turn it on for your
+organization.
+
+- [GitLab CI](docs/gitlab.md)
+- [Jenkins](docs/jenkins.md)
+
+### What it does
+
+1. Reads the folder: the files `git ls-files` lists when it is a git checkout (tracked, and untracked
+   that git doesn't ignore), else every file except `.git` and `node_modules`. Links are never read.
+2. Finds the add-ons in it with the same discovery the SkillTotal App uses, and works out each
+   version's **identity** (a SHA-256 over the add-on's own files, with every MCP server's `env` and
+   `headers` removed first). The same files give the same identity wherever they live.
+3. Sends the identities, and nothing else, to `POST /v1/ci/scan-local` with your key. SkillTotal looks
+   each one up among the public reports and your organization's own, and evaluates them with your
+   policy: the org's floor on SkillTotal, plus the folder's `.skilltotal.yml` (it can only tighten).
+4. Prints a table, and exits with the result.
+
+A new organization's policy starts in **warn** mode: an add-on the policy would block shows as
+`WOULD BLOCK` and the run passes. Put `mode: block` in the repo's `.skilltotal.yml` (or ask an org admin
+to change the org's starting mode) and the same add-on fails the job.
+
+#### What leaves the machine
+
+- **By default, only identities, add-on types, paths and names.** No file's content.
+- **An add-on SkillTotal has no report for**: when your policy says `unknown: scan`, the answer asks for
+  that add-on's files, and the CLI sends them: only that add-on's own files, with MCP `env` and
+  `headers` already removed, up to 16 MB. SkillTotal scans them on your organization's plan (one new
+  scan each) and the CLI waits for the verdict (`--wait`, five minutes by default). The scan is private
+  to your organization. `--no-upload` sends no file: the add-on stays `UNKNOWN` and warns.
+- **On GitHub Actions no file leaves unless you pass `--upload`**: there the App reads the repo and
+  scans what it has no report for. Nothing a GitHub repo holds leaves GitHub except through the App.
+- The CLI talks to the SkillTotal API (`--api-url`, `https://api.skilltotal.com` by default) and
+  nowhere else. Allow that one host in a network-restricted runner. The key is never printed.
+
+#### What it counts
+
+Each run counts **one CI check** of your organization's plan (a Free org has 1,000 a month), however
+many add-ons it reads and however long it waits for scans (at most 30 minutes). The server times a run
+from its first call: a run key reused after about 35 minutes is a new run and counts again. A run in a folder with no add-on makes no call
+and counts nothing. Past the limit the run ends **neutral**, saying so: never a pass.
+
+### Options
+
+| Option | |
+|---|---|
+| `skilltotal scan [path]` | The folder to read (default: the current folder). |
+| `--api-key <key>` | An organization service key. Prefer `SKILLTOTAL_API_KEY`: a flag shows in process lists. |
+| `--api-url <url>` | The SkillTotal API (or `SKILLTOTAL_API_URL`). Must be https; plain http only for localhost. |
+| `--json` | Print the answer as JSON instead of the table. |
+| `--sarif <file>` | Also write SARIF 2.1.0: one result per add-on that needs a look, with a stable fingerprint. Not written when the run judged nothing (paused, plan limit, scanner down). |
+| `--markdown <file>` | Also write the summary as Markdown (the one the Action puts in the job summary). |
+| `--no-upload` / `--upload` | Never send a file / send files even on GitHub Actions. |
+| `--wait <seconds>` | How long to wait for scans of new add-ons (default 300, at most 1800). |
+| `--fail-on-neutral` | Exit 3 when SkillTotal couldn't gate: checks paused, plan limit, scanner down. |
+| `--name <name>` | What scans are labelled with (default: the folder's name). |
+
+### Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | Passed. A warning, `WOULD BLOCK` in warn mode and a neutral run (SkillTotal couldn't gate) are all 0, unless `--fail-on-neutral`. |
+| 1 | The policy blocks an add-on. |
+| 2 | The CLI is misconfigured: no key, a bad option, a path that isn't a folder, a folder SkillTotal can't read, an `--api-url` that isn't https. |
+| 3 | SkillTotal's API couldn't be used: a key it refuses, the CLI not enabled for your organization (404), unreachable, an answer the CLI can't read. And a neutral run with `--fail-on-neutral`. |
+
+### Keys
+
+An organization admin makes a service key on SkillTotal (`POST /v1/orgs/<slug>/keys` while signed in; a Keys page on the organization is still to come). It has one scope,
+`ci:run`, belongs to the organization (never to a person), and works only for CI. Store it as a masked
+CI variable, never in a repo. The plan limits how many keys an organization has.
+
+### Limits and what it doesn't do (yet)
+
+- Exceptions belong to a protected GitHub repo, so they don't apply to a CLI run. To accept the risk of a
+  version, an org admin approves an exception there, or you change the policy.
+- A run isn't kept in the organization's Activity: the result is the exit code and the files you ask for.
+- A folder larger than 50 MB or 20,000 files is refused (exit 2): scan the folder that holds the add-ons,
+  e.g. `skilltotal scan .claude`.
+
+## Where it's published from
+
+Each version is built in SkillTotal's repository and published to npm from the public
+[AirSecurity/skilltotal-cli](https://github.com/AirSecurity/skilltotal-cli), so npm's provenance on
+it names that commit and run. To report a problem or a wrong verdict, use
+[skilltotal.com/contact](https://skilltotal.com/contact).
+
+## License
+
+Apache-2.0. Copyright 2026 AIR Security, Inc. See LICENSE and NOTICE.

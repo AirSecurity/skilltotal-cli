@@ -1,0 +1,73 @@
+# Publishes this version of the SkillTotal CLI to npm, under @air-security/skilltotal and its alias
+# @air-security/scanner, with provenance (AIR-13153).
+#
+# This file lives in the public mirror AirSecurity/skilltotal-cli. SkillTotal's monorepo writes it
+# (packages/cli/mirror/publish.yml, scripts/cli-mirror.ts) and pushes one commit and tag per CLI
+# version; the tag push runs this. npm trusted publishing (OIDC): each package's settings on npmjs.com
+# trust AirSecurity / skilltotal-cli / publish.yml, so no npm token exists anywhere, and the
+# repository is public, so npm records where and how each version was built. A version already on
+# npm is skipped, so re-running a tag is safe.
+
+name: Publish to npm
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # A dispatch must name a tag (Run workflow > Use workflow from > Tags).
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: npm 11.5.1 or later (trusted publishing)
+        run: npm install -g npm@11 && npm --version
+      - name: Check the tag, both packages and their bundle agree
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          for dir in packages/skilltotal packages/scanner; do
+            version=$(node -p "require('./${dir}/package.json').version")
+            if [ "v${version}" != "${tag}" ]; then
+              echo "::error::${dir} is version ${version}, but the tag is ${tag}."
+              exit 1
+            fi
+            printed=$(node "${dir}/dist/skilltotal.mjs" --version)
+            if [ "${printed}" != "${version}" ]; then
+              echo "::error::${dir}'s bundle prints ${printed}, not ${version}."
+              exit 1
+            fi
+          done
+          cmp packages/skilltotal/dist/skilltotal.mjs packages/scanner/dist/skilltotal.mjs
+      - name: Publish
+        run: |
+          set -euo pipefail
+          for dir in packages/skilltotal packages/scanner; do
+            name=$(node -p "require('./${dir}/package.json').name")
+            version=$(node -p "require('./${dir}/package.json').version")
+            if [ -n "$(npm view "${name}@${version}" version 2>/dev/null || true)" ]; then
+              echo "${name}@${version} is already on npm: skipped." | tee -a "${GITHUB_STEP_SUMMARY}"
+              continue
+            fi
+            (cd "${dir}" && npm publish --access public --provenance)
+            echo "${name}@${version} published with provenance." >> "${GITHUB_STEP_SUMMARY}"
+          done
