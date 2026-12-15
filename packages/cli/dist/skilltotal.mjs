@@ -26991,7 +26991,8 @@ var ReportReferences = exports_external.object({
     pinned: exports_external.boolean(),
     status: exports_external.string(),
     verdict: Verdict.optional(),
-    reason: exports_external.string().optional()
+    reason: exports_external.string().optional(),
+    report: ContentHash.optional()
   }))
 });
 var McpServerReport = exports_external.object({ name: exports_external.string(), contentHash: ContentHash });
@@ -53149,7 +53150,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.2.2";
+var VERSION = "0.2.3";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
