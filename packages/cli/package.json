@@ -1,0 +1,46 @@
+{
+  "name": "@skilltotal/cli",
+  "version": "0.2.2",
+  "type": "module",
+  "description": "SkillTotal by AIR: check an AI-agent add-on (skill, MCP server, plugin) before you install it, read its full public report, or check every add-on in a checkout against your organization's policy in CI.",
+  "license": "Apache-2.0",
+  "author": "AIR Security, Inc.",
+  "homepage": "https://skilltotal.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AirSecurity/skilltotal-cli.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://skilltotal.com/contact"
+  },
+  "keywords": [
+    "skilltotal",
+    "air",
+    "ai-agent",
+    "agent-skills",
+    "mcp",
+    "claude-code",
+    "security",
+    "scanner",
+    "supply-chain",
+    "cli"
+  ],
+  "bin": {
+    "skilltotal": "dist/skilltotal.mjs"
+  },
+  "files": [
+    "dist/skilltotal.mjs",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

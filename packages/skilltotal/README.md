@@ -1,7 +1,8 @@
 # SkillTotal CLI
 
 `@air-security/skilltotal` is SkillTotal by AIR on the command line: AIR's security verdict on AI-agent
-add-ons (skills, MCP servers, plugins). `@air-security/scanner` is the same CLI under a second name.
+add-ons (skills, MCP servers, plugins). `@air-security/scanner` and `@skilltotal/cli` are the same CLI
+under other names.
 
 ```sh
 npx @air-security/skilltotal check https://github.com/anthropics/skills/tree/main/skills/pdf
@@ -126,8 +127,9 @@ CI variable, never in a repo. The plan limits how many keys an organization has.
 
 Each version is built in SkillTotal's repository and published to npm from the public
 [AirSecurity/skilltotal-cli](https://github.com/AirSecurity/skilltotal-cli), so npm's provenance on
-it names that commit and run. To report a problem or a wrong verdict, use
-[skilltotal.com/contact](https://skilltotal.com/contact).
+it names that commit and run. A new version ships by itself with each SkillTotal release that changes
+the CLI, as the next patch; a release that doesn't change it ships nothing. To report a problem or a
+wrong verdict, use [skilltotal.com/contact](https://skilltotal.com/contact).
 
 ## License
 

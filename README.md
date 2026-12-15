@@ -20,12 +20,13 @@ add-on shouldn't be installed; add `--json` for an agent. The full usage is in
 | --- | --- |
 | [`@air-security/skilltotal`](https://www.npmjs.com/package/@air-security/skilltotal) | The CLI ([packages/skilltotal](packages/skilltotal)). |
 | [`@air-security/scanner`](https://www.npmjs.com/package/@air-security/scanner) | The same CLI and version under a second name ([packages/scanner](packages/scanner)). |
+| [`@skilltotal/cli`](https://www.npmjs.com/package/@skilltotal/cli) | The same CLI and version under the product's own scope ([packages/cli](packages/cli)). |
 
 ## This repository
 
-SkillTotal's monorepo publishes it: each CLI version is one commit, tagged vX.Y.Z, holding the npm
-folder of each package exactly as npm gets it. Pushing the tag runs
-[`publish.yml`](.github/workflows/publish.yml), which publishes both packages with npm trusted publishing: no npm
+SkillTotal's monorepo publishes it: each SkillTotal release whose CLI changed adds one commit here,
+tagged vX.Y.Z, holding the npm folder of each package exactly as npm gets it. Pushing the tag runs
+[`publish.yml`](.github/workflows/publish.yml), which publishes every package with npm trusted publishing: no npm
 token exists, and npm's provenance on each version links back to the commit and run here. Changes
 made in this repository are overwritten by the next version.
 

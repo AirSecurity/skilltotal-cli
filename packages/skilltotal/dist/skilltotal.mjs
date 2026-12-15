@@ -17,7 +17,7 @@ var __export = (target, all) => {
 };
 var __require = /* @__PURE__ */ createRequire(import.meta.url);
 
-// ../../node_modules/yaml/dist/nodes/identity.js
+// node_modules/yaml/dist/nodes/identity.js
 var require_identity = __commonJS((exports) => {
   var ALIAS = Symbol.for("yaml.alias");
   var DOC = Symbol.for("yaml.document");
@@ -71,7 +71,7 @@ var require_identity = __commonJS((exports) => {
   exports.isSeq = isSeq;
 });
 
-// ../../node_modules/yaml/dist/visit.js
+// node_modules/yaml/dist/visit.js
 var require_visit = __commonJS((exports) => {
   var identity = require_identity();
   var BREAK = Symbol("break visit");
@@ -226,7 +226,7 @@ var require_visit = __commonJS((exports) => {
   exports.visitAsync = visitAsync;
 });
 
-// ../../node_modules/yaml/dist/doc/directives.js
+// node_modules/yaml/dist/doc/directives.js
 var require_directives = __commonJS((exports) => {
   var identity = require_identity();
   var visit2 = require_visit();
@@ -378,7 +378,7 @@ var require_directives = __commonJS((exports) => {
   exports.Directives = Directives;
 });
 
-// ../../node_modules/yaml/dist/doc/anchors.js
+// node_modules/yaml/dist/doc/anchors.js
 var require_anchors = __commonJS((exports) => {
   var identity = require_identity();
   var visit2 = require_visit();
@@ -440,7 +440,7 @@ var require_anchors = __commonJS((exports) => {
   exports.findNewAnchor = findNewAnchor;
 });
 
-// ../../node_modules/yaml/dist/doc/applyReviver.js
+// node_modules/yaml/dist/doc/applyReviver.js
 var require_applyReviver = __commonJS((exports) => {
   function applyReviver(reviver, obj, key, val) {
     if (val && typeof val === "object") {
@@ -487,7 +487,7 @@ var require_applyReviver = __commonJS((exports) => {
   exports.applyReviver = applyReviver;
 });
 
-// ../../node_modules/yaml/dist/nodes/toJS.js
+// node_modules/yaml/dist/nodes/toJS.js
 var require_toJS = __commonJS((exports) => {
   var identity = require_identity();
   function toJS(value, arg, ctx) {
@@ -514,7 +514,7 @@ var require_toJS = __commonJS((exports) => {
   exports.toJS = toJS;
 });
 
-// ../../node_modules/yaml/dist/nodes/Node.js
+// node_modules/yaml/dist/nodes/Node.js
 var require_Node = __commonJS((exports) => {
   var applyReviver = require_applyReviver();
   var identity = require_identity();
@@ -551,7 +551,7 @@ var require_Node = __commonJS((exports) => {
   exports.NodeBase = NodeBase;
 });
 
-// ../../node_modules/yaml/dist/nodes/Alias.js
+// node_modules/yaml/dist/nodes/Alias.js
 var require_Alias = __commonJS((exports) => {
   var anchors = require_anchors();
   var visit2 = require_visit();
@@ -663,7 +663,7 @@ var require_Alias = __commonJS((exports) => {
   exports.Alias = Alias;
 });
 
-// ../../node_modules/yaml/dist/nodes/Scalar.js
+// node_modules/yaml/dist/nodes/Scalar.js
 var require_Scalar = __commonJS((exports) => {
   var identity = require_identity();
   var Node = require_Node();
@@ -691,7 +691,7 @@ var require_Scalar = __commonJS((exports) => {
   exports.isScalarValue = isScalarValue;
 });
 
-// ../../node_modules/yaml/dist/doc/createNode.js
+// node_modules/yaml/dist/doc/createNode.js
 var require_createNode = __commonJS((exports) => {
   var Alias = require_Alias();
   var identity = require_identity();
@@ -763,7 +763,7 @@ var require_createNode = __commonJS((exports) => {
   exports.createNode = createNode;
 });
 
-// ../../node_modules/yaml/dist/nodes/Collection.js
+// node_modules/yaml/dist/nodes/Collection.js
 var require_Collection = __commonJS((exports) => {
   var createNode = require_createNode();
   var identity = require_identity();
@@ -878,7 +878,7 @@ var require_Collection = __commonJS((exports) => {
   exports.isEmptyPath = isEmptyPath;
 });
 
-// ../../node_modules/yaml/dist/stringify/stringifyComment.js
+// node_modules/yaml/dist/stringify/stringifyComment.js
 var require_stringifyComment = __commonJS((exports) => {
   var stringifyComment = (str) => str.replace(/^(?!$)(?: $)?/gm, "#");
   function indentComment(comment, indent) {
@@ -895,7 +895,7 @@ var require_stringifyComment = __commonJS((exports) => {
   exports.stringifyComment = stringifyComment;
 });
 
-// ../../node_modules/yaml/dist/stringify/foldFlowLines.js
+// node_modules/yaml/dist/stringify/foldFlowLines.js
 var require_foldFlowLines = __commonJS((exports) => {
   var FOLD_FLOW = "flow";
   var FOLD_BLOCK = "block";
@@ -1032,7 +1032,7 @@ ${indent}${text.slice(fold + 1, end2)}`;
   exports.foldFlowLines = foldFlowLines;
 });
 
-// ../../node_modules/yaml/dist/stringify/stringifyString.js
+// node_modules/yaml/dist/stringify/stringifyString.js
 var require_stringifyString = __commonJS((exports) => {
   var Scalar = require_Scalar();
   var foldFlowLines = require_foldFlowLines();
@@ -1330,7 +1330,7 @@ ${indent}`);
   exports.stringifyString = stringifyString;
 });
 
-// ../../node_modules/yaml/dist/stringify/stringify.js
+// node_modules/yaml/dist/stringify/stringify.js
 var require_stringify = __commonJS((exports) => {
   var anchors = require_anchors();
   var identity = require_identity();
@@ -1451,7 +1451,7 @@ ${ctx.indent}${str}`;
   exports.stringify = stringify;
 });
 
-// ../../node_modules/yaml/dist/stringify/stringifyPair.js
+// node_modules/yaml/dist/stringify/stringifyPair.js
 var require_stringifyPair = __commonJS((exports) => {
   var identity = require_identity();
   var Scalar = require_Scalar();
@@ -1587,7 +1587,7 @@ ${ctx.indent}`;
   exports.stringifyPair = stringifyPair;
 });
 
-// ../../node_modules/yaml/dist/log.js
+// node_modules/yaml/dist/log.js
 var require_log = __commonJS((exports) => {
   var node_process = __require("process");
   function debug(logLevel, ...messages) {
@@ -1606,7 +1606,7 @@ var require_log = __commonJS((exports) => {
   exports.warn = warn;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/merge.js
+// node_modules/yaml/dist/schema/yaml-1.1/merge.js
 var require_merge = __commonJS((exports) => {
   var identity = require_identity();
   var Scalar = require_Scalar();
@@ -1663,7 +1663,7 @@ var require_merge = __commonJS((exports) => {
   exports.merge = merge2;
 });
 
-// ../../node_modules/yaml/dist/nodes/addPairToJSMap.js
+// node_modules/yaml/dist/nodes/addPairToJSMap.js
 var require_addPairToJSMap = __commonJS((exports) => {
   var log = require_log();
   var merge2 = require_merge();
@@ -1724,7 +1724,7 @@ var require_addPairToJSMap = __commonJS((exports) => {
   exports.addPairToJSMap = addPairToJSMap;
 });
 
-// ../../node_modules/yaml/dist/nodes/Pair.js
+// node_modules/yaml/dist/nodes/Pair.js
 var require_Pair = __commonJS((exports) => {
   var createNode = require_createNode();
   var stringifyPair = require_stringifyPair();
@@ -1762,7 +1762,7 @@ var require_Pair = __commonJS((exports) => {
   exports.createPair = createPair;
 });
 
-// ../../node_modules/yaml/dist/stringify/stringifyCollection.js
+// node_modules/yaml/dist/stringify/stringifyCollection.js
 var require_stringifyCollection = __commonJS((exports) => {
   var identity = require_identity();
   var stringify = require_stringify();
@@ -1914,7 +1914,7 @@ ${indent}${end}`;
   exports.stringifyCollection = stringifyCollection;
 });
 
-// ../../node_modules/yaml/dist/nodes/YAMLMap.js
+// node_modules/yaml/dist/nodes/YAMLMap.js
 var require_YAMLMap = __commonJS((exports) => {
   var stringifyCollection = require_stringifyCollection();
   var addPairToJSMap = require_addPairToJSMap();
@@ -2041,7 +2041,7 @@ var require_YAMLMap = __commonJS((exports) => {
   exports.findPair = findPair;
 });
 
-// ../../node_modules/yaml/dist/schema/common/map.js
+// node_modules/yaml/dist/schema/common/map.js
 var require_map = __commonJS((exports) => {
   var identity = require_identity();
   var YAMLMap = require_YAMLMap();
@@ -2060,7 +2060,7 @@ var require_map = __commonJS((exports) => {
   exports.map = map2;
 });
 
-// ../../node_modules/yaml/dist/nodes/YAMLSeq.js
+// node_modules/yaml/dist/nodes/YAMLSeq.js
 var require_YAMLSeq = __commonJS((exports) => {
   var createNode = require_createNode();
   var stringifyCollection = require_stringifyCollection();
@@ -2153,7 +2153,7 @@ var require_YAMLSeq = __commonJS((exports) => {
   exports.YAMLSeq = YAMLSeq;
 });
 
-// ../../node_modules/yaml/dist/schema/common/seq.js
+// node_modules/yaml/dist/schema/common/seq.js
 var require_seq = __commonJS((exports) => {
   var identity = require_identity();
   var YAMLSeq = require_YAMLSeq();
@@ -2172,7 +2172,7 @@ var require_seq = __commonJS((exports) => {
   exports.seq = seq;
 });
 
-// ../../node_modules/yaml/dist/schema/common/string.js
+// node_modules/yaml/dist/schema/common/string.js
 var require_string = __commonJS((exports) => {
   var stringifyString = require_stringifyString();
   var string4 = {
@@ -2188,7 +2188,7 @@ var require_string = __commonJS((exports) => {
   exports.string = string4;
 });
 
-// ../../node_modules/yaml/dist/schema/common/null.js
+// node_modules/yaml/dist/schema/common/null.js
 var require_null = __commonJS((exports) => {
   var Scalar = require_Scalar();
   var nullTag = {
@@ -2203,7 +2203,7 @@ var require_null = __commonJS((exports) => {
   exports.nullTag = nullTag;
 });
 
-// ../../node_modules/yaml/dist/schema/core/bool.js
+// node_modules/yaml/dist/schema/core/bool.js
 var require_bool = __commonJS((exports) => {
   var Scalar = require_Scalar();
   var boolTag = {
@@ -2224,7 +2224,7 @@ var require_bool = __commonJS((exports) => {
   exports.boolTag = boolTag;
 });
 
-// ../../node_modules/yaml/dist/stringify/stringifyNumber.js
+// node_modules/yaml/dist/stringify/stringifyNumber.js
 var require_stringifyNumber = __commonJS((exports) => {
   function stringifyNumber({ format, minFractionDigits, tag, value }) {
     if (typeof value === "bigint")
@@ -2248,7 +2248,7 @@ var require_stringifyNumber = __commonJS((exports) => {
   exports.stringifyNumber = stringifyNumber;
 });
 
-// ../../node_modules/yaml/dist/schema/core/float.js
+// node_modules/yaml/dist/schema/core/float.js
 var require_float = __commonJS((exports) => {
   var Scalar = require_Scalar();
   var stringifyNumber = require_stringifyNumber();
@@ -2291,7 +2291,7 @@ var require_float = __commonJS((exports) => {
   exports.floatNaN = floatNaN;
 });
 
-// ../../node_modules/yaml/dist/schema/core/int.js
+// node_modules/yaml/dist/schema/core/int.js
 var require_int = __commonJS((exports) => {
   var stringifyNumber = require_stringifyNumber();
   var intIdentify = (value) => typeof value === "bigint" || Number.isInteger(value);
@@ -2333,7 +2333,7 @@ var require_int = __commonJS((exports) => {
   exports.intOct = intOct;
 });
 
-// ../../node_modules/yaml/dist/schema/core/schema.js
+// node_modules/yaml/dist/schema/core/schema.js
 var require_schema = __commonJS((exports) => {
   var map2 = require_map();
   var _null4 = require_null();
@@ -2358,7 +2358,7 @@ var require_schema = __commonJS((exports) => {
   exports.schema = schema;
 });
 
-// ../../node_modules/yaml/dist/schema/json/schema.js
+// node_modules/yaml/dist/schema/json/schema.js
 var require_schema2 = __commonJS((exports) => {
   var Scalar = require_Scalar();
   var map2 = require_map();
@@ -2422,7 +2422,7 @@ var require_schema2 = __commonJS((exports) => {
   exports.schema = schema;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/binary.js
+// node_modules/yaml/dist/schema/yaml-1.1/binary.js
 var require_binary = __commonJS((exports) => {
   var node_buffer = __require("buffer");
   var Scalar = require_Scalar();
@@ -2477,7 +2477,7 @@ var require_binary = __commonJS((exports) => {
   exports.binary = binary;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/pairs.js
+// node_modules/yaml/dist/schema/yaml-1.1/pairs.js
 var require_pairs = __commonJS((exports) => {
   var identity = require_identity();
   var Pair = require_Pair();
@@ -2552,7 +2552,7 @@ ${cn.comment}` : item.comment;
   exports.resolvePairs = resolvePairs;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/omap.js
+// node_modules/yaml/dist/schema/yaml-1.1/omap.js
 var require_omap = __commonJS((exports) => {
   var identity = require_identity();
   var toJS = require_toJS();
@@ -2624,7 +2624,7 @@ var require_omap = __commonJS((exports) => {
   exports.omap = omap;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/bool.js
+// node_modules/yaml/dist/schema/yaml-1.1/bool.js
 var require_bool2 = __commonJS((exports) => {
   var Scalar = require_Scalar();
   function boolStringify({ value, source }, ctx) {
@@ -2653,7 +2653,7 @@ var require_bool2 = __commonJS((exports) => {
   exports.trueTag = trueTag;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/float.js
+// node_modules/yaml/dist/schema/yaml-1.1/float.js
 var require_float2 = __commonJS((exports) => {
   var Scalar = require_Scalar();
   var stringifyNumber = require_stringifyNumber();
@@ -2699,7 +2699,7 @@ var require_float2 = __commonJS((exports) => {
   exports.floatNaN = floatNaN;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/int.js
+// node_modules/yaml/dist/schema/yaml-1.1/int.js
 var require_int2 = __commonJS((exports) => {
   var stringifyNumber = require_stringifyNumber();
   var intIdentify = (value) => typeof value === "bigint" || Number.isInteger(value);
@@ -2775,7 +2775,7 @@ var require_int2 = __commonJS((exports) => {
   exports.intOct = intOct;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/set.js
+// node_modules/yaml/dist/schema/yaml-1.1/set.js
 var require_set = __commonJS((exports) => {
   var identity = require_identity();
   var Pair = require_Pair();
@@ -2858,7 +2858,7 @@ var require_set = __commonJS((exports) => {
   exports.set = set2;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/timestamp.js
+// node_modules/yaml/dist/schema/yaml-1.1/timestamp.js
 var require_timestamp = __commonJS((exports) => {
   var stringifyNumber = require_stringifyNumber();
   function parseSexagesimal(str, asBigInt) {
@@ -2940,7 +2940,7 @@ var require_timestamp = __commonJS((exports) => {
   exports.timestamp = timestamp;
 });
 
-// ../../node_modules/yaml/dist/schema/yaml-1.1/schema.js
+// node_modules/yaml/dist/schema/yaml-1.1/schema.js
 var require_schema3 = __commonJS((exports) => {
   var map2 = require_map();
   var _null4 = require_null();
@@ -2981,7 +2981,7 @@ var require_schema3 = __commonJS((exports) => {
   exports.schema = schema;
 });
 
-// ../../node_modules/yaml/dist/schema/tags.js
+// node_modules/yaml/dist/schema/tags.js
 var require_tags = __commonJS((exports) => {
   var map2 = require_map();
   var _null4 = require_null();
@@ -3072,7 +3072,7 @@ var require_tags = __commonJS((exports) => {
   exports.getTags = getTags;
 });
 
-// ../../node_modules/yaml/dist/schema/Schema.js
+// node_modules/yaml/dist/schema/Schema.js
 var require_Schema = __commonJS((exports) => {
   var identity = require_identity();
   var map2 = require_map();
@@ -3102,7 +3102,7 @@ var require_Schema = __commonJS((exports) => {
   exports.Schema = Schema;
 });
 
-// ../../node_modules/yaml/dist/stringify/stringifyDocument.js
+// node_modules/yaml/dist/stringify/stringifyDocument.js
 var require_stringifyDocument = __commonJS((exports) => {
   var identity = require_identity();
   var stringify = require_stringify();
@@ -3182,7 +3182,7 @@ var require_stringifyDocument = __commonJS((exports) => {
   exports.stringifyDocument = stringifyDocument;
 });
 
-// ../../node_modules/yaml/dist/doc/Document.js
+// node_modules/yaml/dist/doc/Document.js
 var require_Document = __commonJS((exports) => {
   var Alias = require_Alias();
   var Collection = require_Collection();
@@ -3417,7 +3417,7 @@ var require_Document = __commonJS((exports) => {
   exports.Document = Document;
 });
 
-// ../../node_modules/yaml/dist/errors.js
+// node_modules/yaml/dist/errors.js
 var require_errors = __commonJS((exports) => {
   class YAMLError extends Error {
     constructor(name, pos, code, message) {
@@ -3482,7 +3482,7 @@ ${pointer}
   exports.prettifyError = prettifyError2;
 });
 
-// ../../node_modules/yaml/dist/compose/resolve-props.js
+// node_modules/yaml/dist/compose/resolve-props.js
 var require_resolve_props = __commonJS((exports) => {
   function resolveProps(tokens, { flow, indicator, next, offset, onError, parentIndent, startOnNewline }) {
     let spaceBefore = false;
@@ -3612,7 +3612,7 @@ var require_resolve_props = __commonJS((exports) => {
   exports.resolveProps = resolveProps;
 });
 
-// ../../node_modules/yaml/dist/compose/util-contains-newline.js
+// node_modules/yaml/dist/compose/util-contains-newline.js
 var require_util_contains_newline = __commonJS((exports) => {
   function containsNewline(key) {
     if (!key)
@@ -3652,7 +3652,7 @@ var require_util_contains_newline = __commonJS((exports) => {
   exports.containsNewline = containsNewline;
 });
 
-// ../../node_modules/yaml/dist/compose/util-flow-indent-check.js
+// node_modules/yaml/dist/compose/util-flow-indent-check.js
 var require_util_flow_indent_check = __commonJS((exports) => {
   var utilContainsNewline = require_util_contains_newline();
   function flowIndentCheck(indent, fc, onError) {
@@ -3667,7 +3667,7 @@ var require_util_flow_indent_check = __commonJS((exports) => {
   exports.flowIndentCheck = flowIndentCheck;
 });
 
-// ../../node_modules/yaml/dist/compose/util-map-includes.js
+// node_modules/yaml/dist/compose/util-map-includes.js
 var require_util_map_includes = __commonJS((exports) => {
   var identity = require_identity();
   function mapIncludes(ctx, items, search) {
@@ -3680,7 +3680,7 @@ var require_util_map_includes = __commonJS((exports) => {
   exports.mapIncludes = mapIncludes;
 });
 
-// ../../node_modules/yaml/dist/compose/resolve-block-map.js
+// node_modules/yaml/dist/compose/resolve-block-map.js
 var require_resolve_block_map = __commonJS((exports) => {
   var Pair = require_Pair();
   var YAMLMap = require_YAMLMap();
@@ -3787,7 +3787,7 @@ var require_resolve_block_map = __commonJS((exports) => {
   exports.resolveBlockMap = resolveBlockMap;
 });
 
-// ../../node_modules/yaml/dist/compose/resolve-block-seq.js
+// node_modules/yaml/dist/compose/resolve-block-seq.js
 var require_resolve_block_seq = __commonJS((exports) => {
   var YAMLSeq = require_YAMLSeq();
   var resolveProps = require_resolve_props();
@@ -3835,7 +3835,7 @@ var require_resolve_block_seq = __commonJS((exports) => {
   exports.resolveBlockSeq = resolveBlockSeq;
 });
 
-// ../../node_modules/yaml/dist/compose/resolve-end.js
+// node_modules/yaml/dist/compose/resolve-end.js
 var require_resolve_end = __commonJS((exports) => {
   function resolveEnd(end, offset, reqSpace, onError) {
     let comment = "";
@@ -3875,7 +3875,7 @@ var require_resolve_end = __commonJS((exports) => {
   exports.resolveEnd = resolveEnd;
 });
 
-// ../../node_modules/yaml/dist/compose/resolve-flow-collection.js
+// node_modules/yaml/dist/compose/resolve-flow-collection.js
 var require_resolve_flow_collection = __commonJS((exports) => {
   var identity = require_identity();
   var Pair = require_Pair();
@@ -4066,7 +4066,7 @@ var require_resolve_flow_collection = __commonJS((exports) => {
   exports.resolveFlowCollection = resolveFlowCollection;
 });
 
-// ../../node_modules/yaml/dist/compose/compose-collection.js
+// node_modules/yaml/dist/compose/compose-collection.js
 var require_compose_collection = __commonJS((exports) => {
   var identity = require_identity();
   var Scalar = require_Scalar();
@@ -4128,7 +4128,7 @@ var require_compose_collection = __commonJS((exports) => {
   exports.composeCollection = composeCollection;
 });
 
-// ../../node_modules/yaml/dist/compose/resolve-block-scalar.js
+// node_modules/yaml/dist/compose/resolve-block-scalar.js
 var require_resolve_block_scalar = __commonJS((exports) => {
   var Scalar = require_Scalar();
   function resolveBlockScalar(ctx, scalar, onError) {
@@ -4321,7 +4321,7 @@ var require_resolve_block_scalar = __commonJS((exports) => {
   exports.resolveBlockScalar = resolveBlockScalar;
 });
 
-// ../../node_modules/yaml/dist/compose/resolve-flow-scalar.js
+// node_modules/yaml/dist/compose/resolve-flow-scalar.js
 var require_resolve_flow_scalar = __commonJS((exports) => {
   var Scalar = require_Scalar();
   var resolveEnd = require_resolve_end();
@@ -4537,7 +4537,7 @@ var require_resolve_flow_scalar = __commonJS((exports) => {
   exports.resolveFlowScalar = resolveFlowScalar;
 });
 
-// ../../node_modules/yaml/dist/compose/compose-scalar.js
+// node_modules/yaml/dist/compose/compose-scalar.js
 var require_compose_scalar = __commonJS((exports) => {
   var identity = require_identity();
   var Scalar = require_Scalar();
@@ -4615,7 +4615,7 @@ var require_compose_scalar = __commonJS((exports) => {
   exports.composeScalar = composeScalar;
 });
 
-// ../../node_modules/yaml/dist/compose/util-empty-scalar-position.js
+// node_modules/yaml/dist/compose/util-empty-scalar-position.js
 var require_util_empty_scalar_position = __commonJS((exports) => {
   function emptyScalarPosition(offset, before, pos) {
     if (before) {
@@ -4642,7 +4642,7 @@ var require_util_empty_scalar_position = __commonJS((exports) => {
   exports.emptyScalarPosition = emptyScalarPosition;
 });
 
-// ../../node_modules/yaml/dist/compose/compose-node.js
+// node_modules/yaml/dist/compose/compose-node.js
 var require_compose_node = __commonJS((exports) => {
   var Alias = require_Alias();
   var identity = require_identity();
@@ -4745,7 +4745,7 @@ var require_compose_node = __commonJS((exports) => {
   exports.composeNode = composeNode;
 });
 
-// ../../node_modules/yaml/dist/compose/compose-doc.js
+// node_modules/yaml/dist/compose/compose-doc.js
 var require_compose_doc = __commonJS((exports) => {
   var Document = require_Document();
   var composeNode = require_compose_node();
@@ -4785,7 +4785,7 @@ var require_compose_doc = __commonJS((exports) => {
   exports.composeDoc = composeDoc;
 });
 
-// ../../node_modules/yaml/dist/compose/composer.js
+// node_modules/yaml/dist/compose/composer.js
 var require_composer = __commonJS((exports) => {
   var node_process = __require("process");
   var directives = require_directives();
@@ -4976,7 +4976,7 @@ ${end.comment}` : end.comment;
   exports.Composer = Composer;
 });
 
-// ../../node_modules/yaml/dist/parse/cst-scalar.js
+// node_modules/yaml/dist/parse/cst-scalar.js
 var require_cst_scalar = __commonJS((exports) => {
   var resolveBlockScalar = require_resolve_block_scalar();
   var resolveFlowScalar = require_resolve_flow_scalar();
@@ -5166,7 +5166,7 @@ var require_cst_scalar = __commonJS((exports) => {
   exports.setScalarValue = setScalarValue;
 });
 
-// ../../node_modules/yaml/dist/parse/cst-stringify.js
+// node_modules/yaml/dist/parse/cst-stringify.js
 var require_cst_stringify = __commonJS((exports) => {
   var stringify = (cst) => ("type" in cst) ? stringifyToken(cst) : stringifyItem(cst);
   function stringifyToken(token) {
@@ -5224,7 +5224,7 @@ var require_cst_stringify = __commonJS((exports) => {
   exports.stringify = stringify;
 });
 
-// ../../node_modules/yaml/dist/parse/cst-visit.js
+// node_modules/yaml/dist/parse/cst-visit.js
 var require_cst_visit = __commonJS((exports) => {
   var BREAK = Symbol("break visit");
   var SKIP = Symbol("skip children");
@@ -5283,7 +5283,7 @@ var require_cst_visit = __commonJS((exports) => {
   exports.visit = visit2;
 });
 
-// ../../node_modules/yaml/dist/parse/cst.js
+// node_modules/yaml/dist/parse/cst.js
 var require_cst = __commonJS((exports) => {
   var cstScalar = require_cst_scalar();
   var cstStringify = require_cst_stringify();
@@ -5384,7 +5384,7 @@ var require_cst = __commonJS((exports) => {
   exports.tokenType = tokenType;
 });
 
-// ../../node_modules/yaml/dist/parse/lexer.js
+// node_modules/yaml/dist/parse/lexer.js
 var require_lexer = __commonJS((exports) => {
   var cst = require_cst();
   function isEmpty(ch) {
@@ -5981,7 +5981,7 @@ var require_lexer = __commonJS((exports) => {
   exports.Lexer = Lexer;
 });
 
-// ../../node_modules/yaml/dist/parse/line-counter.js
+// node_modules/yaml/dist/parse/line-counter.js
 var require_line_counter = __commonJS((exports) => {
   class LineCounter {
     constructor() {
@@ -6009,7 +6009,7 @@ var require_line_counter = __commonJS((exports) => {
   exports.LineCounter = LineCounter;
 });
 
-// ../../node_modules/yaml/dist/parse/parser.js
+// node_modules/yaml/dist/parse/parser.js
 var require_parser = __commonJS((exports) => {
   var node_process = __require("process");
   var cst = require_cst();
@@ -6865,7 +6865,7 @@ var require_parser = __commonJS((exports) => {
   exports.Parser = Parser;
 });
 
-// ../../node_modules/yaml/dist/public-api.js
+// node_modules/yaml/dist/public-api.js
 var require_public_api = __commonJS((exports) => {
   var composer = require_composer();
   var Document = require_Document();
@@ -6959,15 +6959,15 @@ var require_public_api = __commonJS((exports) => {
   exports.stringify = stringify;
 });
 
-// src/index.ts
+// packages/cli/src/index.ts
 import { randomUUID } from "node:crypto";
 import { writeFileSync } from "node:fs";
 
-// src/cli.ts
+// packages/cli/src/cli.ts
 import { statSync } from "node:fs";
 import path2 from "node:path";
 
-// ../../node_modules/zod/v4/classic/external.js
+// node_modules/zod/v4/classic/external.js
 var exports_external = {};
 __export(exports_external, {
   xor: () => xor,
@@ -7230,7 +7230,7 @@ __export(exports_external, {
   $brand: () => $brand
 });
 
-// ../../node_modules/zod/v4/core/index.js
+// node_modules/zod/v4/core/index.js
 var exports_core2 = {};
 __export(exports_core2, {
   withParser: () => withParser,
@@ -7547,7 +7547,7 @@ __export(exports_core2, {
   $ZodAny: () => $ZodAny
 });
 
-// ../../node_modules/zod/v4/core/util.js
+// node_modules/zod/v4/core/util.js
 var exports_util = {};
 __export(exports_util, {
   unwrapMessage: () => unwrapMessage,
@@ -8396,7 +8396,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// ../../node_modules/zod/v4/core/core.js
+// node_modules/zod/v4/core/core.js
 var _a;
 var NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
@@ -8519,7 +8519,7 @@ function config(newConfig) {
     Object.assign(globalConfig, newConfig);
   return globalConfig;
 }
-// ../../node_modules/zod/v4/core/errors.js
+// node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -8712,7 +8712,7 @@ function prettifyError(error) {
 `);
 }
 
-// ../../node_modules/zod/v4/core/parse.js
+// node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -8871,7 +8871,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
   return _safeParseAsync(_Err)(schema, value, _ctx);
 };
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
-// ../../node_modules/zod/v4/core/regexes.js
+// node_modules/zod/v4/core/regexes.js
 var exports_regexes = {};
 __export(exports_regexes, {
   xid: () => xid,
@@ -9043,7 +9043,7 @@ var sha512_hex = /^[0-9a-fA-F]{128}$/;
 var sha512_base64 = /* @__PURE__ */ fixedBase64(86, "==");
 var sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../../node_modules/zod/v4/core/checks.js
+// node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a2;
   inst._zod ?? (inst._zod = {});
@@ -9517,7 +9517,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../../node_modules/zod/v4/core/doc.js
+// node_modules/zod/v4/core/doc.js
 class Doc {
   constructor(args = [], closed = {}) {
     this.content = [];
@@ -9559,14 +9559,14 @@ ${content.join(`
   }
 }
 
-// ../../node_modules/zod/v4/core/versions.js
+// node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// ../../node_modules/zod/v4/core/schemas.js
+// node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a2;
   inst ?? (inst = {});
@@ -11995,7 +11995,7 @@ function handleRefineResult(result, payload, input, inst) {
     payload.issues.push(issue(_iss));
   }
 }
-// ../../node_modules/zod/v4/core/memoizer.js
+// node_modules/zod/v4/core/memoizer.js
 class $ZodCyclicError extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -12267,7 +12267,7 @@ function isBackEdge(ctx, value) {
   const backEdges = ctx[STATE]?.backEdges;
   return backEdges !== undefined && isRef(value) && backEdges.has(value);
 }
-// ../../node_modules/zod/v4/locales/index.js
+// node_modules/zod/v4/locales/index.js
 var exports_locales = {};
 __export(exports_locales, {
   zhTW: () => zh_TW_default,
@@ -12335,7 +12335,7 @@ __export(exports_locales, {
   ar: () => ar_default
 });
 
-// ../../node_modules/zod/v4/locales/ar.js
+// node_modules/zod/v4/locales/ar.js
 var error = () => {
   const Sizable = {
     string: { unit: "حرف", verb: "أن يحوي" },
@@ -12446,7 +12446,7 @@ function ar_default() {
     localeError: error()
   };
 }
-// ../../node_modules/zod/v4/locales/az.js
+// node_modules/zod/v4/locales/az.js
 var error2 = () => {
   const Sizable = {
     string: { unit: "simvol", verb: "olmalıdır" },
@@ -12556,7 +12556,7 @@ function az_default() {
     localeError: error2()
   };
 }
-// ../../node_modules/zod/v4/locales/be.js
+// node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -12724,7 +12724,7 @@ function be_default() {
     localeError: error3()
   };
 }
-// ../../node_modules/zod/v4/locales/bg.js
+// node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   const Sizable = {
     string: { unit: "символа", verb: "да съдържа" },
@@ -12849,7 +12849,7 @@ function bg_default() {
     localeError: error4()
   };
 }
-// ../../node_modules/zod/v4/locales/bn.js
+// node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   const Sizable = {
     string: { unit: "অক্ষর", verb: "থাকতে হবে" },
@@ -12962,7 +12962,7 @@ function bn_default() {
     localeError: error5()
   };
 }
-// ../../node_modules/zod/v4/locales/ca.js
+// node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   const Sizable = {
     string: { unit: "caràcters", verb: "contenir" },
@@ -13074,7 +13074,7 @@ function ca_default() {
     localeError: error6()
   };
 }
-// ../../node_modules/zod/v4/locales/ckb.js
+// node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   const Sizable = {
     string: { unit: "پیت", verb: "بێت" },
@@ -13206,7 +13206,7 @@ function ckb_default() {
     localeError: error7()
   };
 }
-// ../../node_modules/zod/v4/locales/cs.js
+// node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   const Sizable = {
     string: { unit: "znaků", verb: "mít" },
@@ -13322,7 +13322,7 @@ function cs_default() {
     localeError: error8()
   };
 }
-// ../../node_modules/zod/v4/locales/da.js
+// node_modules/zod/v4/locales/da.js
 var error9 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -13442,7 +13442,7 @@ function da_default() {
     localeError: error9()
   };
 }
-// ../../node_modules/zod/v4/locales/de.js
+// node_modules/zod/v4/locales/de.js
 var error10 = () => {
   const Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -13555,7 +13555,7 @@ function de_default() {
     localeError: error10()
   };
 }
-// ../../node_modules/zod/v4/locales/el.js
+// node_modules/zod/v4/locales/el.js
 var error11 = () => {
   const Sizable = {
     string: { unit: "χαρακτήρες", verb: "να έχει" },
@@ -13667,7 +13667,7 @@ function el_default() {
     localeError: error11()
   };
 }
-// ../../node_modules/zod/v4/locales/en.js
+// node_modules/zod/v4/locales/en.js
 var error12 = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -13789,7 +13789,7 @@ function en_default() {
     localeError: error12()
   };
 }
-// ../../node_modules/zod/v4/locales/eo.js
+// node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   const Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -13903,7 +13903,7 @@ function eo_default() {
     localeError: error13()
   };
 }
-// ../../node_modules/zod/v4/locales/es.js
+// node_modules/zod/v4/locales/es.js
 var error14 = () => {
   const Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -14039,7 +14039,7 @@ function es_default() {
     localeError: error14()
   };
 }
-// ../../node_modules/zod/v4/locales/fa.js
+// node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   const Sizable = {
     string: { unit: "کاراکتر", verb: "داشته باشد" },
@@ -14158,7 +14158,7 @@ function fa_default() {
     localeError: error15()
   };
 }
-// ../../node_modules/zod/v4/locales/fi.js
+// node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   const Sizable = {
     string: { unit: "merkkiä", subject: "merkkijonon" },
@@ -14275,7 +14275,7 @@ function fi_default() {
     localeError: error16()
   };
 }
-// ../../node_modules/zod/v4/locales/fr.js
+// node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   const Sizable = {
     string: { unit: "caractères", verb: "avoir" },
@@ -14404,7 +14404,7 @@ function fr_default() {
     localeError: error17()
   };
 }
-// ../../node_modules/zod/v4/locales/fr-CA.js
+// node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   const Sizable = {
     string: { unit: "caractères", verb: "avoir" },
@@ -14516,7 +14516,7 @@ function fr_CA_default() {
     localeError: error18()
   };
 }
-// ../../node_modules/zod/v4/locales/gu.js
+// node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   const Sizable = {
     string: { unit: "અક્ષર", verb: "હોવા જોઈએ" },
@@ -14629,7 +14629,7 @@ function gu_default() {
     localeError: error19()
   };
 }
-// ../../node_modules/zod/v4/locales/he.js
+// node_modules/zod/v4/locales/he.js
 var error20 = () => {
   const TypeNames = {
     string: { label: "מחרוזת", gender: "f" },
@@ -14829,7 +14829,7 @@ function he_default() {
     localeError: error20()
   };
 }
-// ../../node_modules/zod/v4/locales/hi.js
+// node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   const Sizable = {
     string: { unit: "अक्षर", verb: "रखने के लिए" },
@@ -14940,7 +14940,7 @@ function hi_default() {
     localeError: error21()
   };
 }
-// ../../node_modules/zod/v4/locales/hr.js
+// node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   const Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -15066,7 +15066,7 @@ function hr_default() {
     localeError: error22()
   };
 }
-// ../../node_modules/zod/v4/locales/hu.js
+// node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -15179,7 +15179,7 @@ function hu_default() {
     localeError: error23()
   };
 }
-// ../../node_modules/zod/v4/locales/hy.js
+// node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count, one, many) {
   return Math.abs(count) === 1 ? one : many;
 }
@@ -15337,7 +15337,7 @@ function hy_default() {
     localeError: error24()
   };
 }
-// ../../node_modules/zod/v4/locales/id.js
+// node_modules/zod/v4/locales/id.js
 var error25 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -15448,7 +15448,7 @@ function id_default() {
     localeError: error25()
   };
 }
-// ../../node_modules/zod/v4/locales/is.js
+// node_modules/zod/v4/locales/is.js
 var error26 = () => {
   const Sizable = {
     string: { unit: "stafi", verb: "að hafa" },
@@ -15562,7 +15562,7 @@ function is_default() {
     localeError: error26()
   };
 }
-// ../../node_modules/zod/v4/locales/it.js
+// node_modules/zod/v4/locales/it.js
 var error27 = () => {
   const Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -15675,7 +15675,7 @@ function it_default() {
     localeError: error27()
   };
 }
-// ../../node_modules/zod/v4/locales/ja.js
+// node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   const Sizable = {
     string: { unit: "文字", verb: "である" },
@@ -15787,7 +15787,7 @@ function ja_default() {
     localeError: error28()
   };
 }
-// ../../node_modules/zod/v4/locales/ka.js
+// node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   const Sizable = {
     string: { unit: "სიმბოლო", verb: "უნდა შეიცავდეს" },
@@ -15904,7 +15904,7 @@ function ka_default() {
     localeError: error29()
   };
 }
-// ../../node_modules/zod/v4/locales/km.js
+// node_modules/zod/v4/locales/km.js
 var error30 = () => {
   const Sizable = {
     string: { unit: "តួអក្សរ", verb: "គួរមាន" },
@@ -16020,11 +16020,11 @@ function km_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/kh.js
+// node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
-// ../../node_modules/zod/v4/locales/kn.js
+// node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   const Sizable = {
     string: { unit: "ಅಕ್ಷರಗಳು", verb: "ಹೊಂದಲು" },
@@ -16137,7 +16137,7 @@ function kn_default() {
     localeError: error31()
   };
 }
-// ../../node_modules/zod/v4/locales/ko.js
+// node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   const Sizable = {
     string: { unit: "문자", verb: "to have" },
@@ -16253,7 +16253,7 @@ function ko_default() {
     localeError: error32()
   };
 }
-// ../../node_modules/zod/v4/locales/lt.js
+// node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
@@ -16460,7 +16460,7 @@ function lt_default() {
     localeError: error33()
   };
 }
-// ../../node_modules/zod/v4/locales/mk.js
+// node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   const Sizable = {
     string: { unit: "знаци", verb: "да имаат" },
@@ -16574,7 +16574,7 @@ function mk_default() {
     localeError: error34()
   };
 }
-// ../../node_modules/zod/v4/locales/ms.js
+// node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   const Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -16686,7 +16686,7 @@ function ms_default() {
     localeError: error35()
   };
 }
-// ../../node_modules/zod/v4/locales/ne.js
+// node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   const Sizable = {
     string: { unit: "अक्षर", verb: "हुनुपर्छ" },
@@ -16797,7 +16797,7 @@ function ne_default() {
     localeError: error36()
   };
 }
-// ../../node_modules/zod/v4/locales/nl.js
+// node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   const Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -16912,7 +16912,7 @@ function nl_default() {
     localeError: error37()
   };
 }
-// ../../node_modules/zod/v4/locales/nn.js
+// node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   const Sizable = {
     string: { unit: "teikn", verb: "å ha" },
@@ -17025,7 +17025,7 @@ function nn_default() {
     localeError: error38()
   };
 }
-// ../../node_modules/zod/v4/locales/no.js
+// node_modules/zod/v4/locales/no.js
 var error39 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "å ha" },
@@ -17138,7 +17138,7 @@ function no_default() {
     localeError: error39()
   };
 }
-// ../../node_modules/zod/v4/locales/ota.js
+// node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   const Sizable = {
     string: { unit: "harf", verb: "olmalıdır" },
@@ -17252,7 +17252,7 @@ function ota_default() {
     localeError: error40()
   };
 }
-// ../../node_modules/zod/v4/locales/ps.js
+// node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   const Sizable = {
     string: { unit: "توکي", verb: "ولري" },
@@ -17371,7 +17371,7 @@ function ps_default() {
     localeError: error41()
   };
 }
-// ../../node_modules/zod/v4/locales/pl.js
+// node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   const Sizable = {
     string: { unit: "znaków", verb: "mieć" },
@@ -17485,7 +17485,7 @@ function pl_default() {
     localeError: error42()
   };
 }
-// ../../node_modules/zod/v4/locales/pt.js
+// node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -17627,7 +17627,7 @@ function pt_default() {
     localeError: error43()
   };
 }
-// ../../node_modules/zod/v4/locales/pt-BR.js
+// node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -17770,7 +17770,7 @@ function pt_BR_default() {
     localeError: error44()
   };
 }
-// ../../node_modules/zod/v4/locales/ro.js
+// node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   const Sizable = {
     string: { unit: "caractere", verb: "să aibă" },
@@ -17892,7 +17892,7 @@ function ro_default() {
     localeError: error45()
   };
 }
-// ../../node_modules/zod/v4/locales/ru.js
+// node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -18060,7 +18060,7 @@ function ru_default() {
     localeError: error46()
   };
 }
-// ../../node_modules/zod/v4/locales/sk.js
+// node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "mať" },
@@ -18176,7 +18176,7 @@ function sk_default() {
     localeError: error47()
   };
 }
-// ../../node_modules/zod/v4/locales/sl.js
+// node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -18290,7 +18290,7 @@ function sl_default() {
     localeError: error48()
   };
 }
-// ../../node_modules/zod/v4/locales/sv.js
+// node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   const Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -18405,7 +18405,7 @@ function sv_default() {
     localeError: error49()
   };
 }
-// ../../node_modules/zod/v4/locales/ta.js
+// node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   const Sizable = {
     string: { unit: "எழுத்துக்கள்", verb: "கொண்டிருக்க வேண்டும்" },
@@ -18520,7 +18520,7 @@ function ta_default() {
     localeError: error50()
   };
 }
-// ../../node_modules/zod/v4/locales/tg.js
+// node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   const Sizable = {
     string: { unit: "аломат", verb: "дошта бошад" },
@@ -18636,7 +18636,7 @@ function tg_default() {
     localeError: error51()
   };
 }
-// ../../node_modules/zod/v4/locales/th.js
+// node_modules/zod/v4/locales/th.js
 var error52 = () => {
   const Sizable = {
     string: { unit: "ตัวอักษร", verb: "ควรมี" },
@@ -18751,7 +18751,7 @@ function th_default() {
     localeError: error52()
   };
 }
-// ../../node_modules/zod/v4/locales/tk.js
+// node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   const Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -18858,7 +18858,7 @@ function tk_default() {
     localeError: error53()
   };
 }
-// ../../node_modules/zod/v4/locales/tr.js
+// node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "olmalı" },
@@ -18968,7 +18968,7 @@ function tr_default() {
     localeError: error54()
   };
 }
-// ../../node_modules/zod/v4/locales/uk.js
+// node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   const Sizable = {
     string: { unit: "символів", verb: "матиме" },
@@ -19082,11 +19082,11 @@ function uk_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ua.js
+// node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
-// ../../node_modules/zod/v4/locales/ur.js
+// node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   const Sizable = {
     string: { unit: "حروف", verb: "ہونا" },
@@ -19201,7 +19201,7 @@ function ur_default() {
     localeError: error56()
   };
 }
-// ../../node_modules/zod/v4/locales/uz.js
+// node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   const Sizable = {
     string: { unit: "belgi", verb: "bo‘lishi kerak" },
@@ -19314,7 +19314,7 @@ function uz_default() {
     localeError: error57()
   };
 }
-// ../../node_modules/zod/v4/locales/vi.js
+// node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   const Sizable = {
     string: { unit: "ký tự", verb: "có" },
@@ -19427,7 +19427,7 @@ function vi_default() {
     localeError: error58()
   };
 }
-// ../../node_modules/zod/v4/locales/zh-CN.js
+// node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   const Sizable = {
     string: { unit: "字符", verb: "包含" },
@@ -19541,7 +19541,7 @@ function zh_CN_default() {
     localeError: error59()
   };
 }
-// ../../node_modules/zod/v4/locales/zh-TW.js
+// node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   const Sizable = {
     string: { unit: "字元", verb: "擁有" },
@@ -19653,7 +19653,7 @@ function zh_TW_default() {
     localeError: error60()
   };
 }
-// ../../node_modules/zod/v4/locales/yo.js
+// node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   const Sizable = {
     string: { unit: "àmi", verb: "ní" },
@@ -19765,7 +19765,7 @@ function yo_default() {
     localeError: error61()
   };
 }
-// ../../node_modules/zod/v4/core/registries.js
+// node_modules/zod/v4/core/registries.js
 var _a2;
 var $output = /* @__PURE__ */ Symbol("ZodOutput");
 var $input = /* @__PURE__ */ Symbol("ZodInput");
@@ -19815,7 +19815,7 @@ function registry() {
 }
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
-// ../../node_modules/zod/v4/core/compile.js
+// node_modules/zod/v4/core/compile.js
 var INVALID = Symbol.for("zod.compile.invalid");
 var FALLBACK_FLAG = Symbol.for("zod.compile.fallback");
 
@@ -21421,7 +21421,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
   }
   return accessor;
 }
-// ../../node_modules/zod/v4/core/api.js
+// node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -22358,7 +22358,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
   const inst = new Class2(def);
   return inst;
 }
-// ../../node_modules/zod/v4/core/to-json-schema.js
+// node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -22881,7 +22881,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   extractDefs(ctx, schema);
   return finalize(ctx, schema);
 };
-// ../../node_modules/zod/v4/core/json-schema-processors.js
+// node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === undefined || value > agg[key])
     agg[key] = value;
@@ -23624,7 +23624,7 @@ function toJSONSchema(input, params) {
   extractDefs(ctx, input);
   return finalize(ctx, input);
 }
-// ../../node_modules/zod/v4/core/json-schema-generator.js
+// node_modules/zod/v4/core/json-schema-generator.js
 class JSONSchemaGenerator {
   get metadataRegistry() {
     return this.ctx.metadataRegistry;
@@ -23685,9 +23685,9 @@ class JSONSchemaGenerator {
     return plainResult;
   }
 }
-// ../../node_modules/zod/v4/core/json-schema.js
+// node_modules/zod/v4/core/json-schema.js
 var exports_json_schema = {};
-// ../../node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 var exports_schemas2 = {};
 __export(exports_schemas2, {
   xor: () => xor,
@@ -23868,7 +23868,7 @@ __export(exports_schemas2, {
   ZodAny: () => ZodAny
 });
 
-// ../../node_modules/zod/v4/classic/checks.js
+// node_modules/zod/v4/classic/checks.js
 var exports_checks2 = {};
 __export(exports_checks2, {
   uppercase: () => _uppercase,
@@ -23903,7 +23903,7 @@ __export(exports_checks2, {
   endsWith: () => _endsWith
 });
 
-// ../../node_modules/zod/v4/classic/errors.js
+// node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -23949,7 +23949,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, undefi
   Parent: Error
 });
 
-// ../../node_modules/zod/v4/classic/parse.js
+// node_modules/zod/v4/classic/parse.js
 var parse3 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse2 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -23963,7 +23963,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../../node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -25405,7 +25405,7 @@ function preprocess(fn, schema) {
     out: schema
   });
 }
-// ../../node_modules/zod/v4/classic/compat.js
+// node_modules/zod/v4/classic/compat.js
 var ZodIssueCode = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -25429,7 +25429,7 @@ function getErrorMap() {
 }
 var ZodFirstPartyTypeKind;
 (function(ZodFirstPartyTypeKind2) {})(ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {}));
-// ../../node_modules/zod/v4/classic/iso.js
+// node_modules/zod/v4/classic/iso.js
 var exports_iso = {};
 __export(exports_iso, {
   time: () => time2,
@@ -25454,7 +25454,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../../node_modules/zod/v4/classic/from-json-schema.js
+// node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...exports_schemas2,
   ...exports_checks2,
@@ -26174,7 +26174,7 @@ function fromJSONSchema(schema, params) {
   };
   return convertSchema(normalized, ctx);
 }
-// ../../node_modules/zod/v4/core/visit.js
+// node_modules/zod/v4/core/visit.js
 var RESOLVING = Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
@@ -26326,7 +26326,7 @@ function visit(schema, fnOrHandlers) {
   return run(schema);
 }
 
-// ../../node_modules/zod/v4/classic/deep-partial.js
+// node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -26336,7 +26336,7 @@ function deepPartial(schema) {
     }
   });
 }
-// ../../node_modules/zod/v4/classic/in-out.js
+// node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks2) {
   if (!checks2?.length)
     return side;
@@ -26362,7 +26362,7 @@ function output(schema) {
     prefault: (s, rewritten) => rewritten ? s._zod.def.innerType : s
   });
 }
-// ../../node_modules/zod/v4/classic/coerce.js
+// node_modules/zod/v4/classic/coerce.js
 var exports_coerce = {};
 __export(exports_coerce, {
   string: () => string3,
@@ -26386,7 +26386,7 @@ function bigint3(params) {
 function date4(params) {
   return _coercedDate(ZodDate, params);
 }
-// ../contracts/src/admin-list.ts
+// packages/contracts/src/admin-list.ts
 var AdminPageNumber = exports_external.coerce.number().int().min(1).max(1e5).default(1);
 var AdminSearch = exports_external.string().max(200).optional();
 var AdminPageInfo = exports_external.object({
@@ -26395,7 +26395,7 @@ var AdminPageInfo = exports_external.object({
   pageSize: exports_external.number().int().positive()
 });
 
-// ../contracts/src/fetch-policy.ts
+// packages/contracts/src/fetch-policy.ts
 var unique = (list) => new Set(list.map((s) => s.toLowerCase())).size === list.length;
 var Segment = exports_external.string().min(1).refine((s) => !s.includes("/") && s !== "." && s !== "..", "one path segment, not a path");
 var Extension = exports_external.string().regex(/^[a-z0-9]+$/, "lower case letters and digits, no dot");
@@ -26429,7 +26429,7 @@ var FetchLeftOutReason = exports_external.enum([
   "outside_skill"
 ]);
 
-// ../contracts/src/known-bad.ts
+// packages/contracts/src/known-bad.ts
 var Blob = exports_external.string().regex(/^[0-9a-f]{40}$/);
 var Sha256 = exports_external.string().regex(/^[0-9a-f]{64}$/);
 var entryFields = {
@@ -26624,7 +26624,7 @@ require("node:path");
   iocAction: "skilltotal-fixtures/known-bad-test-action"
 };
 
-// ../contracts/src/own-checks.ts
+// packages/contracts/src/own-checks.ts
 var OwnCheckGroup = exports_external.enum(["config", "lookups", "code", "plugin"]);
 var OwnCheck = exports_external.enum([
   "code-injecting-env",
@@ -26717,7 +26717,7 @@ var CheckedBlock = exports_external.object({
   checkedAt: exports_external.iso.datetime()
 });
 
-// ../contracts/src/repo-findings.ts
+// packages/contracts/src/repo-findings.ts
 var RepoRule = exports_external.enum(["F", "G", "H", "I", "J", "K", "L", "M", "N"]);
 var RepoFindingLabel = exports_external.enum([
   KNOWN_MALWARE_FILE_LABEL,
@@ -26810,7 +26810,7 @@ function familyShown(line) {
   return { name: line.replace(POC_MARK, " ").split(" ").filter(Boolean).join(" "), poc: POC_MARK.test(line) };
 }
 
-// ../contracts/src/scannable.ts
+// packages/contracts/src/scannable.ts
 var LAUNCH_SCAN_TYPES = ["skill", "mcp", "plugin"];
 function isScannable(types, type, mcpShape) {
   if (!types.has(type))
@@ -26833,7 +26833,7 @@ function isSecretKind(value) {
   return SECRET_KINDS.includes(value);
 }
 
-// ../contracts/src/domain.ts
+// packages/contracts/src/domain.ts
 var Verdict = exports_external.enum(["safe", "potential_risk", "unsafe", "malicious"]);
 var VERDICT_RANK = { safe: 0, potential_risk: 1, unsafe: 2, malicious: 3 };
 var ReviewStatus = exports_external.enum(["pending", "confirmed", "changed"]);
@@ -27073,7 +27073,7 @@ var ReportFileContent = exports_external.object({
   truncated: exports_external.boolean()
 });
 
-// ../contracts/src/finding-reviews.ts
+// packages/contracts/src/finding-reviews.ts
 var FindingReviewDecision = exports_external.enum(["false_positive", "severity_changed"]);
 var FindingReviewReason = exports_external.enum([
   "benign_intent",
@@ -27085,7 +27085,7 @@ var FindingReviewReason = exports_external.enum([
 var ReviewScope = exports_external.enum(["version", "place"]);
 var FindingFingerprint = exports_external.string().regex(/^[0-9a-f]{64}$/);
 
-// ../contracts/src/scan-api.ts
+// packages/contracts/src/scan-api.ts
 var AddonKind = exports_external.string();
 var ScanApiVerdict = exports_external.union([
   Verdict,
@@ -27192,6 +27192,33 @@ var ScanResultResponse = exports_external.object({
   duration_ms: exports_external.number().int().nonnegative().optional(),
   content_signatures: ContentSignatures.optional().catch(undefined),
   error: exports_external.object({ code: exports_external.string(), retryable: exports_external.boolean().optional() }).nullable().optional()
+});
+var ScanFact = exports_external.looseObject({ fact_type: exports_external.string() });
+var JudgedFinding = exports_external.looseObject({
+  finding: exports_external.looseObject({ label: exports_external.string(), bucket: exports_external.string() }),
+  verdict: exports_external.string(),
+  reason: exports_external.string().optional(),
+  confidence: exports_external.number().optional()
+});
+var ScanFactsResponse = exports_external.object({
+  status: exports_external.enum(["running", "done", "failed"]),
+  reviewed: exports_external.boolean(),
+  facts: exports_external.array(ScanFact),
+  truncated: exports_external.array(exports_external.string()),
+  findings: exports_external.array(JudgedFinding)
+});
+var ProseSpanFact = exports_external.looseObject({
+  fact_type: exports_external.literal("ProseSpanFact"),
+  direction: exports_external.string(),
+  confidence: exports_external.number(),
+  sentence: exports_external.string(),
+  in_fence: exports_external.boolean().optional(),
+  evidence: exports_external.looseObject({
+    file_path: exports_external.string(),
+    start_line: exports_external.number().int(),
+    role: exports_external.string().nullish(),
+    region_type: exports_external.string().nullish()
+  })
 });
 var ScanErrorCode = exports_external.enum([
   "scanner_unavailable",
@@ -27304,7 +27331,7 @@ var ToolScanResultResponse = exports_external.discriminatedUnion("status", [
   ToolCard.extend({ status: exports_external.literal("done") })
 ]);
 
-// ../contracts/src/api.ts
+// packages/contracts/src/api.ts
 var ApiProblem = exports_external.object({
   status: exports_external.number().int(),
   code: exports_external.string(),
@@ -28248,10 +28275,10 @@ var DeleteScanResult = exports_external.object({
   keptPublic: exports_external.number().int().nonnegative()
 });
 
-// ../contracts/src/problem-codes.ts
+// packages/contracts/src/problem-codes.ts
 var WAITLIST_PROBLEM_CODE = "waitlist";
 
-// ../contracts/src/access.ts
+// packages/contracts/src/access.ts
 var AccessState = exports_external.enum(["pending", "approved", "rejected"]);
 var AccessMode = exports_external.enum(["open", "waitlist"]);
 var MeAccess = exports_external.object({
@@ -28375,7 +28402,7 @@ var AdminInviteResponse = exports_external.object({
   outcome: exports_external.enum(["invited", "approved", "already_approved"])
 });
 
-// ../contracts/src/admin-lists.ts
+// packages/contracts/src/admin-lists.ts
 var ADMIN_CODES_SPEC = {
   id: "admin.codes",
   fields: [
@@ -28429,7 +28456,7 @@ var ADMIN_CODES_SPEC = {
   pageSize: 50
 };
 
-// ../contracts/src/list-query.ts
+// packages/contracts/src/list-query.ts
 var ListFieldKind = exports_external.enum(["enum", "text", "date", "number", "bool"]);
 function listQuerySchema(spec) {
   const shape = {
@@ -28456,7 +28483,7 @@ var ListSuggestQuery = exports_external.object({
 });
 var listPageSchema = (row) => AdminPageInfo.extend({ rows: exports_external.array(row) });
 
-// ../contracts/src/access-codes.ts
+// packages/contracts/src/access-codes.ts
 var ACCESS_CODE_MIN_LENGTH = 4;
 var ACCESS_CODE_MAX_LENGTH = 32;
 var STORED = new RegExp(`^[A-Z0-9]{${ACCESS_CODE_MIN_LENGTH},${ACCESS_CODE_MAX_LENGTH}}$`);
@@ -28645,7 +28672,7 @@ var PromoEmailData = exports_external.object({
   daysLeft: exports_external.number().int().nonnegative().optional()
 });
 
-// ../contracts/src/admin-roles.ts
+// packages/contracts/src/admin-roles.ts
 var AdminRoleName = exports_external.enum(["admin"]);
 var RoleAdminAction = exports_external.enum(["role_grant", "role_revoke"]);
 var AdminRole = exports_external.object({
@@ -28669,7 +28696,7 @@ var AdminRoleRequest = exports_external.object({
 var AdminRoleResponse = exports_external.object({ admin: AdminRole, added: exports_external.boolean() });
 var AdminRoleRefusal = exports_external.enum(["admin_domain", "own_role", "config_admin"]);
 
-// ../contracts/src/entitlements.ts
+// packages/contracts/src/entitlements.ts
 var BillingPeriod = exports_external.enum(["monthly", "annual"]);
 var Price = exports_external.object({
   model: exports_external.enum(["flat", "per_unit"]),
@@ -28913,7 +28940,7 @@ var SubscriptionUpdatedData = exports_external.object({
   change: exports_external.string().optional()
 });
 
-// ../contracts/src/flag-grants.ts
+// packages/contracts/src/flag-grants.ts
 var FlagGrantAdminAction = exports_external.enum(["flag_grant_add", "flag_grant_remove"]);
 var FlagGrantRefusal = exports_external.enum([
   "not_grantable",
@@ -28948,7 +28975,7 @@ var AdminFlagGrantRequest = exports_external.object({
 });
 var AdminFlagGrantAddResponse = exports_external.object({ grant: AdminFlagGrant, added: exports_external.boolean() });
 
-// ../contracts/src/billing.ts
+// packages/contracts/src/billing.ts
 var MeterPeriod = exports_external.enum(["day", "month"]);
 var PlanLimit = exports_external.object({
   featureId: exports_external.string(),
@@ -29092,14 +29119,14 @@ var AdminGrantRequest = exports_external.object({
 });
 var AdminNoteRequest = exports_external.object({ note: exports_external.string().trim().max(2000).optional() });
 
-// ../contracts/src/quoted-text.ts
+// packages/contracts/src/quoted-text.ts
 var QuotedText = exports_external.object({
   text: exports_external.string(),
   truncated: exports_external.boolean(),
   untrusted: exports_external.literal(true)
 });
 
-// ../contracts/src/public-api.ts
+// packages/contracts/src/public-api.ts
 var ApiKeyScope = exports_external.enum(["reports:read", "usage:read", "scans:read", "scans:write"]);
 var ApiKeyView = exports_external.object({
   id: exports_external.string(),
@@ -29382,7 +29409,7 @@ var GetScanOutput = exports_external.object({
 var GetUsageInput = exports_external.object({}).strict();
 var GetUsageOutput = PublicUsage.extend({ summary: exports_external.string() });
 
-// ../contracts/src/ci.ts
+// packages/contracts/src/ci.ts
 var Timestamp = exports_external.iso.datetime();
 function publicId(prefix) {
   return exports_external.string().regex(new RegExp(`^${prefix}_[a-z2-7]{26}$`), `expected a ${prefix}_ id`);
@@ -30065,7 +30092,7 @@ var AuditLogResponse = exports_external.object({
   retentionDays: exports_external.number().int().positive()
 });
 
-// ../contracts/src/ci-cli.ts
+// packages/contracts/src/ci-cli.ts
 var SCAN_LOCAL_MAX_ADDONS = 2000;
 var SCAN_LOCAL_MAX_FILES = 2000;
 var SCAN_LOCAL_REPO_FILE_MAX = 64 * 1024;
@@ -30145,7 +30172,7 @@ var ScanLocalResponse = exports_external.object({
 });
 var CLI_EXIT = { pass: 0, policy: 1, config: 2, api: 3 };
 
-// ../contracts/src/verdict-words.ts
+// packages/contracts/src/verdict-words.ts
 var DEFAULT_WORDING = "current";
 var SAFE = {
   label: "Safe",
@@ -30195,7 +30222,7 @@ function shownLabel(verdict, wording = DEFAULT_WORDING) {
   return VERDICT_WORDS[wording][shownVerdict(verdict)].label;
 }
 
-// ../contracts/src/quote.ts
+// packages/contracts/src/quote.ts
 var QUOTE_MAX = 240;
 var HIDDEN = [
   [0, 8],
@@ -30257,7 +30284,7 @@ function escapeMarkdown(s) {
 function inlineName(input2, max = 80) {
   return normalizeUntrusted(input2, max).text.replaceAll("\\`", "'");
 }
-// ../contracts/src/strings.ts
+// packages/contracts/src/strings.ts
 function trimEndChars(s, chars) {
   let end = s.length;
   while (end > 0 && chars.includes(s.charAt(end - 1)))
@@ -30274,7 +30301,7 @@ function trimChars(s, chars) {
   return start === 0 && end === s.length ? s : s.slice(start, end);
 }
 
-// ../../node_modules/yaml/dist/index.js
+// node_modules/yaml/dist/index.js
 var composer = require_composer();
 var Document = require_Document();
 var Schema = require_Schema();
@@ -30320,7 +30347,7 @@ var $stringify = publicApi.stringify;
 var $visit = visit2.visit;
 var $visitAsync = visit2.visitAsync;
 
-// ../ingest/src/secrets.ts
+// packages/ingest/src/secrets.ts
 var PREFIXED = [
   { kind: "openai_key", prefix: "sk[-_]", tail: "[A-Za-z0-9_-]{20,}", guarded: true, needsDigit: true },
   { kind: "github_token", prefix: "(?:gh[pousr]_|github_pat_)", tail: "[A-Za-z0-9_]{10,}" },
@@ -30408,7 +30435,7 @@ function findSecrets(text) {
   return found;
 }
 
-// ../../node_modules/smol-toml/dist/error.js
+// node_modules/smol-toml/dist/error.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -30481,7 +30508,7 @@ ${codeblock}`, options);
   }
 }
 
-// ../../node_modules/smol-toml/dist/primitive.js
+// node_modules/smol-toml/dist/primitive.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -30601,7 +30628,7 @@ function parseString(ctx) {
   TomlError.x("unfinished string", ctx, startPtr);
 }
 
-// ../../node_modules/smol-toml/dist/date.js
+// node_modules/smol-toml/dist/date.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -30744,7 +30771,7 @@ class TomlDate extends Date {
   }
 }
 
-// ../../node_modules/smol-toml/dist/extract.js
+// node_modules/smol-toml/dist/extract.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -30978,7 +31005,7 @@ function readDate(ctx, str, type, unsafeDelim, errPtr, temporalSuffix) {
   }
 }
 
-// ../../node_modules/smol-toml/dist/util.js
+// node_modules/smol-toml/dist/util.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -31031,7 +31058,7 @@ function skipVoid(ctx, banNewLines, banComments) {
   }
 }
 
-// ../../node_modules/smol-toml/dist/struct.js
+// node_modules/smol-toml/dist/struct.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -31167,7 +31194,7 @@ function parseArray(ctx) {
   TomlError.x("unfinished array", ctx, startPtr);
 }
 
-// ../../node_modules/smol-toml/dist/parse.js
+// node_modules/smol-toml/dist/parse.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -31319,7 +31346,7 @@ function parse5(toml, options = {}) {
   return res;
 }
 
-// ../../node_modules/smol-toml/dist/stringify.js
+// node_modules/smol-toml/dist/stringify.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -31349,7 +31376,7 @@ function parse5(toml, options = {}) {
  */
 var HAS_WELLFORMED = !!"".isWellFormed;
 
-// ../../node_modules/smol-toml/dist/index.js
+// node_modules/smol-toml/dist/index.js
 /*!
  * Copyright (c) Squirrel Chat et al., All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
@@ -31378,7 +31405,7 @@ var HAS_WELLFORMED = !!"".isWellFormed;
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-// ../ingest/src/text.ts
+// packages/ingest/src/text.ts
 var decoder = new TextDecoder("utf-8", { fatal: false });
 var decodeText = (bytes) => decoder.decode(bytes).replace(/^﻿/, "");
 function readFrontmatter(text) {
@@ -31543,7 +31570,7 @@ function tomlTableLines(text, table) {
   return out;
 }
 
-// ../ingest/src/mcp.ts
+// packages/ingest/src/mcp.ts
 var REMOTE_TYPES = new Set(["http", "sse", "streamable-http", "streamablehttp", "streamable_http"]);
 var REDACTED = "<redacted>";
 var SECRET_FLAG = /token|secret|passw|api[-_]?key|apikey|credential|private[-_]?key|^-+auth/i;
@@ -31785,12 +31812,12 @@ function redactMcpConfigs(files, addons) {
   });
 }
 
-// ../ingest/src/own-checks/config.ts
+// packages/ingest/src/own-checks/config.ts
 function configChecks(_entry, _where) {
   return [];
 }
 
-// ../ingest/src/discover.ts
+// packages/ingest/src/discover.ts
 var LAUNCH = new Set(LAUNCH_SCAN_TYPES);
 var MAX_READ_BYTES = 1024 * 1024;
 function isSubagentFrontmatter(fm) {
@@ -32125,7 +32152,7 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
     ...a.type === "plugin" && skillAt.has(a.path) ? { withSkill: true } : {}
   })).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : a.type < b.type ? -1 : a.type > b.type ? 1 : 0);
 }
-// ../ingest/known-bad-files.json
+// packages/ingest/known-bad-files.json
 var known_bad_files_default = {
   version: 4,
   families: {
@@ -49145,10 +49172,10 @@ var known_bad_files_default = {
   ]
 };
 
-// ../ingest/src/identity.ts
+// packages/ingest/src/identity.ts
 import { createHash } from "node:crypto";
 
-// ../ingest/src/limits.ts
+// packages/ingest/src/limits.ts
 var UPLOAD_LIMITS = {
   maxBytes: 50 * 1024 * 1024,
   maxFiles: 2000,
@@ -49168,7 +49195,7 @@ class IngestError extends Error {
 }
 var isIngestError = (e) => e instanceof IngestError;
 
-// ../ingest/src/paths.ts
+// packages/ingest/src/paths.ts
 var MAX_LINK_TARGET = 4096;
 function normalizeUploadPath(raw) {
   let p = raw.replace(/\\/g, "/");
@@ -49397,7 +49424,7 @@ class BundleBuilder {
   }
 }
 
-// ../ingest/src/identity.ts
+// packages/ingest/src/identity.ts
 function gitBlobSha1(bytes) {
   return createHash("sha1").update(`blob ${bytes.byteLength}\x00`).update(bytes).digest("hex");
 }
@@ -49449,11 +49476,11 @@ function addonIdentity(addon, folderIdentity) {
   return addon.type === "plugin" && addon.withSkill ? pluginIdentity(folderIdentity) : folderIdentity;
 }
 
-// ../ingest/src/known-bad.ts
+// packages/ingest/src/known-bad.ts
 var KNOWN_BAD_FILES = KnownBadList.parse(known_bad_files_default);
 var utf82 = new TextEncoder;
 
-// ../ingest/src/shell-forms.ts
+// packages/ingest/src/shell-forms.ts
 var ESCAPABLE = new Set([...` 	"'\\$\`|&;<>(){}#*?[]~!
 `]);
 var SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "ash", "mksh"]);
@@ -49602,7 +49629,7 @@ var CURL_LONG_SENDS = new Set([
 ]);
 var WGET_SHORT_VALUE = new Set([..."OoaPtTUeiwQ"]);
 
-// ../ingest/src/command-rules.ts
+// packages/ingest/src/command-rules.ts
 var COMMAND_RULE_CAPS = {
   fileBytes: 1024 * 1024,
   scripts: 200,
@@ -49630,14 +49657,14 @@ var OBFUSCATION = {
 var siteReadings = new WeakMap;
 var sitesCaches = new WeakMap;
 var CREDENTIAL_FILES = new Set([".npmrc", ".env"]);
-// ../ingest/src/serves.ts
+// packages/ingest/src/serves.ts
 var MAX_MANIFEST_BYTES = 64 * 1024;
 var LAUNCHERS2 = new Set(["npx", "npm", "bunx", "pnpx", "pnpm", "yarn", "uvx", "uv", "pipx"]);
 var PLUGIN_ROOT_VAR = String.raw`\$\{?CLAUDE_PLUGIN_ROOT\}?`;
 var PLUGIN_ROOT = new RegExp(`^${PLUGIN_ROOT_VAR}(?=/|$)`);
 var PLUGIN_ROOT_ANYWHERE = new RegExp(`${PLUGIN_ROOT_VAR}(?!\\w)`);
 
-// ../ingest/src/detect-tool.ts
+// packages/ingest/src/detect-tool.ts
 var ROOT_CONFIG_DIRS = new Set([
   "",
   ".claude-plugin",
@@ -49650,7 +49677,7 @@ var ROOT_CONFIG_DIRS = new Set([
   ".codex"
 ]);
 var MCP_RULES = DISCOVERY_RULES.filter((r) => r.type === "mcp");
-// ../ingest/src/embedded-skills.ts
+// packages/ingest/src/embedded-skills.ts
 var EMBEDDED_LIMITS = {
   maxDepth: 256,
   maxKeyBytes: 1024,
@@ -50041,7 +50068,7 @@ function hasName(bytes, within) {
   return false;
 }
 var malformed = (expected) => new EmbeddedJsonError("malformed", `malformed JSON: expected ${expected}`);
-// ../ingest/fetch-policy.json
+// packages/ingest/fetch-policy.json
 var fetch_policy_default = {
   version: 2,
   maxFileBytes: 2097152,
@@ -50197,7 +50224,7 @@ var fetch_policy_default = {
   ]
 };
 
-// ../ingest/src/fetch-policy.ts
+// packages/ingest/src/fetch-policy.ts
 function deepFreeze(value) {
   if (value && typeof value === "object") {
     for (const v of Object.values(value))
@@ -50230,10 +50257,10 @@ function relativeTo(path, base) {
   return path.startsWith(`${base}/`) ? path.slice(base.length + 1) : null;
 }
 var UNREAD = new Set(["too_big", "dependency_folder", "lfs"]);
-// ../ingest/src/loader-heads.ts
+// packages/ingest/src/loader-heads.ts
 var KIT_FOLDERS = new Set([".github", "scripts", ".claude", ".vscode", "prep"]);
 var NOT_OWN = new Set(["node_modules", "vendor", "bower_components", "dist"]);
-// ../../node_modules/fflate/esm/index.mjs
+// node_modules/fflate/esm/index.mjs
 import { createRequire as createRequire2 } from "module";
 var require2 = createRequire2("/");
 var _a3;
@@ -50612,7 +50639,7 @@ try {
   tds = 1;
 } catch (e) {}
 
-// ../ingest/src/package-files.ts
+// packages/ingest/src/package-files.ts
 var PACKAGE_CAPS = {
   packedBytes: 64 * 1024 * 1024,
   unpackedBytes: 256 * 1024 * 1024,
@@ -50873,7 +50900,7 @@ class PackageTarReader {
     this.startBody(size, "skip");
   }
 }
-// ../ingest/src/references.ts
+// packages/ingest/src/references.ts
 var ADDS_FILES = new Set(["hook", "mcp", "subagent", "command"]);
 var IMPORTS = new Set(["rule", "instructions"]);
 var IMPORT_EXTENSIONS = new Set(["md", "mdc", "txt"]);
@@ -51576,7 +51603,7 @@ function referencedFiles(files, addons, maxReadBytes = MAX_READ_BYTES, policy = 
   }
   return out;
 }
-// ../ingest/src/tar.ts
+// packages/ingest/src/tar.ts
 var BLOCK2 = 512;
 var LINK_TYPES = new Set(["1", "2"]);
 var SPECIAL_TYPES = new Set(["3", "4", "6"]);
@@ -51777,15 +51804,15 @@ class TarReader {
 }
 var EMPTY = new Uint8Array(0);
 var noop = () => {};
-// ../ingest/src/file-names.ts
+// packages/ingest/src/file-names.ts
 var BARE_DOTFILES = new Set([".cursorrules", ".windsurfrules", ".clinerules"]);
 
-// ../ingest/src/zip.ts
+// packages/ingest/src/zip.ts
 var DESCRIPTOR_SIG_BYTES = Buffer.from("PK\x07\b", "latin1");
 var MAX_EOCD_SEARCH = 22 + 65535;
 var DOS_HOSTS = new Set([0, 10, 11, 14]);
 
-// ../ingest/src/upload.ts
+// packages/ingest/src/upload.ts
 function readUpload(files, limits = UPLOAD_LIMITS) {
   if (files.length > limits.maxFiles)
     throw new IngestError("too_large", `more than ${limits.maxFiles} files`);
@@ -51803,7 +51830,7 @@ var REPO_LIMITS = {
   maxFiles: 20000,
   entriesPerFile: 4
 };
-// ../ingest/src/url.ts
+// packages/ingest/src/url.ts
 var SHA40 = /^[0-9a-f]{40}$/i;
 var COMMIT = /^[0-9a-f]{7,40}$/i;
 var GIST_ID = /^(?:[0-9a-f]{20}|[0-9a-f]{32}|\d{1,12})$/i;
@@ -51994,9 +52021,9 @@ function targetPath(path, kind) {
   return path.replace(/\/SKILL\.md$/i, "");
 }
 var COMMON_REFS = new Set(["main", "master", "HEAD"]);
-// ../../actions/scan/src/sarif.ts
+// actions/scan/src/sarif.ts
 import { createHash as createHash2 } from "node:crypto";
-// ../messages/src/repo-finding-words.json
+// packages/messages/src/repo-finding-words.json
 var repo_finding_words_default = {
   labels: {
     "attacker-link": "Attacker link",
@@ -52026,7 +52053,7 @@ var repo_finding_words_default = {
   }
 };
 
-// ../messages/src/repo-finding-words.ts
+// packages/messages/src/repo-finding-words.ts
 var labels = repo_finding_words_default.labels;
 var rules = repo_finding_words_default.rules;
 function repoFindingTitle(label) {
@@ -52036,7 +52063,7 @@ function repoRuleName(rule) {
   return rules[rule] ?? rule;
 }
 
-// ../../actions/scan/src/sarif.ts
+// actions/scan/src/sarif.ts
 var INFO_URI = "https://skilltotal.com";
 var FINGERPRINT = "skilltotalAddon/v1";
 var REPO_FINGERPRINT = "skilltotalRepoFinding/v1";
@@ -52174,10 +52201,10 @@ function sarifFor(run) {
   };
 }
 
-// ../core/src/skilltotal-yml.ts
+// packages/core/src/skilltotal-yml.ts
 var SKILLTOTAL_YML_MAX_BYTES = 64 * 1024;
 
-// ../core/src/ci-policy.ts
+// packages/core/src/ci-policy.ts
 var OUTCOME_ORDER = [
   "block",
   "would-block",
@@ -52381,7 +52408,7 @@ function safeUrl(url2) {
   return url2.length <= 2048 && /^https?:\/\/[^\s()<>]+$/.test(url2) ? url2 : "#";
 }
 
-// src/scan.ts
+// packages/cli/src/scan.ts
 import { execFileSync } from "node:child_process";
 import { createHash as createHash3 } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
@@ -52667,7 +52694,7 @@ function repoFilesFor(local, reads, skip, budget = SCAN_LOCAL_CALL_MAX_BYTES, ru
   return { files, deferred };
 }
 
-// src/client.ts
+// packages/cli/src/client.ts
 var UPLOAD_MAX_BYTES = 16 * 1024 * 1024;
 var REQUEST_TIMEOUT_MS = 60000;
 var RETRIES = 3;
@@ -52817,7 +52844,7 @@ async function runScan(io, o, local) {
   }
 }
 
-// src/lookup.ts
+// packages/cli/src/lookup.ts
 var REQUEST_TIMEOUT_MS2 = 30000;
 var RETRIES2 = 3;
 
@@ -53044,7 +53071,7 @@ function reportGuidance(full) {
   return guidanceOf({ status: verdict ? "found" : "not_scanned", decision: decisionOf(verdict) });
 }
 
-// src/render.ts
+// packages/cli/src/render.ts
 var OUTCOMES = [
   "block",
   "would-block",
@@ -53121,10 +53148,12 @@ function repoLines(result) {
 `);
 }
 
-// src/cli.ts
+// packages/cli/src/version.ts
+var VERSION = "0.2.2";
+
+// packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
 var DEFAULT_WAIT_SEC = 300;
-var VERSION = "0.2.1";
 var HELP = `skilltotal ${VERSION}: AIR's security verdict on AI-agent add-ons (skills, MCP servers, plugins).
 
 Usage
@@ -53461,7 +53490,7 @@ ${repo}`);
   }
 }
 
-// src/index.ts
+// packages/cli/src/index.ts
 process.exitCode = await runCli(process.argv.slice(2), {
   env: process.env,
   fetch: globalThis.fetch,

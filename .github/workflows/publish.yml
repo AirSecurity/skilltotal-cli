@@ -1,12 +1,15 @@
-# Publishes this version of the SkillTotal CLI to npm, under @air-security/skilltotal and its alias
-# @air-security/scanner, with provenance (AIR-13153).
+# Publishes this version of the SkillTotal CLI to npm, under @air-security/skilltotal and its aliases
+# @air-security/scanner and @skilltotal/cli (AIR-12631), with provenance (AIR-13153).
 #
 # This file lives in the public mirror AirSecurity/skilltotal-cli. SkillTotal's monorepo writes it
 # (packages/cli/mirror/publish.yml, scripts/cli-mirror.ts) and pushes one commit and tag per CLI
 # version; the tag push runs this. npm trusted publishing (OIDC): each package's settings on npmjs.com
 # trust AirSecurity / skilltotal-cli / publish.yml, so no npm token exists anywhere, and the
 # repository is public, so npm records where and how each version was built. A version already on
-# npm is skipped, so re-running a tag is safe.
+# npm is skipped, so re-running a tag is safe. A name npm doesn't have yet is skipped with a warning:
+# trusted publishing can only be set on a package that exists, so a new name's first version is
+# published by hand from this tag's folder, then its settings trust this workflow (SkillTotal's
+# docs/AGENT-READINESS.md, "What needs Ariel's hands"). Re-running the tag afterwards skips it.
 
 name: Publish to npm
 
@@ -41,11 +44,11 @@ jobs:
           registry-url: "https://registry.npmjs.org"
       - name: npm 11.5.1 or later (trusted publishing)
         run: npm install -g npm@11 && npm --version
-      - name: Check the tag, both packages and their bundle agree
+      - name: Check the tag, every package and their bundle agree
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
-          for dir in packages/skilltotal packages/scanner; do
+          for dir in packages/skilltotal packages/scanner packages/cli; do
             version=$(node -p "require('./${dir}/package.json').version")
             if [ "v${version}" != "${tag}" ]; then
               echo "::error::${dir} is version ${version}, but the tag is ${tag}."
@@ -56,14 +59,25 @@ jobs:
               echo "::error::${dir}'s bundle prints ${printed}, not ${version}."
               exit 1
             fi
+            cmp packages/skilltotal/dist/skilltotal.mjs "${dir}/dist/skilltotal.mjs"
           done
-          cmp packages/skilltotal/dist/skilltotal.mjs packages/scanner/dist/skilltotal.mjs
       - name: Publish
         run: |
           set -euo pipefail
-          for dir in packages/skilltotal packages/scanner; do
+          for dir in packages/skilltotal packages/scanner packages/cli; do
             name=$(node -p "require('./${dir}/package.json').name")
             version=$(node -p "require('./${dir}/package.json').version")
+            # A name npm has never seen can't trust this workflow yet: its first version goes by hand.
+            # Only npm's 404 means that; any other failure to read it stops the run.
+            if ! seen=$(npm view "${name}" name 2>&1); then
+              if grep -q "E404" <<<"${seen}"; then
+                echo "::warning::${name} isn't on npm yet: publish ${version} by hand from ${dir} of this tag, then trust this workflow in its npm settings."
+                echo "${name}@${version} not published: ${name} isn't on npm yet, so its first version is published by hand." >> "${GITHUB_STEP_SUMMARY}"
+                continue
+              fi
+              echo "::error::could not read ${name} from npm: ${seen}"
+              exit 1
+            fi
             if [ -n "$(npm view "${name}@${version}" version 2>/dev/null || true)" ]; then
               echo "${name}@${version} is already on npm: skipped." | tee -a "${GITHUB_STEP_SUMMARY}"
               continue
