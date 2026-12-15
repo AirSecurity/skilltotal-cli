@@ -48,7 +48,7 @@ or `headers`. `--no-upload` never sends a file.
 
 ## Reading the result
 
-- The job log shows the table: `BLOCK`, `WOULD BLOCK`, `UNKNOWN` (no report yet), `WARN`, `PASS`, `NOT SCANNED`.
+- The job log shows the table: `BLOCK`, `WOULD BLOCK`, `UNKNOWN` (no report yet), `WARN`, `PASS`, `NOT SCANNED`, `CHECKED` (SkillTotal's own checks found no risk, but no scan read it: neutral, never a pass).
 - `skilltotal.md` is the same summary as Markdown. Post it on the merge request with GitLab's API, or
   keep it as the job's artifact.
 - `skilltotal.sarif` is SARIF 2.1.0 with a stable fingerprint per add-on version. GitLab doesn't read it

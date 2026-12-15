@@ -21,10 +21,13 @@ a file, and they need no key (a small per-IP limit applies). With `SKILLTOTAL_AP
   them worst first, with the repository's own verdict. A name several add-ons share lists them all.
 - **Not checked is never a pass.** An add-on SkillTotal has no public report for, or a type public scans
   don't read, says so and links the page where you can scan it.
+- **Checked is never a pass either.** An MCP server or plugin SkillTotal's own checks read with no risk
+  found, but that no scan read, prints `Checked` with what was checked and that those checks don't see
+  what it does when it runs. Its decision is unknown.
 - **`--json`** prints the API's answer with `guidance`, the same as SkillTotal's MCP server gives:
-  `proceed`, `ask_user`, `do_not_install` or `not_checked`.
+  `proceed`, `ask_user`, `do_not_install`, `not_checked` or `checked_only`.
 - **Exit codes**: 1 when the decision is block, else 0. With `--strict`, anything but a plain allow
-  (review, not checked, a shared name) exits 1 too. 2 is a bad option or an input SkillTotal can't look
+  (review, not checked, Checked, a shared name) exits 1 too. 2 is a bad option or an input SkillTotal can't look
   up; 3 is the API couldn't be used.
 
 The API behind them is documented at https://skilltotal.com/openapi.json and
@@ -104,7 +107,7 @@ and counts nothing. Past the limit the run ends **neutral**, saying so: never a 
 
 | Code | Meaning |
 |---|---|
-| 0 | Passed. A warning, `WOULD BLOCK` in warn mode and a neutral run (SkillTotal couldn't gate) are all 0, unless `--fail-on-neutral`. |
+| 0 | Passed. A warning, `WOULD BLOCK` in warn mode and a neutral run (SkillTotal couldn't gate) are all 0, unless `--fail-on-neutral`. A run neutral only because of `CHECKED` add-ons is 0 even with `--fail-on-neutral`: Checked is never a pass and never a fail. |
 | 1 | The policy blocks an add-on. |
 | 2 | The CLI is misconfigured: no key, a bad option, a path that isn't a folder, a folder SkillTotal can't read, an `--api-url` that isn't https. |
 | 3 | SkillTotal's API couldn't be used: a key it refuses, the CLI not enabled for your organization (404), unreachable, an answer the CLI can't read. And a neutral run with `--fail-on-neutral`. |

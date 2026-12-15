@@ -53,7 +53,7 @@ carries that add-on's own files, without MCP `env` or `headers`. `--no-upload` n
 
 ## Reading the result
 
-The console shows the table (`BLOCK`, `WOULD BLOCK`, `UNKNOWN`, `WARN`, `PASS`, `NOT SCANNED`).
+The console shows the table (`BLOCK`, `WOULD BLOCK`, `UNKNOWN`, `WARN`, `PASS`, `NOT SCANNED`, `CHECKED`).
 `skilltotal.md` is the same summary as Markdown, and `skilltotal.sarif` is SARIF 2.1.0 with a stable
 fingerprint per add-on version, for any tool that reads it. Every run counts one CI check of your
 organization's plan. See the [CLI README](../README.md) for all options and exit codes.

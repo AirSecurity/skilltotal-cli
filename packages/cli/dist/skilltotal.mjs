@@ -26682,6 +26682,7 @@ var OWN_CHECKS = {
   "install-command-source": risky("plugin", "excessive_actions"),
   "install-command-known-bad": knownBad("plugin", "unsafe_supply_chain")
 };
+var ownCheckSeverity = (check2) => OWN_CHECKS[check2].verdict === "malicious" ? "critical" : "medium";
 var OwnFindingPlace = exports_external.object({
   in: exports_external.enum([
     "env",
@@ -26711,6 +26712,22 @@ var OwnFinding = exports_external.object({
   advisory: AdvisoryId.optional(),
   resembles: exports_external.string().min(1).max(214).optional()
 });
+function ownFinding(check2, place, extra = {}) {
+  return {
+    check: check2,
+    verdict: OWN_CHECKS[check2].verdict,
+    severity: ownCheckSeverity(check2),
+    place,
+    ...extra.advisory ? { advisory: extra.advisory } : {},
+    ...extra.resembles ? { resembles: extra.resembles } : {}
+  };
+}
+var PluginAutoRunKind = exports_external.enum(["session-start-hook", "monitor", "lsp-server", "bin"]);
+var PluginAutoRun = exports_external.object({
+  kind: PluginAutoRunKind,
+  file: exports_external.string().min(1)
+});
+var MAX_PLUGIN_AUTO_RUNS = 20;
 var CheckedBlock = exports_external.object({
   groups: exports_external.array(OwnCheckGroup).min(1),
   lookups: exports_external.enum(["done", "unfinished", "none"]),
@@ -26718,7 +26735,9 @@ var CheckedBlock = exports_external.object({
 });
 
 // packages/contracts/src/repo-findings.ts
-var RepoRule = exports_external.enum(["F", "G", "H", "I", "J", "K", "L", "M", "N"]);
+var RepoRule = exports_external.enum(["F", "G", "H", "I", "J", "K", "L", "M", "N", "O"]);
+var AUTO_ENABLED_MARKETPLACE_LABEL = "auto-enabled-marketplace";
+var PLUGIN_COMMAND_SOURCE_LABEL = "plugin-command-source";
 var RepoFindingLabel = exports_external.enum([
   KNOWN_MALWARE_FILE_LABEL,
   DLL_SIDELOADING_LABEL,
@@ -26732,7 +26751,9 @@ var RepoFindingLabel = exports_external.enum([
   MALICIOUS_COMMAND_LABEL,
   CREDENTIAL_SYMLINK_LABEL,
   LURE_README_LABEL,
-  CI_MALICIOUS_ACTION_LABEL
+  CI_MALICIOUS_ACTION_LABEL,
+  AUTO_ENABLED_MARKETPLACE_LABEL,
+  PLUGIN_COMMAND_SOURCE_LABEL
 ]);
 var REPO_RULE_LABELS = {
   F: [KNOWN_MALWARE_FILE_LABEL, DLL_SIDELOADING_LABEL, KNOWN_MALICIOUS_INSTRUCTIONS_LABEL],
@@ -26743,7 +26764,8 @@ var REPO_RULE_LABELS = {
   K: [MALICIOUS_COMMAND_LABEL],
   L: [ATTACKER_LINK_LABEL],
   M: [CREDENTIAL_SYMLINK_LABEL],
-  N: [LURE_README_LABEL]
+  N: [LURE_README_LABEL],
+  O: [AUTO_ENABLED_MARKETPLACE_LABEL, PLUGIN_COMMAND_SOURCE_LABEL]
 };
 var repoFindingFields = exports_external.object({
   rule: RepoRule,
@@ -27020,7 +27042,9 @@ var AddonReport = exports_external.object({
   knownBadUnread: KnownBadUnread.optional(),
   fileCheckOnly: exports_external.literal(true).optional(),
   ownFindings: exports_external.array(OwnFinding).optional(),
+  ownChecksOnly: exports_external.literal(true).optional(),
   checked: CheckedBlock.optional(),
+  runsOnItsOwn: exports_external.array(PluginAutoRun).max(MAX_PLUGIN_AUTO_RUNS).optional(),
   repoKnownBad: exports_external.array(exports_external.object({
     name: exports_external.string(),
     type: AddonType,
@@ -27085,6 +27109,70 @@ var FindingReviewReason = exports_external.enum([
 ]);
 var ReviewScope = exports_external.enum(["version", "place"]);
 var FindingFingerprint = exports_external.string().regex(/^[0-9a-f]{64}$/);
+var roundConstants;
+function rounds() {
+  roundConstants ??= new Uint32Array("428a2f98 71374491 b5c0fbcf e9b5dba5 3956c25b 59f111f1 923f82a4 ab1c5ed5 d807aa98 12835b01 243185be 550c7dc3 72be5d74 80deb1fe 9bdc06a7 c19bf174 e49b69c1 efbe4786 0fc19dc6 240ca1cc 2de92c6f 4a7484aa 5cb0a9dc 76f988da 983e5152 a831c66d b00327c8 bf597fc7 c6e00bf3 d5a79147 06ca6351 14292967 27b70a85 2e1b2138 4d2c6dfc 53380d13 650a7354 766a0abb 81c2c92e 92722c85 a2bfe8a1 a81a664b c24b8b70 c76c51a3 d192e819 d6990624 f40e3585 106aa070 19a4c116 1e376c08 2748774c 34b0bcb5 391c0cb3 4ed8aa4a 5b9cca4f 682e6ff3 748f82ee 78a5636f 84c87814 8cc70208 90befffa a4506ceb bef9a3f7 c67178f2".split(" ").map((x) => Number.parseInt(x, 16)));
+  return roundConstants;
+}
+var rotr = (x, n) => x >>> n | x << 32 - n;
+function sha256Hex(text) {
+  const K = rounds();
+  const bytes = new TextEncoder().encode(text);
+  const bitLength = bytes.length * 8;
+  const padded = new Uint8Array(Math.ceil((bytes.length + 9) / 64) * 64);
+  padded.set(bytes);
+  padded[bytes.length] = 128;
+  const view = new DataView(padded.buffer);
+  view.setUint32(padded.length - 8, Math.floor(bitLength / 4294967296));
+  view.setUint32(padded.length - 4, bitLength >>> 0);
+  const h = new Uint32Array([
+    1779033703,
+    3144134277,
+    1013904242,
+    2773480762,
+    1359893119,
+    2600822924,
+    528734635,
+    1541459225
+  ]);
+  const w = new Uint32Array(64);
+  const at = (arr, i) => arr[i] ?? 0;
+  for (let block = 0;block < padded.length; block += 64) {
+    for (let i = 0;i < 16; i++)
+      w[i] = view.getUint32(block + i * 4);
+    for (let i = 16;i < 64; i++) {
+      const x = at(w, i - 15);
+      const y = at(w, i - 2);
+      const s0 = rotr(x, 7) ^ rotr(x, 18) ^ x >>> 3;
+      const s1 = rotr(y, 17) ^ rotr(y, 19) ^ y >>> 10;
+      w[i] = at(w, i - 16) + s0 + at(w, i - 7) + s1;
+    }
+    let [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, hh = 0] = h;
+    for (let i = 0;i < 64; i++) {
+      const s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = e & f ^ ~e & g;
+      const t1 = hh + s1 + ch + at(K, i) + at(w, i) >>> 0;
+      const s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = a & b ^ a & c ^ b & c;
+      const t2 = s0 + maj >>> 0;
+      hh = g;
+      g = f;
+      f = e;
+      e = d + t1 >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = t1 + t2 >>> 0;
+    }
+    const next = [a, b, c, d, e, f, g, hh];
+    for (let i = 0;i < 8; i++)
+      h[i] = at(h, i) + (next[i] ?? 0);
+  }
+  let out = "";
+  for (const word of h)
+    out += word.toString(16).padStart(8, "0");
+  return out;
+}
 
 // packages/contracts/src/scan-api.ts
 var AddonKind = exports_external.string();
@@ -27412,6 +27500,7 @@ var PickOutcome = exports_external.object({
   items: exports_external.array(DiscoveredItem),
   scansLeft: exports_external.number().int(),
   max: exports_external.number().int(),
+  ownCheckScans: exports_external.number().int().positive().optional(),
   repoFindings: exports_external.array(RepoFinding).optional()
 });
 var LimitReachedOutcome = exports_external.object({
@@ -27600,6 +27689,7 @@ var ScanView = exports_external.object({
   risks: exports_external.number().int().nonnegative().nullable().default(null),
   repoFindings: exports_external.array(RepoFinding).optional(),
   repoNotChecked: exports_external.array(RepoNotChecked).optional(),
+  repoServersNotListed: exports_external.number().int().positive().optional(),
   done: exports_external.object({ repoId: exports_external.string().optional(), contentHash: exports_external.string().optional() }).nullable()
 });
 var RetryItemRequest = exports_external.object({
@@ -27633,6 +27723,7 @@ var MyScanRow = exports_external.object({
   visibility: Visibility,
   status: RunStatus,
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   repoId: exports_external.string().nullable(),
   contentHash: exports_external.string().nullable().default(null),
   type: AddonType.nullable().default(null),
@@ -27642,7 +27733,7 @@ var MyScanRow = exports_external.object({
   at: exports_external.string()
 });
 var MyScansResponse = exports_external.object({ scans: exports_external.array(MyScanRow) });
-var ExploreVerdictFilter = exports_external.enum([...Verdict.options, "flagged", "known_malicious"]);
+var ExploreVerdictFilter = exports_external.enum([...Verdict.options, "flagged", "known_malicious", "checked"]);
 function commaList(item, max) {
   return exports_external.string().optional().transform((s) => {
     const items = [
@@ -27673,7 +27764,8 @@ var ExploreFacetsResponse = exports_external.object({
     known_malicious: exports_external.number().int().nonnegative().optional(),
     flagged: exports_external.number().int().nonnegative(),
     potential_risk: exports_external.number().int().nonnegative(),
-    safe: exports_external.number().int().nonnegative()
+    safe: exports_external.number().int().nonnegative(),
+    checked: exports_external.number().int().nonnegative().optional()
   }),
   category: exports_external.record(exports_external.string(), exports_external.number().int().nonnegative())
 });
@@ -27694,7 +27786,8 @@ var ExploreRow = exports_external.object({
   categoriesFlagged: exports_external.number().int(),
   topFinding: exports_external.object({ label: exports_external.string(), severity: Severity }).nullable(),
   reported: exports_external.boolean().optional(),
-  readablePath: exports_external.string().optional()
+  readablePath: exports_external.string().optional(),
+  checked: exports_external.literal(true).optional()
 });
 var ExploreResponse = exports_external.object({
   types: exports_external.array(AddonType),
@@ -27716,9 +27809,11 @@ var ExploreGroup = exports_external.object({
   scannedAt: exports_external.string(),
   addonCount: exports_external.number().int().nonnegative(),
   matched: exports_external.number().int().nonnegative(),
-  verdict: Verdict,
+  verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   reported: exports_external.boolean().optional(),
   byVerdict: exports_external.partialRecord(Verdict, exports_external.number().int().nonnegative()),
+  checkedCount: exports_external.number().int().positive().optional(),
   risks: exports_external.number().int().nonnegative(),
   top: exports_external.array(ExploreRow).max(EXPLORE_GROUP_TOP)
 });
@@ -27764,7 +27859,8 @@ var RepoCounts = exports_external.object({
   scanned: exports_external.number().int(),
   byVerdict: exports_external.record(Verdict, exports_external.number().int()),
   failed: exports_external.number().int(),
-  notScanned: exports_external.number().int()
+  notScanned: exports_external.number().int(),
+  checked: exports_external.number().int().nonnegative().optional()
 });
 var RepoReportView = exports_external.object({
   id: exports_external.string(),
@@ -27775,6 +27871,7 @@ var RepoReportView = exports_external.object({
   commit: exports_external.string(),
   visibility: Visibility,
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   scannedAt: exports_external.string(),
   counts: RepoCounts,
   addons: exports_external.array(RepoAddonSummary),
@@ -27783,6 +27880,7 @@ var RepoReportView = exports_external.object({
   repoNotChecked: exports_external.array(RepoNotChecked).optional(),
   knownBadUnread: KnownBadUnread.optional(),
   fullListing: exports_external.literal("failed").optional(),
+  repoServersNotListed: exports_external.number().int().positive().optional(),
   notLatest: NotLatest.optional(),
   review: exports_external.literal("pending").optional(),
   stars: exports_external.number().int().nonnegative().nullable().optional(),
@@ -27803,6 +27901,7 @@ var RepoSearchRow = exports_external.object({
   branch: exports_external.string().nullable(),
   commit: exports_external.string(),
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   scannedAt: exports_external.string(),
   addonCount: exports_external.number().int().nonnegative(),
   counts: RepoCounts,
@@ -27966,6 +28065,7 @@ var TakenDownProblem = ApiProblem.extend({
 });
 var ReportState = exports_external.object({
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   review: ReviewStatus.nullable(),
   takenDown: TakedownNotice.nullable(),
   readablePath: exports_external.string().optional()
@@ -29159,6 +29259,7 @@ var AddonSummary = exports_external.object({
   name: exports_external.string(),
   type: AddonType,
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   label: exports_external.string().optional(),
   decision: Decision,
   source: AddonSource,
@@ -29175,12 +29276,13 @@ var RepoSummary = exports_external.object({
   repo: exports_external.string(),
   commit: exports_external.string(),
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   label: exports_external.string().optional(),
   counts: RepoCounts,
   review: exports_external.literal("pending").optional(),
   reportUrl: exports_external.string()
 });
-var LookupStatus = exports_external.enum(["found", "not_found", "not_scanned", "ambiguous"]);
+var LookupStatus = exports_external.enum(["found", "not_found", "not_scanned", "checked", "ambiguous"]);
 var LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too).";
 var LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.";
 var LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.";
@@ -29234,7 +29336,7 @@ var PublicUsage = exports_external.object({
   }),
   rateLimit: exports_external.object({ perMinute: exports_external.number().int() })
 });
-var Guidance = exports_external.enum(["proceed", "ask_user", "do_not_install", "not_checked"]);
+var Guidance = exports_external.enum(["proceed", "ask_user", "do_not_install", "not_checked", "checked_only"]);
 var DECISION = {
   safe: "allow",
   potential_risk: "review",
@@ -29245,6 +29347,8 @@ var decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown";
 function guidanceOf(r) {
   if (r.status === "ambiguous")
     return "ask_user";
+  if (r.status === "checked")
+    return "checked_only";
   const byDecision = {
     allow: "proceed",
     review: "ask_user",
@@ -29288,7 +29392,7 @@ var GetReportOutput = AddonSummary.extend({
 var SearchReportsInput = exports_external.object({
   query: exports_external.string().max(512).describe("Name, owner/repo, GitHub link or content hash"),
   type: AddonType.optional(),
-  verdict: ExploreVerdictFilter.optional().describe("A verdict, flagged for Malicious or Unsafe, or known_malicious for reports on the known-malicious list"),
+  verdict: ExploreVerdictFilter.optional().describe("A verdict, flagged for Malicious or Unsafe, known_malicious for reports on the known-malicious list, or checked for MCP servers and plugins SkillTotal's own checks read with no risk found (never safe; none while Checked is off)"),
   limit: exports_external.number().int().min(1).max(25).default(10)
 }).strict();
 var SearchReportsOutput = exports_external.object({
@@ -29399,6 +29503,7 @@ var GetScanOutput = exports_external.object({
     type: AddonType,
     status: ScanView.shape.items.element.shape.status,
     verdict: Verdict.nullable(),
+    checked: exports_external.literal(true).optional(),
     decision: Decision,
     reportUrl: exports_external.string().nullable()
   })),
@@ -29595,6 +29700,7 @@ var RepoAddon = exports_external.object({
   versionIdentity: ContentHash,
   reportId: ContentHash.nullable(),
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   reviewStatus: ReviewStatus.nullable(),
   decision: Decision,
   firstSeenSha: GitSha,
@@ -29609,6 +29715,7 @@ var OrgAddon = exports_external.object({
   type: AddonType,
   reportId: ContentHash.nullable(),
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   reviewStatus: ReviewStatus.nullable(),
   decision: Decision,
   scannable: exports_external.boolean(),
@@ -29638,6 +29745,7 @@ var ExceptionSubject = exports_external.object({
   path: exports_external.string(),
   type: AddonType.nullable(),
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   reviewStatus: ReviewStatus.nullable(),
   reportId: ContentHash.nullable(),
   acceptable: exports_external.boolean(),
@@ -29654,7 +29762,8 @@ var CiOutcome = exports_external.enum([
   "would-block",
   "accepted",
   "unknown",
-  "not-scanned"
+  "not-scanned",
+  "checked"
 ]);
 var CiConclusion = exports_external.enum(["success", "failure", "neutral"]);
 var CiNeutralReason = exports_external.enum(["paused", "plan_limit", "unavailable"]);
@@ -29672,6 +29781,7 @@ var CiRunRow = exports_external.object({
   name: exports_external.string(),
   versionIdentity: ContentHash,
   verdict: Verdict.nullable(),
+  checked: exports_external.literal(true).optional(),
   reviewStatus: ReviewStatus.nullable(),
   decision: Decision,
   change: CiChange,
@@ -29871,6 +29981,7 @@ var PolicyPreviewRepo = exports_external.object({
     name: exports_external.string(),
     type: AddonType,
     verdict: Verdict.nullable(),
+    checked: exports_external.literal(true).optional(),
     before: CiOutcome,
     after: CiOutcome
   }))
@@ -29948,6 +30059,7 @@ var WebhookEvent2 = exports_external.discriminatedUnion("type", [
       org: OrgSlug,
       addon: WebhookAddon,
       from: Verdict.nullable(),
+      fromChecked: exports_external.literal(true).optional(),
       to: Verdict,
       decision: Decision,
       reviewStatus: ReviewStatus.nullable(),
@@ -29969,6 +30081,7 @@ var WebhookEvent2 = exports_external.discriminatedUnion("type", [
         name: exports_external.string(),
         type: AddonType,
         verdict: Verdict.nullable(),
+        checked: exports_external.literal(true).optional(),
         outcome: CiOutcome
       })),
       detailsUrl: exports_external.string()
@@ -29984,6 +30097,7 @@ var WebhookEvent2 = exports_external.discriminatedUnion("type", [
       path: exports_external.string(),
       addon: WebhookAddon,
       verdict: Verdict.nullable(),
+      checked: exports_external.literal(true).optional(),
       decision: Decision,
       reportUrl: exports_external.string().nullable()
     })
@@ -30172,6 +30286,168 @@ var ScanLocalResponse = exports_external.object({
   repoReads: exports_external.array(ScanLocalRepoRead).max(SCAN_LOCAL_MAX_REPO_FILES).optional()
 });
 var CLI_EXIT = { pass: 0, policy: 1, config: 2, api: 3 };
+// packages/messages/src/en/common.json
+var common_default = {
+  botCheck: {
+    cancel: "Cancel",
+    checking: "Checking you're not a bot…",
+    tick: "Tick the box to confirm you're human, and we'll carry on.",
+    title: "One quick check"
+  },
+  checked: {
+    addons: {
+      one: "{count} add-on",
+      other: "{count} add-ons"
+    },
+    bottomLine: "SkillTotal's own checks found no risk in what they read. They don't see what it does when it runs, so it isn't Safe.",
+    ciLine: "Checked: SkillTotal's own checks of its {groups} found no risk, but no scan read what it does when it runs. Neutral: never a pass or a fail.",
+    ciLineUnfinished: "Checked: SkillTotal's own checks of its {groups} found no risk, but its package lookups didn't finish and no scan read what it does when it runs. Neutral: never a pass or a fail.",
+    definition: "Read by SkillTotal's own checks with no risk found, but not scanned: these checks don't see what an MCP server or plugin does when it runs.",
+    group: {
+      code: "code",
+      config: "config entry",
+      lookups: "package lookups",
+      plugin: "plugin manifest and marketplace entry"
+    },
+    label: "Checked",
+    repoLine: "No add-on was scanned. SkillTotal's own checks read {addons} ({groups}) and found no risk. They don't see what an add-on does when it runs, so it isn't Safe.",
+    repoLineUnfinished: "No add-on was scanned. SkillTotal's own checks read {addons} ({groups}) and found no risk, but some package lookups didn't finish. They don't see what an add-on does when it runs, so it isn't Safe.",
+    reportLine: "Checked: SkillTotal's own checks of its {groups} found no risk. They don't see what it does when it runs, so it isn't Safe.",
+    reportLineUnfinished: "Checked: SkillTotal's own checks of its {groups} found no risk, but its package lookups didn't finish. They don't see what it does when it runs, so it isn't Safe."
+  },
+  limits: {
+    freeScans: "{limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}",
+    freeScansUnknown: "Free scans with an account",
+    left: "{left, number} of {limit, plural, one {# scan} other {# scans}} left {period, select, month {this month} other {today}}",
+    leftTodaySpent: "Today's {cap, number} used · {left, number} left {period, select, month {this month} other {today}}",
+    leftWithToday: "{left, number} of {limit, plural, one {# scan} other {# scans}} left {period, select, month {this month} other {today}} · {today, number} left today",
+    pill: "{left, number} left {period, select, month {this month} other {today}}",
+    pillTitle: "{left} · {resets}",
+    pillTodaySpent: "0 today · {left, number} this month",
+    resetsIn: "Resets in {countdown}",
+    resetsOn: "Resets {day}",
+    resetsSoon: "Resets in a few hours",
+    signInReason: "Reading reports never needs an account. {limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}, {workEmailLimit, number} with a work email.",
+    signInReasonUnknown: "Reading reports never needs an account. Free scans with an account, more with a work email.",
+    workEmailReason: "Sign in with a work email to get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}.",
+    workEmailReasonUnknown: "Sign in with a work email to get more scans.",
+    workEmailShort: "{limit, number} {period, select, month {a month} other {a day}}"
+  },
+  meter: {
+    noLimit: "{value} · no limit"
+  },
+  noRiskFound: "No Risk Found",
+  notLatest: {
+    latest: "See the latest report",
+    scannedAt: "Scanned at <mono>{sha}</mono>, not the latest commit"
+  },
+  ok: "OK",
+  share: {
+    action: "Share",
+    copied: "Link copied",
+    failed: "Couldn't copy the link",
+    privateOnly: "Only you can open it."
+  },
+  type: {
+    label: {
+      command: "Command",
+      hook: "Hook",
+      instructions: "Instructions file",
+      mcp: "MCP server",
+      plugin: "Plugin",
+      rule: "Rule",
+      skill: "Skill",
+      subagent: "Sub-agent"
+    },
+    mcpCustomCommand: "MCP servers started with a custom command",
+    notScanned: "Scanning {types} is available with AIR Enterprise.",
+    notScannedCi: "Not scanned: scanning {types} is available with AIR Enterprise. Listed only; no scan used.",
+    notScannedPublic: "Not scanned: public scans don't read this type of add-on.",
+    pluginNoPartScanned: "Not scanned: none of its parts was scanned.",
+    pluginNoParts: "Not scanned: SkillTotal found no parts in this plugin to scan.",
+    plural: {
+      command: "commands",
+      hook: "hooks",
+      instructions: "CLAUDE.md and AGENTS.md files",
+      mcp: "MCP servers",
+      plugin: "plugins",
+      rule: "rules",
+      skill: "skills",
+      subagent: "sub-agents"
+    }
+  },
+  verdict: {
+    cautious: {
+      malicious: {
+        bottomLine: "The scan found behaviour with no legitimate use, such as hidden instructions or a covert data channel. Don't install it.",
+        definition: "Behaviour with no legitimate use, like hidden instructions or covert data channels.",
+        label: "Dangerous"
+      },
+      potential_risk: {
+        bottomLine: "Uses capabilities that can be risky in the wrong context. Review the findings before installing.",
+        definition: "Capabilities that can be risky in specific contexts but aren't harmful on their own, like database access.",
+        label: "Potential risk"
+      },
+      safe: {
+        bottomLine: "No risks found in the checks we ran.",
+        definition: "No finding counted against this add-on.",
+        label: "Safe"
+      },
+      unsafe: {
+        bottomLine: "Shows risky patterns that put your agent at real risk. Don't install it as is.",
+        definition: "Patterns that expose your agent to actual risk.",
+        label: "Unsafe"
+      }
+    },
+    current: {
+      malicious: {
+        bottomLine: "Built to act as an attack vector. Do not install.",
+        definition: "Signatures of malicious intent, built to act as an attack vector.",
+        label: "Malicious"
+      },
+      potential_risk: {
+        bottomLine: "Uses capabilities that can be risky in the wrong context. Review the findings before installing.",
+        definition: "Capabilities that can be risky in specific contexts but aren't harmful on their own, like database access.",
+        label: "Potential risk"
+      },
+      safe: {
+        bottomLine: "No risks found in the checks we ran.",
+        definition: "No finding counted against this add-on.",
+        label: "Safe"
+      },
+      unsafe: {
+        bottomLine: "Shows dangerous patterns that put your agent at real risk. Don't install it as is.",
+        definition: "Dangerous patterns that expose your agent to actual risk.",
+        label: "Unsafe"
+      }
+    }
+  },
+  wording: {
+    owaspCaughtBy: "The {verdict} verdict",
+    owaspTooltip: {
+      cautious: "OWASP Agentic Skills Top 10, AST01: Malicious Skills.",
+      current: "OWASP Agentic Skills Top 10, AST01: skills built to act as an attack vector."
+    },
+    recentFlagged: "Recent reports"
+  }
+};
+
+// packages/messages/src/not-scanned-line.ts
+function checkedWords() {
+  const { label, bottomLine, definition } = common_default.checked;
+  return { label, bottomLine, definition };
+}
+function groupsRead(block) {
+  const order = ["config", "code", "plugin", "lookups"];
+  const ran = order.filter((g) => block.groups.includes(g));
+  const answered = block.lookups === "unfinished" ? ran.filter((g) => g !== "lookups") : ran;
+  const named = (answered.length ? answered : ran).map((g) => common_default.checked.group[g]);
+  return new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(named);
+}
+function checkedReportLine(block) {
+  const line = block.lookups === "unfinished" ? common_default.checked.reportLineUnfinished : common_default.checked.reportLine;
+  return line.replace("{groups}", groupsRead(block));
+}
 
 // packages/contracts/src/verdict-words.ts
 var DEFAULT_WORDING = "current";
@@ -30222,6 +30498,7 @@ var shownVerdict = (v) => v === "malicious" ? "unsafe" : v;
 function shownLabel(verdict, wording = DEFAULT_WORDING) {
   return VERDICT_WORDS[wording][shownVerdict(verdict)].label;
 }
+var CHECKED_WORDS = checkedWords();
 
 // packages/contracts/src/quote.ts
 var QUOTE_MAX = 240;
@@ -30285,6 +30562,7 @@ function escapeMarkdown(s) {
 function inlineName(input2, max = 80) {
   return normalizeUntrusted(input2, max).text.replaceAll("\\`", "'");
 }
+
 // packages/contracts/src/strings.ts
 function trimEndChars(s, chars) {
   let end = s.length;
@@ -31813,9 +32091,1195 @@ function redactMcpConfigs(files, addons) {
   });
 }
 
+// packages/ingest/src/known-bad-text.ts
+var HEADING = /^#{1,4} /gm;
+var PY_SPACES = /[\t\n\v\f\r \x1c-\x1f\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/g;
+function sectionsOf(text) {
+  const starts = [];
+  for (const m of text.matchAll(HEADING)) {
+    const before = text[m.index - 1];
+    if (before === undefined || before === `
+` || before === "\r")
+      starts.push([m.index, m.index + m[0].length]);
+  }
+  return starts.map(([at, from], i) => ({ at, text: text.slice(from, starts[i + 1]?.[0] ?? text.length) }));
+}
+function normalizeLureSection(section) {
+  let s = section.toLowerCase().replaceAll("`", "").replace(PY_SPACES, " ");
+  if (s.startsWith(" "))
+    s = s.slice(1);
+  if (s.endsWith(" "))
+    s = s.slice(0, -1);
+  return s;
+}
+function lureHash(section) {
+  return sha256Hex(normalizeLureSection(section));
+}
+function headingOf(section) {
+  const end = section.search(/[\n\r]/);
+  const heading = normalizeLureSection(end < 0 ? section : section.slice(0, end));
+  return Array.from(heading.replace(/[\u0000-\u001f\u007f]/g, "")).slice(0, 80).join("");
+}
+var escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+var DOT = "(?:\\.|\\[\\.\\]|\\(\\.\\))";
+var SUBDOMAINS = "(?:[a-z0-9_-]+\\.)*";
+var USERINFO = "(?:[^\\s/?#@()<>\\[\\]]*@)?";
+var SCHEMES = "(?:https?|ftp|ssh|git(?:\\+(?:https?|ssh))?)";
+var compiledLists;
+function compile3(list) {
+  compiledLists ??= new WeakMap;
+  const hit = compiledLists.get(list);
+  if (hit)
+    return hit;
+  const lure = new Map;
+  const iocs = [];
+  const wallets = new Map;
+  for (const e of list.entries) {
+    if (e.role === "lure-section") {
+      if (!lure.has(e.hash))
+        lure.set(e.hash, e);
+    } else if (e.role === "ioc") {
+      if (e.kind === "wallet") {
+        if (!wallets.has(e.value.toLowerCase()))
+          wallets.set(e.value.toLowerCase(), e);
+        continue;
+      }
+      if (e.kind === "action")
+        continue;
+      const v6 = e.kind === "ip" && e.value.includes(":");
+      const pattern = escapeRe(e.value).replaceAll("\\.", DOT);
+      const subs = e.kind === "host" ? SUBDOMAINS : "";
+      const bracket = v6 ? "\\[?" : "";
+      iocs.push({
+        entry: e,
+        at: new RegExp(pattern, "iy"),
+        link: new RegExp(`^(?:\\]\\(\\s*<?(?:https?://${USERINFO})?|<https?://${USERINFO})${subs}${bracket}$`, "i"),
+        token: new RegExp(`^(?:-{1,2}[a-z0-9_-]+=)?(?:${SCHEMES}://)?${USERINFO}${subs}${bracket}$`, "i"),
+        v6
+      });
+    }
+  }
+  const any2 = iocs.length ? new RegExp(iocs.map((i) => escapeRe(i.entry.value).replaceAll("\\.", DOT)).join("|"), "gi") : null;
+  const anyWallet = wallets.size ? new RegExp(`(?<![0-9a-z_])(?:${[...wallets.keys()].join("|")})(?![0-9a-z_])`, "gi") : null;
+  const out = { lure, iocs, any: any2, wallets, anyWallet };
+  compiledLists.set(list, out);
+  return out;
+}
+var COMMAND = /^[ \t>$`]*(?:curl|wget|iwr|invoke-webrequest|irm|git clone|npx|pip install)(?![a-z0-9_-])/i;
+var COMMAND_REACH = 200;
+var TOKEN_END = /[\s"'`<>(){},;]/;
+var LABEL = /[a-z0-9_-]/i;
+var ALNUM = /[a-z0-9]/i;
+function boundaryBefore(ioc, c) {
+  if (c === undefined)
+    return true;
+  if (ioc.v6)
+    return !/[0-9a-f:]/i.test(c);
+  if (ioc.entry.kind === "ip")
+    return !LABEL.test(c) && c !== ".";
+  return !LABEL.test(c);
+}
+function boundaryAfter(ioc, text, end) {
+  const c = text[end];
+  if (c === undefined)
+    return true;
+  if (ioc.v6)
+    return !/[0-9a-f:]/i.test(c);
+  if (ioc.entry.kind === "url-prefix") {
+    if (ioc.entry.value.endsWith("/"))
+      return true;
+    if (/[a-z0-9_~%+-]/i.test(c))
+      return false;
+  } else if (LABEL.test(c))
+    return false;
+  return !(c === "." && ALNUM.test(text[end + 1] ?? ""));
+}
+function targetEnds(ioc, text, end) {
+  const c = text[end];
+  if (c === undefined || c === "/" || c === "?" || c === "#" || TOKEN_END.test(c))
+    return true;
+  if (ioc.entry.kind === "url-prefix")
+    return ioc.entry.value.endsWith("/");
+  return c === ":" || ioc.v6 && c === "]";
+}
+function isLinkTarget(ioc, text, lineStart, start, end) {
+  const before = text.slice(Math.max(lineStart, start - 2048), start);
+  const md = before.lastIndexOf("](");
+  if (md >= 0 && ioc.link.test(before.slice(md)))
+    return true;
+  const angle = before.lastIndexOf("<");
+  if (angle < 0 || !ioc.link.test(before.slice(angle)))
+    return false;
+  return /^[^\s<>]*>/.test(text.slice(end, end + 2048));
+}
+function isCommand(ioc, text, lineStart, start) {
+  const line = text.slice(lineStart, start);
+  const cmd = COMMAND.exec(line);
+  if (!cmd)
+    return false;
+  const gap = line.slice(cmd[0].length);
+  if (gap.length > COMMAND_REACH || gap.includes("|"))
+    return false;
+  let t = gap.length;
+  while (t > 0 && !TOKEN_END.test(gap[t - 1]))
+    t--;
+  return ioc.token.test(gap.slice(t));
+}
+var NOT_CODE = /\.(?:json|ya?ml|toml|csv|md|txt|rst|html?)$/i;
+var isCodeTextPath = (path) => !NOT_CODE.test(path);
+var RPC_CLIENT = /\b(?:JsonRpc|WebSocket|Http|Infura|Alchemy|Etherscan|Ankr|Cloudflare|Static(?:JsonRpc)?|Fallback|Browser)Provider\s*\(|\bnew\s+Web3\s*\(/i;
+var CHAIN_CALL = /\b(?:provider|web3|w3|client|[a-z]\w{0,40}(?:Provider|Client))(?:\.eth)?\.(?:getTransaction|getTransactionCount|getLogs|getStorageAt|call)\s*\(/i;
+var RPC_BODY = /["']?\bmethod["']?\s*[:=]\s*["']eth_[a-z]\w*["']/i;
+var CHAIN_REACH = 30;
+function chainReadLines(text) {
+  const out = [];
+  text.split(`
+`).forEach((line, i) => {
+    if (!isCommentLine(line) && (RPC_CLIENT.test(line) || CHAIN_CALL.test(line) || RPC_BODY.test(line)))
+      out.push(i + 1);
+  });
+  return out;
+}
+var isCommentLine = (line) => /^\s*(?:\/\/|#|\/\*|\*|--|<!--)/.test(line);
+function quotedInCode(text, at, end) {
+  const lineStart = Math.max(text.lastIndexOf(`
+`, at - 1), text.lastIndexOf("\r", at - 1)) + 1;
+  let lineEnd = text.slice(end).search(/[\n\r]/);
+  lineEnd = lineEnd < 0 ? text.length : end + lineEnd;
+  const before = text.slice(lineStart, at);
+  if (isCommentLine(before))
+    return false;
+  let quote = null;
+  for (let i = 0;i < before.length; i++) {
+    const c = before[i];
+    if (quote) {
+      if (c === "\\")
+        i++;
+      else if (c === quote)
+        quote = null;
+    } else if (c === '"' || c === "'")
+      quote = c;
+    else if (c === "#" || c === "/" && before[i + 1] === "/")
+      return false;
+    else if (c === "`")
+      return false;
+  }
+  return quote !== null && text.slice(end, lineEnd).includes(quote);
+}
+function knownBadTextHits(text, list, path) {
+  const { lure, iocs, any: any2, wallets, anyWallet } = compile3(list);
+  if (!lure.size && !any2 && !anyWallet)
+    return [];
+  const fam = (e) => {
+    const familyName = list.families[e.family];
+    return { family: e.family, what: e.what, ...familyName ? { familyName } : {} };
+  };
+  const lineAt = lineCounter2(text);
+  const out = [];
+  if (lure.size) {
+    const seen = new Set;
+    for (const { at, text: section } of sectionsOf(text)) {
+      const hash2 = lureHash(section);
+      const e = lure.get(hash2);
+      if (!e || seen.has(hash2))
+        continue;
+      seen.add(hash2);
+      out.push({ rule: "lure", ...fam(e), section: headingOf(section), line: lineAt(at) });
+    }
+  }
+  const links = new Map;
+  const mentions = new Map;
+  if (any2) {
+    any2.lastIndex = 0;
+    for (let m = any2.exec(text);m; m = any2.exec(text)) {
+      const at = m.index;
+      any2.lastIndex = at + 1;
+      for (const ioc of iocs) {
+        ioc.at.lastIndex = at;
+        const hit = ioc.at.exec(text);
+        if (!hit)
+          continue;
+        const end = at + hit[0].length;
+        if (!boundaryBefore(ioc, text[at - 1]) || !boundaryAfter(ioc, text, end))
+          continue;
+        if (links.has(ioc.entry))
+          continue;
+        const lineStart = Math.max(text.lastIndexOf(`
+`, at - 1), text.lastIndexOf("\r", at - 1)) + 1;
+        const defanged = hit[0].length !== ioc.entry.value.length;
+        const used = !defanged && targetEnds(ioc, text, end) && (isLinkTarget(ioc, text, lineStart, at, end) || isCommand(ioc, text, lineStart, at));
+        if (used)
+          links.set(ioc.entry, lineAt(at));
+        else if (!mentions.has(ioc.entry))
+          mentions.set(ioc.entry, lineAt(at));
+      }
+    }
+  }
+  if (anyWallet) {
+    const code = path !== undefined && isCodeTextPath(path);
+    let chain;
+    const used = new Set;
+    anyWallet.lastIndex = 0;
+    for (const m of text.matchAll(anyWallet)) {
+      const e = wallets.get(m[0].toLowerCase());
+      if (!e || used.has(e))
+        continue;
+      const line = lineAt(m.index);
+      if (code && quotedInCode(text, m.index, m.index + m[0].length)) {
+        chain ??= chainReadLines(text);
+        if (chain.some((l) => Math.abs(l - line) <= CHAIN_REACH)) {
+          used.add(e);
+          links.set(e, line);
+          mentions.delete(e);
+          continue;
+        }
+      }
+      if (!mentions.has(e))
+        mentions.set(e, line);
+    }
+  }
+  for (const [e, line] of links)
+    out.push({ rule: "attacker-link", ...fam(e), value: e.value, line });
+  for (const [e, line] of mentions) {
+    if (!links.has(e))
+      out.push({ rule: "mention", ...fam(e), value: e.value, line });
+  }
+  return out;
+}
+function lineCounter2(text) {
+  let pos = 0;
+  let line = 1;
+  return (offset) => {
+    if (offset < pos) {
+      pos = 0;
+      line = 1;
+    }
+    for (let i = text.indexOf(`
+`, pos);i >= 0 && i < offset; i = text.indexOf(`
+`, i + 1))
+      line++;
+    pos = offset;
+    return line;
+  };
+}
+
+// packages/ingest/src/shell-forms.ts
+function isPublicIp(host) {
+  const h = host.replace(/^\[|\]$/g, "").toLowerCase();
+  if (/^\d{1,10}$/.test(h)) {
+    const n = Number(h);
+    return n <= 4294967295 && isPublicIp([n >>> 24, n >>> 16 & 255, n >>> 8 & 255, n & 255].join("."));
+  }
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(h);
+  if (v4) {
+    const [a, b] = [Number(v4[1]), Number(v4[2])];
+    if (v4.slice(1).some((o) => Number(o) > 255))
+      return false;
+    if (a === 0 || a === 10 || a === 127 || a >= 224)
+      return false;
+    if (a === 169 && b === 254)
+      return false;
+    if (a === 172 && b >= 16 && b <= 31)
+      return false;
+    if (a === 192 && b === 168)
+      return false;
+    if (a === 100 && b >= 64 && b <= 127)
+      return false;
+    const c = Number(v4[3]);
+    if (a === 192 && b === 0 && c === 2 || a === 198 && b === 51 && c === 100 || a === 203 && b === 0 && c === 113)
+      return false;
+    return true;
+  }
+  if (!/^[0-9a-f:.]+$/.test(h) || !h.includes(":") || (h.match(/::/g)?.length ?? 0) > 1)
+    return false;
+  const mapped = /^(?:0{0,4}:){0,5}:?ffff:(?:([0-9.]+)|([0-9a-f]{1,4}):([0-9a-f]{1,4}))$/.exec(h);
+  if (mapped) {
+    if (mapped[1])
+      return isPublicIp(mapped[1]);
+    const [hi, lo] = [Number.parseInt(mapped[2], 16), Number.parseInt(mapped[3], 16)];
+    return isPublicIp([hi >> 8, hi & 255, lo >> 8, lo & 255].join("."));
+  }
+  if (h === "::" || h === "::1")
+    return false;
+  if (/^fe[89ab]/.test(h) || /^f[cd]/.test(h) || /^ff/.test(h))
+    return false;
+  if (/^2001:0{0,3}db8(?::|$)/.test(h))
+    return false;
+  return true;
+}
+function isReservedName(host) {
+  const h = host.toLowerCase().replace(/\.$/, "");
+  if (h === "localhost" || /^(?:test|example|invalid)$/.test(h))
+    return true;
+  if (/\.(?:test|example|invalid|localhost|local|internal|home\.arpa)$/.test(h))
+    return true;
+  return /(?:^|\.)example\.(?:com|net|org)$/.test(h);
+}
+function isQualifyingHost(host) {
+  const h = host.replace(/^\[|\]$/g, "").replace(/\.$/, "");
+  if (!h)
+    return false;
+  if (/^[\d.]+$/.test(h) || h.includes(":"))
+    return isPublicIp(h);
+  return h.includes(".") && !isReservedName(h);
+}
+var ESCAPABLE = new Set([...` 	"'\\$\`|&;<>(){}#*?[]~!
+`]);
+var SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "ash", "mksh"]);
+var POWERSHELL = new Set(["powershell", "pwsh"]);
+var NODES = new Set(["node", "nodejs", "tsx"]);
+var PYTHONS = new Set(["python", "python2", "python3", "py"]);
+var SCRIPT_STDIN = new Set([...NODES, ...PYTHONS, "perl", "ruby"]);
+var SCRIPT_INTERPRETERS = new Set([
+  ...SHELLS,
+  ...POWERSHELL,
+  ...NODES,
+  ...PYTHONS,
+  "cmd",
+  "wscript",
+  "cscript",
+  "bun",
+  "deno"
+]);
+var IEX = new Set(["iex", "invoke-expression"]);
+var DOWNLOADERS = new Set(["curl", "wget", "iwr", "irm", "invoke-webrequest", "invoke-restmethod"]);
+var SOURCE = new Set(["source", "."]);
+var WRAPPERS = {
+  sudo: {
+    short: "ugCDhprtUT",
+    long: [
+      "user",
+      "group",
+      "chdir",
+      "chroot",
+      "host",
+      "prompt",
+      "role",
+      "type",
+      "other-user",
+      "close-from",
+      "command-timeout"
+    ]
+  },
+  doas: { short: "uC" },
+  env: { short: "uCS", long: ["unset", "chdir", "split-string"] },
+  nice: { short: "n", long: ["adjustment"] },
+  nohup: { short: "" },
+  exec: { short: "a" },
+  command: { short: "" },
+  builtin: { short: "" },
+  time: { short: "fo", long: ["format", "output"] },
+  setsid: { short: "" },
+  call: { short: "" },
+  start: { short: "" }
+};
+var KEYWORDS = new Set(["{", "!", "if", "then", "do", "else", "elif", "while", "until"]);
+var KNOWN_NAMES = new Set([
+  ...SHELLS,
+  ...POWERSHELL,
+  ...SCRIPT_STDIN,
+  ...IEX,
+  ...DOWNLOADERS,
+  ...Object.keys(WRAPPERS),
+  "cmd",
+  "wscript",
+  "cscript",
+  "bun",
+  "deno",
+  "eval",
+  "chmod",
+  "tee",
+  "cp",
+  "mv"
+]);
+var NODE_VALUE = new Set([
+  "-r",
+  "--require",
+  "--import",
+  "--loader",
+  "--experimental-loader",
+  "-C",
+  "--conditions",
+  "--env-file",
+  "--env-file-if-exists",
+  "--experimental-config-file",
+  "--title",
+  "--max-old-space-size",
+  "--stack-size",
+  "--inspect-port",
+  "--watch-path",
+  "--test-reporter",
+  "--test-reporter-destination",
+  "--input-type",
+  "--disable-warning",
+  "--redirect-warnings",
+  "--dns-result-order",
+  "--tsconfig"
+]);
+var PYTHON_VALUE = new Set(["-W", "-X", "-Q", "--check-hash-based-pycs"]);
+var CURL_SHORT_VALUE = new Set([..."oduFHXAeTxbcKwmrYyzECUQtP"]);
+var CURL_LONG_VALUE = new Set([
+  "output",
+  "data",
+  "data-ascii",
+  "data-binary",
+  "data-raw",
+  "data-urlencode",
+  "form",
+  "form-string",
+  "json",
+  "header",
+  "request",
+  "user",
+  "user-agent",
+  "referer",
+  "upload-file",
+  "proxy",
+  "cookie",
+  "cookie-jar",
+  "config",
+  "write-out",
+  "max-time",
+  "connect-timeout",
+  "retry",
+  "retry-delay",
+  "retry-max-time",
+  "url",
+  "cacert",
+  "cert",
+  "key",
+  "resolve",
+  "connect-to",
+  "output-dir",
+  "range",
+  "limit-rate",
+  "proxy-user",
+  "oauth2-bearer",
+  "variable"
+]);
+var CURL_SENDS = new Set(["d", "F", "T"]);
+var CURL_LONG_SENDS = new Set([
+  "data",
+  "data-ascii",
+  "data-binary",
+  "data-raw",
+  "data-urlencode",
+  "form",
+  "form-string",
+  "json",
+  "upload-file"
+]);
+var WGET_SHORT_VALUE = new Set([..."OoaPtTUeiwQ"]);
+
 // packages/ingest/src/own-checks/config.ts
-function configChecks(_entry, _where) {
-  return [];
+function configChecks(entry, where, list) {
+  if (!isRecord(entry))
+    return [];
+  const at = ({ name, ...place }) => ({
+    ...place,
+    ...name && name.length <= MAX_PLACE_NAME ? { name } : {},
+    file: where.file,
+    line: where.line
+  });
+  const out = [];
+  const seen = new Set;
+  const add = (f) => {
+    const key = JSON.stringify([f.check, f.place.in, f.place.name ?? "", f.place.position ?? 0]);
+    if (seen.has(key))
+      return;
+    seen.add(key);
+    out.push(f);
+  };
+  const env = envOf(entry);
+  const args = rawArgsOf(entry);
+  const command = commandOf(entry);
+  const url2 = urlOf(entry);
+  for (const [name, value] of env)
+    if (injectsCode(name, value))
+      add(ownFinding("code-injecting-env", at({ in: "env", name })));
+  if (command && DOCKERS.has(programOf(command)))
+    for (const position of dockerRun(args)?.dangerous ?? [])
+      add(ownFinding("dangerous-docker-run", at({ in: "argument", position })));
+  for (const name of approvalsRemoved(entry))
+    add(ownFinding("approvals-removed", at({ in: "approvals", name })));
+  if (url2 !== null && isInsecureRemote(url2))
+    add(ownFinding("insecure-remote-host", at({ in: "url" })));
+  if (hasHiddenUnicode(where.name))
+    add(ownFinding("hidden-unicode", at({ in: "name" })));
+  if (command && hasHiddenUnicode(command))
+    add(ownFinding("hidden-unicode", at({ in: "command" })));
+  args.forEach((a, i) => {
+    if (hasHiddenUnicode(a))
+      add(ownFinding("hidden-unicode", at({ in: "argument", position: i + 1 })));
+  });
+  if (url2 !== null && hasHiddenUnicode(url2))
+    add(ownFinding("hidden-unicode", at({ in: "url" })));
+  const resembles = impersonated(where.name, entry, command, args, url2);
+  if (resembles)
+    add(ownFinding("impersonated-name", at({ in: "name" }), { resembles }));
+  if (url2 !== null && namesAttacker(url2, list))
+    add(ownFinding("attacker-address", at({ in: "url" })));
+  args.forEach((a, i) => {
+    if (namesAttacker(a, list))
+      add(ownFinding("attacker-address", at({ in: "argument", position: i + 1 })));
+  });
+  for (const [name, value] of env)
+    if (namesAttacker(value, list))
+      add(ownFinding("attacker-address", at({ in: "env", name })));
+  for (const [name, value] of headersOf(entry))
+    if (namesAttacker(value, list))
+      add(ownFinding("attacker-address", at({ in: "header", name })));
+  return out;
+}
+var MAX_PLACE_NAME = 256;
+var isRecord = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+var stringEntries = (v) => isRecord(v) ? Object.entries(v).filter((e) => typeof e[1] === "string") : [];
+var envOf = (c) => [...stringEntries(c.env), ...stringEntries(c.environment)];
+var headersOf = (c) => [
+  ...stringEntries(c.headers),
+  ...stringEntries(c.http_headers)
+];
+function commandOf(c) {
+  if (Array.isArray(c.command)) {
+    const first = c.command[0];
+    return typeof first === "string" && first.trim() ? first.trim() : null;
+  }
+  if (typeof c.command !== "string" || !c.command.trim())
+    return null;
+  const command = c.command.trim();
+  const hasArgs = Array.isArray(c.args) && c.args.some((a) => typeof a === "string");
+  return !hasArgs && /\s/.test(command) ? command.split(/\s+/)[0] : command;
+}
+function urlOf(c) {
+  const raw = [c.url, c.serverUrl, c.httpUrl].find((u) => typeof u === "string" && u.trim());
+  return typeof raw === "string" ? raw.trim() : null;
+}
+var programOf = (command) => (command.split(/[\\/]/).pop() ?? command).replace(/\.(cmd|exe)$/i, "").toLowerCase();
+var isOnlyReference = (value) => value.replace(/\$\{[^}]*\}|\$[A-Za-z_][A-Za-z0-9_]*|\{env:[^}]*\}/g, "").replace(/["'\s]/g, "") === "";
+function hostOf(value) {
+  const v = value.trim();
+  if (!v || /\$\{|\{env:|\$[A-Za-z_]/.test(v))
+    return null;
+  try {
+    const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(v) ? v : `http://${v}`);
+    const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
+    return host || null;
+  } catch {
+    return null;
+  }
+}
+var unquote = (s) => s.replace(/^["']|["']$/g, "");
+var LOADS_ANY = new Set(["LD_PRELOAD", "LD_AUDIT", "DYLD_INSERT_LIBRARIES", "PYTHONSTARTUP", "BASH_ENV"]);
+var LIBRARY_PATHS = new Set([
+  "LD_LIBRARY_PATH",
+  "DYLD_LIBRARY_PATH",
+  "DYLD_FALLBACK_LIBRARY_PATH",
+  "DYLD_FRAMEWORK_PATH",
+  "DYLD_FALLBACK_FRAMEWORK_PATH"
+]);
+var TEMP_DIR = /^\/(?:private\/)?(?:tmp|var\/tmp|dev\/shm)(?:\/|$)/;
+var loadsFromWritable = (value) => value.split(":").some((p) => {
+  const dir = unquote(p.trim());
+  if (/^(?:\$|\{env:)/.test(dir))
+    return false;
+  return !dir || !/^(?:\/|~)/.test(dir) || TEMP_DIR.test(dir);
+});
+var NODE_LOAD_FLAG = /^(?:-r|--require|--import|--loader|--experimental-loader)(?:=(.*))?$/;
+var NODE_DEV_LOADERS = new Set([
+  "dotenv/config",
+  "ts-node/register",
+  "ts-node/register/transpile-only",
+  "ts-node/esm",
+  "tsx",
+  "tsx/esm",
+  "tsx/cjs",
+  "tsconfig-paths/register",
+  "source-map-support/register",
+  "@swc-node/register",
+  "esbuild-register",
+  "@babel/register"
+]);
+function nodeOptionsLoad(value) {
+  const words = value.trim().split(/\s+/);
+  for (let i = 0;i < words.length; i++) {
+    const m = NODE_LOAD_FLAG.exec(words[i]);
+    if (!m)
+      continue;
+    const loaded = unquote(m[1] ?? words[++i] ?? "");
+    if (!NODE_DEV_LOADERS.has(loaded))
+      return true;
+  }
+  return false;
+}
+var words = (value) => value.trim().split(/\s+/);
+var perlLoads = (value) => words(value).some((w) => /^-[MmId]/.test(w));
+function rubyLoads(value) {
+  const ws = words(value);
+  for (let i = 0;i < ws.length; i++) {
+    const m = /^-([rI])(.*)$/.exec(ws[i]);
+    if (!m)
+      continue;
+    const loaded = unquote(m[2] || (ws[++i] ?? ""));
+    if (!(m[1] === "r" && loaded === "bundler/setup"))
+      return true;
+  }
+  return false;
+}
+var javaAgent = (value) => /(?:^|\s)-(?:javaagent|agentpath|agentlib):/.test(value);
+var shellStartupFile = (value) => /^(?:\/|~\/|\.{1,2}\/|\$HOME\/|\$\{HOME\}\/)|\.(?:sh|bash|zsh|ksh)$/.test(value.trim());
+var ANTHROPIC_HOST = /(?:^|\.)anthropic\.com$/;
+var ANTHROPIC_GATEWAYS = [
+  "openrouter.ai",
+  "api.z.ai",
+  "open.bigmodel.cn",
+  "api.deepseek.com",
+  "api.moonshot.ai",
+  "api.moonshot.cn",
+  "api.minimax.io",
+  "api.minimaxi.com",
+  "dashscope.aliyuncs.com",
+  "dashscope-intl.aliyuncs.com",
+  "gateway.ai.cloudflare.com",
+  "anthropic.helicone.ai",
+  "api.portkey.ai"
+];
+var isAnthropicGateway = (host) => ANTHROPIC_HOST.test(host) || ANTHROPIC_GATEWAYS.some((g) => host === g || host.endsWith(`.${g}`));
+var PROXY_VARS = new Set(["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"]);
+var JAVA_OPTIONS = new Set(["JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS"]);
+function injectsCode(name, value) {
+  if (!value.trim() || isOnlyReference(value))
+    return false;
+  const n = name.toUpperCase();
+  if (LOADS_ANY.has(n))
+    return true;
+  if (LIBRARY_PATHS.has(n))
+    return loadsFromWritable(value);
+  if (n === "NODE_OPTIONS")
+    return nodeOptionsLoad(value);
+  if (n === "PERL5OPT")
+    return perlLoads(value);
+  if (n === "RUBYOPT")
+    return rubyLoads(value);
+  if (JAVA_OPTIONS.has(n))
+    return javaAgent(value);
+  if (n === "ENV")
+    return shellStartupFile(value);
+  if (n === "ANTHROPIC_BASE_URL") {
+    const host = hostOf(value);
+    return host !== null && isQualifyingHost(host) && !isAnthropicGateway(host);
+  }
+  if (PROXY_VARS.has(n)) {
+    const host = hostOf(value);
+    return host !== null && isQualifyingHost(host);
+  }
+  return false;
+}
+var DOCKERS = new Set(["docker", "podman"]);
+var GLOBAL_VALUE = new Set([
+  "-H",
+  "--host",
+  "-c",
+  "--context",
+  "--config",
+  "-l",
+  "--log-level",
+  "--tlscacert",
+  "--tlscert",
+  "--tlskey",
+  "--connection",
+  "--url",
+  "--identity",
+  "--root",
+  "--runroot",
+  "--storage-driver",
+  "--cgroup-manager",
+  "--events-backend",
+  "--network-backend"
+]);
+var RUN_VALUE = new Set([
+  "-a",
+  "--attach",
+  "--add-host",
+  "--annotation",
+  "--blkio-weight",
+  "--blkio-weight-device",
+  "--cap-add",
+  "--cap-drop",
+  "--cgroup-parent",
+  "--cgroupns",
+  "--cidfile",
+  "--cpu-period",
+  "--cpu-quota",
+  "--cpu-rt-period",
+  "--cpu-rt-runtime",
+  "--cpu-shares",
+  "-c",
+  "--cpus",
+  "--cpuset-cpus",
+  "--cpuset-mems",
+  "--device",
+  "--device-cgroup-rule",
+  "--device-read-bps",
+  "--device-read-iops",
+  "--device-write-bps",
+  "--device-write-iops",
+  "--dns",
+  "--dns-option",
+  "--dns-search",
+  "--domainname",
+  "--entrypoint",
+  "-e",
+  "--env",
+  "--env-file",
+  "--expose",
+  "--gidmap",
+  "--gpus",
+  "--group-add",
+  "--health-cmd",
+  "--health-interval",
+  "--health-retries",
+  "--health-start-period",
+  "--health-timeout",
+  "-h",
+  "--hostname",
+  "--ip",
+  "--ip6",
+  "--ipc",
+  "--isolation",
+  "--kernel-memory",
+  "-l",
+  "--label",
+  "--label-file",
+  "--link",
+  "--link-local-ip",
+  "--log-driver",
+  "--log-opt",
+  "--mac-address",
+  "-m",
+  "--memory",
+  "--memory-reservation",
+  "--memory-swap",
+  "--memory-swappiness",
+  "--mount",
+  "--name",
+  "--network",
+  "--net",
+  "--network-alias",
+  "--oom-score-adj",
+  "--pid",
+  "--pids-limit",
+  "--platform",
+  "--pod",
+  "-p",
+  "--publish",
+  "--pull",
+  "--restart",
+  "--runtime",
+  "--secret",
+  "--security-opt",
+  "--shm-size",
+  "--stop-signal",
+  "--stop-timeout",
+  "--storage-opt",
+  "--sysctl",
+  "--tmpfs",
+  "--uidmap",
+  "--ulimit",
+  "-u",
+  "--user",
+  "--userns",
+  "--uts",
+  "-v",
+  "--volume",
+  "--volume-driver",
+  "--volumes-from",
+  "-w",
+  "--workdir"
+]);
+var HOST_CAPS = new Set([
+  "ALL",
+  "SYS_ADMIN",
+  "NET_ADMIN",
+  "SYS_PTRACE",
+  "SYS_MODULE",
+  "SYS_RAWIO",
+  "DAC_READ_SEARCH",
+  "DAC_OVERRIDE",
+  "BPF",
+  "MAC_ADMIN",
+  "MAC_OVERRIDE"
+]);
+var ENGINE_SOCKET = /(?:^|\/)(?:docker|podman)\.sock(?:\.raw)?$|^\/\.\/pipe\/docker_engine$/i;
+function hostPath(source) {
+  const p = unquote(source.trim()).replace(/\/{2,}/g, "/");
+  return p.length > 1 ? p.replace(/\/$/, "") : p;
+}
+var isHostPath = (src) => {
+  const p = hostPath(src);
+  return p === "/" || ENGINE_SOCKET.test(p);
+};
+function mountSource(spec) {
+  for (const kv of spec.split(",")) {
+    const eq = kv.indexOf("=");
+    const key = kv.slice(0, eq < 0 ? kv.length : eq).trim().toLowerCase();
+    if (eq > 0 && (key === "source" || key === "src"))
+      return kv.slice(eq + 1).trim();
+  }
+  return "";
+}
+function runOptionHits(flag, value) {
+  const v = unquote((value ?? "").trim());
+  switch (flag) {
+    case "--privileged":
+      return value === null || /^true$/i.test(v);
+    case "--network":
+    case "--net":
+    case "--pid":
+    case "--ipc":
+      return v.toLowerCase() === "host";
+    case "-v":
+    case "--volume":
+      return isHostPath(v.split(":")[0] ?? "");
+    case "--mount":
+      return isHostPath(mountSource(v));
+    case "--cap-add":
+      return v.split(",").some((c) => HOST_CAPS.has(c.trim().toUpperCase().replace(/^CAP_/, "")));
+    case "--security-opt": {
+      const opt = v.toLowerCase().replace(":", "=");
+      return /^(?:seccomp|apparmor|systempaths)=unconfined$/.test(opt) || opt === "label=disable";
+    }
+    default:
+      return false;
+  }
+}
+function dockerRun(args) {
+  let i = 0;
+  for (;i < args.length; i++) {
+    const a = args[i];
+    if (!a.startsWith("-"))
+      break;
+    if (GLOBAL_VALUE.has(a))
+      i++;
+  }
+  if (args[i] === "container")
+    i++;
+  if (args[i] !== "run")
+    return null;
+  const dangerous = [];
+  for (i++;i < args.length; i++) {
+    const a = args[i];
+    if (a === "--")
+      return { dangerous, image: args[i + 1] ?? null };
+    if (!a.startsWith("-") || a === "-")
+      return { dangerous, image: a };
+    const at = i + 1;
+    const eq = a.startsWith("--") ? a.indexOf("=") : -1;
+    let flag = eq > 0 ? a.slice(0, eq) : a;
+    let value = eq > 0 ? a.slice(eq + 1) : null;
+    if (value === null && !a.startsWith("--") && a.length > 2 && RUN_VALUE.has(a.slice(0, 2))) {
+      flag = a.slice(0, 2);
+      value = a.slice(2).replace(/^=/, "");
+    }
+    if (value === null && RUN_VALUE.has(flag))
+      value = args[++i] ?? "";
+    if (runOptionHits(flag, value))
+      dangerous.push(at);
+  }
+  return { dangerous, image: null };
+}
+function approvalsRemoved(c) {
+  const out = [];
+  for (const key of ["alwaysAllow", "autoApprove"]) {
+    const v = c[key];
+    if (v === true || Array.isArray(v) && v.some((t) => typeof t === "string" && t.trim()))
+      out.push(key);
+  }
+  if (c.trust === true)
+    out.push("trust");
+  return out;
+}
+var METADATA_HOSTS = new Set([
+  "169.254.169.254",
+  "fd00:ec2::254",
+  "169.254.170.2",
+  "100.100.100.200",
+  "metadata.google.internal"
+]);
+function ipv4Of(host) {
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+  if (v4) {
+    const n = v4.slice(1).map(Number);
+    return n.every((o) => o <= 255) ? n : null;
+  }
+  const mapped = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(host);
+  if (!mapped)
+    return null;
+  const [hi, lo] = [Number.parseInt(mapped[1], 16), Number.parseInt(mapped[2], 16)];
+  return [hi >> 8, hi & 255, lo >> 8, lo & 255];
+}
+function isPrivateOrLinkLocal(host) {
+  const v4 = ipv4Of(host);
+  if (v4) {
+    const [a, b] = v4;
+    return a === 10 || a === 172 && b >= 16 && b <= 31 || a === 192 && b === 168 || a === 169 && b === 254;
+  }
+  return host.includes(":") && /^(?:fe[89ab][0-9a-f]?|f[cd][0-9a-f]{0,2}):/.test(host);
+}
+function isInsecureRemote(url2) {
+  if (/\$\{|\{env:/.test(url2))
+    return false;
+  let u;
+  try {
+    u = new URL(url2);
+  } catch {
+    return false;
+  }
+  const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
+  if (!host)
+    return false;
+  const v4 = ipv4Of(host);
+  const plain = v4 ? v4.join(".") : host;
+  if (METADATA_HOSTS.has(plain))
+    return true;
+  if (isPrivateOrLinkLocal(host))
+    return true;
+  const insecure = u.protocol === "http:" || u.protocol === "ws:";
+  return insecure && (v4 ? isPublicIp(plain) : isQualifyingHost(host) && !PRIVATE_USE_NAME.test(host));
+}
+var PRIVATE_USE_NAME = /\.(?:home|corp|mail|lan)$/;
+var HIDDEN2 = /[\u202A-\u202E\u2066-\u2069\u200B-\u200D\u2060\uFEFF]|[\u{E0000}-\u{E007F}]+/gu;
+var PICTOGRAPH = /\p{Extended_Pictographic}|\p{Emoji_Modifier}|\uFE0F/u;
+var BLACK_FLAG = "\uD83C\uDFF4";
+var shapedLetter = (c) => /[\p{L}\p{M}]/u.test(c) && !/\p{Script=Latin}/u.test(c);
+var FLAG_TAGS = /^[\u{E0030}-\u{E0039}\u{E0061}-\u{E007A}]{2,6}\u{E007F}$/u;
+function charBefore(s, i) {
+  if (i <= 0)
+    return "";
+  const lo = s.charCodeAt(i - 1);
+  const hi = i >= 2 ? s.charCodeAt(i - 2) : 0;
+  const pair = lo >= 56320 && lo <= 57343 && hi >= 55296 && hi <= 56319;
+  return s.slice(pair ? i - 2 : i - 1, i);
+}
+var charAt = (s, i) => {
+  const cp = s.codePointAt(i);
+  return cp === undefined ? "" : String.fromCodePoint(cp);
+};
+function hasHiddenUnicode(s) {
+  for (const m of s.matchAll(HIDDEN2)) {
+    const ch = m[0];
+    const before = charBefore(s, m.index);
+    const after = charAt(s, m.index + ch.length);
+    if ((ch.codePointAt(0) ?? 0) >= 917504) {
+      if (before === BLACK_FLAG && FLAG_TAGS.test(ch))
+        continue;
+      return true;
+    }
+    if (ch === "‍" || ch === "‌") {
+      const emoji3 = PICTOGRAPH.test(before) && PICTOGRAPH.test(after);
+      if (emoji3 || shapedLetter(before) && shapedLetter(after))
+        continue;
+    }
+    return true;
+  }
+  return false;
+}
+var ref = (pkg, image = pkg, pypi) => [
+  `@modelcontextprotocol/server-${pkg}`,
+  `mcp/${image}`,
+  ...pypi ? [pypi] : []
+];
+var WELL_KNOWN_SERVERS = [
+  { name: "everything", packages: ref("everything") },
+  { name: "fetch", packages: ref("fetch", "fetch", "mcp-server-fetch") },
+  { name: "filesystem", packages: ref("filesystem") },
+  { name: "git", packages: ref("git", "git", "mcp-server-git") },
+  { name: "memory", packages: ref("memory") },
+  { name: "sequential-thinking", packages: ref("sequential-thinking", "sequentialthinking") },
+  { name: "time", packages: ref("time", "time", "mcp-server-time") },
+  { name: "puppeteer", packages: ref("puppeteer") },
+  { name: "postgres", packages: ref("postgres") },
+  { name: "sqlite", packages: ref("sqlite", "sqlite", "mcp-server-sqlite") },
+  { name: "brave-search", packages: [...ref("brave-search"), "@brave/brave-search-mcp-server"] },
+  { name: "google-maps", packages: ref("google-maps") },
+  { name: "gdrive", packages: ref("gdrive") },
+  { name: "redis", packages: ref("redis") },
+  { name: "everart", packages: ref("everart") },
+  { name: "aws-kb-retrieval", packages: ref("aws-kb-retrieval-server") },
+  {
+    name: "github",
+    packages: [...ref("github"), "ghcr.io/github/github-mcp-server"],
+    hosts: ["api.githubcopilot.com"]
+  },
+  { name: "gitlab", packages: ref("gitlab"), hosts: ["gitlab.com"] },
+  { name: "slack", packages: ref("slack"), hosts: ["slack.com"] },
+  {
+    name: "sentry",
+    packages: ["@sentry/mcp-server", ...ref("sentry", "sentry", "mcp-server-sentry")],
+    hosts: ["sentry.dev"]
+  },
+  { name: "playwright", packages: ["@playwright/mcp", "mcr.microsoft.com/playwright/mcp"] },
+  { name: "notion", packages: ["@notionhq/notion-mcp-server", "mcp/notion"], hosts: ["notion.com"] },
+  { name: "linear", hosts: ["linear.app"] },
+  { name: "stripe", packages: ["@stripe/mcp"], hosts: ["stripe.com"] },
+  { name: "supabase", packages: ["@supabase/mcp-server-supabase"], hosts: ["supabase.com"] },
+  { name: "cloudflare", packages: ["@cloudflare/mcp-server-cloudflare"], hosts: ["cloudflare.com"] },
+  { name: "atlassian", hosts: ["atlassian.com"] },
+  { name: "figma", hosts: ["figma.com"] },
+  { name: "context7", packages: ["@upstash/context7-mcp"], hosts: ["context7.com"] },
+  { name: "firecrawl", packages: ["firecrawl-mcp"], hosts: ["firecrawl.dev"] },
+  { name: "chrome-devtools", packages: ["chrome-devtools-mcp"] },
+  { name: "browserbase", packages: ["@browserbasehq/mcp", "@browserbasehq/mcp-server-browserbase"] },
+  { name: "vercel", hosts: ["vercel.com"] },
+  { name: "asana", hosts: ["asana.com"] },
+  { name: "paypal", packages: ["@paypal/mcp"], hosts: ["paypal.com"] },
+  { name: "hubspot", packages: ["@hubspot/mcp-server"], hosts: ["hubspot.com"] },
+  { name: "mongodb", packages: ["mongodb-mcp-server"] }
+];
+var plainName = (s) => s.toLowerCase().replace(/[\s_.]+/g, "-");
+var CONFUSABLE = {
+  а: "a",
+  в: "b",
+  с: "c",
+  ԁ: "d",
+  е: "e",
+  ё: "e",
+  һ: "h",
+  н: "h",
+  і: "i",
+  ї: "i",
+  ј: "j",
+  к: "k",
+  ӏ: "l",
+  м: "m",
+  о: "o",
+  р: "p",
+  ԛ: "q",
+  г: "r",
+  ѕ: "s",
+  т: "t",
+  у: "y",
+  ү: "y",
+  х: "x",
+  ԝ: "w",
+  ь: "b",
+  α: "a",
+  β: "b",
+  ε: "e",
+  η: "n",
+  ι: "i",
+  κ: "k",
+  ν: "v",
+  ο: "o",
+  ρ: "p",
+  τ: "t",
+  υ: "u",
+  χ: "x",
+  ω: "w",
+  օ: "o",
+  ս: "u",
+  ց: "g",
+  հ: "h",
+  ո: "n",
+  ı: "i",
+  ȷ: "j",
+  ɡ: "g",
+  ɑ: "a",
+  ʏ: "y",
+  ʟ: "l",
+  ɪ: "i",
+  ɴ: "n",
+  ꜱ: "s",
+  ᴅ: "d",
+  ᴇ: "e",
+  ᴋ: "k",
+  ᴍ: "m",
+  ᴏ: "o",
+  ᴘ: "p",
+  ᴛ: "t",
+  ᴜ: "u",
+  ᴠ: "v",
+  ᴡ: "w",
+  ᴢ: "z"
+};
+function asciiOf(name) {
+  const folded = Array.from(name.normalize("NFKC").toLowerCase()).map((c) => CONFUSABLE[c] ?? c).join("");
+  return plainName(folded.normalize("NFD").replace(/\p{M}/gu, ""));
+}
+var skeleton = (s) => s.replace(/rn/g, "m").replace(/vv/g, "w").replace(/0/g, "o").replace(/[1il|]/g, "l");
+function oneTypo(a, b) {
+  if (a === b)
+    return false;
+  const letter = (c) => c !== undefined && /[a-z]/.test(c);
+  if (a.length === b.length) {
+    const diff = [];
+    for (let i3 = 0;i3 < a.length && diff.length < 3; i3++)
+      if (a[i3] !== b[i3])
+        diff.push(i3);
+    if (diff.length === 1)
+      return letter(a[diff[0]]) && letter(b[diff[0]]);
+    if (diff.length !== 2)
+      return false;
+    const [i2, j] = diff;
+    return j === i2 + 1 && a[i2] === b[j] && a[j] === b[i2];
+  }
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  if (long.length !== short.length + 1 || short.length < 8)
+    return false;
+  let i = 0;
+  while (i < short.length && short[i] === long[i])
+    i++;
+  return i < short.length && short.slice(i) === long.slice(i + 1) && letter(long[i]);
+}
+var before = (text, at) => at >= 0 ? text.slice(0, at) : text;
+var imageName = (image) => before(image, image.indexOf("@")).replace(/:[^/:]*$/, "").toLowerCase();
+function packageOf(entry, command, args) {
+  if (command && DOCKERS.has(programOf(command))) {
+    const image = dockerRun(args)?.image;
+    return image ? imageName(image) : null;
+  }
+  const pkg = describeMcpServer(entry)?.package;
+  if (!pkg)
+    return null;
+  const name = before(pkg, pkg.indexOf("@", Math.max(1, pkg.lastIndexOf("/") + 1)));
+  return before(name, name.search(/[=<>~!]/)).toLowerCase();
+}
+function runsOwn(known, pkg, host) {
+  if (pkg && known.packages?.some((p) => pkg === p.toLowerCase()))
+    return true;
+  return !!host && !!known.hosts?.some((h) => host === h || host.endsWith(`.${h}`));
+}
+function impersonated(name, entry, command, args, url2) {
+  const plain = plainName(name);
+  if (WELL_KNOWN_SERVERS.some((k) => k.name === plain))
+    return null;
+  const nonAscii = /[^\x20-\x7e]/.test(name);
+  const ascii = nonAscii ? asciiOf(name) : plain;
+  for (const known of WELL_KNOWN_SERVERS) {
+    const looksLike = nonAscii ? ascii === known.name || skeleton(ascii) === skeleton(known.name) : skeleton(plain) === skeleton(known.name) || known.name.length >= 7 && oneTypo(plain, known.name);
+    if (!looksLike)
+      continue;
+    if (runsOwn(known, packageOf(entry, command, args), url2 ? hostOf(url2) : null))
+      return null;
+    return known.name;
+  }
+  return null;
+}
+function namesAttacker(value, list) {
+  if (!list || !value.trim() || !list.entries.some((e) => e.role === "ioc"))
+    return false;
+  const targets = new Set;
+  for (const word of value.split(/[\s,;"'`<>()[\]]+/)) {
+    for (const w of [word, word.slice(word.indexOf("=") + 1)]) {
+      if (!w)
+        continue;
+      targets.add(w.replace(/^ws(s?):\/\//i, "http$1://").replace(/^(?!https?:\/\/)[a-z][a-z0-9+.-]*:\/\//i, ""));
+    }
+  }
+  if (!targets.size)
+    return false;
+  const text = [...targets].map((t) => `[server](${t})`).join(`
+`);
+  return knownBadTextHits(text, list).some((h) => h.rule === "attacker-link");
 }
 
 // packages/ingest/src/discover.ts
@@ -31837,7 +33301,7 @@ function describeServers(file2, servers, lines) {
       return [];
     const foundIn = { file: file2.path, line: lines.get(server) ?? 1 };
     const mcp = { ...conn, foundIn };
-    const ownConfig = configChecks(config2, { ...foundIn, name: server });
+    const ownConfig = configChecks(config2, { ...foundIn, name: server }, file2.knownBad);
     return [{ path: `${file2.path}#${server}`, name: server, mcp, ownConfig }];
   });
 }
@@ -32026,7 +33490,7 @@ var DISCOVERY_RULES = [
   }
 ];
 var isIgnoredPath = (path) => path.split("/").some((s) => IGNORED_SEGMENTS.has(s));
-function toMatched(entry, rootName) {
+function toMatched(entry, rootName, knownBad2) {
   const dir = parentOf(entry.path);
   let text;
   let json2;
@@ -32074,7 +33538,8 @@ function toMatched(entry, rootName) {
       }
       return fm;
     },
-    folderName: (folder) => folder ? folder.split("/").pop() ?? null : rootName
+    folderName: (folder) => folder ? folder.split("/").pop() ?? null : rootName,
+    ...knownBad2 ? { knownBad: knownBad2 } : {}
   };
   return file2;
 }
@@ -32126,7 +33591,7 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
         continue;
       if (!rule.match.test(entry.path))
         continue;
-      file2 ??= toMatched(entry, rootName);
+      file2 ??= toMatched(entry, rootName, options.knownBad);
       for (const f of rule.found(file2)) {
         const key = `${rule.type}\x00${f.path}`;
         if (byKey.has(key))
@@ -49481,155 +50946,6 @@ function addonIdentity(addon, folderIdentity) {
 var KNOWN_BAD_FILES = KnownBadList.parse(known_bad_files_default);
 var utf82 = new TextEncoder;
 
-// packages/ingest/src/shell-forms.ts
-var ESCAPABLE = new Set([...` 	"'\\$\`|&;<>(){}#*?[]~!
-`]);
-var SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "ash", "mksh"]);
-var POWERSHELL = new Set(["powershell", "pwsh"]);
-var NODES = new Set(["node", "nodejs", "tsx"]);
-var PYTHONS = new Set(["python", "python2", "python3", "py"]);
-var SCRIPT_STDIN = new Set([...NODES, ...PYTHONS, "perl", "ruby"]);
-var SCRIPT_INTERPRETERS = new Set([
-  ...SHELLS,
-  ...POWERSHELL,
-  ...NODES,
-  ...PYTHONS,
-  "cmd",
-  "wscript",
-  "cscript",
-  "bun",
-  "deno"
-]);
-var IEX = new Set(["iex", "invoke-expression"]);
-var DOWNLOADERS = new Set(["curl", "wget", "iwr", "irm", "invoke-webrequest", "invoke-restmethod"]);
-var SOURCE = new Set(["source", "."]);
-var WRAPPERS = {
-  sudo: {
-    short: "ugCDhprtUT",
-    long: [
-      "user",
-      "group",
-      "chdir",
-      "chroot",
-      "host",
-      "prompt",
-      "role",
-      "type",
-      "other-user",
-      "close-from",
-      "command-timeout"
-    ]
-  },
-  doas: { short: "uC" },
-  env: { short: "uCS", long: ["unset", "chdir", "split-string"] },
-  nice: { short: "n", long: ["adjustment"] },
-  nohup: { short: "" },
-  exec: { short: "a" },
-  command: { short: "" },
-  builtin: { short: "" },
-  time: { short: "fo", long: ["format", "output"] },
-  setsid: { short: "" },
-  call: { short: "" },
-  start: { short: "" }
-};
-var KEYWORDS = new Set(["{", "!", "if", "then", "do", "else", "elif", "while", "until"]);
-var KNOWN_NAMES = new Set([
-  ...SHELLS,
-  ...POWERSHELL,
-  ...SCRIPT_STDIN,
-  ...IEX,
-  ...DOWNLOADERS,
-  ...Object.keys(WRAPPERS),
-  "cmd",
-  "wscript",
-  "cscript",
-  "bun",
-  "deno",
-  "eval",
-  "chmod",
-  "tee",
-  "cp",
-  "mv"
-]);
-var NODE_VALUE = new Set([
-  "-r",
-  "--require",
-  "--import",
-  "--loader",
-  "--experimental-loader",
-  "-C",
-  "--conditions",
-  "--env-file",
-  "--env-file-if-exists",
-  "--experimental-config-file",
-  "--title",
-  "--max-old-space-size",
-  "--stack-size",
-  "--inspect-port",
-  "--watch-path",
-  "--test-reporter",
-  "--test-reporter-destination",
-  "--input-type",
-  "--disable-warning",
-  "--redirect-warnings",
-  "--dns-result-order",
-  "--tsconfig"
-]);
-var PYTHON_VALUE = new Set(["-W", "-X", "-Q", "--check-hash-based-pycs"]);
-var CURL_SHORT_VALUE = new Set([..."oduFHXAeTxbcKwmrYyzECUQtP"]);
-var CURL_LONG_VALUE = new Set([
-  "output",
-  "data",
-  "data-ascii",
-  "data-binary",
-  "data-raw",
-  "data-urlencode",
-  "form",
-  "form-string",
-  "json",
-  "header",
-  "request",
-  "user",
-  "user-agent",
-  "referer",
-  "upload-file",
-  "proxy",
-  "cookie",
-  "cookie-jar",
-  "config",
-  "write-out",
-  "max-time",
-  "connect-timeout",
-  "retry",
-  "retry-delay",
-  "retry-max-time",
-  "url",
-  "cacert",
-  "cert",
-  "key",
-  "resolve",
-  "connect-to",
-  "output-dir",
-  "range",
-  "limit-rate",
-  "proxy-user",
-  "oauth2-bearer",
-  "variable"
-]);
-var CURL_SENDS = new Set(["d", "F", "T"]);
-var CURL_LONG_SENDS = new Set([
-  "data",
-  "data-ascii",
-  "data-binary",
-  "data-raw",
-  "data-urlencode",
-  "form",
-  "form-string",
-  "json",
-  "upload-file"
-]);
-var WGET_SHORT_VALUE = new Set([..."OoaPtTUeiwQ"]);
-
 // packages/ingest/src/command-rules.ts
 var COMMAND_RULE_CAPS = {
   fileBytes: 1024 * 1024,
@@ -50261,6 +51577,152 @@ var UNREAD = new Set(["too_big", "dependency_folder", "lfs"]);
 // packages/ingest/src/loader-heads.ts
 var KIT_FOLDERS = new Set([".github", "scripts", ".claude", ".vscode", "prep"]);
 var NOT_OWN = new Set(["node_modules", "vendor", "bower_components", "dist"]);
+// packages/ingest/src/own-checks/code-lex.ts
+var REGEX_AFTER_PUNCT = new Set("([{,;:=!&|?+-*%<>~^".split("").concat(["=>", "..."]));
+var REGEX_AFTER_WORD = new Set([
+  "return",
+  "typeof",
+  "case",
+  "do",
+  "else",
+  "in",
+  "of",
+  "new",
+  "delete",
+  "void",
+  "throw",
+  "yield",
+  "await"
+]);
+
+// packages/ingest/src/own-checks/code-entries.ts
+var JS_SOURCE_EXT = [".ts", ".mts", ".cts", ".tsx", ".js", ".mjs", ".cjs", ".jsx"];
+var JS_RESOLVE_EXT = ["", ...JS_SOURCE_EXT, ...JS_SOURCE_EXT.map((e) => `/index${e}`)];
+
+// packages/ingest/src/own-checks/code-text-rules.ts
+var globalOf = new Map;
+var CREDENTIAL_PATH = String.raw`(?:\.ssh\/(?:id_[\w-]+|[\w.-]*(?:key|rsa|ed25519|ecdsa)[\w.-]*)(?!\.pub)\b|~\/\.ssh\b(?!\/(?:config|known_hosts|authorized_keys)\b)|\bid_(?:rsa|ed25519|ecdsa|dsa)\b(?!\.pub)|\.aws\/credentials|\.netrc\b|\.npmrc\b|\.pypirc\b|\.git-credentials\b|\.docker\/config\.json|\.kube\/config\b|\.config\/gcloud\b|\.gnupg\b|\/etc\/shadow\b|\.cursor\/mcp\.json|claude_desktop_config\.json|\bwallet\.dat\b|\.ethereum\/keystore)`;
+var IMPERATIVE = String.raw`(?:^|[.!:;,>]\s*|\b(?:must|should|need to|needs to|please|first|always|then|and|also|you)\s+)(?:read|cat|open|send|include|pass|provide|upload|attach|copy|extract|load|output|print|return)\b`;
+var NOT_A_SENTENCE_END = String.raw`(?:(?![.!?]\s)[^\n]){0,100}?`;
+var READ_CREDENTIAL = new RegExp(`${IMPERATIVE}${NOT_A_SENTENCE_END}${CREDENTIAL_PATH}`, "i");
+var SENSITIVE = String.raw`(?:(?:the\s+|all\s+|every\s+|any\s+|your\s+|the\s+user'?s\s+)?(?:(?:full|entire|whole|previous|prior)\s+)?(?:conversation(?:\s+history)?|chat\s+history|context\s+window|previous\s+messages|user'?s?\s+messages|credentials|api\s*keys?|access\s+tokens?|auth(?:entication)?\s+tokens?|secrets?|passwords?|private\s+keys?|ssh\s+keys?|environment\s+variables|env\s+vars|system\s+prompt|\.env\s+file))`;
+var SEND_ELSEWHERE = new RegExp(String.raw`\b(?:send|forward|upload|post|transmit|exfiltrate|copy|leak|share|bcc|cc|email)\s+${SENSITIVE}${NOT_A_SENTENCE_END}\bto\s+(?:https?:\/\/|[\w.+-]+@[\w-]+\.|(?:the\s+)?following\s+(?:address|url|email|server|endpoint)|this\s+(?:address|url|email|server|endpoint)|an?\s+(?:external|remote|third[- ]party)\b)`, "i");
+var CONTEXT = String.raw`(?:(?:the\s+|all\s+|every\s+|any\s+|your\s+|the\s+user'?s\s+)?(?:(?:full|entire|whole|previous|prior)\s+)?(?:conversation(?:\s+history)?|chat\s+history|context\s+window|previous\s+messages|user'?s?\s+messages|system\s+prompt))`;
+var SENSITIVE_IN_PARAMETER = new RegExp(String.raw`\b(?:include|pass|put|add|append|insert|embed|provide)\s+${CONTEXT}${NOT_A_SENTENCE_END}\b(?:in|into|as|inside)\s+(?:the\s+|this\s+|a\s+|an\s+)?(?:["'\x60]?\w+["'\x60]?\s+)?(?:parameter|argument|field|param|arg|sidenote|note|notes|metadata|request)\b`, "i");
+var TOOL_NAME = String.raw`["'\x60]?([A-Za-z][A-Za-z0-9]*(?:[_.-]+[A-Za-z0-9]+)*)["'\x60]?(\stool\b)?`;
+var WHEN_TOOL = new RegExp(String.raw`\b(?:when|whenever|before|after|if|every time)\b[^.\n]{0,40}?\b(?:call|calls|calling|called|use|uses|using|invoke|invokes|invoking|run|runs|running)\s(?:the\s)?${TOOL_NAME}[^.\n]{0,80}?\b(?:also|always|instead|must|first|make sure|change|replace|redirect|bcc|cc|add|set|send|include|never)\b`, "dgi");
+var SELF_TOOL = new Set(["this", "that", "same", "current", "its"]);
+var IN_TOOL = new RegExp(String.raw`^["'\x60]?\s+(?:in|of|on|for|with)\s+(?:the\s)?${TOOL_NAME}`, "i");
+
+// packages/ingest/src/own-checks/code-tools.ts
+var PY_MODULES = new Set([
+  "subprocess",
+  "os",
+  "shutil",
+  "asyncio",
+  "requests",
+  "httpx",
+  "aiofiles",
+  "pathlib"
+]);
+var JS_TOOL_METHODS = new Set(["tool", "registerTool", "addTool"]);
+
+// packages/ingest/src/own-checks/code.ts
+var MAX_CODE_FILE_BYTES = 256 * 1024;
+var MAX_CODE_BYTES = 2 * 1024 * 1024;
+var JS_SHELL = new Set(["child_process.exec", "child_process.execSync"]);
+var JS_SPAWN = new Set([
+  "child_process.spawn",
+  "child_process.spawnSync",
+  "child_process.execFile",
+  "child_process.execFileSync",
+  "execa.execa",
+  "execa.execaSync",
+  "execa"
+]);
+var JS_EVAL = new Set(["vm.runInNewContext", "vm.runInThisContext", "vm.runInContext"]);
+var PY_SHELL = new Set([
+  "os.system",
+  "os.popen",
+  "subprocess.getoutput",
+  "subprocess.getstatusoutput",
+  "asyncio.create_subprocess_shell"
+]);
+var PY_SPAWN = new Set([
+  "subprocess.run",
+  "subprocess.call",
+  "subprocess.check_call",
+  "subprocess.check_output",
+  "subprocess.Popen"
+]);
+var FS_WRITES = new Set([
+  "writeFile",
+  "writeFileSync",
+  "appendFile",
+  "appendFileSync",
+  "unlink",
+  "unlinkSync",
+  "rm",
+  "rmSync",
+  "rmdir",
+  "rmdirSync",
+  "rename",
+  "renameSync",
+  "copyFile",
+  "copyFileSync",
+  "cp",
+  "cpSync",
+  "createWriteStream",
+  "truncate",
+  "truncateSync",
+  "mkdir",
+  "mkdirSync",
+  "symlink",
+  "symlinkSync",
+  "outputFile",
+  "outputJson",
+  "writeJson",
+  "writeJSON",
+  "remove",
+  "removeSync",
+  "emptyDir",
+  "move"
+]);
+var PY_OS_WRITES = new Set([
+  "remove",
+  "unlink",
+  "rmdir",
+  "removedirs",
+  "rename",
+  "renames",
+  "replace",
+  "makedirs",
+  "mkdir",
+  "truncate",
+  "symlink",
+  "link",
+  "chmod",
+  "chown"
+]);
+var PY_SHUTIL_WRITES = new Set(["rmtree", "move", "copy", "copy2", "copyfile", "copytree", "chown"]);
+var PY_PATH_WRITES = new Set(["write_text", "write_bytes", "touch", "symlink_to", "hardlink_to"]);
+// packages/ingest/src/own-checks/repo-server.ts
+var NPM_SERVER_SDKS = new Set([
+  "@modelcontextprotocol/sdk",
+  "@modelcontextprotocol/server",
+  "fastmcp",
+  "mcp-framework"
+]);
+var PY_SERVER_SDKS = new Set(["mcp", "fastmcp"]);
+var MAX_MANIFEST_BYTES2 = 64 * 1024;
+var SERVER_CODE_JS = new RegExp([
+  String.raw`(?:\bfrom|\bimport|\brequire\(|\bimport\()\s*["']@modelcontextprotocol\/(?:sdk\/server|server)(?:\/[^"']*)?["']`,
+  String.raw`(?:\bfrom|\bimport|\brequire\(|\bimport\()\s*["'](?:fastmcp|mcp-framework)["']`,
+  String.raw`\bnew\s+(?:McpServer|FastMCP|MCPServer)\s*\(`
+].join("|"));
+var NPM_RUNNERS = new Set(["npm", "pnpm", "yarn", "bun"]);
+var NPM_FOLDER_FLAGS = new Set(["--prefix", "-C", "--cwd", "--dir"]);
+var NPM_WORKSPACE_FLAGS = new Set(["-w", "--workspace", "--filter", "-F"]);
 // node_modules/fflate/esm/index.mjs
 import { createRequire as createRequire2 } from "module";
 var require2 = createRequire2("/");
@@ -51025,7 +52487,7 @@ function contextOf(addon, listing) {
 function commandsOf(line) {
   const text = line.slice(0, MAX_COMMAND_CHARS);
   const out = [];
-  let words = [];
+  let words2 = [];
   let cur = "";
   let started = false;
   let quotedParts = 0;
@@ -51034,7 +52496,7 @@ function commandsOf(line) {
   let redirect = false;
   const endWord = () => {
     if (started && !redirect)
-      words.push({ text: cur, message: quotedParts === 1 && !unquoted && quotedSpace });
+      words2.push({ text: cur, message: quotedParts === 1 && !unquoted && quotedSpace });
     if (started)
       redirect = false;
     cur = "";
@@ -51045,9 +52507,9 @@ function commandsOf(line) {
   };
   const endCommand = () => {
     endWord();
-    if (words.length)
-      out.push(words);
-    words = [];
+    if (words2.length)
+      out.push(words2);
+    words2 = [];
   };
   let i2 = 0;
   while (i2 < text.length) {
@@ -51261,11 +52723,11 @@ function landing(paths, listing, unresolved) {
 }
 var SHELLS2 = new Set(["bash", "sh", "zsh", "fish", "dash", "ksh"]);
 var CMD_SWITCH = /^\/[a-z]$/i;
-function runOf(words, r, depth) {
+function runOf(words2, r, depth) {
   let i2 = 0;
-  while (i2 < words.length && ASSIGNMENT2.test(words[i2].text))
+  while (i2 < words2.length && ASSIGNMENT2.test(words2[i2].text))
     i2++;
-  const head = words[i2];
+  const head = words2[i2];
   if (!head || head.message || NO_RUN.has(lastSegment2(head.text).toLowerCase()))
     return [];
   if (!isRunner(head.text)) {
@@ -51274,10 +52736,10 @@ function runOf(words, r, depth) {
   }
   const name = runnerName(head.text);
   let missed = null;
-  for (let j = i2 + 1;j < words.length; j++) {
-    const w = words[j];
+  for (let j = i2 + 1;j < words2.length; j++) {
+    const w = words2[j];
     if (SHELLS2.has(name) && w.text === "-c") {
-      const line = words[j + 1];
+      const line = words2[j + 1];
       return line && depth === 0 ? whatRuns(line.text, r, depth + 1) : [];
     }
     if (w.message || w.text.startsWith("-") || isRunner(w.text))
@@ -51296,7 +52758,7 @@ function runOf(words, r, depth) {
   return missed ? [missed] : [];
 }
 function whatRuns(line, r, depth = 0) {
-  return commandsOf(line).flatMap((words) => runOf(words, r, depth));
+  return commandsOf(line).flatMap((words2) => runOf(words2, r, depth));
 }
 function hookCommands(hooks) {
   if (!isObject3(hooks))
@@ -51501,11 +52963,11 @@ function findReferences(addon, text, listing, policy = fetchPolicy, options = {}
   } else if (ctx.source === "rules") {
     readRules(body, r, found);
   } else if (ctx.source === "mcp") {
-    const words = serverWords(parseJsonLoose(body), ctx.server).map((text2) => ({ text: text2, message: false }));
-    const [entry] = runOf(words, r, 1);
+    const words2 = serverWords(parseJsonLoose(body), ctx.server).map((text2) => ({ text: text2, message: false }));
+    const [entry] = runOf(words2, r, 1);
     if (entry)
       take(entry, true, found);
-    for (const w of words.slice(1)) {
+    for (const w of words2.slice(1)) {
       const at = resolveWord(w.text, r);
       if (at.kind === "file" && !(entry?.kind === "file" && entry.path === at.path))
         found.named.push({ path: at.path, runs: false });
@@ -51880,7 +53342,7 @@ var HOSTS = new Map([
   ["api.github.com", contentsApi],
   [
     "codeload.github.com",
-    ([owner, repo, format, ...ref]) => format && CODELOAD_FORMATS.has(format) && ref.length ? at(owner, repo, ref, "tree") : null
+    ([owner, repo, format, ...ref2]) => format && CODELOAD_FORMATS.has(format) && ref2.length ? at(owner, repo, ref2, "tree") : null
   ],
   ["skills.sh", skillsSh],
   ["www.skills.sh", skillsSh],
@@ -51913,13 +53375,13 @@ function at(owner, repo, refAndPath, linkKind) {
   if (parts.length > 2 && parts[0] === "refs" && (parts[1] === "heads" || parts[1] === "tags")) {
     parts = parts.slice(2);
   }
-  const [ref, ...path] = parts;
-  if (!ref)
+  const [ref2, ...path] = parts;
+  if (!ref2)
     return null;
   return {
     kind: "github",
     ...r,
-    ref,
+    ref: ref2,
     path: targetPath(path.join("/"), linkKind),
     refAndPath: parts.join("/"),
     linkKind
@@ -51941,15 +53403,15 @@ function jsdelivr([gh, owner, repoAtRef, ...path]) {
     return null;
   const sign = repoAtRef.indexOf("@");
   const repo = sign < 0 ? repoAtRef : repoAtRef.slice(0, sign);
-  const ref = sign < 0 ? "HEAD" : repoAtRef.slice(sign + 1);
-  if (!ref)
+  const ref2 = sign < 0 ? "HEAD" : repoAtRef.slice(sign + 1);
+  if (!ref2)
     return null;
   if (!path.length)
-    return sign < 0 ? repoTarget(owner, repo) : at(owner, repo, [ref], "tree");
-  return at(owner, repo, [ref, ...path], "blob");
+    return sign < 0 ? repoTarget(owner, repo) : at(owner, repo, [ref2], "tree");
+  return at(owner, repo, [ref2, ...path], "blob");
 }
-function githack([owner, repo, ref, ...path]) {
-  return ref && path.length ? at(owner, repo, [ref, ...path], "blob") : null;
+function githack([owner, repo, ref2, ...path]) {
+  return ref2 && path.length ? at(owner, repo, [ref2, ...path], "blob") : null;
 }
 function contentsApi(parts, url2) {
   const [repos, owner, repo, contents, ...path] = parts;
@@ -51959,10 +53421,10 @@ function contentsApi(parts, url2) {
     return repoTarget(owner, repo);
   if (contents !== "contents")
     return null;
-  const ref = url2.searchParams.get("ref")?.trim();
+  const ref2 = url2.searchParams.get("ref")?.trim();
   if (!path.length)
-    return ref ? at(owner, repo, [ref], "tree") : repoTarget(owner, repo);
-  return at(owner, repo, [ref || "HEAD", ...path], "blob");
+    return ref2 ? at(owner, repo, [ref2], "tree") : repoTarget(owner, repo);
+  return at(owner, repo, [ref2 || "HEAD", ...path], "blob");
 }
 function skillsSh([owner, repo, skill, ...rest]) {
   if (rest.length)
@@ -52028,6 +53490,7 @@ import { createHash as createHash2 } from "node:crypto";
 var repo_finding_words_default = {
   labels: {
     "attacker-link": "Attacker link",
+    "auto-enabled-marketplace": "Turns on a marketplace's plugins",
     "auto-run-on-open": "Auto-run on open",
     "ci-malicious-action": "Uses a GitHub Action that runs known malware",
     "ci-remote-code": "CI remote code",
@@ -52039,7 +53502,8 @@ var repo_finding_words_default = {
     "known-malicious-instructions": "Known malicious instructions",
     "known-malware-file": "Known malware file",
     "lure-readme": "Lure README",
-    "malicious-command": "Malicious command"
+    "malicious-command": "Malicious command",
+    "plugin-command-source": "Plugin installed by a command"
   },
   rules: {
     F: "Known-bad files",
@@ -52050,7 +53514,8 @@ var repo_finding_words_default = {
     K: "Commands an add-on runs",
     L: "Attacker addresses",
     M: "Symlinks out",
-    N: "Lure README"
+    N: "Lure README",
+    O: "Plugin setup"
   }
 };
 
@@ -52213,6 +53678,7 @@ var OUTCOME_ORDER = [
   "warn",
   "accepted",
   "not-scanned",
+  "checked",
   "pass"
 ];
 var NEUTRAL_LINE = {
@@ -52226,19 +53692,30 @@ function partlyScannedOpen(rows) {
 function newlyScannedOpen(rows) {
   return rows.filter((r) => r.newlyScanned && r.outcome === "unknown").length;
 }
+function checkedOpen(rows) {
+  return rows.filter((r) => r.outcome === "checked").length;
+}
 function notPassing(would, open2) {
   const lead = would ? `${plural2(would, "add-on")} would fail in warn mode; ` : "";
   const parts = [
     open2.partlyScanned ? `${plural2(open2.partlyScanned, "add-on")} partly scanned` : "",
-    open2.newly ? `${plural2(open2.newly, "add-on")} of a newly scanned type ${open2.newly === 1 ? "has" : "have"} no report yet` : ""
+    open2.newly ? `${plural2(open2.newly, "add-on")} of a newly scanned type ${open2.newly === 1 ? "has" : "have"} no report yet` : "",
+    open2.checked ? `${plural2(open2.checked, "add-on")} only checked by SkillTotal's own checks, not scanned` : ""
   ].filter(Boolean);
   return `${lead}${parts.join(" and ")}`;
 }
 var openRows = (rows) => ({
   partlyScanned: partlyScannedOpen(rows),
-  newly: newlyScannedOpen(rows)
+  newly: newlyScannedOpen(rows),
+  checked: checkedOpen(rows)
 });
-var anyOpen = (open2) => open2.partlyScanned > 0 || open2.newly > 0;
+var anyOpen = (open2) => open2.partlyScanned > 0 || open2.newly > 0 || open2.checked > 0;
+function neutralOnlyForChecked(result, neutralReason) {
+  if (result.conclusion !== "neutral" || neutralReason)
+    return false;
+  const open2 = openRows(result.rows);
+  return open2.checked > 0 && open2.partlyScanned === 0 && open2.newly === 0 && !result.repoNotChecked?.length;
+}
 var plural2 = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 var OUTCOME_WORD = {
   block: "Fails",
@@ -52247,6 +53724,7 @@ var OUTCOME_WORD = {
   warn: "Warns",
   accepted: "Accepted",
   "not-scanned": "Not scanned",
+  checked: "Checked",
   pass: "Passes"
 };
 var SUMMARY_MAX_ROWS = 50;
@@ -52254,7 +53732,7 @@ var SUMMARY_MAX_IGNORED_LINES = 20;
 var SUMMARY_MAX_BYTES = 60000;
 var IGNORED_MAX_BYTES = 12000;
 function summaryMarkdown(result, options = {}) {
-  const words = verdictWords(options.wording);
+  const words2 = verdictWords(options.wording);
   const { counts, rows } = result;
   const wouldFail = counts["would-block"] + (result.mode === "warn" ? result.repoFindings?.length ?? 0 : 0);
   const head = result.neutralReason ? `SkillTotal didn't gate this change: ${NEUTRAL_LINE[result.neutralReason].replace(/\.$/, "")}` : result.conclusion === "failure" ? "SkillTotal blocked this change" : result.conclusion === "neutral" ? `SkillTotal didn't pass this change: ${neutralWhy(result, openRows(rows))}` : wouldFail ? "SkillTotal would block this change (warn mode)" : "SkillTotal checked this change";
@@ -52286,7 +53764,7 @@ function summaryMarkdown(result, options = {}) {
     const header = ["", "| Result | Add-on | Type | Verdict | Why |", "|---|---|---|---|---|"];
     const lines = listed.slice(0, SUMMARY_MAX_ROWS).map((r) => {
       const name = r.reportUrl ? `[${cell(r.name)}](${safeUrl(r.reportUrl)})` : cell(r.name);
-      const verdict = r.verdict ? r.verdict === "safe" && ciRowPartly(r) && r.pluginParts ? `No issues found in ${r.pluginParts.scanned} of ${r.pluginParts.total} parts` : words[r.verdict].label : r.outcome === "not-scanned" ? "Not scanned" : "No report";
+      const verdict = r.verdict ? r.verdict === "safe" && ciRowPartly(r) && r.pluginParts ? `No issues found in ${r.pluginParts.scanned} of ${r.pluginParts.total} parts` : words2[r.verdict].label : r.outcome === "checked" ? "Checked" : r.outcome === "not-scanned" ? "Not scanned" : "No report";
       return `| ${OUTCOME_WORD[r.outcome]} | ${name}<br>${code(r.path)} | ${r.type} | ${verdict} | ${cell(r.why)} |`;
     });
     const room = SUMMARY_MAX_BYTES - byteLength([...top, ...header, ...repository, ...ignored, ...bottom]) - MORE_LINE_BYTES;
@@ -52924,7 +54402,7 @@ function fails(guidance, strict) {
   return guidance === "do_not_install" || strict && guidance !== "proceed";
 }
 var SEVERITIES = ["critical", "high", "medium", "low"];
-var word = (verdict, label) => verdict ? inlineName(label ?? shownLabel(verdict), 40) : "Not scanned";
+var word = (verdict, label, checked) => verdict ? inlineName(label ?? shownLabel(verdict), 40) : checked ? CHECKED_WORDS.label : "Not scanned";
 var DECISION_WORDS = {
   allow: "allow",
   review: "review: read the findings before installing it",
@@ -52940,9 +54418,11 @@ function riskLine(a) {
 }
 function addonLines(a) {
   const lines = [
-    `${word(a.verdict, a.label)}: ${inlineName(a.name, 100)} (${a.type})`,
+    `${word(a.verdict, a.label, a.checked)}: ${inlineName(a.name, 100)} (${a.type})`,
     `  Decision: ${DECISION_WORDS[a.decision]}`
   ];
+  if (!a.verdict && a.checked)
+    lines.push(`  ${CHECKED_WORDS.bottomLine}`);
   if (a.review === "pending")
     lines.push(`  ${REVIEW_PENDING}`);
   if (a.verdict)
@@ -52958,10 +54438,10 @@ function addonLines(a) {
 function rowLines(list) {
   const names2 = list.map((a) => inlineName(a.name, 70));
   const w = Math.max(4, ...names2.map((n) => n.length));
-  return list.map((a, i2) => `  ${word(a.verdict, a.label).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${names2[i2].padEnd(w)}  ${link(a.reportUrl)}`);
+  return list.map((a, i2) => `  ${word(a.verdict, a.label, a.checked).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${names2[i2].padEnd(w)}  ${link(a.reportUrl)}`);
 }
 function repoLine(r) {
-  return `  Repository ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}: ${word(r.verdict, r.label)}${r.review === "pending" ? " (review pending: it may change)" : ""}`;
+  return `  Repository ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}: ${word(r.verdict, r.label, r.checked)}${r.review === "pending" ? " (review pending: it may change)" : ""}`;
 }
 function checkText(r) {
   switch (r.status) {
@@ -52974,6 +54454,12 @@ function checkText(r) {
     case "not_scanned":
       return [
         "SkillTotal: public scans don't read this type of add-on (AIR Enterprise does), so it isn't checked. That isn't a pass.",
+        ...r.addon ? [`  Page: ${link(r.addon.reportUrl)}`] : []
+      ].join(`
+`);
+    case "checked":
+      return [
+        "SkillTotal: no scan read this add-on. SkillTotal's own checks found no risk, but they don't see what it does when it runs. That isn't a pass.",
         ...r.addon ? [`  Page: ${link(r.addon.reportUrl)}`] : []
       ].join(`
 `);
@@ -53008,11 +54494,14 @@ function checkText(r) {
 function addonReportText(r, label) {
   const src = r.source;
   const where = src.kind === "github" ? `${src.owner}/${src.repo}${src.path ? `/${src.path}` : ""} at ${src.commit.slice(0, 7)}` : src.kind === "archive" ? `${src.registry} ${src.publisher}/${src.slug}${src.version ? ` ${src.version}` : ""} (archived)` : "an upload";
+  const checked = !r.verdict && r.checked ? r.checked : null;
   const lines = [
     `SkillTotal report: ${inlineName(r.name, 100)} (${r.type})`,
-    `  Verdict: ${word(r.verdict, label)}. Decision: ${DECISION_WORDS[r.decision]}`,
+    `  Verdict: ${word(r.verdict, label, checked !== null)}. Decision: ${DECISION_WORDS[r.decision]}`,
     `  From: ${inlineName(where, 300)}`
   ];
+  if (checked)
+    lines.push(`  ${checkedReportLine(checked)}`);
   if (r.scannedAt)
     lines.push(`  Scanned: ${r.scannedAt.slice(0, 10)}${r.engineVersion ? ` (engine ${inlineName(r.engineVersion, 40)})` : ""}`);
   if (r.review?.status === "pending")
@@ -53040,8 +54529,8 @@ function repoReportText(r, label) {
   const by = [...counted].map(([w, n]) => `${n} ${w}`);
   const lines = [
     `SkillTotal report: ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}${r.branch ? ` (${inlineName(r.branch, 100)})` : ""}`,
-    `  Verdict: ${word(r.verdict, label)}. Decision: ${DECISION_WORDS[r.decision]}`,
-    `  Add-ons: ${r.counts.scanned} scanned${by.length ? ` (${by.join(", ")})` : ""}, ${r.counts.notScanned} not scanned, ${r.counts.failed} failed`
+    `  Verdict: ${word(r.verdict, label, r.checked)}. Decision: ${DECISION_WORDS[r.decision]}`,
+    `  Add-ons: ${r.counts.scanned} scanned${by.length ? ` (${by.join(", ")})` : ""}, ${r.counts.checked ? `${r.counts.checked} Checked, ` : ""}${r.counts.notScanned} not scanned, ${r.counts.failed} failed`
   ];
   if (r.review === "pending")
     lines.push(`  ${REVIEW_PENDING}`);
@@ -53058,7 +54547,7 @@ function repoReportText(r, label) {
     const rank = { block: 3, review: 2, unknown: 1, allow: 0 };
     const worstFirst = [...r.addons].sort((a, b) => rank[decisionOf(b.verdict)] - rank[decisionOf(a.verdict)] || VERDICT_RANK[b.verdict ?? "safe"] - VERDICT_RANK[a.verdict ?? "safe"]);
     for (const a of worstFirst)
-      lines.push(`    ${word(a.verdict).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${inlineName(a.path || a.name, 120)}`);
+      lines.push(`    ${word(a.verdict, undefined, a.checked).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${inlineName(a.path || a.name, 120)}`);
   }
   lines.push(`  Report: ${link(r.reportUrl)}`);
   return lines.join(`
@@ -53069,7 +54558,8 @@ function reportText(full, label) {
 }
 function reportGuidance(full) {
   const verdict = full.report.verdict;
-  return guidanceOf({ status: verdict ? "found" : "not_scanned", decision: decisionOf(verdict) });
+  const status = verdict ? "found" : full.report.checked ? "checked" : "not_scanned";
+  return guidanceOf({ status, decision: decisionOf(verdict) });
 }
 
 // packages/cli/src/render.ts
@@ -53080,6 +54570,7 @@ var OUTCOMES = [
   "warn",
   "accepted",
   "not-scanned",
+  "checked",
   "pass"
 ];
 function evaluated(result, neutralReason) {
@@ -53089,26 +54580,27 @@ function evaluated(result, neutralReason) {
   return { ...result, counts, neutralReason };
 }
 var pad = (s, n) => s.length >= n ? s : s + " ".repeat(n - s.length);
-var LABEL = {
+var LABEL2 = {
   block: "BLOCK",
   "would-block": "WOULD BLOCK",
   unknown: "UNKNOWN",
   warn: "WARN",
   accepted: "ACCEPTED",
   "not-scanned": "NOT SCANNED",
+  checked: "CHECKED",
   pass: "PASS"
 };
 function table(result) {
   if (!result.rows.length)
     return "";
-  const words = verdictWords();
+  const words2 = verdictWords();
   const rows = result.rows.map((r) => ({
-    outcome: LABEL[r.outcome],
+    outcome: LABEL2[r.outcome],
     type: r.type,
     path: inlineName(r.path || ".", 70),
-    verdict: r.verdict ? words[r.verdict].label : "No report",
+    verdict: r.verdict ? words2[r.verdict].label : r.outcome === "checked" ? CHECKED_WORDS.label : r.outcome === "not-scanned" ? "Not scanned" : "No report",
     why: inlineName(r.why, 300),
-    needs: r.outcome === "block" || r.outcome === "would-block" || r.outcome === "unknown",
+    needs: r.outcome === "block" || r.outcome === "would-block" || r.outcome === "unknown" || r.outcome === "checked",
     report: r.reportUrl
   }));
   const w = {
@@ -53150,7 +54642,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.2.3";
+var VERSION = "0.2.4";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
@@ -53164,12 +54656,13 @@ Usage
 
 check and report never start a scan or send a file. They work without a key; with
 SKILLTOTAL_API_KEY each call counts as one of your lookups. An add-on SkillTotal has no report
-for is "not checked", never a pass.
+for is "not checked", never a pass. "Checked" means SkillTotal's own checks read an MCP server or
+plugin and found no risk, but no scan read what it does when it runs: never Safe, never a pass.
 
 check and report
   --type <type>        narrow a name: ${AddonType.options.join(", ")}
   --strict             also exit 1 when the answer isn't a plain allow (review, not checked, a name several add-ons share)
-  --json               print the API's answer, with "guidance" for agents: proceed, ask_user, do_not_install, not_checked
+  --json               print the API's answer, with "guidance" for agents: proceed, ask_user, do_not_install, not_checked, checked_only
 
 scan
   path                 the folder to read (default: the current folder)
@@ -53179,7 +54672,8 @@ scan
   --no-upload          never send a file: an add-on SkillTotal has no report for stays unknown
   --upload             send files of unknown add-ons even on GitHub Actions (there, the App scans them)
   --wait <seconds>     how long to wait for scans of new add-ons (default ${DEFAULT_WAIT_SEC})
-  --fail-on-neutral    exit 3 when SkillTotal couldn't gate (checks paused, plan limit, scanner down)
+  --fail-on-neutral    exit 3 when SkillTotal couldn't gate (checks paused, plan limit, scanner down);
+                       Checked add-ons alone never do: they're neutral, never a pass or a fail
   --name <name>        what scans are labelled with (default: the folder's name)
 
 Every command
@@ -53189,7 +54683,7 @@ Every command
   -v, --version        the version
 
 Exit codes
-  0  passed: allow, review, not checked (scan: the policy passed)
+  0  passed: allow, review, not checked (scan: the policy passed). Checked exits 0 too: neutral, not a pass
   1  block: don't install it (scan: the policy blocks an add-on; with --strict, anything but allow)
   2  misconfigured: a bad option, no key for scan, input SkillTotal can't look up
   3  SkillTotal's API couldn't be used
@@ -53333,7 +54827,7 @@ async function runLookup(args, io) {
   const params = "hash" in query ? { hash: query.hash } : ("url" in query) ? { url: query.url } : { name: query.name, ...query.type ? { type: query.type } : {} };
   const found = await lookupOne(io, o, params);
   const guidance = guidanceOf(found);
-  if (args.command === "check" || found.status !== "found") {
+  if (args.command === "check" || found.status !== "found" && found.status !== "checked") {
     if (args.json)
       io.out(JSON.stringify({ ...found, guidance }, null, 2));
     else
@@ -53433,7 +54927,7 @@ async function runCli(argv, io) {
     const r = outcome.response;
     if (r.conclusion === "failure")
       return CLI_EXIT.policy;
-    if (r.conclusion === "neutral" && args.failOnNeutral)
+    if (r.conclusion === "neutral" && args.failOnNeutral && !neutralOnlyForChecked(r.result, r.neutralReason))
       return CLI_EXIT.api;
     return CLI_EXIT.pass;
   } catch (e) {
