@@ -14,7 +14,7 @@ npx @air-security/skilltotal report owner/repo/path     # the whole public repor
 npx @air-security/skilltotal check owner/repo --json    # for agents: the answer plus "guidance"
 ```
 
-`check` and `report` read SkillTotal's existing public reports. They never start a scan and never send
+`check` and `report` read SkillTotal's existing public reports. They never use your scans (a public link with no report may get SkillTotal's own scan) and never send
 a file, and they need no key (a small per-IP limit applies). With `SKILLTOTAL_API_KEY` set to an API key
 (SkillTotal > API keys) each call counts as one of your plan's lookups, at your plan's rate limit.
 
@@ -33,7 +33,46 @@ a file, and they need no key (a small per-IP limit applies). With `SKILLTOTAL_AP
   up; 3 is the API couldn't be used.
 
 The API behind them is documented at https://skilltotal.com/openapi.json and
-https://skilltotal.com/developers. The rest of this page is `skilltotal scan`.
+https://skilltotal.com/developers.
+
+## `skilltotal init`: SkillTotal in every agent on this machine
+
+```sh
+npx @air-security/skilltotal init                     # every agent it finds
+npx @air-security/skilltotal init --client cursor     # just one (repeat --client for more)
+npx @air-security/skilltotal init --dry-run           # what it would do; changes nothing
+```
+
+It looks for Claude Code, Cursor, VS Code, Codex, Gemini CLI and Windsurf, says what it found, then sets
+each one up: the SkillTotal plugin in Claude Code (`claude plugin install`), and SkillTotal's MCP server
+(`https://api.skilltotal.com/mcp`) in the others, with the client's own command (`code --add-mcp`,
+`codex mcp add`, `gemini mcp add`) or by adding one entry to its config file, after copying the old file
+to `<file>.skilltotal-backup`. It ends with one check to show it works:
+
+```
+Found Claude Code and Cursor.
+Installing the SkillTotal plugin in Claude Code… done.
+Adding the SkillTotal MCP server to Cursor… done.
+✓ SkillTotal works: pdf is Safe (allow).
+```
+
+It never asks for a key and never writes one. Running it again changes nothing. `--json` prints what it
+did for an agent; `--pair <code>` carries the pairing code skilltotal.com showed you on that closing check.
+It exits 2 only when nothing could be set up.
+
+## `skilltotal mcp`: the MCP server over stdio
+
+For an MCP client that can't reach a remote server, add this as a local (stdio) server:
+
+```json
+{ "mcpServers": { "skilltotal": { "command": "npx", "args": ["-y", "@air-security/skilltotal", "mcp"] } } }
+```
+
+It lists the same tools as `https://api.skilltotal.com/mcp`, with the same descriptions, and each call is
+answered by that server. With `SKILLTOTAL_API_KEY` in its environment, calls count as your plan's and the
+scan tools are listed too.
+
+The rest of this page is `skilltotal scan`.
 
 ## `skilltotal scan`: your organization's policy in any CI
 
