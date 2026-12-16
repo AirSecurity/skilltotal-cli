@@ -23617,6 +23617,19 @@ var init_public_api = __esm(() => {
 function publicId(prefix) {
   return exports_external.string().regex(new RegExp(`^${prefix}_[a-z2-7]{26}$`), `expected a ${prefix}_ id`);
 }
+function ciOpenRows(rows) {
+  return {
+    partlyScanned: rows.filter((r) => ciRowPartly(r) && r.change !== "removed" && (r.outcome === "warn" || r.outcome === "would-block")).length,
+    newly: rows.filter((r) => r.newlyScanned && r.outcome === "unknown").length,
+    checked: rows.filter((r) => r.outcome === "checked").length
+  };
+}
+function ciNeutralOpen(result) {
+  const open2 = ciOpenRows(result.rows);
+  const anyRow = open2.partlyScanned + open2.newly + open2.checked > 0;
+  const repoNotChecked = result.conclusion === "neutral" && !anyRow ? result.repoNotChecked?.length ?? 0 : 0;
+  return { ...open2, repoNotChecked };
+}
 var Timestamp, OrgId, OrgInviteId, CiRepoId, CiRunId, CiExceptionId, GitSha, RepoFullName, OrgRole, OrgSlug, POLICY_VARIANTS, PolicyVariant, OrgGithub, LinkOrgGithubRequest, Organization, OrgsResponse, CreateOrgRequest, OrgMember, UpdateOrgMemberRequest, OrgInviteRole, OrgInvite, OrgMembersResponse, CreateOrgInviteRequest, AcceptOrgInviteRequest, OrgServiceKeyScope, OrgServiceKeyView, OrgServiceKeysResponse, CreateOrgServiceKeyRequest, CreateOrgServiceKeyResponse, OrgCount, OrgPlanView, OrgPlanLimitProblem, CiRepoMode, OrgIssuesPolicy, OrgPolicy, OrgPolicyResponse, FileVersion, RepoExceptionRequest, RepoPolicyFile, REPO_POLICY_FILE = ".skilltotal.yml", SetupStatus, CiReadStatus, CiRepo, CiReposResponse, ProtectReposRequest, ProtectReposResponse, UpdateCiRepoRequest, RepoAddon, AddonNotScanned, OrgAddon, OrgAddonsPlanNote, OrgAddonsResponse, ExceptionSubject, CiOutcome, CiConclusion, CiNeutralReason, CiChange, CiRunKind, CiRunStatus, CiOwnFinding, CiRunRow, ciRowPartly = (r) => r.verdict !== null && r.pluginParts !== undefined && r.pluginParts.scanned < r.pluginParts.total, CiIgnoredLine, CI_REPO_FINDINGS_MAX = 2000, CI_REPO_NOT_CHECKED_MAX = 64, CI_NOT_CHECKED_PATHS_MAX = 50, CI_REPO_FINDINGS_MAX_BYTES, CI_REPO_NOT_CHECKED_MAX_BYTES, CiRepoNotChecked, CiRunResult, CiRun, CiRunRequest, CiRunResponse, CiIssueReason, CiIssue, CiExceptionStatus, Person, CiException, CiExceptionRequest, CiExceptionDecision, CiExceptionsResponse, VerdictEvent, OverviewStats, ActivityBase, ActivityAddon, ActivityItem, ActivityQuery, ActivityResponse, PolicyPreviewRequest, PolicyPreviewRepo, PolicyPreviewResponse, WebhookEventType, WebhookEndpoint, CreateWebhookEndpointRequest, WebhookSecretResponse, WebhookDelivery, WebhookEndpointsResponse, UpdateWebhookEndpointRequest, TestWebhookRequest, WebhookDeliveriesQuery, WebhookDeliveriesResponse, WebhookAddon, WebhookRun, WebhookEvent2, SlackConnection, ConnectSlackRequest, McpCantPinReason, McpPin, McpPinsResponse, McpPinApproveRequest, AuditAction, AuditEntry, AuditQuery, AuditLogResponse;
 var init_ci = __esm(() => {
   init_zod();
@@ -88797,15 +88810,6 @@ var NEUTRAL_LINE = {
   plan_limit: "This organization has used its CI checks for the month (plan limit reached).",
   unavailable: "SkillTotal couldn't finish this check."
 };
-function partlyScannedOpen(rows) {
-  return rows.filter((r) => ciRowPartly(r) && r.change !== "removed" && (r.outcome === "warn" || r.outcome === "would-block")).length;
-}
-function newlyScannedOpen(rows) {
-  return rows.filter((r) => r.newlyScanned && r.outcome === "unknown").length;
-}
-function checkedOpen(rows) {
-  return rows.filter((r) => r.outcome === "checked").length;
-}
 function notPassing(would, open2) {
   const lead = would ? `${plural2(would, "add-on")} would fail in warn mode; ` : "";
   const parts = [
@@ -88815,12 +88819,27 @@ function notPassing(would, open2) {
   ].filter(Boolean);
   return `${lead}${parts.join(" and ")}`;
 }
-var openRows = (rows) => ({
-  partlyScanned: partlyScannedOpen(rows),
-  newly: newlyScannedOpen(rows),
-  checked: checkedOpen(rows)
-});
+var openRows = (rows) => ciOpenRows(rows);
 var anyOpen = (open2) => open2.partlyScanned > 0 || open2.newly > 0 || open2.checked > 0;
+var TO_PASS_REASON = {
+  paused: "Push again or re-run the check once SkillTotal's checks resume.",
+  plan_limit: "Re-run the check next month, or once the organization's plan allows more CI checks.",
+  unavailable: "Re-run the check."
+};
+function toPassLines(result, neutralReason) {
+  if (result.conclusion !== "neutral")
+    return [];
+  if (neutralReason)
+    return [TO_PASS_REASON[neutralReason]];
+  const open2 = ciNeutralOpen(result);
+  const it = (n, one, many) => n === 1 ? one : many;
+  return [
+    open2.partlyScanned ? `${plural2(open2.partlyScanned, "partly scanned plugin")} ${it(open2.partlyScanned, "passes", "pass")} once every part is scanned.` : "",
+    open2.newly ? `${plural2(open2.newly, "add-on")} of a newly scanned type ${it(open2.newly, "passes", "pass")} once ${it(open2.newly, "it has", "they have")} a report: the next read of the default branch scans ${it(open2.newly, "it", "them")}, then re-run this check.` : "",
+    open2.checked ? `${plural2(open2.checked, "Checked add-on")} ${it(open2.checked, "passes", "pass")} once a scan reads ${it(open2.checked, "it", "them")} and gives ${it(open2.checked, "it", "them")} a verdict.` : "",
+    open2.repoNotChecked ? `${it(open2.repoNotChecked, "The repository check that couldn't run passes once it reads", "The repository checks that couldn't run pass once they read")} the files: re-run the check, or keep large or generated files out of the change.` : ""
+  ].filter(Boolean);
+}
 function neutralOnlyForChecked(result, neutralReason) {
   if (result.conclusion !== "neutral" || neutralReason)
     return false;
@@ -88846,13 +88865,16 @@ function summaryMarkdown(result, options = {}) {
   const words2 = verdictWords(options.wording);
   const { counts, rows } = result;
   const wouldFail = counts["would-block"] + (result.mode === "warn" ? result.repoFindings?.length ?? 0 : 0);
-  const head = result.neutralReason ? `SkillTotal didn't gate this change: ${NEUTRAL_LINE[result.neutralReason].replace(/\.$/, "")}` : result.conclusion === "failure" ? "SkillTotal blocked this change" : result.conclusion === "neutral" ? `SkillTotal didn't pass this change: ${neutralWhy(result, openRows(rows))}` : wouldFail ? "SkillTotal would block this change (warn mode)" : "SkillTotal checked this change";
+  const head = result.neutralReason ? `SkillTotal didn't gate this change: ${NEUTRAL_LINE[result.neutralReason].replace(/\.$/, "")}` : result.conclusion === "failure" ? "SkillTotal blocked this change" : result.conclusion === "neutral" ? `SkillTotal neither passed nor failed this change: ${neutralWhy(result, openRows(rows))}` : wouldFail ? "SkillTotal would block this change (warn mode)" : "SkillTotal checked this change";
   const tally = OUTCOME_ORDER.filter((o) => counts[o] > 0).map((o) => `${counts[o]} ${OUTCOME_WORD[o].toLowerCase()}`).join(" · ");
   const top = [
     `### ${head}`,
     "",
     rows.length ? `${plural2(rows.length, "agent add-on")}: ${tally}` : "No agent add-ons changed."
   ];
+  const toPass = toPassLines(result, result.neutralReason);
+  if (toPass.length)
+    top.push("", `**What would make it pass:** ${toPass.join(" ")}`);
   const repository = repositorySection(result);
   const bottom = [
     "",
@@ -90269,7 +90291,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.0";
+var VERSION = "0.3.1";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
