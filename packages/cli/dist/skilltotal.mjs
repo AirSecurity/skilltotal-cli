@@ -23938,6 +23938,7 @@ var init_ci = __esm(() => {
     headSha: GitSha,
     baseSha: GitSha.nullable(),
     prNumber: exports_external.number().int().positive().nullable(),
+    setupPull: exports_external.boolean().default(false),
     status: CiRunStatus,
     conclusion: CiConclusion.nullable(),
     neutralReason: CiNeutralReason.nullable(),
@@ -24047,6 +24048,7 @@ var init_ci = __esm(() => {
       runId: CiRunId,
       runKind: CiRunKind,
       prNumber: exports_external.number().int().positive().nullable(),
+      setupPull: exports_external.boolean().default(false),
       conclusion: CiConclusion,
       neutralReason: CiNeutralReason.nullable(),
       mode: CiRepoMode
@@ -25752,6 +25754,7 @@ var init_home = __esm(() => {
       at: exports_external.string(),
       conclusion: exports_external.enum(["success", "failure", "neutral"]).nullable(),
       prNumber: exports_external.number().int().nullable(),
+      setupPull: exports_external.boolean().default(false),
       path: exports_external.string()
     }).nullable()
   });
@@ -25773,6 +25776,7 @@ var init_home = __esm(() => {
       at: exports_external.string(),
       repo: exports_external.string(),
       prNumber: exports_external.number().int().nullable(),
+      setupPull: exports_external.boolean().default(false),
       conclusion: exports_external.enum(["success", "failure", "neutral"]).nullable(),
       path: exports_external.string()
     })
@@ -90329,7 +90333,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.2";
+var VERSION = "0.3.3";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
