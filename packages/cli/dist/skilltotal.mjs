@@ -26431,6 +26431,7 @@ var FetchLeftOutReason = exports_external.enum([
 
 // packages/contracts/src/known-bad.ts
 var Blob = exports_external.string().regex(/^[0-9a-f]{40}$/);
+var KnownBadBlob = Blob;
 var Sha256 = exports_external.string().regex(/^[0-9a-f]{64}$/);
 var entryFields = {
   family: exports_external.string().min(1),
@@ -26482,6 +26483,32 @@ var LoaderHeadEntry = exports_external.object({
   if (e.minSize < e.bytes)
     ctx.addIssue({ code: "custom", path: ["minSize"], message: "minSize is at least the head's bytes" });
 });
+function packageNameKey(ecosystem, name) {
+  const lower = name.trim().toLowerCase();
+  return ecosystem === "pypi" ? lower.replace(/[-_.]+/g, "-") : lower;
+}
+var NPM_NAME = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/;
+var PYPI_NAME = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+var PACKAGE_VERSION = /^[0-9][0-9A-Za-z.+!_-]{0,127}$/;
+var PackageEntry = exports_external.object({
+  role: exports_external.literal("package"),
+  ecosystem: exports_external.enum(["npm", "pypi"]),
+  name: exports_external.string().min(1).max(214),
+  versions: exports_external.union([exports_external.literal("*"), exports_external.array(exports_external.string()).min(1)]),
+  ...entryFields
+}).superRefine((e, ctx) => {
+  const bad = (path, message) => ctx.addIssue({ code: "custom", path: [path], message });
+  if (e.name !== packageNameKey(e.ecosystem, e.name))
+    bad("name", `a ${e.ecosystem} name as packageNameKey keeps it`);
+  else if (!(e.ecosystem === "npm" ? NPM_NAME : PYPI_NAME).test(e.name))
+    bad("name", `a ${e.ecosystem} name`);
+  if (e.versions === "*")
+    return;
+  if (e.versions.some((v) => !PACKAGE_VERSION.test(v)))
+    bad("versions", 'exact versions as the registry names them, or "*" alone: no range, tag or space');
+  if (new Set(e.versions).size !== e.versions.length)
+    bad("versions", "each version once");
+});
 var KnownBadEntry = exports_external.discriminatedUnion("role", [
   exports_external.object({ role: exports_external.literal("payload"), blob: Blob, ...entryFields }),
   exports_external.object({
@@ -26494,9 +26521,10 @@ var KnownBadEntry = exports_external.discriminatedUnion("role", [
   exports_external.object({ role: exports_external.literal("instructions"), blob: Blob, ...entryFields }),
   exports_external.object({ role: exports_external.literal("lure-section"), hash: Sha256, ...entryFields }),
   IocEntry,
-  LoaderHeadEntry
+  LoaderHeadEntry,
+  PackageEntry
 ]);
-var KNOWN_BAD_LIST_VERSION = 4;
+var KNOWN_BAD_LIST_VERSION = 5;
 var KnownBadList = exports_external.object({
   version: exports_external.number().int().positive().max(KNOWN_BAD_LIST_VERSION),
   families: exports_external.record(exports_external.string(), exports_external.string().min(1)),
@@ -26510,9 +26538,19 @@ var KnownBadList = exports_external.object({
       needs(["entries", i, "kind"], "an action entry", 4);
     if (e.role === "loader-head" && list.version < 4)
       needs(["entries", i, "role"], "a loader-head entry", 4);
+    if (e.role === "package" && list.version < 5)
+      needs(["entries", i, "role"], "a package entry", 5);
   });
 });
-var KnownBadRule = exports_external.enum(["file", "sideload", "instructions", "lure", "attacker-link", "mention"]);
+var KnownBadRule = exports_external.enum([
+  "file",
+  "sideload",
+  "instructions",
+  "lure",
+  "attacker-link",
+  "mention",
+  "package"
+]);
 var KnownBadPackage = exports_external.object({
   ecosystem: exports_external.enum(["npm", "pypi"]),
   name: exports_external.string().min(1),
@@ -26521,7 +26559,7 @@ var KnownBadPackage = exports_external.object({
 var hitFields = exports_external.object({
   rule: KnownBadRule,
   path: exports_external.string(),
-  blob: Blob,
+  blob: Blob.optional(),
   family: exports_external.string(),
   familyName: exports_external.string().optional(),
   what: exports_external.string(),
@@ -26536,7 +26574,16 @@ var hitFields = exports_external.object({
   skill: exports_external.string().optional()
 });
 var KnownBadHit = hitFields;
-var KnownBadHitStrict = hitFields.refine((h) => h.source === "package" === (h.package !== undefined), { message: "a package hit names its package, and only a package hit does", path: ["package"] });
+var KnownBadHitStrict = hitFields.refine((h) => h.source === "package" === (h.package !== undefined), {
+  message: "a package hit names its package, and only a package hit does",
+  path: ["package"]
+}).refine((h) => h.rule === "package" === (h.blob === undefined), {
+  message: "a hit names its file's blob, unless it is a listed package",
+  path: ["blob"]
+}).refine((h) => h.rule !== "package" || h.source === "package", {
+  message: "a listed package's hit comes from the package",
+  path: ["source"]
+});
 var KnownBadTextCheckHit = hitFields.pick({ family: true, familyName: true, what: true, section: true, value: true, line: true }).extend({ rule: exports_external.enum(["lure", "attacker-link", "mention"]) });
 var KNOWN_MALWARE_FILE_LABEL = "known-malware-file";
 var DLL_SIDELOADING_LABEL = "dll-sideloading";
@@ -26580,7 +26627,9 @@ var PackageRead = exports_external.object({
   pendingAt: exports_external.string().optional(),
   version: exports_external.string().min(1).optional(),
   unread: KnownBadUnread.optional(),
-  code: exports_external.string().optional()
+  code: exports_external.string().optional(),
+  rekey: exports_external.boolean().optional(),
+  keyedAs: exports_external.string().optional()
 });
 var ContentSignaturesSource = exports_external.enum(["skilltotal", "shadow", "marketplace"]);
 var KNOWN_BAD_TEST_FILES = {
@@ -26620,6 +26669,13 @@ require("node:path");
 `,
   loaderHead: `// SKILLTOTAL-TEST-STANDIN-LOADER: SkillTotal's test loader head. Harmless marker, not malware.
 `,
+  package: {
+    ecosystem: "npm",
+    name: "skilltotal-test-hijacked-mcp",
+    version: "1.0.1",
+    cleanVersion: "1.0.0"
+  },
+  takenDown: { npm: "skilltotal-test-removed-mcp", pypi: "skilltotal-test-removed-py" },
   loaderHeadMinSize: 1024 * 1024,
   iocAction: "skilltotal-fixtures/known-bad-test-action"
 };
@@ -26773,7 +26829,7 @@ var repoFindingFields = exports_external.object({
   family: exports_external.string(),
   familyName: exports_external.string().optional(),
   path: exports_external.string().min(1),
-  blob: KnownBadHit.shape.blob,
+  blob: KnownBadBlob,
   what: exports_external.string(),
   value: exports_external.string().optional(),
   valueKind: exports_external.enum(["path", "address"]).optional(),
@@ -26787,13 +26843,16 @@ var RepoFindingStrict = repoFindingFields.refine((f) => REPO_RULE_LABELS[f.rule]
   path: ["label"]
 });
 function repoFindingFromHit(hit) {
+  const blob = hit.blob;
+  if (blob === undefined)
+    return null;
   const as = (rule, label) => ({
     rule,
     label,
     family: hit.family,
     ...hit.familyName !== undefined ? { familyName: hit.familyName } : {},
     path: hit.path,
-    blob: hit.blob,
+    blob,
     what: hit.what,
     ...hit.value !== undefined ? { value: hit.value } : hit.loads !== undefined ? { value: hit.loads } : {},
     ...hit.line !== undefined ? { line: hit.line } : {},
@@ -26810,6 +26869,7 @@ function repoFindingFromHit(hit) {
     case "attacker-link":
       return as("L", ATTACKER_LINK_LABEL);
     case "mention":
+    case "package":
       return null;
   }
 }
@@ -27069,6 +27129,7 @@ var AddonReport = exports_external.object({
   pluginParts: PluginParts.optional(),
   parts: exports_external.array(PluginPartRow).optional(),
   mcp: McpEntry.optional(),
+  release: KnownBadPackage.optional(),
   readablePath: exports_external.string().optional(),
   readableCurrent: exports_external.boolean().optional()
 });
@@ -54642,7 +54703,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.2.4";
+var VERSION = "0.2.5";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
