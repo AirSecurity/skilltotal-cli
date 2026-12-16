@@ -24478,6 +24478,43 @@ var init_admin_overview = __esm(() => {
   });
 });
 
+// packages/contracts/src/admin-own-checks.ts
+var OwnCheckHits, OwnCheckDay, OwnCheckWindow, OwnCheckMetricsRow, AdminOwnCheckMetricsResponse;
+var init_admin_own_checks = __esm(() => {
+  init_zod();
+  init_own_checks();
+  OwnCheckHits = exports_external.object({
+    malicious: exports_external.number().int().nonnegative(),
+    potentialRisk: exports_external.number().int().nonnegative()
+  });
+  OwnCheckDay = OwnCheckHits.extend({
+    day: exports_external.iso.date(),
+    checked: exports_external.number().int().nonnegative()
+  });
+  OwnCheckWindow = OwnCheckHits.extend({
+    checked: exports_external.number().int().nonnegative(),
+    share: exports_external.number().min(0).max(1).nullable()
+  });
+  OwnCheckMetricsRow = exports_external.object({
+    check: OwnCheck,
+    group: OwnCheckGroup,
+    verdict: exports_external.enum(["malicious", "potential_risk"]),
+    window: OwnCheckWindow,
+    overShare: exports_external.boolean(),
+    days: exports_external.array(OwnCheckDay)
+  });
+  AdminOwnCheckMetricsResponse = exports_external.object({
+    checks: exports_external.array(OwnCheckMetricsRow),
+    checked: exports_external.record(OwnCheckGroup, exports_external.number().int().nonnegative()),
+    bar: exports_external.object({
+      share: exports_external.number(),
+      minChecked: exports_external.number().int(),
+      windowHours: exports_external.number().int()
+    }),
+    generatedAt: exports_external.iso.datetime()
+  });
+});
+
 // packages/contracts/src/agent-addons.ts
 var LOCAL_PATH, hasControl = (v) => [...v].some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127), AddonName, GithubName, RepoPath, AgentAddonSyncItem, AgentAddonsSync, AgentAddonsSyncResult, AgentAddonStatus, AgentAddonRow, AgentAddonsPage;
 var init_agent_addons = __esm(() => {
@@ -26354,6 +26391,7 @@ var init_src = __esm(() => {
   init_admin_lists();
   init_admin_metrics();
   init_admin_overview();
+  init_admin_own_checks();
   init_admin_roles();
   init_agent_addons();
   init_alerts();
@@ -90291,7 +90329,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.1";
+var VERSION = "0.3.2";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
