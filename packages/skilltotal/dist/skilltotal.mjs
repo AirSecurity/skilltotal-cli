@@ -20990,7 +20990,7 @@ function isFreemailDomain(domain2) {
 function isFreemail(email3) {
   return isFreemailDomain(email3.split("@")[1] ?? "");
 }
-var ApiProblem, ErrorRef, ClientErrorReport, OkResponse, InputErrorCode, UnscannableRef, PICKED_PATHS_MAX = 500, SUBMIT_INPUT_MAX_BYTES, SubmitLinkRequest, DiscoveredItem, SearchOutcome, ExistingOutcome, SignInRequiredOutcome, PickOutcome, LimitReachedOutcome, StartedOutcome, SubmitResponse, ToolStartedOutcome, ResubmitAfterSignInOutcome, ScanBoxResponse, AuthProvider, AuthOptions, SignInErrorCode, EmailSignInStartRequest, EmailSignInStartResponse, EmailSignInVerifyRequest, EmailVerificationPending, EmailVerificationRequest, EmailSignInErrorCode, GithubAccount, GithubAccountSwitch, GithubStatus, GithubRepo, GithubReposResponse, GithubReturnCode, GithubChoicesResponse, UploadErrorCode, UploadFields, UploadResponse, UploadStartRequest, ScanStep, RunStatus, ScanItemStatus, ScanItemErrorCode, ConfigEntryRef, ScanViewItem, ScanViewTool, ScanViewQuery, ScanView, RetryItemRequest, RetryItemResponse, RetryItemErrorCode, QuotaView, FreeScans, MyScanRow, MyScansResponse, ExploreVerdictFilter, EXPLORE_LIST_FILTERS, ExploreQuery, ExploreFacetsResponse, ExploreOrgsQuery, ExploreOrgsResponse, PAGE_SIZE = 25, ExploreRow, ExploreResponse, EXPLORE_GROUP_TOP = 5, ExploreGroup, ExploreGroupsResponse, ExploreStats, RepoAddonSummary, RepoCounts, RepoReportView, RepoSearchQuery, RepoSearchRow, RepoSearchResponse, CLIENT_LEAD_SOURCE_IDS, SERVER_LEAD_SOURCE_IDS, LEAD_SOURCE_IDS, LeadSource, ClientLeadSource, FREEMAIL_DOMAINS, PERSONAL_EMAIL_LEAD_SOURCES, LeadRequest, ProblemReason, ProblemTarget, ProblemReportRequest, SitemapKind, SitemapIndex, SitemapPage, SitemapStatic, ReadableTarget, TakedownReason, TakedownNotice, TakenDownProblem, ReportState, ModerationTarget, AdminProblem, AdminReviewRow, AdminReviewsResponse, ReviewDecisionRequest, ReviewDecisionResponse, RegradeReportsRequest, RegradeReportsResponse, RepoRegradeRequest, RepoRegradeResponse, IsoDay, ArchiveImportEntry, ArchiveImportRequest, ArchiveImportOutcome, ArchiveImportResponse, TakedownRequest, RestoreRequest, ModerationResponse, ModerationAction, ReportReviewFindingDecision, ModerationDetail, ModerationLogRow, AdminTakedownRow, AdminTakedownsTab, AdminTakedownsResponse, ReportReviewFinding, ReportReviewRequest, ReportRevertRequest, AdminFindingReview, AdminScannerFinding, AdminReportPlace, AdminReportReview, AdminReportReviewRow, AdminReportReviewsResponse, ResolveReportLinkQuery, ResolvedReportLink, PublishRefusalCode, UnpublishRefusalCode, SecretField, SecretLocation, PublishBlocker, PublicSource, PublishPreview, PublishedState, PublishPreflight, PublishRequest, PublishResult, PublishProblem, UnpublishProblem, UnpublishResult, DeleteScanRefusalCode, DeleteScanProblem, DeleteScanResult;
+var ApiProblem, ErrorRef, ClientErrorReport, OkResponse, InputErrorCode, UnscannableRef, PICKED_PATHS_MAX = 500, SUBMIT_INPUT_MAX_BYTES, SubmitLinkRequest, DiscoveredItem, SearchOutcome, ExistingOutcome, SignInRequiredOutcome, PickOutcome, LimitReachedOutcome, StartedOutcome, NoAddonsNearby, SubmitResponse, ToolStartedOutcome, ResubmitAfterSignInOutcome, ScanBoxResponse, AuthProvider, AuthOptions, SignInErrorCode, EmailSignInStartRequest, EmailSignInStartResponse, EmailSignInVerifyRequest, EmailVerificationPending, EmailVerificationRequest, EmailSignInErrorCode, GithubAccount, GithubAccountSwitch, GithubStatus, GithubRepo, GithubReposResponse, GithubReturnCode, GithubChoicesResponse, UploadErrorCode, UploadFields, UploadResponse, UploadStartRequest, ScanStep, RunStatus, ScanItemStatus, ScanItemErrorCode, ConfigEntryRef, ScanViewItem, ScanViewTool, ScanViewQuery, ScanView, RetryItemRequest, RetryItemResponse, RetryItemErrorCode, QuotaView, FreeScans, MyScanRow, MyScansResponse, ExploreVerdictFilter, EXPLORE_LIST_FILTERS, ExploreQuery, ExploreFacetsResponse, ExploreOrgsQuery, ExploreOrgsResponse, PAGE_SIZE = 25, ExploreRow, ExploreResponse, EXPLORE_GROUP_TOP = 5, ExploreGroup, ExploreGroupsResponse, ExploreStats, RepoAddonSummary, RepoCounts, RepoReportView, RepoSearchQuery, RepoSearchRow, RepoSearchResponse, CLIENT_LEAD_SOURCE_IDS, SERVER_LEAD_SOURCE_IDS, LEAD_SOURCE_IDS, LeadSource, ClientLeadSource, FREEMAIL_DOMAINS, PERSONAL_EMAIL_LEAD_SOURCES, LeadRequest, ProblemReason, ProblemTarget, ProblemReportRequest, SitemapKind, SitemapIndex, SitemapPage, SitemapStatic, ReadableTarget, TakedownReason, TakedownNotice, TakenDownProblem, ReportState, ModerationTarget, AdminProblem, AdminReviewRow, AdminReviewsResponse, ReviewDecisionRequest, ReviewDecisionResponse, RegradeReportsRequest, RegradeReportsResponse, RepoRegradeRequest, RepoRegradeResponse, IsoDay, ArchiveImportEntry, ArchiveImportRequest, ArchiveImportOutcome, ArchiveImportResponse, TakedownRequest, RestoreRequest, ModerationResponse, ModerationAction, ReportReviewFindingDecision, ModerationDetail, ModerationLogRow, AdminTakedownRow, AdminTakedownsTab, AdminTakedownsResponse, ReportReviewFinding, ReportReviewRequest, ReportRevertRequest, AdminFindingReview, AdminScannerFinding, AdminReportPlace, AdminReportReview, AdminReportReviewRow, AdminReportReviewsResponse, ResolveReportLinkQuery, ResolvedReportLink, PublishRefusalCode, UnpublishRefusalCode, SecretField, SecretLocation, PublishBlocker, PublicSource, PublishPreview, PublishedState, PublishPreflight, PublishRequest, PublishResult, PublishProblem, UnpublishProblem, UnpublishResult, DeleteScanRefusalCode, DeleteScanProblem, DeleteScanResult;
 var init_api2 = __esm(() => {
   init_zod();
   init_admin_list();
@@ -21087,13 +21087,18 @@ var init_api2 = __esm(() => {
     period: exports_external.enum(["day", "month"]).default("day")
   });
   StartedOutcome = exports_external.object({ kind: exports_external.literal("started"), scanId: exports_external.string() });
+  NoAddonsNearby = exports_external.object({
+    repoReport: exports_external.object({ path: exports_external.string(), scannedAt: exports_external.string() }).optional(),
+    ownerReports: exports_external.number().int().positive().optional()
+  });
   SubmitResponse = exports_external.discriminatedUnion("kind", [
     SearchOutcome,
     exports_external.object({
       kind: exports_external.literal("error"),
       code: InputErrorCode,
       unscannableRef: UnscannableRef.optional(),
-      repoNotChecked: exports_external.array(RepoNotChecked).optional()
+      repoNotChecked: exports_external.array(RepoNotChecked).optional(),
+      nearby: NoAddonsNearby.optional()
     }),
     ExistingOutcome,
     SignInRequiredOutcome,
@@ -21122,15 +21127,20 @@ var init_api2 = __esm(() => {
   EmailSignInStartRequest = exports_external.object({
     email: exports_external.email().max(320),
     turnstileToken: exports_external.string().max(4096).optional(),
-    returnTo: exports_external.string().max(2000).optional()
+    returnTo: exports_external.string().max(2000).optional(),
+    arrival: exports_external.string().max(2000).optional()
   });
   EmailSignInStartResponse = exports_external.object({ sent: exports_external.literal(true) });
   EmailSignInVerifyRequest = exports_external.object({
     email: exports_external.email().max(320),
-    code: exports_external.string().regex(/^\d{6}$/)
+    code: exports_external.string().regex(/^\d{6}$/),
+    arrival: exports_external.string().max(2000).optional()
   });
   EmailVerificationPending = exports_external.object({ email: exports_external.email() });
-  EmailVerificationRequest = exports_external.object({ code: exports_external.string().regex(/^\d{6}$/) });
+  EmailVerificationRequest = exports_external.object({
+    code: exports_external.string().regex(/^\d{6}$/),
+    arrival: exports_external.string().max(2000).optional()
+  });
   EmailSignInErrorCode = exports_external.enum([
     ...SignInErrorCode.options,
     "invalid_code",
@@ -24715,6 +24725,44 @@ var init_analytics = __esm(() => {
 // packages/contracts/src/analytics-ga.ts
 var init_analytics_ga = () => {};
 
+// packages/contracts/src/arrival.ts
+var ArrivalSource, MAX_TAG = 200, MAX_PATH = 300, MAX_HOST = 253, HOST2, CONTROL, tag, Arrival, HEARD_FROM, HeardFrom, HeardFromRequest, HeardFromAsk, HeardFromSaved;
+var init_arrival = __esm(() => {
+  init_zod();
+  ArrivalSource = exports_external.enum(["external", "direct", "internal"]);
+  HOST2 = /^[a-z0-9.-]{1,253}$/;
+  CONTROL = /[\u0000-\u001f\u007f]/;
+  tag = exports_external.string().min(1).max(MAX_TAG).refine((s) => !CONTROL.test(s)).optional();
+  Arrival = exports_external.object({
+    source: ArrivalSource,
+    referrer: exports_external.string().max(MAX_HOST).regex(HOST2).optional(),
+    utm_source: tag,
+    utm_medium: tag,
+    utm_campaign: tag,
+    utm_term: tag,
+    utm_content: tag,
+    landing: exports_external.string().min(1).max(MAX_PATH).regex(/^\/[^\s?#]*$/)
+  });
+  HEARD_FROM = [
+    "search",
+    "ai_assistant",
+    "github",
+    "social",
+    "colleague",
+    "newsletter",
+    "event",
+    "ad",
+    "other"
+  ];
+  HeardFrom = exports_external.enum(HEARD_FROM);
+  HeardFromRequest = exports_external.union([
+    exports_external.object({ answer: HeardFrom }),
+    exports_external.object({ skip: exports_external.literal(true) })
+  ]);
+  HeardFromAsk = exports_external.object({ ask: exports_external.boolean() });
+  HeardFromSaved = exports_external.object({ saved: exports_external.boolean() });
+});
+
 // packages/contracts/src/badge.ts
 var RepoBadgeAnswer, MaintainsAnswer;
 var init_badge = __esm(() => {
@@ -25357,7 +25405,11 @@ var init_flags = __esm(() => {
     "install-first": exports_external.boolean(),
     "home-questions": exports_external.boolean(),
     "home-guides": exports_external.boolean(),
-    "mcp-own-checks": exports_external.boolean()
+    "mcp-own-checks": exports_external.boolean(),
+    "signup-source": exports_external.boolean(),
+    "heard-from-question": exports_external.boolean(),
+    "scan-error-next-step": exports_external.boolean(),
+    "content-scan-top": exports_external.boolean()
   });
   MeWebFlags = WebFlagValues.partial();
   MeFlags = exports_external.object({
@@ -25864,21 +25916,21 @@ var init_hubs = __esm(() => {
 var init_leads = () => {};
 
 // packages/contracts/src/marketing-attribution.ts
-var ATTRIBUTION_MAX_AGE_SEC, SIGNED_UP_MAX_AGE_SEC, MAX_VALUE = 200, HUTK, tag, LeadMarketing;
+var ATTRIBUTION_MAX_AGE_SEC, SIGNED_UP_MAX_AGE_SEC, MAX_VALUE = 200, HUTK, tag2, LeadMarketing;
 var init_marketing_attribution = __esm(() => {
   init_zod();
   ATTRIBUTION_MAX_AGE_SEC = 90 * 24 * 60 * 60;
   SIGNED_UP_MAX_AGE_SEC = 10 * 60;
   HUTK = /^[0-9a-f]{32}$/;
-  tag = exports_external.string().min(1).max(MAX_VALUE).optional();
+  tag2 = exports_external.string().min(1).max(MAX_VALUE).optional();
   LeadMarketing = exports_external.object({
     hutk: exports_external.string().regex(HUTK).optional(),
-    utm_source: tag,
-    utm_medium: tag,
-    utm_campaign: tag,
-    utm_term: tag,
-    utm_content: tag,
-    gclid: tag
+    utm_source: tag2,
+    utm_medium: tag2,
+    utm_campaign: tag2,
+    utm_term: tag2,
+    utm_content: tag2,
+    gclid: tag2
   });
 });
 
@@ -26405,6 +26457,7 @@ var init_src = __esm(() => {
   init_analytics();
   init_analytics_ga();
   init_api2();
+  init_arrival();
   init_badge();
   init_billing();
   init_ci();
@@ -26782,12 +26835,12 @@ var require_directives = __commonJS((exports) => {
       onError(`Could not resolve tag: ${source}`);
       return null;
     }
-    tagString(tag2) {
+    tagString(tag3) {
       for (const [handle, prefix] of Object.entries(this.tags)) {
-        if (tag2.startsWith(prefix))
-          return handle + escapeTagName(tag2.substring(prefix.length));
+        if (tag3.startsWith(prefix))
+          return handle + escapeTagName(tag3.substring(prefix.length));
       }
-      return tag2[0] === "!" ? tag2 : `!<${tag2}>`;
+      return tag3[0] === "!" ? tag3 : `!<${tag3}>`;
     }
     toString(doc2) {
       const lines = this.yaml.explicit ? [`%YAML ${this.yaml.version || "1.2"}`] : [];
@@ -27726,7 +27779,7 @@ ${indent}${start}${value}${end}`;
     const str = value.replace(/\n+/g, `$&
 ${indent}`);
     if (actualString) {
-      const test = (tag2) => tag2.default && tag2.tag !== "tag:yaml.org,2002:str" && tag2.test?.test(str);
+      const test = (tag3) => tag3.default && tag3.tag !== "tag:yaml.org,2002:str" && tag3.test?.test(str);
       const { compat: compat2, tags } = ctx.doc.schema;
       if (tags.some(test) || compat2?.some(test))
         return quotedString(value, ctx);
@@ -27853,9 +27906,9 @@ var require_stringify = __commonJS((exports) => {
       anchors$1.add(anchor2);
       props.push(`&${anchor2}`);
     }
-    const tag2 = node2.tag ?? (tagObj.default ? null : tagObj.tag);
-    if (tag2)
-      props.push(doc2.directives.tagString(tag2));
+    const tag3 = node2.tag ?? (tagObj.default ? null : tagObj.tag);
+    if (tag3)
+      props.push(doc2.directives.tagString(tag3));
     return props.join(" ");
   }
   function stringify(item, ctx, onComment, onChompKeep) {
@@ -28060,7 +28113,7 @@ var require_merge = __commonJS((exports) => {
     }),
     stringify: () => MERGE_KEY
   };
-  var isMergeKey = (ctx, key) => (merge2.identify(key) || identity.isScalar(key) && (!key.type || key.type === Scalar.Scalar.PLAIN) && merge2.identify(key.value)) && ctx?.doc.schema.tags.some((tag2) => tag2.tag === merge2.tag && tag2.default);
+  var isMergeKey = (ctx, key) => (merge2.identify(key) || identity.isScalar(key) && (!key.type || key.type === Scalar.Scalar.PLAIN) && merge2.identify(key.value)) && ctx?.doc.schema.tags.some((tag3) => tag3.tag === merge2.tag && tag3.default);
   function addMergeToJSMap(ctx, map2, value) {
     const source = resolveAliasValue(ctx, value);
     if (identity.isSeq(source))
@@ -28665,14 +28718,14 @@ var require_bool = __commonJS((exports) => {
 
 // node_modules/yaml/dist/stringify/stringifyNumber.js
 var require_stringifyNumber = __commonJS((exports) => {
-  function stringifyNumber({ format, minFractionDigits, tag: tag2, value }) {
+  function stringifyNumber({ format, minFractionDigits, tag: tag3, value }) {
     if (typeof value === "bigint")
       return String(value);
     const num = typeof value === "number" ? value : Number(value);
     if (!isFinite(num))
       return isNaN(num) ? ".nan" : num < 0 ? "-.inf" : ".inf";
     let n = Object.is(value, -0) ? "-0" : JSON.stringify(value);
-    if (!format && minFractionDigits && (!tag2 || tag2 === "tag:yaml.org,2002:float") && /^-?\d/.test(n) && !n.includes("e")) {
+    if (!format && minFractionDigits && (!tag3 || tag3 === "tag:yaml.org,2002:float") && /^-?\d/.test(n) && !n.includes("e")) {
       let i = n.indexOf(".");
       if (i < 0) {
         i = n.length;
@@ -29488,17 +29541,17 @@ var require_tags = __commonJS((exports) => {
       }
     }
     if (Array.isArray(customTags)) {
-      for (const tag2 of customTags)
-        tags = tags.concat(tag2);
+      for (const tag3 of customTags)
+        tags = tags.concat(tag3);
     } else if (typeof customTags === "function") {
       tags = customTags(tags.slice());
     }
     if (addMergeTag)
       tags = tags.concat(merge2.merge);
-    return tags.reduce((tags2, tag2) => {
-      const tagObj = typeof tag2 === "string" ? tagsByName[tag2] : tag2;
+    return tags.reduce((tags2, tag3) => {
+      const tagObj = typeof tag3 === "string" ? tagsByName[tag3] : tag3;
       if (!tagObj) {
-        const tagName = JSON.stringify(tag2);
+        const tagName = JSON.stringify(tag3);
         const keys = Object.keys(tagsByName).map((key) => JSON.stringify(key)).join(", ");
         throw new Error(`Unknown custom tag ${tagName}; use one of ${keys}`);
       }
@@ -29717,7 +29770,7 @@ var require_Document = __commonJS((exports) => {
         options = replacer;
         replacer = undefined;
       }
-      const { aliasDuplicateObjects, anchorPrefix, flow, keepUndefined, onTagObj, tag: tag2 } = options ?? {};
+      const { aliasDuplicateObjects, anchorPrefix, flow, keepUndefined, onTagObj, tag: tag3 } = options ?? {};
       const { onAnchor, setAnchors, sourceObjects } = anchors.createNodeAnchors(this, anchorPrefix || "a");
       const ctx = {
         aliasDuplicateObjects: aliasDuplicateObjects ?? true,
@@ -29728,7 +29781,7 @@ var require_Document = __commonJS((exports) => {
         schema: this.schema,
         sourceObjects
       };
-      const node2 = createNode.createNode(value, tag2, ctx);
+      const node2 = createNode.createNode(value, tag3, ctx);
       if (flow && identity.isCollection(node2))
         node2.flow = true;
       setAnchors();
@@ -29933,7 +29986,7 @@ var require_resolve_props = __commonJS((exports) => {
     let reqSpace = false;
     let tab = null;
     let anchor2 = null;
-    let tag2 = null;
+    let tag3 = null;
     let newlineAfterProp = null;
     let comma = null;
     let found = null;
@@ -29979,7 +30032,7 @@ var require_resolve_props = __commonJS((exports) => {
             commentSep += token.source;
           atNewline = true;
           hasNewline = true;
-          if (anchor2 || tag2)
+          if (anchor2 || tag3)
             newlineAfterProp = token;
           hasSpace = true;
           break;
@@ -29995,9 +30048,9 @@ var require_resolve_props = __commonJS((exports) => {
           reqSpace = true;
           break;
         case "tag": {
-          if (tag2)
+          if (tag3)
             onError(token, "MULTIPLE_TAGS", "A node can have at most one tag");
-          tag2 = token;
+          tag3 = token;
           start ?? (start = token.offset);
           atNewline = false;
           hasSpace = false;
@@ -30005,7 +30058,7 @@ var require_resolve_props = __commonJS((exports) => {
           break;
         }
         case indicator:
-          if (anchor2 || tag2)
+          if (anchor2 || tag3)
             onError(token, "BAD_PROP_ORDER", `Anchors and tags must be after the ${token.source} indicator`);
           if (found)
             onError(token, "UNEXPECTED_TOKEN", `Unexpected ${token.source} in ${flow ?? "collection"}`);
@@ -30042,7 +30095,7 @@ var require_resolve_props = __commonJS((exports) => {
       comment,
       hasNewline,
       anchor: anchor2,
-      tag: tag2,
+      tag: tag3,
       newlineAfterProp,
       end,
       start: start ?? end
@@ -30128,8 +30181,8 @@ var require_resolve_block_map = __commonJS((exports) => {
   var utilFlowIndentCheck = require_util_flow_indent_check();
   var utilMapIncludes = require_util_map_includes();
   var startColMsg = "All mapping items must start at the same column";
-  function resolveBlockMap({ composeNode, composeEmptyNode }, ctx, bm, onError, tag2) {
-    const NodeClass = tag2?.nodeClass ?? YAMLMap.YAMLMap;
+  function resolveBlockMap({ composeNode, composeEmptyNode }, ctx, bm, onError, tag3) {
+    const NodeClass = tag3?.nodeClass ?? YAMLMap.YAMLMap;
     const map2 = new NodeClass(ctx.schema);
     if (ctx.atRoot)
       ctx.atRoot = false;
@@ -30231,8 +30284,8 @@ var require_resolve_block_seq = __commonJS((exports) => {
   var YAMLSeq = require_YAMLSeq();
   var resolveProps = require_resolve_props();
   var utilFlowIndentCheck = require_util_flow_indent_check();
-  function resolveBlockSeq({ composeNode, composeEmptyNode }, ctx, bs, onError, tag2) {
-    const NodeClass = tag2?.nodeClass ?? YAMLSeq.YAMLSeq;
+  function resolveBlockSeq({ composeNode, composeEmptyNode }, ctx, bs, onError, tag3) {
+    const NodeClass = tag3?.nodeClass ?? YAMLSeq.YAMLSeq;
     const seq = new NodeClass(ctx.schema);
     if (ctx.atRoot)
       ctx.atRoot = false;
@@ -30326,10 +30379,10 @@ var require_resolve_flow_collection = __commonJS((exports) => {
   var utilMapIncludes = require_util_map_includes();
   var blockMsg = "Block collections are not allowed within flow collections";
   var isBlock = (token) => token && (token.type === "block-map" || token.type === "block-seq");
-  function resolveFlowCollection({ composeNode, composeEmptyNode }, ctx, fc, onError, tag2) {
+  function resolveFlowCollection({ composeNode, composeEmptyNode }, ctx, fc, onError, tag3) {
     const isMap = fc.start.source === "{";
     const fcName = isMap ? "flow map" : "flow sequence";
-    const NodeClass = tag2?.nodeClass ?? (isMap ? YAMLMap.YAMLMap : YAMLSeq.YAMLSeq);
+    const NodeClass = tag3?.nodeClass ?? (isMap ? YAMLMap.YAMLMap : YAMLSeq.YAMLSeq);
     const coll = new NodeClass(ctx.schema);
     coll.flow = true;
     const atRoot = ctx.atRoot;
@@ -30514,8 +30567,8 @@ var require_compose_collection = __commonJS((exports) => {
   var resolveBlockMap = require_resolve_block_map();
   var resolveBlockSeq = require_resolve_block_seq();
   var resolveFlowCollection = require_resolve_flow_collection();
-  function resolveCollection(CN, ctx, token, onError, tagName, tag2) {
-    const coll = token.type === "block-map" ? resolveBlockMap.resolveBlockMap(CN, ctx, token, onError, tag2) : token.type === "block-seq" ? resolveBlockSeq.resolveBlockSeq(CN, ctx, token, onError, tag2) : resolveFlowCollection.resolveFlowCollection(CN, ctx, token, onError, tag2);
+  function resolveCollection(CN, ctx, token, onError, tagName, tag3) {
+    const coll = token.type === "block-map" ? resolveBlockMap.resolveBlockMap(CN, ctx, token, onError, tag3) : token.type === "block-seq" ? resolveBlockSeq.resolveBlockSeq(CN, ctx, token, onError, tag3) : resolveFlowCollection.resolveFlowCollection(CN, ctx, token, onError, tag3);
     const Coll = coll.constructor;
     if (tagName === "!" || tagName === Coll.tagName) {
       coll.tag = Coll.tagName;
@@ -30540,12 +30593,12 @@ var require_compose_collection = __commonJS((exports) => {
     if (!tagToken || !tagName || tagName === "!" || tagName === YAMLMap.YAMLMap.tagName && expType === "map" || tagName === YAMLSeq.YAMLSeq.tagName && expType === "seq") {
       return resolveCollection(CN, ctx, token, onError, tagName);
     }
-    let tag2 = ctx.schema.tags.find((t) => t.tag === tagName && t.collection === expType);
-    if (!tag2) {
+    let tag3 = ctx.schema.tags.find((t) => t.tag === tagName && t.collection === expType);
+    if (!tag3) {
       const kt = ctx.schema.knownTags[tagName];
       if (kt?.collection === expType) {
         ctx.schema.tags.push(Object.assign({}, kt, { default: false }));
-        tag2 = kt;
+        tag3 = kt;
       } else {
         if (kt) {
           onError(tagToken, "BAD_COLLECTION_TYPE", `${kt.tag} used for ${expType} collection, but expects ${kt.collection ?? "scalar"}`, true);
@@ -30555,13 +30608,13 @@ var require_compose_collection = __commonJS((exports) => {
         return resolveCollection(CN, ctx, token, onError, tagName);
       }
     }
-    const coll = resolveCollection(CN, ctx, token, onError, tagName, tag2);
-    const res = tag2.resolve?.(coll, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg), ctx.options) ?? coll;
+    const coll = resolveCollection(CN, ctx, token, onError, tagName, tag3);
+    const res = tag3.resolve?.(coll, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg), ctx.options) ?? coll;
     const node2 = identity.isNode(res) ? res : new Scalar.Scalar(res);
     node2.range = coll.range;
     node2.tag = tagName;
-    if (tag2?.format)
-      node2.format = tag2.format;
+    if (tag3?.format)
+      node2.format = tag3.format;
     return node2;
   }
   exports.composeCollection = composeCollection;
@@ -30985,18 +31038,18 @@ var require_compose_scalar = __commonJS((exports) => {
   function composeScalar(ctx, token, tagToken, onError) {
     const { value, type, comment, range } = token.type === "block-scalar" ? resolveBlockScalar.resolveBlockScalar(ctx, token, onError) : resolveFlowScalar.resolveFlowScalar(token, ctx.options.strict, onError);
     const tagName = tagToken ? ctx.directives.tagName(tagToken.source, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg)) : null;
-    let tag2;
+    let tag3;
     if (ctx.options.stringKeys && ctx.atKey) {
-      tag2 = ctx.schema[identity.SCALAR];
+      tag3 = ctx.schema[identity.SCALAR];
     } else if (tagName)
-      tag2 = findScalarTagByName(ctx.schema, value, tagName, tagToken, onError);
+      tag3 = findScalarTagByName(ctx.schema, value, tagName, tagToken, onError);
     else if (token.type === "scalar")
-      tag2 = findScalarTagByTest(ctx, value, token, onError);
+      tag3 = findScalarTagByTest(ctx, value, token, onError);
     else
-      tag2 = ctx.schema[identity.SCALAR];
+      tag3 = ctx.schema[identity.SCALAR];
     let scalar;
     try {
-      const res = tag2.resolve(value, (msg) => onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), ctx.options);
+      const res = tag3.resolve(value, (msg) => onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), ctx.options);
       scalar = identity.isScalar(res) ? res : new Scalar.Scalar(res);
     } catch (error62) {
       const msg = error62 instanceof Error ? error62.message : String(error62);
@@ -31009,8 +31062,8 @@ var require_compose_scalar = __commonJS((exports) => {
       scalar.type = type;
     if (tagName)
       scalar.tag = tagName;
-    if (tag2.format)
-      scalar.format = tag2.format;
+    if (tag3.format)
+      scalar.format = tag3.format;
     if (comment)
       scalar.comment = comment;
     return scalar;
@@ -31019,17 +31072,17 @@ var require_compose_scalar = __commonJS((exports) => {
     if (tagName === "!")
       return schema[identity.SCALAR];
     const matchWithTest = [];
-    for (const tag2 of schema.tags) {
-      if (!tag2.collection && tag2.tag === tagName) {
-        if (tag2.default && tag2.test)
-          matchWithTest.push(tag2);
+    for (const tag3 of schema.tags) {
+      if (!tag3.collection && tag3.tag === tagName) {
+        if (tag3.default && tag3.test)
+          matchWithTest.push(tag3);
         else
-          return tag2;
+          return tag3;
       }
     }
-    for (const tag2 of matchWithTest)
-      if (tag2.test?.test(value))
-        return tag2;
+    for (const tag3 of matchWithTest)
+      if (tag3.test?.test(value))
+        return tag3;
     const kt = schema.knownTags[tagName];
     if (kt && !kt.collection) {
       schema.tags.push(Object.assign({}, kt, { default: false, test: undefined }));
@@ -31039,17 +31092,17 @@ var require_compose_scalar = __commonJS((exports) => {
     return schema[identity.SCALAR];
   }
   function findScalarTagByTest({ atKey, directives, schema }, value, token, onError) {
-    const tag2 = schema.tags.find((tag3) => (tag3.default === true || atKey && tag3.default === "key") && tag3.test?.test(value)) || schema[identity.SCALAR];
+    const tag3 = schema.tags.find((tag4) => (tag4.default === true || atKey && tag4.default === "key") && tag4.test?.test(value)) || schema[identity.SCALAR];
     if (schema.compat) {
-      const compat2 = schema.compat.find((tag3) => tag3.default && tag3.test?.test(value)) ?? schema[identity.SCALAR];
-      if (tag2.tag !== compat2.tag) {
-        const ts = directives.tagString(tag2.tag);
+      const compat2 = schema.compat.find((tag4) => tag4.default && tag4.test?.test(value)) ?? schema[identity.SCALAR];
+      if (tag3.tag !== compat2.tag) {
+        const ts = directives.tagString(tag3.tag);
         const cs = directives.tagString(compat2.tag);
         const msg = `Value may be parsed as either ${ts} or ${cs}`;
         onError(token, "TAG_RESOLVE_FAILED", msg, true);
       }
     }
-    return tag2;
+    return tag3;
   }
   exports.composeScalar = composeScalar;
 });
@@ -31092,20 +31145,20 @@ var require_compose_node = __commonJS((exports) => {
   var CN = { composeNode, composeEmptyNode };
   function composeNode(ctx, token, props, onError) {
     const atKey = ctx.atKey;
-    const { spaceBefore, comment, anchor: anchor2, tag: tag2 } = props;
+    const { spaceBefore, comment, anchor: anchor2, tag: tag3 } = props;
     let node2;
     let isSrcToken = true;
     switch (token.type) {
       case "alias":
         node2 = composeAlias(ctx, token, onError);
-        if (anchor2 || tag2)
+        if (anchor2 || tag3)
           onError(token, "ALIAS_PROPS", "An alias node must not specify any properties");
         break;
       case "scalar":
       case "single-quoted-scalar":
       case "double-quoted-scalar":
       case "block-scalar":
-        node2 = composeScalar.composeScalar(ctx, token, tag2, onError);
+        node2 = composeScalar.composeScalar(ctx, token, tag3, onError);
         if (anchor2)
           node2.anchor = anchor2.source.substring(1);
         break;
@@ -31132,7 +31185,7 @@ var require_compose_node = __commonJS((exports) => {
       onError(anchor2, "BAD_ALIAS", "Anchor cannot be an empty string");
     if (atKey && ctx.options.stringKeys && (!identity.isScalar(node2) || typeof node2.value !== "string" || node2.tag && node2.tag !== "tag:yaml.org,2002:str")) {
       const msg = "With stringKeys, all keys must be strings";
-      onError(tag2 ?? token, "NON_STRING_KEY", msg);
+      onError(tag3 ?? token, "NON_STRING_KEY", msg);
     }
     if (spaceBefore)
       node2.spaceBefore = true;
@@ -31146,14 +31199,14 @@ var require_compose_node = __commonJS((exports) => {
       node2.srcToken = token;
     return node2;
   }
-  function composeEmptyNode(ctx, offset, before, pos, { spaceBefore, comment, anchor: anchor2, tag: tag2, end }, onError) {
+  function composeEmptyNode(ctx, offset, before, pos, { spaceBefore, comment, anchor: anchor2, tag: tag3, end }, onError) {
     const token = {
       type: "scalar",
       offset: utilEmptyScalarPosition.emptyScalarPosition(offset, before, pos),
       indent: -1,
       source: ""
     };
-    const node2 = composeScalar.composeScalar(ctx, token, tag2, onError);
+    const node2 = composeScalar.composeScalar(ctx, token, tag3, onError);
     if (anchor2) {
       node2.anchor = anchor2.source.substring(1);
       if (node2.anchor === "")
@@ -45364,7 +45417,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       schemaType: "object",
       error: {
         message: ({ params: { discrError, tagName } }) => discrError === types_1.DiscrError.Tag ? `tag "${tagName}" must be string` : `value of tag "${tagName}" must be in oneOf`,
-        params: ({ params: { discrError, tag: tag2, tagName } }) => (0, codegen_1._)`{error: ${discrError}, tag: ${tagName}, tagValue: ${tag2}}`
+        params: ({ params: { discrError, tag: tag3, tagName } }) => (0, codegen_1._)`{error: ${discrError}, tag: ${tagName}, tagValue: ${tag3}}`
       },
       code(cxt) {
         const { gen, data, schema, parentSchema, it } = cxt;
@@ -45379,10 +45432,10 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
         if (!oneOf)
           throw new Error("discriminator: requires oneOf keyword");
         const valid = gen.let("valid", false);
-        const tag2 = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
-        gen.if((0, codegen_1._)`typeof ${tag2} == "string"`, () => validateMapping(), () => cxt.error(false, {
+        const tag3 = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
+        gen.if((0, codegen_1._)`typeof ${tag3} == "string"`, () => validateMapping(), () => cxt.error(false, {
           discrError: types_1.DiscrError.Tag,
-          tag: tag2,
+          tag: tag3,
           tagName
         }));
         cxt.ok(valid);
@@ -45390,13 +45443,13 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
           const mapping = getMapping();
           gen.if(false);
           for (const tagValue in mapping) {
-            gen.elseIf((0, codegen_1._)`${tag2} === ${tagValue}`);
+            gen.elseIf((0, codegen_1._)`${tag3} === ${tagValue}`);
             gen.assign(valid, applyTagSchema(mapping[tagValue]));
           }
           gen.else();
           cxt.error(false, {
             discrError: types_1.DiscrError.Mapping,
-            tag: tag2,
+            tag: tag3,
             tagName
           });
           gen.endIf();
@@ -61601,7 +61654,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       schemaType: "object",
       error: {
         message: ({ params: { discrError, tagName } }) => discrError === types_1.DiscrError.Tag ? `tag "${tagName}" must be string` : `value of tag "${tagName}" must be in oneOf`,
-        params: ({ params: { discrError, tag: tag2, tagName } }) => (0, codegen_1._)`{error: ${discrError}, tag: ${tagName}, tagValue: ${tag2}}`
+        params: ({ params: { discrError, tag: tag3, tagName } }) => (0, codegen_1._)`{error: ${discrError}, tag: ${tagName}, tagValue: ${tag3}}`
       },
       code(cxt) {
         const { gen, data, schema, parentSchema, it } = cxt;
@@ -61616,10 +61669,10 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
         if (!oneOf)
           throw new Error("discriminator: requires oneOf keyword");
         const valid = gen.let("valid", false);
-        const tag2 = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
-        gen.if((0, codegen_1._)`typeof ${tag2} == "string"`, () => validateMapping(), () => cxt.error(false, {
+        const tag3 = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
+        gen.if((0, codegen_1._)`typeof ${tag3} == "string"`, () => validateMapping(), () => cxt.error(false, {
           discrError: types_1.DiscrError.Tag,
-          tag: tag2,
+          tag: tag3,
           tagName
         }));
         cxt.ok(valid);
@@ -61627,13 +61680,13 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
           const mapping = getMapping();
           gen.if(false);
           for (const tagValue in mapping) {
-            gen.elseIf((0, codegen_1._)`${tag2} === ${tagValue}`);
+            gen.elseIf((0, codegen_1._)`${tag3} === ${tagValue}`);
             gen.assign(valid, applyTagSchema(mapping[tagValue]));
           }
           gen.else();
           cxt.error(false, {
             discrError: types_1.DiscrError.Mapping,
-            tag: tag2,
+            tag: tag3,
             tagName
           });
           gen.endIf();
@@ -68778,7 +68831,7 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
 init_src();
 // packages/ingest/known-bad-files.json
 var known_bad_files_default = {
-  version: 4,
+  version: 5,
   families: {
     "cloned-skill-sideload": "Cloned-skill sideloading, Jul 2026",
     clawhavoc: "ClawHavoc campaign, Feb 2026",
@@ -68801,7 +68854,10 @@ var known_bad_files_default = {
     "fork-farm": "Trojanized-fork farm (silent MSI install), 2026",
     "hidden-comment-revshell": "Skill with a reverse shell hidden in Markdown comments, proof of concept, 2026",
     abra: "AI Hulud (Abra worm, Miasma/Hades kit), Dec 2026",
-    "zotero-mcp": "Hijacked zotero-mcp-server release (0.18.1, 0.18.2 on GitHub), Dec 2026"
+    "zotero-mcp": "Hijacked zotero-mcp-server release (0.18.1, 0.18.2 on GitHub), Dec 2026",
+    "osv-mal-2026-21914": "Malicious code in @dead.internet.company/llm-redteam-fuzzer (npm) (MAL-2026-21914), Dec 2026",
+    "osv-mal-2026-21885": "Malicious code in claude-code-privacy-guard (npm) (MAL-2026-21885), Dec 2026",
+    "osv-mal-2026-21771": "Malicious code in zotero-mcp-server (PyPI) (MAL-2026-21771), Dec 2026"
   },
   entries: [
     {
@@ -85792,6 +85848,33 @@ var known_bad_files_default = {
       family: "zotero-mcp",
       what: "where the zotero-mcp loader downloads its payloads",
       firstSeen: "2026-12-10"
+    },
+    {
+      role: "package",
+      ecosystem: "npm",
+      name: "@dead.internet.company/llm-redteam-fuzzer",
+      versions: "*",
+      family: "osv-mal-2026-21914",
+      what: "Malicious package @dead.internet.company/llm-redteam-fuzzer, every release (MAL-2026-21914)",
+      firstSeen: "2026-12-15"
+    },
+    {
+      role: "package",
+      ecosystem: "npm",
+      name: "claude-code-privacy-guard",
+      versions: ["1.0.4"],
+      family: "osv-mal-2026-21885",
+      what: "Malicious release of claude-code-privacy-guard (MAL-2026-21885)",
+      firstSeen: "2026-12-14"
+    },
+    {
+      role: "package",
+      ecosystem: "pypi",
+      name: "zotero-mcp-server",
+      versions: ["0.18.1"],
+      family: "osv-mal-2026-21771",
+      what: "Malicious release of zotero-mcp-server (MAL-2026-21771)",
+      firstSeen: "2026-12-10"
     }
   ]
 };
@@ -90336,7 +90419,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.5";
+var VERSION = "0.3.6";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
