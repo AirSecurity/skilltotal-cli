@@ -20255,6 +20255,7 @@ var init_own_checks = __esm(() => {
     groups: exports_external.array(OwnCheckGroup).min(1),
     lookups: exports_external.enum(["done", "unfinished", "none"]),
     notPublic: exports_external.literal(true).optional(),
+    osvMirror: exports_external.enum(["matched", "stale"]).optional(),
     checkedAt: exports_external.iso.datetime()
   });
 });
@@ -25250,7 +25251,10 @@ var init_common = __esm(() => {
       },
       label: "Checked",
       notPublic: "Its package wasn't looked up: SkillTotal only sends a private scan's package names it already knows are public.",
+      notPublicLocal: "Its package was matched against SkillTotal's own copy of OSV's advisories, so its name never left SkillTotal; it wasn't sent to npm or PyPI, since SkillTotal only sends a private scan's package names it already knows are public.",
       notPublicSome: "Some packages weren't looked up: SkillTotal only sends a private scan's package names it already knows are public.",
+      notPublicSomeLocal: "Some packages were matched only against SkillTotal's own copy of OSV's advisories: SkillTotal only sends a private scan's package names it already knows are public.",
+      notPublicStale: "Its package wasn't looked up: SkillTotal's copy of OSV's advisories was out of date, and it only sends a private scan's package names it already knows are public. The next scan tries again.",
       repoLine: "No add-on was scanned. SkillTotal's own checks read {addons} ({groups}) and found no risk. They don't see what an add-on does when it runs, so it isn't Safe.",
       repoLineUnfinished: "No add-on was scanned. SkillTotal's own checks read {addons} ({groups}) and found no risk, but some package lookups didn't finish. They don't see what an add-on does when it runs, so it isn't Safe.",
       reportLine: "Checked: SkillTotal's own checks of its {groups} found no risk. They don't see what it does when it runs, so it isn't Safe.",
@@ -25384,6 +25388,12 @@ var init_scan_types = __esm(() => {
 });
 
 // packages/messages/src/not-scanned-line.ts
+function notPublicTail(block) {
+  if (!block.notPublic)
+    return "";
+  const c = common_default.checked;
+  return ` ${block.osvMirror === "matched" ? c.notPublicLocal : block.osvMirror === "stale" ? c.notPublicStale : c.notPublic}`;
+}
 function checkedWords() {
   const { label, bottomLine, definition } = common_default.checked;
   return { label, bottomLine, definition };
@@ -25399,7 +25409,6 @@ function checkedReportLine(block) {
   const line = block.lookups === "unfinished" ? common_default.checked.reportLineUnfinished : common_default.checked.reportLine;
   return line.replace("{groups}", groupsRead(block)) + notPublicTail(block);
 }
-var notPublicTail = (block, some = false) => block.notPublic ? ` ${some ? common_default.checked.notPublicSome : common_default.checked.notPublic}` : "";
 var init_not_scanned_line = __esm(() => {
   init_common();
   init_scan_types();
@@ -93928,7 +93937,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.12";
+var VERSION = "0.3.13";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
