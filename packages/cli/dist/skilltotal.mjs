@@ -68939,7 +68939,8 @@ var known_bad_files_default = {
     "zotero-mcp": "Hijacked zotero-mcp-server release (0.18.1, 0.18.2 on GitHub), Dec 2026",
     "osv-mal-2026-21914": "Malicious code in @dead.internet.company/llm-redteam-fuzzer (npm) (MAL-2026-21914), Dec 2026",
     "osv-mal-2026-21885": "Malicious code in claude-code-privacy-guard (npm) (MAL-2026-21885), Dec 2026",
-    "osv-mal-2026-21771": "Malicious code in zotero-mcp-server (PyPI) (MAL-2026-21771), Dec 2026"
+    "osv-mal-2026-21771": "Malicious code in zotero-mcp-server (PyPI) (MAL-2026-21771), Dec 2026",
+    "osv-mal-2026-21947": "Malicious code in @reachdog/mcp (npm) (MAL-2026-21947), Dec 2026"
   },
   entries: [
     {
@@ -85957,6 +85958,15 @@ var known_bad_files_default = {
       family: "osv-mal-2026-21771",
       what: "Malicious release of zotero-mcp-server (MAL-2026-21771)",
       firstSeen: "2026-12-10"
+    },
+    {
+      role: "package",
+      ecosystem: "npm",
+      name: "@reachdog/mcp",
+      versions: ["0.1.1"],
+      family: "osv-mal-2026-21947",
+      what: "Malicious release of @reachdog/mcp (MAL-2026-21947)",
+      firstSeen: "2026-12-16"
     }
   ]
 };
@@ -93889,7 +93899,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.7";
+var VERSION = "0.3.8";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
