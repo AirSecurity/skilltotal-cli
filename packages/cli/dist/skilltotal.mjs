@@ -20557,10 +20557,15 @@ var init_domain = __esm(() => {
       status: exports_external.string(),
       verdict: Verdict.optional(),
       reason: exports_external.string().optional(),
-      report: ContentHash.optional()
+      report: ContentHash.optional(),
+      readablePath: exports_external.string().optional()
     }))
   });
-  McpServerReport = exports_external.object({ name: exports_external.string(), contentHash: ContentHash });
+  McpServerReport = exports_external.object({
+    name: exports_external.string(),
+    contentHash: ContentHash,
+    readablePath: exports_external.string().optional()
+  });
   ReportedMalicious = exports_external.object({
     campaign: exports_external.string().nullable().default(null),
     behavior: exports_external.string().nullable().default(null),
@@ -20593,7 +20598,8 @@ var init_domain = __esm(() => {
       type: AddonType,
       path: exports_external.string(),
       contentHash: exports_external.string(),
-      why: exports_external.enum(["file", "command", "both"]).optional()
+      why: exports_external.enum(["file", "command", "both"]).optional(),
+      readablePath: exports_external.string().optional()
     })).optional(),
     repoMalware: exports_external.object({ families: exports_external.array(exports_external.object({ name: exports_external.string(), poc: exports_external.boolean() })) }).optional(),
     repoKnownBadCount: exports_external.number().int().positive().optional(),
@@ -93900,7 +93906,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.9";
+var VERSION = "0.3.10";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
