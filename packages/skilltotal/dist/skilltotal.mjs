@@ -20076,7 +20076,8 @@ var init_known_bad = __esm(() => {
     "packed",
     "unpacked",
     "entries",
-    "unreadable"
+    "unreadable",
+    "not-public"
   ]);
   KnownBadUnread = exports_external.object({
     files: exports_external.number().int().nonnegative(),
@@ -93937,7 +93938,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.13";
+var VERSION = "0.3.14";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
