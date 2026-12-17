@@ -1,6 +1,6 @@
 {
   "name": "@skilltotal/cli",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "type": "module",
   "description": "SkillTotal by AIR: check an AI-agent add-on (skill, MCP server, plugin) before you install it, read its full public report, or check every add-on in a checkout against your organization's policy in CI.",
   "mcpName": "com.skilltotal/skilltotal",
