@@ -21522,6 +21522,7 @@ var init_api2 = __esm(() => {
   ];
   SERVER_LEAD_SOURCE_IDS = [
     "skilltotal-work-signup",
+    "skilltotal-personal-signup",
     "skilltotal-waitlist",
     "skilltotal-code"
   ];
@@ -93899,7 +93900,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.8";
+var VERSION = "0.3.9";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
