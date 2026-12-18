@@ -23343,7 +23343,7 @@ function guidanceOf(r) {
   };
   return byDecision[r.decision];
 }
-var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too).", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, LookupResult, LOOKUP_BATCH_MAX = 50, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
+var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too).", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, LookupResult, LOOKUP_BATCH_MAX = 50, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
 var init_public_api = __esm(() => {
   init_zod();
   init_api2();
@@ -23432,7 +23432,8 @@ var init_public_api = __esm(() => {
     url: exports_external.string().min(1).max(2048).optional().describe(LOOKUP_URL),
     hash: ContentHash.optional().describe(LOOKUP_HASH),
     name: exports_external.string().trim().min(1).max(256).optional().describe(LOOKUP_NAME),
-    type: AddonType.optional().describe(LOOKUP_TYPE)
+    type: AddonType.optional().describe(LOOKUP_TYPE),
+    miss: exports_external.stringbool().optional().describe(LOOKUP_MISS)
   }).refine((q) => [q.url, q.hash, q.name].filter((v) => v !== undefined).length === 1, {
     message: "Give exactly one of url, hash or name."
   }).refine((q) => q.type === undefined || q.name !== undefined, { message: "type narrows a name lookup." });
@@ -23458,7 +23459,10 @@ var init_public_api = __esm(() => {
     missScan: MissScan.optional(),
     device: DeviceState.optional()
   });
-  LookupBatchRequest = exports_external.object({ items: exports_external.array(LookupQuery).min(1).max(LOOKUP_BATCH_MAX) });
+  LookupBatchRequest = exports_external.object({
+    items: exports_external.array(LookupQuery).min(1).max(LOOKUP_BATCH_MAX),
+    miss: exports_external.boolean().optional().describe(LOOKUP_BATCH_MISS)
+  });
   LookupBatchResponse = exports_external.object({
     results: exports_external.array(LookupResult),
     decision: Decision,
@@ -24744,6 +24748,7 @@ var init_analytics = __esm(() => {
     "gemini",
     "claude-ai",
     "ci-action",
+    "extension",
     "other",
     "unknown"
   ];
@@ -25504,6 +25509,8 @@ var init_flags = __esm(() => {
     "install-first": exports_external.boolean(),
     "home-questions": exports_external.boolean(),
     "home-guides": exports_external.boolean(),
+    "agent-nudge": exports_external.boolean(),
+    "browser-extension": exports_external.boolean(),
     "mcp-own-checks": exports_external.boolean(),
     "signup-source": exports_external.boolean(),
     "heard-from-question": exports_external.boolean(),
@@ -93949,7 +93956,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.16";
+var VERSION = "0.3.17";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
