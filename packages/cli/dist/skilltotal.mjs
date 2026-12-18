@@ -25509,7 +25509,8 @@ var init_flags = __esm(() => {
     "heard-from-question": exports_external.boolean(),
     "scan-error-next-step": exports_external.boolean(),
     "content-scan-top": exports_external.boolean(),
-    "guest-first-scan": exports_external.boolean()
+    "guest-first-scan": exports_external.boolean(),
+    "hide-signed-out-quota": exports_external.boolean()
   });
   MeWebFlags = WebFlagValues.partial();
   MeFlags = exports_external.object({
@@ -93948,7 +93949,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.15";
+var VERSION = "0.3.16";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
