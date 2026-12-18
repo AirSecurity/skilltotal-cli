@@ -68979,7 +68979,8 @@ var known_bad_files_default = {
     "osv-mal-2026-21914": "Malicious code in @dead.internet.company/llm-redteam-fuzzer (npm) (MAL-2026-21914), Dec 2026",
     "osv-mal-2026-21885": "Malicious code in claude-code-privacy-guard (npm) (MAL-2026-21885), Dec 2026",
     "osv-mal-2026-21771": "Malicious code in zotero-mcp-server (PyPI) (MAL-2026-21771), Dec 2026",
-    "osv-mal-2026-21947": "Malicious code in @reachdog/mcp (npm) (MAL-2026-21947), Dec 2026"
+    "osv-mal-2026-21947": "Malicious code in @reachdog/mcp (npm) (MAL-2026-21947), Dec 2026",
+    "ghsa-ghsa-65cr-mcfq-59hh": "Malware in @atlisp/mcp (GHSA-65cr-mcfq-59hh), Oct 2026"
   },
   entries: [
     {
@@ -86006,6 +86007,15 @@ var known_bad_files_default = {
       family: "osv-mal-2026-21947",
       what: "Malicious release of @reachdog/mcp (MAL-2026-21947)",
       firstSeen: "2026-12-16"
+    },
+    {
+      role: "package",
+      ecosystem: "npm",
+      name: "@atlisp/mcp",
+      versions: ["1.12.14", "1.12.13", "1.12.11"],
+      family: "ghsa-ghsa-65cr-mcfq-59hh",
+      what: "Malicious releases of @atlisp/mcp (GHSA-65cr-mcfq-59hh)",
+      firstSeen: "2026-10-28"
     }
   ]
 };
@@ -93938,7 +93948,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.14";
+var VERSION = "0.3.15";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
