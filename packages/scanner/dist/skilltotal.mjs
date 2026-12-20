@@ -68984,13 +68984,7 @@ var known_bad_files_default = {
     "fork-farm": "Trojanized-fork farm (silent MSI install), 2026",
     "hidden-comment-revshell": "Skill with a reverse shell hidden in Markdown comments, proof of concept, 2026",
     abra: "AI Hulud (Abra worm, Miasma/Hades kit), Dec 2026",
-    "zotero-mcp": "Hijacked zotero-mcp-server release (0.18.1, 0.18.2 on GitHub), Dec 2026",
-    "osv-mal-2026-21914": "Malicious code in @dead.internet.company/llm-redteam-fuzzer (npm) (MAL-2026-21914), Dec 2026",
-    "osv-mal-2026-21885": "Malicious code in claude-code-privacy-guard (npm) (MAL-2026-21885), Dec 2026",
-    "osv-mal-2026-21771": "Malicious code in zotero-mcp-server (PyPI) (MAL-2026-21771), Dec 2026",
-    "osv-mal-2026-21947": "Malicious code in @reachdog/mcp (npm) (MAL-2026-21947), Dec 2026",
-    "ghsa-ghsa-65cr-mcfq-59hh": "Malware in @atlisp/mcp (GHSA-65cr-mcfq-59hh), Oct 2026",
-    "osv-mal-2026-22035": "Malicious code in tencent-pcmgr-mcp (npm) (MAL-2026-22035), Dec 2026"
+    "zotero-mcp": "Hijacked zotero-mcp-server release (0.18.1, 0.18.2 on GitHub), Dec 2026"
   },
   entries: [
     {
@@ -85981,60 +85975,6 @@ var known_bad_files_default = {
       family: "zotero-mcp",
       what: "where the zotero-mcp loader downloads its payloads",
       firstSeen: "2026-12-10"
-    },
-    {
-      role: "package",
-      ecosystem: "npm",
-      name: "@dead.internet.company/llm-redteam-fuzzer",
-      versions: "*",
-      family: "osv-mal-2026-21914",
-      what: "Malicious package @dead.internet.company/llm-redteam-fuzzer, every release (MAL-2026-21914)",
-      firstSeen: "2026-12-15"
-    },
-    {
-      role: "package",
-      ecosystem: "npm",
-      name: "claude-code-privacy-guard",
-      versions: ["1.0.4"],
-      family: "osv-mal-2026-21885",
-      what: "Malicious release of claude-code-privacy-guard (MAL-2026-21885)",
-      firstSeen: "2026-12-14"
-    },
-    {
-      role: "package",
-      ecosystem: "pypi",
-      name: "zotero-mcp-server",
-      versions: ["0.18.1"],
-      family: "osv-mal-2026-21771",
-      what: "Malicious release of zotero-mcp-server (MAL-2026-21771)",
-      firstSeen: "2026-12-10"
-    },
-    {
-      role: "package",
-      ecosystem: "npm",
-      name: "@reachdog/mcp",
-      versions: ["0.1.1"],
-      family: "osv-mal-2026-21947",
-      what: "Malicious release of @reachdog/mcp (MAL-2026-21947)",
-      firstSeen: "2026-12-16"
-    },
-    {
-      role: "package",
-      ecosystem: "npm",
-      name: "@atlisp/mcp",
-      versions: ["1.12.14", "1.12.13", "1.12.11"],
-      family: "ghsa-ghsa-65cr-mcfq-59hh",
-      what: "Malicious releases of @atlisp/mcp (GHSA-65cr-mcfq-59hh)",
-      firstSeen: "2026-10-28"
-    },
-    {
-      role: "package",
-      ecosystem: "npm",
-      name: "tencent-pcmgr-mcp",
-      versions: ["1.0.9", "1.0.6", "1.0.11", "1.0.8"],
-      family: "osv-mal-2026-22035",
-      what: "Malicious releases of tencent-pcmgr-mcp (MAL-2026-22035)",
-      firstSeen: "2026-12-18"
     }
   ]
 };
@@ -86346,8 +86286,47 @@ function addonIdentity(addon, folderIdentity) {
   return addon.type === "plugin" && addon.withSkill ? pluginIdentity(folderIdentity) : folderIdentity;
 }
 
+// packages/ingest/src/known-bad-parts.ts
+init_src();
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+var PARTS_DIR = new URL("../known-bad/", import.meta.url);
+function partNames(dir = PARTS_DIR) {
+  if (!existsSync(dir))
+    return [];
+  return readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+}
+function readParts(dir = PARTS_DIR) {
+  return partNames(dir).map((file2) => {
+    const parsed = KnownBadList.safeParse(JSON.parse(readFileSync(new URL(file2, dir), "utf8")));
+    if (!parsed.success)
+      throw new Error(`known-bad/${file2} isn't a known-bad list: ${parsed.error.message}`);
+    return { file: file2, list: parsed.data };
+  });
+}
+function mergeKnownBad(base, parts) {
+  const families = { ...base.families };
+  const from = new Map(Object.keys(base.families).map((id) => [id, "known-bad-files.json"]));
+  let version2 = base.version;
+  const entries = [...base.entries];
+  for (const { file: file2, list } of parts) {
+    for (const [id, line] of Object.entries(list.families)) {
+      const already = from.get(id);
+      if (already !== undefined)
+        throw new Error(`known-bad/${file2}: the family ${id} is already declared in ${already}`);
+      from.set(id, `known-bad/${file2}`);
+      families[id] = line;
+    }
+    version2 = Math.max(version2, list.version);
+    entries.push(...list.entries);
+  }
+  for (const e of entries)
+    if (families[e.family] === undefined)
+      throw new Error(`the known-bad list has an entry of the family ${e.family}, which no file declares`);
+  return { version: version2, families, entries };
+}
+
 // packages/ingest/src/known-bad.ts
-var KNOWN_BAD_FILES = KnownBadList.parse(known_bad_files_default);
+var KNOWN_BAD_FILES = mergeKnownBad(KnownBadList.parse(known_bad_files_default), readParts());
 var utf82 = new TextEncoder;
 function withTestEntries(list = KNOWN_BAD_FILES) {
   const t = KNOWN_BAD_TEST_FILES;
@@ -92605,7 +92584,7 @@ init_src();
 init_src();
 import { execFileSync } from "node:child_process";
 import { createHash as createHash5 } from "node:crypto";
-import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync as existsSync2, lstatSync, readdirSync as readdirSync2, readFileSync as readFileSync2 } from "node:fs";
 import path from "node:path";
 class ConfigError extends Error {
 }
@@ -92621,7 +92600,7 @@ function listFiles(dir) {
   const found = [];
   const cap = REPO_LIMITS.maxFiles * 4;
   const walk = (rel) => {
-    for (const e of readdirSync(path.join(dir, rel), { withFileTypes: true })) {
+    for (const e of readdirSync2(path.join(dir, rel), { withFileTypes: true })) {
       if (found.length > cap)
         return;
       const next = rel ? `${rel}/${e.name}` : e.name;
@@ -92661,7 +92640,7 @@ function readFolder(dir) {
     total += st.size;
     if (total > REPO_LIMITS.maxBytes || files.length >= REPO_LIMITS.maxFiles)
       throw tooLarge();
-    files.push({ path: rel, bytes: readFileSync(full) });
+    files.push({ path: rel, bytes: readFileSync2(full) });
   }
   try {
     return readUpload(files, REPO_LIMITS).files;
@@ -92772,7 +92751,7 @@ var gitIn = (dir) => (args, input2) => execFileSync("git", ["-C", dir, ...args],
 });
 function underGit(dir) {
   for (let at2 = path.resolve(dir);; ) {
-    if (existsSync(path.join(at2, ".git")))
+    if (existsSync2(path.join(at2, ".git")))
       return true;
     const up = path.dirname(at2);
     if (up === at2)
@@ -93095,7 +93074,7 @@ async function runScan(io, o, local) {
 
 // packages/cli/src/device.ts
 init_src();
-import { readFileSync as readFileSync3 } from "node:fs";
+import { readFileSync as readFileSync4 } from "node:fs";
 import path3 from "node:path";
 
 // packages/cli/src/init.ts
@@ -93106,9 +93085,9 @@ import {
   accessSync,
   constants,
   copyFileSync,
-  existsSync as existsSync2,
+  existsSync as existsSync3,
   mkdirSync,
-  readFileSync as readFileSync2,
+  readFileSync as readFileSync3,
   writeFileSync
 } from "node:fs";
 import path2 from "node:path";
@@ -93417,7 +93396,7 @@ ${res.stdout ?? ""}`.trim().split(`
 }
 var readText = (file2) => {
   try {
-    return readFileSync2(file2, "utf8");
+    return readFileSync3(file2, "utf8");
   } catch {
     return null;
   }
@@ -93553,7 +93532,7 @@ function plan(args, io) {
   const home2 = homeOf(io);
   const o = args.apiUrl === args.defaultApiUrl ? { mcpUrl: MCP_URL } : { mcpUrl: `${args.apiUrl}/mcp` };
   const on = (cmd) => which(cmd, io) !== null;
-  const dir = (...p) => existsSync2(path2.join(home2, ...p));
+  const dir = (...p) => existsSync3(path2.join(home2, ...p));
   const asked = new Set(args.clients);
   const plans = [];
   for (const id of INIT_CLIENT_IDS) {
@@ -93590,7 +93569,7 @@ function plan(args, io) {
       case "vscode": {
         const userDir = vscodeUserDir(io, home2);
         const hasCode = on("code");
-        const found = hasCode || existsSync2(userDir);
+        const found = hasCode || existsSync3(userDir);
         if (!found && !asked.has(id))
           break;
         const entry = tableEntry(id, o, "servers");
@@ -93607,7 +93586,7 @@ function plan(args, io) {
       case "codex": {
         const codexHome = io.env.CODEX_HOME ?? path2.join(home2, ".codex");
         const hasCodex = on("codex");
-        const found = hasCodex || existsSync2(codexHome);
+        const found = hasCodex || existsSync3(codexHome);
         if (!found && !asked.has(id))
           break;
         const config2 = client.config?.(o);
@@ -93676,7 +93655,7 @@ function describe3(action, home2) {
 }
 function ensureDeviceId(home2) {
   const file2 = path2.join(home2, ".skilltotal", "device.json");
-  if (existsSync2(file2))
+  if (existsSync3(file2))
     return;
   const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
   let id = "dev_";
@@ -93745,7 +93724,7 @@ async function runInit(args, io) {
       continue;
     }
     if (args.dryRun) {
-      say(p.action.kind === "file" ? `${VERB[p.id]} ${name}: would ${actions[0]}${existsSync2(p.action.edit.file) ? " (after a backup)" : ""}.` : `${VERB[p.id]} ${name}: would run ${actions.map((a) => `\`${a}\``).join(", then ")}.`);
+      say(p.action.kind === "file" ? `${VERB[p.id]} ${name}: would ${actions[0]}${existsSync3(p.action.edit.file) ? " (after a backup)" : ""}.` : `${VERB[p.id]} ${name}: would run ${actions.map((a) => `\`${a}\``).join(", then ")}.`);
       continue;
     }
     const failed = (detail) => {
@@ -93835,7 +93814,7 @@ function deviceOf(env) {
     return null;
   try {
     ensureDeviceId(home2);
-    const v = JSON.parse(readFileSync3(path3.join(home2, ".skilltotal", "device.json"), "utf8")).id;
+    const v = JSON.parse(readFileSync4(path3.join(home2, ".skilltotal", "device.json"), "utf8")).id;
     return isDeviceId(v) ? v : null;
   } catch {
     return null;
@@ -93967,7 +93946,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.18";
+var VERSION = "0.3.19";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
