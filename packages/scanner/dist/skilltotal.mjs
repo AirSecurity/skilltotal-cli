@@ -1,6 +1,35 @@
 #!/usr/bin/env node
 import { createRequire } from "node:module";
+var __create = Object.create;
+var __getProtoOf = Object.getPrototypeOf;
 var __defProp = Object.defineProperty;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+function __accessProp(key) {
+  return this[key];
+}
+var __toESMCache_node;
+var __toESMCache_esm;
+var __toESM = (mod, isNodeMode, target) => {
+  var canCache = mod != null && typeof mod === "object";
+  if (canCache) {
+    var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+    var cached = cache.get(mod);
+    if (cached)
+      return cached;
+  }
+  target = mod != null ? __create(__getProtoOf(mod)) : {};
+  const to = isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+  for (let key of __getOwnPropNames(mod))
+    if (!__hasOwnProp.call(to, key))
+      __defProp(to, key, {
+        get: __accessProp.bind(mod, key),
+        enumerable: true
+      });
+  if (canCache)
+    cache.set(mod, to);
+  return to;
+};
 var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
 var __returnValue = (v) => v;
 function __exportSetter(name, newValue) {
@@ -16865,15 +16894,15 @@ var _installedErrorProtos, initializer2 = (inst, issues) => {
   if (_installedErrorProtos.has(proto))
     return;
   _installedErrorProtos.add(proto);
-  _lazyMethod(proto, "format", (self) => (mapper) => formatError(self, mapper));
-  _lazyMethod(proto, "flatten", (self) => (mapper) => flattenError(self, mapper));
-  _lazyMethod(proto, "addIssue", (self) => (issue2) => {
-    self.issues.push(issue2);
-    self.message = JSON.stringify(self.issues, jsonStringifyReplacer, 2);
+  _lazyMethod(proto, "format", (self2) => (mapper) => formatError(self2, mapper));
+  _lazyMethod(proto, "flatten", (self2) => (mapper) => flattenError(self2, mapper));
+  _lazyMethod(proto, "addIssue", (self2) => (issue2) => {
+    self2.issues.push(issue2);
+    self2.message = JSON.stringify(self2.issues, jsonStringifyReplacer, 2);
   });
-  _lazyMethod(proto, "addIssues", (self) => (issues2) => {
-    self.issues.push(...issues2);
-    self.message = JSON.stringify(self.issues, jsonStringifyReplacer, 2);
+  _lazyMethod(proto, "addIssues", (self2) => (issues2) => {
+    self2.issues.push(...issues2);
+    self2.message = JSON.stringify(self2.issues, jsonStringifyReplacer, 2);
   });
   Object.defineProperty(proto, "isEmpty", {
     configurable: true,
@@ -18220,7 +18249,7 @@ var init_schemas2 = __esm(() => {
     $ZodObjectJIT.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => objectProcessor(inst, ctx, json, params);
-    exports_util.installLazyProp(inst, "shape", (self) => self._zod.def.shape, false);
+    exports_util.installLazyProp(inst, "shape", (self2) => self2._zod.def.shape, false);
   }, {
     keyof() {
       return _enum2(Object.keys(this._zod.def.shape));
@@ -33787,7 +33816,7 @@ var require_public_api = __commonJS((exports) => {
 });
 
 // node_modules/@modelcontextprotocol/client/dist/chunk-DYPzFuB5.mjs
-var __create, __defProp2, __getOwnPropDesc, __getOwnPropNames, __getProtoOf, __hasOwnProp, __commonJSMin = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports), __exportAll = (all, symbols) => {
+var __create2, __defProp2, __getOwnPropDesc, __getOwnPropNames2, __getProtoOf2, __hasOwnProp2, __commonJSMin = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports), __exportAll = (all, symbols) => {
   let target = {};
   for (var name in all) {
     __defProp2(target, name, {
@@ -33801,9 +33830,9 @@ var __create, __defProp2, __getOwnPropDesc, __getOwnPropNames, __getProtoOf, __h
   return target;
 }, __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (var keys = __getOwnPropNames(from), i2 = 0, n = keys.length, key;i2 < n; i2++) {
+    for (var keys = __getOwnPropNames2(from), i2 = 0, n = keys.length, key;i2 < n; i2++) {
       key = keys[i2];
-      if (!__hasOwnProp.call(to, key) && key !== except) {
+      if (!__hasOwnProp2.call(to, key) && key !== except) {
         __defProp2(to, key, {
           get: ((k) => from[k]).bind(null, key),
           enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
@@ -33812,17 +33841,17 @@ var __create, __defProp2, __getOwnPropDesc, __getOwnPropNames, __getProtoOf, __h
     }
   }
   return to;
-}, __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule ? __defProp2(target, "default", {
+}, __toESM2 = (mod, isNodeMode, target) => (target = mod != null ? __create2(__getProtoOf2(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule ? __defProp2(target, "default", {
   value: mod,
   enumerable: true
 }) : target, mod));
 var init_chunk_DYPzFuB5 = __esm(() => {
-  __create = Object.create;
+  __create2 = Object.create;
   __defProp2 = Object.defineProperty;
   __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-  __getOwnPropNames = Object.getOwnPropertyNames;
-  __getProtoOf = Object.getPrototypeOf;
-  __hasOwnProp = Object.prototype.hasOwnProperty;
+  __getOwnPropNames2 = Object.getOwnPropertyNames;
+  __getProtoOf2 = Object.getPrototypeOf;
+  __hasOwnProp2 = Object.prototype.hasOwnProperty;
 });
 
 // node_modules/@modelcontextprotocol/client/dist/dialects-BAIiebX0.mjs
@@ -33860,7 +33889,7 @@ var init_v4 = __esm(() => {
 });
 
 // node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs
-var LATEST_PROTOCOL_VERSION = "2025-11-25", SUPPORTED_PROTOCOL_VERSIONS, RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task", PROTOCOL_VERSION_META_KEY = "io.modelcontextprotocol/protocolVersion", CLIENT_INFO_META_KEY = "io.modelcontextprotocol/clientInfo", SERVER_INFO_META_KEY = "io.modelcontextprotocol/serverInfo", CLIENT_CAPABILITIES_META_KEY = "io.modelcontextprotocol/clientCapabilities", SUBSCRIPTION_ID_META_KEY = "io.modelcontextprotocol/subscriptionId", LOG_LEVEL_META_KEY = "io.modelcontextprotocol/logLevel", JSONRPC_VERSION = "2.0", JSONValueSchema, JSONObjectSchema, JSONArraySchema, ProgressTokenSchema, CursorSchema, TaskMetadataSchema, RelatedTaskMetadataSchema, RequestMetaSchema, BaseRequestParamsSchema, TaskAugmentedRequestParamsSchema, RequestSchema, NotificationsParamsSchema, NotificationSchema, ResultMetaObjectSchema, ResultSchema, RequestIdSchema, JSONRPCRequestSchema, JSONRPCNotificationSchema, JSONRPCResultResponseSchema, JSONRPCErrorResponseSchema, JSONRPCMessageSchema, JSONRPCResponseSchema, EmptyResultSchema, CancelledNotificationParamsSchema, CancelledNotificationSchema, IconSchema, IconsSchema, BaseMetadataSchema, ImplementationSchema, FormElicitationCapabilitySchema, ElicitationCapabilitySchema, ClientTasksCapabilitySchema, ServerTasksCapabilitySchema, ClientCapabilitiesSchema, InitializeRequestParamsSchema, InitializeRequestSchema, ServerCapabilitiesSchema, InitializeResultSchema, InitializedNotificationSchema, DiscoverRequestSchema, DiscoverResultSchema, PingRequestSchema, ProgressSchema, ProgressNotificationParamsSchema, ProgressNotificationSchema, PaginatedRequestParamsSchema, PaginatedRequestSchema, PaginatedResultSchema, ResourceContentsSchema, TextResourceContentsSchema, Base64Schema, BlobResourceContentsSchema, RoleSchema, AnnotationsSchema, ResourceSchema, ResourceTemplateSchema, ListResourcesRequestSchema, ListResourcesResultSchema, ListResourceTemplatesRequestSchema, ListResourceTemplatesResultSchema, ResourceRequestParamsSchema, ReadResourceRequestParamsSchema, ReadResourceRequestSchema, ReadResourceResultSchema, ResourceListChangedNotificationSchema, SubscribeRequestParamsSchema, SubscribeRequestSchema, UnsubscribeRequestParamsSchema, UnsubscribeRequestSchema, SubscriptionFilterSchema, SubscriptionsListenRequestParamsSchema, SubscriptionsListenRequestSchema, SubscriptionsAcknowledgedNotificationParamsSchema, SubscriptionsAcknowledgedNotificationSchema, SubscriptionsListenResultMetaSchema, SubscriptionsListenResultSchema, ResourceUpdatedNotificationParamsSchema, ResourceUpdatedNotificationSchema, PromptArgumentSchema, PromptSchema, ListPromptsRequestSchema, ListPromptsResultSchema, GetPromptRequestParamsSchema, GetPromptRequestSchema, TextContentSchema, ImageContentSchema, AudioContentSchema, ToolUseContentSchema, EmbeddedResourceSchema, ResourceLinkSchema, ContentBlockSchema, PromptMessageSchema, GetPromptResultSchema, PromptListChangedNotificationSchema, ToolAnnotationsSchema, ToolExecutionSchema, ToolSchema, ListToolsRequestSchema, ListToolsResultSchema, CallToolResultSchema, CompatibilityCallToolResultSchema, CallToolRequestParamsSchema, CallToolRequestSchema, ToolListChangedNotificationSchema, ListChangedOptionsBaseSchema, LoggingLevelSchema, SetLevelRequestParamsSchema, SetLevelRequestSchema, LoggingMessageNotificationParamsSchema, LoggingMessageNotificationSchema, ModelHintSchema, ModelPreferencesSchema, ToolChoiceSchema, ToolResultContentSchema, SamplingContentSchema, SamplingMessageContentBlockSchema, SamplingMessageSchema, CreateMessageRequestParamsSchema, CreateMessageRequestSchema, CreateMessageResultSchema, CreateMessageResultWithToolsSchema, BooleanSchemaSchema, StringSchemaSchema, NumberSchemaSchema, UntitledSingleSelectEnumSchemaSchema, TitledSingleSelectEnumSchemaSchema, LegacyTitledEnumSchemaSchema, SingleSelectEnumSchemaSchema, UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema, MultiSelectEnumSchemaSchema, EnumSchemaSchema, PrimitiveSchemaDefinitionSchema, ElicitRequestFormParamsSchema, ElicitRequestURLParamsSchema, ElicitRequestParamsSchema, ElicitRequestSchema, ElicitationCompleteNotificationParamsSchema, ElicitationCompleteNotificationSchema, ElicitResultSchema, ResourceTemplateReferenceSchema, PromptReferenceSchema, CompleteRequestParamsSchema, CompleteRequestSchema, CompleteResultSchema, RootSchema, ListRootsRequestSchema, ListRootsResultSchema, RootsListChangedNotificationSchema, TaskCreationParamsSchema, TaskStatusSchema, TaskSchema, CreateTaskResultSchema, TaskStatusNotificationParamsSchema, TaskStatusNotificationSchema, GetTaskRequestSchema, GetTaskResultSchema, GetTaskPayloadRequestSchema, GetTaskPayloadResultSchema, ListTasksRequestSchema, ListTasksResultSchema, CancelTaskRequestSchema, CancelTaskResultSchema, ClientRequestSchema, ClientNotificationSchema, ClientResultSchema, ServerRequestSchema, ServerNotificationSchema, ServerResultSchema;
+var LATEST_PROTOCOL_VERSION = "2025-11-25", SUPPORTED_PROTOCOL_VERSIONS, RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task", PROTOCOL_VERSION_META_KEY = "io.modelcontextprotocol/protocolVersion", CLIENT_INFO_META_KEY = "io.modelcontextprotocol/clientInfo", SERVER_INFO_META_KEY = "io.modelcontextprotocol/serverInfo", CLIENT_CAPABILITIES_META_KEY = "io.modelcontextprotocol/clientCapabilities", SUBSCRIPTION_ID_META_KEY = "io.modelcontextprotocol/subscriptionId", LOG_LEVEL_META_KEY = "io.modelcontextprotocol/logLevel", TRACEPARENT_META_KEY = "traceparent", TRACESTATE_META_KEY = "tracestate", BAGGAGE_META_KEY = "baggage", JSONRPC_VERSION = "2.0", JSONValueSchema, JSONObjectSchema, JSONArraySchema, ProgressTokenSchema, CursorSchema, TaskMetadataSchema, RelatedTaskMetadataSchema, RequestMetaSchema, BaseRequestParamsSchema, TaskAugmentedRequestParamsSchema, RequestSchema, NotificationsParamsSchema, NotificationSchema, ResultMetaObjectSchema, ResultSchema, RequestIdSchema, JSONRPCRequestSchema, JSONRPCNotificationSchema, JSONRPCResultResponseSchema, JSONRPCErrorResponseSchema, JSONRPCMessageSchema, JSONRPCResponseSchema, EmptyResultSchema, CancelledNotificationParamsSchema, CancelledNotificationSchema, IconSchema, IconsSchema, BaseMetadataSchema, ImplementationSchema, FormElicitationCapabilitySchema, ElicitationCapabilitySchema, ClientTasksCapabilitySchema, ServerTasksCapabilitySchema, ClientCapabilitiesSchema, InitializeRequestParamsSchema, InitializeRequestSchema, ServerCapabilitiesSchema, InitializeResultSchema, InitializedNotificationSchema, DiscoverRequestSchema, DiscoverResultSchema, PingRequestSchema, ProgressSchema, ProgressNotificationParamsSchema, ProgressNotificationSchema, PaginatedRequestParamsSchema, PaginatedRequestSchema, PaginatedResultSchema, ResourceContentsSchema, TextResourceContentsSchema, Base64Schema, BlobResourceContentsSchema, RoleSchema, AnnotationsSchema, ResourceSchema, ResourceTemplateSchema, ListResourcesRequestSchema, ListResourcesResultSchema, ListResourceTemplatesRequestSchema, ListResourceTemplatesResultSchema, ResourceRequestParamsSchema, ReadResourceRequestParamsSchema, ReadResourceRequestSchema, ReadResourceResultSchema, ResourceListChangedNotificationSchema, SubscribeRequestParamsSchema, SubscribeRequestSchema, UnsubscribeRequestParamsSchema, UnsubscribeRequestSchema, SubscriptionFilterSchema, SubscriptionsListenRequestParamsSchema, SubscriptionsListenRequestSchema, SubscriptionsAcknowledgedNotificationParamsSchema, SubscriptionsAcknowledgedNotificationSchema, SubscriptionsListenResultMetaSchema, SubscriptionsListenResultSchema, ResourceUpdatedNotificationParamsSchema, ResourceUpdatedNotificationSchema, PromptArgumentSchema, PromptSchema, ListPromptsRequestSchema, ListPromptsResultSchema, GetPromptRequestParamsSchema, GetPromptRequestSchema, TextContentSchema, ImageContentSchema, AudioContentSchema, ToolUseContentSchema, EmbeddedResourceSchema, ResourceLinkSchema, ContentBlockSchema, PromptMessageSchema, GetPromptResultSchema, PromptListChangedNotificationSchema, ToolAnnotationsSchema, ToolExecutionSchema, ToolSchema, ListToolsRequestSchema, ListToolsResultSchema, CallToolResultSchema, CompatibilityCallToolResultSchema, CallToolRequestParamsSchema, CallToolRequestSchema, ToolListChangedNotificationSchema, ListChangedOptionsBaseSchema, LoggingLevelSchema, SetLevelRequestParamsSchema, SetLevelRequestSchema, LoggingMessageNotificationParamsSchema, LoggingMessageNotificationSchema, ModelHintSchema, ModelPreferencesSchema, ToolChoiceSchema, ToolResultContentSchema, SamplingContentSchema, SamplingMessageContentBlockSchema, SamplingMessageSchema, CreateMessageRequestParamsSchema, CreateMessageRequestSchema, CreateMessageResultSchema, CreateMessageResultWithToolsSchema, BooleanSchemaSchema, StringSchemaSchema, NumberSchemaSchema, UntitledSingleSelectEnumSchemaSchema, TitledSingleSelectEnumSchemaSchema, LegacyTitledEnumSchemaSchema, SingleSelectEnumSchemaSchema, UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema, MultiSelectEnumSchemaSchema, EnumSchemaSchema, PrimitiveSchemaDefinitionSchema, ElicitRequestFormParamsSchema, ElicitRequestURLParamsSchema, ElicitRequestParamsSchema, ElicitRequestSchema, ElicitationCompleteNotificationParamsSchema, ElicitationCompleteNotificationSchema, ElicitResultSchema, ResourceTemplateReferenceSchema, PromptReferenceSchema, CompleteRequestParamsSchema, CompleteRequestSchema, CompleteResultSchema, RootSchema, ListRootsRequestSchema, ListRootsResultSchema, RootsListChangedNotificationSchema, TaskCreationParamsSchema, TaskStatusSchema, TaskSchema, CreateTaskResultSchema, TaskStatusNotificationParamsSchema, TaskStatusNotificationSchema, GetTaskRequestSchema, GetTaskResultSchema, GetTaskPayloadRequestSchema, GetTaskPayloadResultSchema, ListTasksRequestSchema, ListTasksResultSchema, CancelTaskRequestSchema, CancelTaskResultSchema, ClientRequestSchema, ClientNotificationSchema, ClientResultSchema, ServerRequestSchema, ServerNotificationSchema, ServerResultSchema;
 var init_schemas_DscsoNZN = __esm(() => {
   init_v4();
   SUPPORTED_PROTOCOL_VERSIONS = [
@@ -34810,7 +34839,1487 @@ var init_internal = __esm(() => {
   init_auth_UMQCo_ad();
 });
 
-// node_modules/@modelcontextprotocol/client/dist/src-CeKsbNLO.mjs
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/version.js
+var require_version = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.VERSION = undefined;
+  exports.VERSION = "1.9.1";
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/internal/semver.js
+var require_semver = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.isCompatible = exports._makeCompatibilityCheck = undefined;
+  var version_1 = require_version();
+  var re = /^(\d+)\.(\d+)\.(\d+)(-(.+))?$/;
+  function _makeCompatibilityCheck(ownVersion) {
+    const acceptedVersions = new Set([ownVersion]);
+    const rejectedVersions = new Set;
+    const myVersionMatch = ownVersion.match(re);
+    if (!myVersionMatch) {
+      return () => false;
+    }
+    const ownVersionParsed = {
+      major: +myVersionMatch[1],
+      minor: +myVersionMatch[2],
+      patch: +myVersionMatch[3],
+      prerelease: myVersionMatch[4]
+    };
+    if (ownVersionParsed.prerelease != null) {
+      return function isExactmatch(globalVersion) {
+        return globalVersion === ownVersion;
+      };
+    }
+    function _reject(v) {
+      rejectedVersions.add(v);
+      return false;
+    }
+    function _accept(v) {
+      acceptedVersions.add(v);
+      return true;
+    }
+    return function isCompatible(globalVersion) {
+      if (acceptedVersions.has(globalVersion)) {
+        return true;
+      }
+      if (rejectedVersions.has(globalVersion)) {
+        return false;
+      }
+      const globalVersionMatch = globalVersion.match(re);
+      if (!globalVersionMatch) {
+        return _reject(globalVersion);
+      }
+      const globalVersionParsed = {
+        major: +globalVersionMatch[1],
+        minor: +globalVersionMatch[2],
+        patch: +globalVersionMatch[3],
+        prerelease: globalVersionMatch[4]
+      };
+      if (globalVersionParsed.prerelease != null) {
+        return _reject(globalVersion);
+      }
+      if (ownVersionParsed.major !== globalVersionParsed.major) {
+        return _reject(globalVersion);
+      }
+      if (ownVersionParsed.major === 0) {
+        if (ownVersionParsed.minor === globalVersionParsed.minor && ownVersionParsed.patch <= globalVersionParsed.patch) {
+          return _accept(globalVersion);
+        }
+        return _reject(globalVersion);
+      }
+      if (ownVersionParsed.minor <= globalVersionParsed.minor) {
+        return _accept(globalVersion);
+      }
+      return _reject(globalVersion);
+    };
+  }
+  exports._makeCompatibilityCheck = _makeCompatibilityCheck;
+  exports.isCompatible = _makeCompatibilityCheck(version_1.VERSION);
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/internal/global-utils.js
+var require_global_utils = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.unregisterGlobal = exports.getGlobal = exports.registerGlobal = undefined;
+  var version_1 = require_version();
+  var semver_1 = require_semver();
+  var major = version_1.VERSION.split(".")[0];
+  var GLOBAL_OPENTELEMETRY_API_KEY = Symbol.for(`opentelemetry.js.api.${major}`);
+  var _global = typeof globalThis === "object" ? globalThis : typeof self === "object" ? self : typeof window === "object" ? window : typeof global === "object" ? global : {};
+  function registerGlobal(type, instance, diag, allowOverride = false) {
+    var _a4;
+    const api3 = _global[GLOBAL_OPENTELEMETRY_API_KEY] = (_a4 = _global[GLOBAL_OPENTELEMETRY_API_KEY]) !== null && _a4 !== undefined ? _a4 : {
+      version: version_1.VERSION
+    };
+    if (!allowOverride && api3[type]) {
+      const err2 = new Error(`@opentelemetry/api: Attempted duplicate registration of API: ${type}`);
+      diag.error(err2.stack || err2.message);
+      return false;
+    }
+    if (api3.version !== version_1.VERSION) {
+      const err2 = new Error(`@opentelemetry/api: Registration of version v${api3.version} for ${type} does not match previously registered API v${version_1.VERSION}`);
+      diag.error(err2.stack || err2.message);
+      return false;
+    }
+    api3[type] = instance;
+    diag.debug(`@opentelemetry/api: Registered a global for ${type} v${version_1.VERSION}.`);
+    return true;
+  }
+  exports.registerGlobal = registerGlobal;
+  function getGlobal(type) {
+    var _a4, _b2;
+    const globalVersion = (_a4 = _global[GLOBAL_OPENTELEMETRY_API_KEY]) === null || _a4 === undefined ? undefined : _a4.version;
+    if (!globalVersion || !(0, semver_1.isCompatible)(globalVersion)) {
+      return;
+    }
+    return (_b2 = _global[GLOBAL_OPENTELEMETRY_API_KEY]) === null || _b2 === undefined ? undefined : _b2[type];
+  }
+  exports.getGlobal = getGlobal;
+  function unregisterGlobal(type, diag) {
+    diag.debug(`@opentelemetry/api: Unregistering a global for ${type} v${version_1.VERSION}.`);
+    const api3 = _global[GLOBAL_OPENTELEMETRY_API_KEY];
+    if (api3) {
+      delete api3[type];
+    }
+  }
+  exports.unregisterGlobal = unregisterGlobal;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/diag/ComponentLogger.js
+var require_ComponentLogger = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DiagComponentLogger = undefined;
+  var global_utils_1 = require_global_utils();
+
+  class DiagComponentLogger {
+    constructor(props) {
+      this._namespace = props.namespace || "DiagComponentLogger";
+    }
+    debug(...args) {
+      return logProxy("debug", this._namespace, args);
+    }
+    error(...args) {
+      return logProxy("error", this._namespace, args);
+    }
+    info(...args) {
+      return logProxy("info", this._namespace, args);
+    }
+    warn(...args) {
+      return logProxy("warn", this._namespace, args);
+    }
+    verbose(...args) {
+      return logProxy("verbose", this._namespace, args);
+    }
+  }
+  exports.DiagComponentLogger = DiagComponentLogger;
+  function logProxy(funcName, namespace, args) {
+    const logger = (0, global_utils_1.getGlobal)("diag");
+    if (!logger) {
+      return;
+    }
+    return logger[funcName](namespace, ...args);
+  }
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/diag/types.js
+var require_types = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DiagLogLevel = undefined;
+  var DiagLogLevel;
+  (function(DiagLogLevel2) {
+    DiagLogLevel2[DiagLogLevel2["NONE"] = 0] = "NONE";
+    DiagLogLevel2[DiagLogLevel2["ERROR"] = 30] = "ERROR";
+    DiagLogLevel2[DiagLogLevel2["WARN"] = 50] = "WARN";
+    DiagLogLevel2[DiagLogLevel2["INFO"] = 60] = "INFO";
+    DiagLogLevel2[DiagLogLevel2["DEBUG"] = 70] = "DEBUG";
+    DiagLogLevel2[DiagLogLevel2["VERBOSE"] = 80] = "VERBOSE";
+    DiagLogLevel2[DiagLogLevel2["ALL"] = 9999] = "ALL";
+  })(DiagLogLevel = exports.DiagLogLevel || (exports.DiagLogLevel = {}));
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/diag/internal/logLevelLogger.js
+var require_logLevelLogger = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.createLogLevelDiagLogger = undefined;
+  var types_1 = require_types();
+  function createLogLevelDiagLogger(maxLevel, logger) {
+    if (maxLevel < types_1.DiagLogLevel.NONE) {
+      maxLevel = types_1.DiagLogLevel.NONE;
+    } else if (maxLevel > types_1.DiagLogLevel.ALL) {
+      maxLevel = types_1.DiagLogLevel.ALL;
+    }
+    logger = logger || {};
+    function _filterFunc(funcName, theLevel) {
+      const theFunc = logger[funcName];
+      if (typeof theFunc === "function" && maxLevel >= theLevel) {
+        return theFunc.bind(logger);
+      }
+      return function() {};
+    }
+    return {
+      error: _filterFunc("error", types_1.DiagLogLevel.ERROR),
+      warn: _filterFunc("warn", types_1.DiagLogLevel.WARN),
+      info: _filterFunc("info", types_1.DiagLogLevel.INFO),
+      debug: _filterFunc("debug", types_1.DiagLogLevel.DEBUG),
+      verbose: _filterFunc("verbose", types_1.DiagLogLevel.VERBOSE)
+    };
+  }
+  exports.createLogLevelDiagLogger = createLogLevelDiagLogger;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/api/diag.js
+var require_diag = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DiagAPI = undefined;
+  var ComponentLogger_1 = require_ComponentLogger();
+  var logLevelLogger_1 = require_logLevelLogger();
+  var types_1 = require_types();
+  var global_utils_1 = require_global_utils();
+  var API_NAME = "diag";
+
+  class DiagAPI {
+    static instance() {
+      if (!this._instance) {
+        this._instance = new DiagAPI;
+      }
+      return this._instance;
+    }
+    constructor() {
+      function _logProxy(funcName) {
+        return function(...args) {
+          const logger = (0, global_utils_1.getGlobal)("diag");
+          if (!logger)
+            return;
+          return logger[funcName](...args);
+        };
+      }
+      const self2 = this;
+      const setLogger = (logger, optionsOrLogLevel = { logLevel: types_1.DiagLogLevel.INFO }) => {
+        var _a4, _b2, _c;
+        if (logger === self2) {
+          const err2 = new Error("Cannot use diag as the logger for itself. Please use a DiagLogger implementation like ConsoleDiagLogger or a custom implementation");
+          self2.error((_a4 = err2.stack) !== null && _a4 !== undefined ? _a4 : err2.message);
+          return false;
+        }
+        if (typeof optionsOrLogLevel === "number") {
+          optionsOrLogLevel = {
+            logLevel: optionsOrLogLevel
+          };
+        }
+        const oldLogger = (0, global_utils_1.getGlobal)("diag");
+        const newLogger = (0, logLevelLogger_1.createLogLevelDiagLogger)((_b2 = optionsOrLogLevel.logLevel) !== null && _b2 !== undefined ? _b2 : types_1.DiagLogLevel.INFO, logger);
+        if (oldLogger && !optionsOrLogLevel.suppressOverrideMessage) {
+          const stack = (_c = new Error().stack) !== null && _c !== undefined ? _c : "<failed to generate stacktrace>";
+          oldLogger.warn(`Current logger will be overwritten from ${stack}`);
+          newLogger.warn(`Current logger will overwrite one already registered from ${stack}`);
+        }
+        return (0, global_utils_1.registerGlobal)("diag", newLogger, self2, true);
+      };
+      self2.setLogger = setLogger;
+      self2.disable = () => {
+        (0, global_utils_1.unregisterGlobal)(API_NAME, self2);
+      };
+      self2.createComponentLogger = (options) => {
+        return new ComponentLogger_1.DiagComponentLogger(options);
+      };
+      self2.verbose = _logProxy("verbose");
+      self2.debug = _logProxy("debug");
+      self2.info = _logProxy("info");
+      self2.warn = _logProxy("warn");
+      self2.error = _logProxy("error");
+    }
+  }
+  exports.DiagAPI = DiagAPI;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/baggage/internal/baggage-impl.js
+var require_baggage_impl = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.BaggageImpl = undefined;
+
+  class BaggageImpl {
+    constructor(entries) {
+      this._entries = entries ? new Map(entries) : new Map;
+    }
+    getEntry(key) {
+      const entry = this._entries.get(key);
+      if (!entry) {
+        return;
+      }
+      return Object.assign({}, entry);
+    }
+    getAllEntries() {
+      return Array.from(this._entries.entries());
+    }
+    setEntry(key, entry) {
+      const newBaggage = new BaggageImpl(this._entries);
+      newBaggage._entries.set(key, entry);
+      return newBaggage;
+    }
+    removeEntry(key) {
+      const newBaggage = new BaggageImpl(this._entries);
+      newBaggage._entries.delete(key);
+      return newBaggage;
+    }
+    removeEntries(...keys) {
+      const newBaggage = new BaggageImpl(this._entries);
+      for (const key of keys) {
+        newBaggage._entries.delete(key);
+      }
+      return newBaggage;
+    }
+    clear() {
+      return new BaggageImpl;
+    }
+  }
+  exports.BaggageImpl = BaggageImpl;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/baggage/internal/symbol.js
+var require_symbol = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.baggageEntryMetadataSymbol = undefined;
+  exports.baggageEntryMetadataSymbol = Symbol("BaggageEntryMetadata");
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/baggage/utils.js
+var require_utils = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.baggageEntryMetadataFromString = exports.createBaggage = undefined;
+  var diag_1 = require_diag();
+  var baggage_impl_1 = require_baggage_impl();
+  var symbol_1 = require_symbol();
+  var diag = diag_1.DiagAPI.instance();
+  function createBaggage(entries = {}) {
+    return new baggage_impl_1.BaggageImpl(new Map(Object.entries(entries)));
+  }
+  exports.createBaggage = createBaggage;
+  function baggageEntryMetadataFromString(str3) {
+    if (typeof str3 !== "string") {
+      diag.error(`Cannot create baggage metadata from unknown type: ${typeof str3}`);
+      str3 = "";
+    }
+    return {
+      __TYPE__: symbol_1.baggageEntryMetadataSymbol,
+      toString() {
+        return str3;
+      }
+    };
+  }
+  exports.baggageEntryMetadataFromString = baggageEntryMetadataFromString;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/context/context.js
+var require_context = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ROOT_CONTEXT = exports.createContextKey = undefined;
+  function createContextKey(description) {
+    return Symbol.for(description);
+  }
+  exports.createContextKey = createContextKey;
+
+  class BaseContext {
+    constructor(parentContext) {
+      const self2 = this;
+      self2._currentContext = parentContext ? new Map(parentContext) : new Map;
+      self2.getValue = (key) => self2._currentContext.get(key);
+      self2.setValue = (key, value) => {
+        const context = new BaseContext(self2._currentContext);
+        context._currentContext.set(key, value);
+        return context;
+      };
+      self2.deleteValue = (key) => {
+        const context = new BaseContext(self2._currentContext);
+        context._currentContext.delete(key);
+        return context;
+      };
+    }
+  }
+  exports.ROOT_CONTEXT = new BaseContext;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/diag/consoleLogger.js
+var require_consoleLogger = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DiagConsoleLogger = exports._originalConsoleMethods = undefined;
+  var consoleMap = [
+    { n: "error", c: "error" },
+    { n: "warn", c: "warn" },
+    { n: "info", c: "info" },
+    { n: "debug", c: "debug" },
+    { n: "verbose", c: "trace" }
+  ];
+  exports._originalConsoleMethods = {};
+  if (typeof console !== "undefined") {
+    const keys = [
+      "error",
+      "warn",
+      "info",
+      "debug",
+      "trace",
+      "log"
+    ];
+    for (const key of keys) {
+      if (typeof console[key] === "function") {
+        exports._originalConsoleMethods[key] = console[key];
+      }
+    }
+  }
+
+  class DiagConsoleLogger {
+    constructor() {
+      function _consoleFunc(funcName) {
+        return function(...args) {
+          let theFunc = exports._originalConsoleMethods[funcName];
+          if (typeof theFunc !== "function") {
+            theFunc = exports._originalConsoleMethods["log"];
+          }
+          if (typeof theFunc !== "function" && console) {
+            theFunc = console[funcName];
+            if (typeof theFunc !== "function") {
+              theFunc = console.log;
+            }
+          }
+          if (typeof theFunc === "function") {
+            return theFunc.apply(console, args);
+          }
+        };
+      }
+      for (let i2 = 0;i2 < consoleMap.length; i2++) {
+        this[consoleMap[i2].n] = _consoleFunc(consoleMap[i2].c);
+      }
+    }
+  }
+  exports.DiagConsoleLogger = DiagConsoleLogger;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/metrics/NoopMeter.js
+var require_NoopMeter = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.createNoopMeter = exports.NOOP_OBSERVABLE_UP_DOWN_COUNTER_METRIC = exports.NOOP_OBSERVABLE_GAUGE_METRIC = exports.NOOP_OBSERVABLE_COUNTER_METRIC = exports.NOOP_UP_DOWN_COUNTER_METRIC = exports.NOOP_HISTOGRAM_METRIC = exports.NOOP_GAUGE_METRIC = exports.NOOP_COUNTER_METRIC = exports.NOOP_METER = exports.NoopObservableUpDownCounterMetric = exports.NoopObservableGaugeMetric = exports.NoopObservableCounterMetric = exports.NoopObservableMetric = exports.NoopHistogramMetric = exports.NoopGaugeMetric = exports.NoopUpDownCounterMetric = exports.NoopCounterMetric = exports.NoopMetric = exports.NoopMeter = undefined;
+
+  class NoopMeter {
+    constructor() {}
+    createGauge(_name, _options) {
+      return exports.NOOP_GAUGE_METRIC;
+    }
+    createHistogram(_name, _options) {
+      return exports.NOOP_HISTOGRAM_METRIC;
+    }
+    createCounter(_name, _options) {
+      return exports.NOOP_COUNTER_METRIC;
+    }
+    createUpDownCounter(_name, _options) {
+      return exports.NOOP_UP_DOWN_COUNTER_METRIC;
+    }
+    createObservableGauge(_name, _options) {
+      return exports.NOOP_OBSERVABLE_GAUGE_METRIC;
+    }
+    createObservableCounter(_name, _options) {
+      return exports.NOOP_OBSERVABLE_COUNTER_METRIC;
+    }
+    createObservableUpDownCounter(_name, _options) {
+      return exports.NOOP_OBSERVABLE_UP_DOWN_COUNTER_METRIC;
+    }
+    addBatchObservableCallback(_callback, _observables) {}
+    removeBatchObservableCallback(_callback) {}
+  }
+  exports.NoopMeter = NoopMeter;
+
+  class NoopMetric {
+  }
+  exports.NoopMetric = NoopMetric;
+
+  class NoopCounterMetric extends NoopMetric {
+    add(_value, _attributes) {}
+  }
+  exports.NoopCounterMetric = NoopCounterMetric;
+
+  class NoopUpDownCounterMetric extends NoopMetric {
+    add(_value, _attributes) {}
+  }
+  exports.NoopUpDownCounterMetric = NoopUpDownCounterMetric;
+
+  class NoopGaugeMetric extends NoopMetric {
+    record(_value, _attributes) {}
+  }
+  exports.NoopGaugeMetric = NoopGaugeMetric;
+
+  class NoopHistogramMetric extends NoopMetric {
+    record(_value, _attributes) {}
+  }
+  exports.NoopHistogramMetric = NoopHistogramMetric;
+
+  class NoopObservableMetric {
+    addCallback(_callback) {}
+    removeCallback(_callback) {}
+  }
+  exports.NoopObservableMetric = NoopObservableMetric;
+
+  class NoopObservableCounterMetric extends NoopObservableMetric {
+  }
+  exports.NoopObservableCounterMetric = NoopObservableCounterMetric;
+
+  class NoopObservableGaugeMetric extends NoopObservableMetric {
+  }
+  exports.NoopObservableGaugeMetric = NoopObservableGaugeMetric;
+
+  class NoopObservableUpDownCounterMetric extends NoopObservableMetric {
+  }
+  exports.NoopObservableUpDownCounterMetric = NoopObservableUpDownCounterMetric;
+  exports.NOOP_METER = new NoopMeter;
+  exports.NOOP_COUNTER_METRIC = new NoopCounterMetric;
+  exports.NOOP_GAUGE_METRIC = new NoopGaugeMetric;
+  exports.NOOP_HISTOGRAM_METRIC = new NoopHistogramMetric;
+  exports.NOOP_UP_DOWN_COUNTER_METRIC = new NoopUpDownCounterMetric;
+  exports.NOOP_OBSERVABLE_COUNTER_METRIC = new NoopObservableCounterMetric;
+  exports.NOOP_OBSERVABLE_GAUGE_METRIC = new NoopObservableGaugeMetric;
+  exports.NOOP_OBSERVABLE_UP_DOWN_COUNTER_METRIC = new NoopObservableUpDownCounterMetric;
+  function createNoopMeter() {
+    return exports.NOOP_METER;
+  }
+  exports.createNoopMeter = createNoopMeter;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/metrics/Metric.js
+var require_Metric = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ValueType = undefined;
+  var ValueType;
+  (function(ValueType2) {
+    ValueType2[ValueType2["INT"] = 0] = "INT";
+    ValueType2[ValueType2["DOUBLE"] = 1] = "DOUBLE";
+  })(ValueType = exports.ValueType || (exports.ValueType = {}));
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/propagation/TextMapPropagator.js
+var require_TextMapPropagator = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.defaultTextMapSetter = exports.defaultTextMapGetter = undefined;
+  exports.defaultTextMapGetter = {
+    get(carrier, key) {
+      if (carrier == null) {
+        return;
+      }
+      return carrier[key];
+    },
+    keys(carrier) {
+      if (carrier == null) {
+        return [];
+      }
+      return Object.keys(carrier);
+    }
+  };
+  exports.defaultTextMapSetter = {
+    set(carrier, key, value) {
+      if (carrier == null) {
+        return;
+      }
+      carrier[key] = value;
+    }
+  };
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/context/NoopContextManager.js
+var require_NoopContextManager = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NoopContextManager = undefined;
+  var context_1 = require_context();
+
+  class NoopContextManager {
+    active() {
+      return context_1.ROOT_CONTEXT;
+    }
+    with(_context, fn, thisArg, ...args) {
+      return fn.call(thisArg, ...args);
+    }
+    bind(_context, target) {
+      return target;
+    }
+    enable() {
+      return this;
+    }
+    disable() {
+      return this;
+    }
+  }
+  exports.NoopContextManager = NoopContextManager;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/api/context.js
+var require_context2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ContextAPI = undefined;
+  var NoopContextManager_1 = require_NoopContextManager();
+  var global_utils_1 = require_global_utils();
+  var diag_1 = require_diag();
+  var API_NAME = "context";
+  var NOOP_CONTEXT_MANAGER = new NoopContextManager_1.NoopContextManager;
+
+  class ContextAPI {
+    constructor() {}
+    static getInstance() {
+      if (!this._instance) {
+        this._instance = new ContextAPI;
+      }
+      return this._instance;
+    }
+    setGlobalContextManager(contextManager) {
+      return (0, global_utils_1.registerGlobal)(API_NAME, contextManager, diag_1.DiagAPI.instance());
+    }
+    active() {
+      return this._getContextManager().active();
+    }
+    with(context, fn, thisArg, ...args) {
+      return this._getContextManager().with(context, fn, thisArg, ...args);
+    }
+    bind(context, target) {
+      return this._getContextManager().bind(context, target);
+    }
+    _getContextManager() {
+      return (0, global_utils_1.getGlobal)(API_NAME) || NOOP_CONTEXT_MANAGER;
+    }
+    disable() {
+      this._getContextManager().disable();
+      (0, global_utils_1.unregisterGlobal)(API_NAME, diag_1.DiagAPI.instance());
+    }
+  }
+  exports.ContextAPI = ContextAPI;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/trace_flags.js
+var require_trace_flags = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.TraceFlags = undefined;
+  var TraceFlags;
+  (function(TraceFlags2) {
+    TraceFlags2[TraceFlags2["NONE"] = 0] = "NONE";
+    TraceFlags2[TraceFlags2["SAMPLED"] = 1] = "SAMPLED";
+  })(TraceFlags = exports.TraceFlags || (exports.TraceFlags = {}));
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/invalid-span-constants.js
+var require_invalid_span_constants = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.INVALID_SPAN_CONTEXT = exports.INVALID_TRACEID = exports.INVALID_SPANID = undefined;
+  var trace_flags_1 = require_trace_flags();
+  exports.INVALID_SPANID = "0000000000000000";
+  exports.INVALID_TRACEID = "00000000000000000000000000000000";
+  exports.INVALID_SPAN_CONTEXT = {
+    traceId: exports.INVALID_TRACEID,
+    spanId: exports.INVALID_SPANID,
+    traceFlags: trace_flags_1.TraceFlags.NONE
+  };
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/NonRecordingSpan.js
+var require_NonRecordingSpan = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NonRecordingSpan = undefined;
+  var invalid_span_constants_1 = require_invalid_span_constants();
+
+  class NonRecordingSpan {
+    constructor(spanContext = invalid_span_constants_1.INVALID_SPAN_CONTEXT) {
+      this._spanContext = spanContext;
+    }
+    spanContext() {
+      return this._spanContext;
+    }
+    setAttribute(_key, _value) {
+      return this;
+    }
+    setAttributes(_attributes) {
+      return this;
+    }
+    addEvent(_name, _attributes) {
+      return this;
+    }
+    addLink(_link) {
+      return this;
+    }
+    addLinks(_links) {
+      return this;
+    }
+    setStatus(_status) {
+      return this;
+    }
+    updateName(_name) {
+      return this;
+    }
+    end(_endTime) {}
+    isRecording() {
+      return false;
+    }
+    recordException(_exception, _time) {}
+  }
+  exports.NonRecordingSpan = NonRecordingSpan;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/context-utils.js
+var require_context_utils = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.getSpanContext = exports.setSpanContext = exports.deleteSpan = exports.setSpan = exports.getActiveSpan = exports.getSpan = undefined;
+  var context_1 = require_context();
+  var NonRecordingSpan_1 = require_NonRecordingSpan();
+  var context_2 = require_context2();
+  var SPAN_KEY = (0, context_1.createContextKey)("OpenTelemetry Context Key SPAN");
+  function getSpan(context) {
+    return context.getValue(SPAN_KEY) || undefined;
+  }
+  exports.getSpan = getSpan;
+  function getActiveSpan() {
+    return getSpan(context_2.ContextAPI.getInstance().active());
+  }
+  exports.getActiveSpan = getActiveSpan;
+  function setSpan(context, span) {
+    return context.setValue(SPAN_KEY, span);
+  }
+  exports.setSpan = setSpan;
+  function deleteSpan(context) {
+    return context.deleteValue(SPAN_KEY);
+  }
+  exports.deleteSpan = deleteSpan;
+  function setSpanContext(context, spanContext) {
+    return setSpan(context, new NonRecordingSpan_1.NonRecordingSpan(spanContext));
+  }
+  exports.setSpanContext = setSpanContext;
+  function getSpanContext(context) {
+    var _a4;
+    return (_a4 = getSpan(context)) === null || _a4 === undefined ? undefined : _a4.spanContext();
+  }
+  exports.getSpanContext = getSpanContext;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/spancontext-utils.js
+var require_spancontext_utils = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.wrapSpanContext = exports.isSpanContextValid = exports.isValidSpanId = exports.isValidTraceId = undefined;
+  var invalid_span_constants_1 = require_invalid_span_constants();
+  var NonRecordingSpan_1 = require_NonRecordingSpan();
+  var isHex = new Uint8Array([
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]);
+  function isValidHex(id, length) {
+    if (typeof id !== "string" || id.length !== length)
+      return false;
+    let r = 0;
+    for (let i2 = 0;i2 < id.length; i2 += 4) {
+      r += (isHex[id.charCodeAt(i2)] | 0) + (isHex[id.charCodeAt(i2 + 1)] | 0) + (isHex[id.charCodeAt(i2 + 2)] | 0) + (isHex[id.charCodeAt(i2 + 3)] | 0);
+    }
+    return r === length;
+  }
+  function isValidTraceId(traceId) {
+    return isValidHex(traceId, 32) && traceId !== invalid_span_constants_1.INVALID_TRACEID;
+  }
+  exports.isValidTraceId = isValidTraceId;
+  function isValidSpanId(spanId) {
+    return isValidHex(spanId, 16) && spanId !== invalid_span_constants_1.INVALID_SPANID;
+  }
+  exports.isValidSpanId = isValidSpanId;
+  function isSpanContextValid(spanContext) {
+    return isValidTraceId(spanContext.traceId) && isValidSpanId(spanContext.spanId);
+  }
+  exports.isSpanContextValid = isSpanContextValid;
+  function wrapSpanContext(spanContext) {
+    return new NonRecordingSpan_1.NonRecordingSpan(spanContext);
+  }
+  exports.wrapSpanContext = wrapSpanContext;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/NoopTracer.js
+var require_NoopTracer = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NoopTracer = undefined;
+  var context_1 = require_context2();
+  var context_utils_1 = require_context_utils();
+  var NonRecordingSpan_1 = require_NonRecordingSpan();
+  var spancontext_utils_1 = require_spancontext_utils();
+  var contextApi = context_1.ContextAPI.getInstance();
+
+  class NoopTracer {
+    startSpan(name, options, context = contextApi.active()) {
+      const root = Boolean(options === null || options === undefined ? undefined : options.root);
+      if (root) {
+        return new NonRecordingSpan_1.NonRecordingSpan;
+      }
+      const parentFromContext = context && (0, context_utils_1.getSpanContext)(context);
+      if (isSpanContext(parentFromContext) && (0, spancontext_utils_1.isSpanContextValid)(parentFromContext)) {
+        return new NonRecordingSpan_1.NonRecordingSpan(parentFromContext);
+      } else {
+        return new NonRecordingSpan_1.NonRecordingSpan;
+      }
+    }
+    startActiveSpan(name, arg2, arg3, arg4) {
+      let opts;
+      let ctx;
+      let fn;
+      if (arguments.length < 2) {
+        return;
+      } else if (arguments.length === 2) {
+        fn = arg2;
+      } else if (arguments.length === 3) {
+        opts = arg2;
+        fn = arg3;
+      } else {
+        opts = arg2;
+        ctx = arg3;
+        fn = arg4;
+      }
+      const parentContext = ctx !== null && ctx !== undefined ? ctx : contextApi.active();
+      const span = this.startSpan(name, opts, parentContext);
+      const contextWithSpanSet = (0, context_utils_1.setSpan)(parentContext, span);
+      return contextApi.with(contextWithSpanSet, fn, undefined, span);
+    }
+  }
+  exports.NoopTracer = NoopTracer;
+  function isSpanContext(spanContext) {
+    return spanContext !== null && typeof spanContext === "object" && "spanId" in spanContext && typeof spanContext["spanId"] === "string" && "traceId" in spanContext && typeof spanContext["traceId"] === "string" && "traceFlags" in spanContext && typeof spanContext["traceFlags"] === "number";
+  }
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/ProxyTracer.js
+var require_ProxyTracer = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ProxyTracer = undefined;
+  var NoopTracer_1 = require_NoopTracer();
+  var NOOP_TRACER = new NoopTracer_1.NoopTracer;
+
+  class ProxyTracer {
+    constructor(provider, name, version2, options) {
+      this._provider = provider;
+      this.name = name;
+      this.version = version2;
+      this.options = options;
+    }
+    startSpan(name, options, context) {
+      return this._getTracer().startSpan(name, options, context);
+    }
+    startActiveSpan(_name, _options, _context, _fn) {
+      const tracer = this._getTracer();
+      return Reflect.apply(tracer.startActiveSpan, tracer, arguments);
+    }
+    _getTracer() {
+      if (this._delegate) {
+        return this._delegate;
+      }
+      const tracer = this._provider.getDelegateTracer(this.name, this.version, this.options);
+      if (!tracer) {
+        return NOOP_TRACER;
+      }
+      this._delegate = tracer;
+      return this._delegate;
+    }
+  }
+  exports.ProxyTracer = ProxyTracer;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/NoopTracerProvider.js
+var require_NoopTracerProvider = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NoopTracerProvider = undefined;
+  var NoopTracer_1 = require_NoopTracer();
+
+  class NoopTracerProvider {
+    getTracer(_name, _version, _options) {
+      return new NoopTracer_1.NoopTracer;
+    }
+  }
+  exports.NoopTracerProvider = NoopTracerProvider;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/ProxyTracerProvider.js
+var require_ProxyTracerProvider = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ProxyTracerProvider = undefined;
+  var ProxyTracer_1 = require_ProxyTracer();
+  var NoopTracerProvider_1 = require_NoopTracerProvider();
+  var NOOP_TRACER_PROVIDER = new NoopTracerProvider_1.NoopTracerProvider;
+
+  class ProxyTracerProvider {
+    getTracer(name, version2, options) {
+      var _a4;
+      return (_a4 = this.getDelegateTracer(name, version2, options)) !== null && _a4 !== undefined ? _a4 : new ProxyTracer_1.ProxyTracer(this, name, version2, options);
+    }
+    getDelegate() {
+      var _a4;
+      return (_a4 = this._delegate) !== null && _a4 !== undefined ? _a4 : NOOP_TRACER_PROVIDER;
+    }
+    setDelegate(delegate) {
+      this._delegate = delegate;
+    }
+    getDelegateTracer(name, version2, options) {
+      var _a4;
+      return (_a4 = this._delegate) === null || _a4 === undefined ? undefined : _a4.getTracer(name, version2, options);
+    }
+  }
+  exports.ProxyTracerProvider = ProxyTracerProvider;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/SamplingResult.js
+var require_SamplingResult = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.SamplingDecision = undefined;
+  var SamplingDecision;
+  (function(SamplingDecision2) {
+    SamplingDecision2[SamplingDecision2["NOT_RECORD"] = 0] = "NOT_RECORD";
+    SamplingDecision2[SamplingDecision2["RECORD"] = 1] = "RECORD";
+    SamplingDecision2[SamplingDecision2["RECORD_AND_SAMPLED"] = 2] = "RECORD_AND_SAMPLED";
+  })(SamplingDecision = exports.SamplingDecision || (exports.SamplingDecision = {}));
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/span_kind.js
+var require_span_kind = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.SpanKind = undefined;
+  var SpanKind;
+  (function(SpanKind2) {
+    SpanKind2[SpanKind2["INTERNAL"] = 0] = "INTERNAL";
+    SpanKind2[SpanKind2["SERVER"] = 1] = "SERVER";
+    SpanKind2[SpanKind2["CLIENT"] = 2] = "CLIENT";
+    SpanKind2[SpanKind2["PRODUCER"] = 3] = "PRODUCER";
+    SpanKind2[SpanKind2["CONSUMER"] = 4] = "CONSUMER";
+  })(SpanKind = exports.SpanKind || (exports.SpanKind = {}));
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/status.js
+var require_status = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.SpanStatusCode = undefined;
+  var SpanStatusCode;
+  (function(SpanStatusCode2) {
+    SpanStatusCode2[SpanStatusCode2["UNSET"] = 0] = "UNSET";
+    SpanStatusCode2[SpanStatusCode2["OK"] = 1] = "OK";
+    SpanStatusCode2[SpanStatusCode2["ERROR"] = 2] = "ERROR";
+  })(SpanStatusCode = exports.SpanStatusCode || (exports.SpanStatusCode = {}));
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/internal/tracestate-validators.js
+var require_tracestate_validators = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.validateValue = exports.validateKey = undefined;
+  var VALID_KEY_CHAR_RANGE = "[_0-9a-z-*/]";
+  var VALID_KEY = `[a-z]${VALID_KEY_CHAR_RANGE}{0,255}`;
+  var VALID_VENDOR_KEY = `[a-z0-9]${VALID_KEY_CHAR_RANGE}{0,240}@[a-z]${VALID_KEY_CHAR_RANGE}{0,13}`;
+  var VALID_KEY_REGEX = new RegExp(`^(?:${VALID_KEY}|${VALID_VENDOR_KEY})$`);
+  var VALID_VALUE_BASE_REGEX = /^[ -~]{0,255}[!-~]$/;
+  var INVALID_VALUE_COMMA_EQUAL_REGEX = /,|=/;
+  function validateKey(key) {
+    return VALID_KEY_REGEX.test(key);
+  }
+  exports.validateKey = validateKey;
+  function validateValue(value) {
+    return VALID_VALUE_BASE_REGEX.test(value) && !INVALID_VALUE_COMMA_EQUAL_REGEX.test(value);
+  }
+  exports.validateValue = validateValue;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/internal/tracestate-impl.js
+var require_tracestate_impl = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.TraceStateImpl = undefined;
+  var tracestate_validators_1 = require_tracestate_validators();
+  var MAX_TRACE_STATE_ITEMS = 32;
+  var MAX_TRACE_STATE_LEN = 512;
+  var LIST_MEMBERS_SEPARATOR = ",";
+  var LIST_MEMBER_KEY_VALUE_SPLITTER = "=";
+
+  class TraceStateImpl {
+    constructor(rawTraceState) {
+      this._internalState = new Map;
+      if (rawTraceState)
+        this._parse(rawTraceState);
+    }
+    set(key, value) {
+      const traceState = this._clone();
+      if (traceState._internalState.has(key)) {
+        traceState._internalState.delete(key);
+      }
+      traceState._internalState.set(key, value);
+      return traceState;
+    }
+    unset(key) {
+      const traceState = this._clone();
+      traceState._internalState.delete(key);
+      return traceState;
+    }
+    get(key) {
+      return this._internalState.get(key);
+    }
+    serialize() {
+      return Array.from(this._internalState.keys()).reduceRight((agg, key) => {
+        agg.push(key + LIST_MEMBER_KEY_VALUE_SPLITTER + this.get(key));
+        return agg;
+      }, []).join(LIST_MEMBERS_SEPARATOR);
+    }
+    _parse(rawTraceState) {
+      if (rawTraceState.length > MAX_TRACE_STATE_LEN)
+        return;
+      this._internalState = rawTraceState.split(LIST_MEMBERS_SEPARATOR).reduceRight((agg, part) => {
+        const listMember = part.trim();
+        const i2 = listMember.indexOf(LIST_MEMBER_KEY_VALUE_SPLITTER);
+        if (i2 !== -1) {
+          const key = listMember.slice(0, i2);
+          const value = listMember.slice(i2 + 1, part.length);
+          if ((0, tracestate_validators_1.validateKey)(key) && (0, tracestate_validators_1.validateValue)(value)) {
+            agg.set(key, value);
+          }
+        }
+        return agg;
+      }, new Map);
+      if (this._internalState.size > MAX_TRACE_STATE_ITEMS) {
+        this._internalState = new Map(Array.from(this._internalState.entries()).reverse().slice(0, MAX_TRACE_STATE_ITEMS));
+      }
+    }
+    _keys() {
+      return Array.from(this._internalState.keys()).reverse();
+    }
+    _clone() {
+      const traceState = new TraceStateImpl;
+      traceState._internalState = new Map(this._internalState);
+      return traceState;
+    }
+  }
+  exports.TraceStateImpl = TraceStateImpl;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace/internal/utils.js
+var require_utils2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.createTraceState = undefined;
+  var tracestate_impl_1 = require_tracestate_impl();
+  function createTraceState(rawTraceState) {
+    return new tracestate_impl_1.TraceStateImpl(rawTraceState);
+  }
+  exports.createTraceState = createTraceState;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/context-api.js
+var require_context_api = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.context = undefined;
+  var context_1 = require_context2();
+  exports.context = context_1.ContextAPI.getInstance();
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/diag-api.js
+var require_diag_api = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.diag = undefined;
+  var diag_1 = require_diag();
+  exports.diag = diag_1.DiagAPI.instance();
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/metrics/NoopMeterProvider.js
+var require_NoopMeterProvider = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NOOP_METER_PROVIDER = exports.NoopMeterProvider = undefined;
+  var NoopMeter_1 = require_NoopMeter();
+
+  class NoopMeterProvider {
+    getMeter(_name, _version, _options) {
+      return NoopMeter_1.NOOP_METER;
+    }
+  }
+  exports.NoopMeterProvider = NoopMeterProvider;
+  exports.NOOP_METER_PROVIDER = new NoopMeterProvider;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/api/metrics.js
+var require_metrics = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.MetricsAPI = undefined;
+  var NoopMeterProvider_1 = require_NoopMeterProvider();
+  var global_utils_1 = require_global_utils();
+  var diag_1 = require_diag();
+  var API_NAME = "metrics";
+
+  class MetricsAPI {
+    constructor() {}
+    static getInstance() {
+      if (!this._instance) {
+        this._instance = new MetricsAPI;
+      }
+      return this._instance;
+    }
+    setGlobalMeterProvider(provider) {
+      return (0, global_utils_1.registerGlobal)(API_NAME, provider, diag_1.DiagAPI.instance());
+    }
+    getMeterProvider() {
+      return (0, global_utils_1.getGlobal)(API_NAME) || NoopMeterProvider_1.NOOP_METER_PROVIDER;
+    }
+    getMeter(name, version2, options) {
+      return this.getMeterProvider().getMeter(name, version2, options);
+    }
+    disable() {
+      (0, global_utils_1.unregisterGlobal)(API_NAME, diag_1.DiagAPI.instance());
+    }
+  }
+  exports.MetricsAPI = MetricsAPI;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/metrics-api.js
+var require_metrics_api = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.metrics = undefined;
+  var metrics_1 = require_metrics();
+  exports.metrics = metrics_1.MetricsAPI.getInstance();
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/propagation/NoopTextMapPropagator.js
+var require_NoopTextMapPropagator = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NoopTextMapPropagator = undefined;
+
+  class NoopTextMapPropagator {
+    inject(_context, _carrier) {}
+    extract(context, _carrier) {
+      return context;
+    }
+    fields() {
+      return [];
+    }
+  }
+  exports.NoopTextMapPropagator = NoopTextMapPropagator;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/baggage/context-helpers.js
+var require_context_helpers = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.deleteBaggage = exports.setBaggage = exports.getActiveBaggage = exports.getBaggage = undefined;
+  var context_1 = require_context2();
+  var context_2 = require_context();
+  var BAGGAGE_KEY = (0, context_2.createContextKey)("OpenTelemetry Baggage Key");
+  function getBaggage(context) {
+    return context.getValue(BAGGAGE_KEY) || undefined;
+  }
+  exports.getBaggage = getBaggage;
+  function getActiveBaggage() {
+    return getBaggage(context_1.ContextAPI.getInstance().active());
+  }
+  exports.getActiveBaggage = getActiveBaggage;
+  function setBaggage(context, baggage) {
+    return context.setValue(BAGGAGE_KEY, baggage);
+  }
+  exports.setBaggage = setBaggage;
+  function deleteBaggage(context) {
+    return context.deleteValue(BAGGAGE_KEY);
+  }
+  exports.deleteBaggage = deleteBaggage;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/api/propagation.js
+var require_propagation = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.PropagationAPI = undefined;
+  var global_utils_1 = require_global_utils();
+  var NoopTextMapPropagator_1 = require_NoopTextMapPropagator();
+  var TextMapPropagator_1 = require_TextMapPropagator();
+  var context_helpers_1 = require_context_helpers();
+  var utils_1 = require_utils();
+  var diag_1 = require_diag();
+  var API_NAME = "propagation";
+  var NOOP_TEXT_MAP_PROPAGATOR = new NoopTextMapPropagator_1.NoopTextMapPropagator;
+
+  class PropagationAPI {
+    constructor() {
+      this.createBaggage = utils_1.createBaggage;
+      this.getBaggage = context_helpers_1.getBaggage;
+      this.getActiveBaggage = context_helpers_1.getActiveBaggage;
+      this.setBaggage = context_helpers_1.setBaggage;
+      this.deleteBaggage = context_helpers_1.deleteBaggage;
+    }
+    static getInstance() {
+      if (!this._instance) {
+        this._instance = new PropagationAPI;
+      }
+      return this._instance;
+    }
+    setGlobalPropagator(propagator) {
+      return (0, global_utils_1.registerGlobal)(API_NAME, propagator, diag_1.DiagAPI.instance());
+    }
+    inject(context, carrier, setter = TextMapPropagator_1.defaultTextMapSetter) {
+      return this._getGlobalPropagator().inject(context, carrier, setter);
+    }
+    extract(context, carrier, getter = TextMapPropagator_1.defaultTextMapGetter) {
+      return this._getGlobalPropagator().extract(context, carrier, getter);
+    }
+    fields() {
+      return this._getGlobalPropagator().fields();
+    }
+    disable() {
+      (0, global_utils_1.unregisterGlobal)(API_NAME, diag_1.DiagAPI.instance());
+    }
+    _getGlobalPropagator() {
+      return (0, global_utils_1.getGlobal)(API_NAME) || NOOP_TEXT_MAP_PROPAGATOR;
+    }
+  }
+  exports.PropagationAPI = PropagationAPI;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/propagation-api.js
+var require_propagation_api = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.propagation = undefined;
+  var propagation_1 = require_propagation();
+  exports.propagation = propagation_1.PropagationAPI.getInstance();
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/api/trace.js
+var require_trace = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.TraceAPI = undefined;
+  var global_utils_1 = require_global_utils();
+  var ProxyTracerProvider_1 = require_ProxyTracerProvider();
+  var spancontext_utils_1 = require_spancontext_utils();
+  var context_utils_1 = require_context_utils();
+  var diag_1 = require_diag();
+  var API_NAME = "trace";
+
+  class TraceAPI {
+    constructor() {
+      this._proxyTracerProvider = new ProxyTracerProvider_1.ProxyTracerProvider;
+      this.wrapSpanContext = spancontext_utils_1.wrapSpanContext;
+      this.isSpanContextValid = spancontext_utils_1.isSpanContextValid;
+      this.deleteSpan = context_utils_1.deleteSpan;
+      this.getSpan = context_utils_1.getSpan;
+      this.getActiveSpan = context_utils_1.getActiveSpan;
+      this.getSpanContext = context_utils_1.getSpanContext;
+      this.setSpan = context_utils_1.setSpan;
+      this.setSpanContext = context_utils_1.setSpanContext;
+    }
+    static getInstance() {
+      if (!this._instance) {
+        this._instance = new TraceAPI;
+      }
+      return this._instance;
+    }
+    setGlobalTracerProvider(provider) {
+      const success2 = (0, global_utils_1.registerGlobal)(API_NAME, this._proxyTracerProvider, diag_1.DiagAPI.instance());
+      if (success2) {
+        this._proxyTracerProvider.setDelegate(provider);
+      }
+      return success2;
+    }
+    getTracerProvider() {
+      return (0, global_utils_1.getGlobal)(API_NAME) || this._proxyTracerProvider;
+    }
+    getTracer(name, version2) {
+      return this.getTracerProvider().getTracer(name, version2);
+    }
+    disable() {
+      (0, global_utils_1.unregisterGlobal)(API_NAME, diag_1.DiagAPI.instance());
+      this._proxyTracerProvider = new ProxyTracerProvider_1.ProxyTracerProvider;
+    }
+  }
+  exports.TraceAPI = TraceAPI;
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/trace-api.js
+var require_trace_api = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.trace = undefined;
+  var trace_1 = require_trace();
+  exports.trace = trace_1.TraceAPI.getInstance();
+});
+
+// node_modules/@modelcontextprotocol/client/node_modules/@opentelemetry/api/build/src/index.js
+var require_src = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.trace = exports.propagation = exports.metrics = exports.diag = exports.context = exports.INVALID_SPAN_CONTEXT = exports.INVALID_TRACEID = exports.INVALID_SPANID = exports.isValidSpanId = exports.isValidTraceId = exports.isSpanContextValid = exports.createTraceState = exports.TraceFlags = exports.SpanStatusCode = exports.SpanKind = exports.SamplingDecision = exports.ProxyTracerProvider = exports.ProxyTracer = exports.defaultTextMapSetter = exports.defaultTextMapGetter = exports.ValueType = exports.createNoopMeter = exports.DiagLogLevel = exports.DiagConsoleLogger = exports.ROOT_CONTEXT = exports.createContextKey = exports.baggageEntryMetadataFromString = undefined;
+  var utils_1 = require_utils();
+  Object.defineProperty(exports, "baggageEntryMetadataFromString", { enumerable: true, get: function() {
+    return utils_1.baggageEntryMetadataFromString;
+  } });
+  var context_1 = require_context();
+  Object.defineProperty(exports, "createContextKey", { enumerable: true, get: function() {
+    return context_1.createContextKey;
+  } });
+  Object.defineProperty(exports, "ROOT_CONTEXT", { enumerable: true, get: function() {
+    return context_1.ROOT_CONTEXT;
+  } });
+  var consoleLogger_1 = require_consoleLogger();
+  Object.defineProperty(exports, "DiagConsoleLogger", { enumerable: true, get: function() {
+    return consoleLogger_1.DiagConsoleLogger;
+  } });
+  var types_1 = require_types();
+  Object.defineProperty(exports, "DiagLogLevel", { enumerable: true, get: function() {
+    return types_1.DiagLogLevel;
+  } });
+  var NoopMeter_1 = require_NoopMeter();
+  Object.defineProperty(exports, "createNoopMeter", { enumerable: true, get: function() {
+    return NoopMeter_1.createNoopMeter;
+  } });
+  var Metric_1 = require_Metric();
+  Object.defineProperty(exports, "ValueType", { enumerable: true, get: function() {
+    return Metric_1.ValueType;
+  } });
+  var TextMapPropagator_1 = require_TextMapPropagator();
+  Object.defineProperty(exports, "defaultTextMapGetter", { enumerable: true, get: function() {
+    return TextMapPropagator_1.defaultTextMapGetter;
+  } });
+  Object.defineProperty(exports, "defaultTextMapSetter", { enumerable: true, get: function() {
+    return TextMapPropagator_1.defaultTextMapSetter;
+  } });
+  var ProxyTracer_1 = require_ProxyTracer();
+  Object.defineProperty(exports, "ProxyTracer", { enumerable: true, get: function() {
+    return ProxyTracer_1.ProxyTracer;
+  } });
+  var ProxyTracerProvider_1 = require_ProxyTracerProvider();
+  Object.defineProperty(exports, "ProxyTracerProvider", { enumerable: true, get: function() {
+    return ProxyTracerProvider_1.ProxyTracerProvider;
+  } });
+  var SamplingResult_1 = require_SamplingResult();
+  Object.defineProperty(exports, "SamplingDecision", { enumerable: true, get: function() {
+    return SamplingResult_1.SamplingDecision;
+  } });
+  var span_kind_1 = require_span_kind();
+  Object.defineProperty(exports, "SpanKind", { enumerable: true, get: function() {
+    return span_kind_1.SpanKind;
+  } });
+  var status_1 = require_status();
+  Object.defineProperty(exports, "SpanStatusCode", { enumerable: true, get: function() {
+    return status_1.SpanStatusCode;
+  } });
+  var trace_flags_1 = require_trace_flags();
+  Object.defineProperty(exports, "TraceFlags", { enumerable: true, get: function() {
+    return trace_flags_1.TraceFlags;
+  } });
+  var utils_2 = require_utils2();
+  Object.defineProperty(exports, "createTraceState", { enumerable: true, get: function() {
+    return utils_2.createTraceState;
+  } });
+  var spancontext_utils_1 = require_spancontext_utils();
+  Object.defineProperty(exports, "isSpanContextValid", { enumerable: true, get: function() {
+    return spancontext_utils_1.isSpanContextValid;
+  } });
+  Object.defineProperty(exports, "isValidTraceId", { enumerable: true, get: function() {
+    return spancontext_utils_1.isValidTraceId;
+  } });
+  Object.defineProperty(exports, "isValidSpanId", { enumerable: true, get: function() {
+    return spancontext_utils_1.isValidSpanId;
+  } });
+  var invalid_span_constants_1 = require_invalid_span_constants();
+  Object.defineProperty(exports, "INVALID_SPANID", { enumerable: true, get: function() {
+    return invalid_span_constants_1.INVALID_SPANID;
+  } });
+  Object.defineProperty(exports, "INVALID_TRACEID", { enumerable: true, get: function() {
+    return invalid_span_constants_1.INVALID_TRACEID;
+  } });
+  Object.defineProperty(exports, "INVALID_SPAN_CONTEXT", { enumerable: true, get: function() {
+    return invalid_span_constants_1.INVALID_SPAN_CONTEXT;
+  } });
+  var context_api_1 = require_context_api();
+  Object.defineProperty(exports, "context", { enumerable: true, get: function() {
+    return context_api_1.context;
+  } });
+  var diag_api_1 = require_diag_api();
+  Object.defineProperty(exports, "diag", { enumerable: true, get: function() {
+    return diag_api_1.diag;
+  } });
+  var metrics_api_1 = require_metrics_api();
+  Object.defineProperty(exports, "metrics", { enumerable: true, get: function() {
+    return metrics_api_1.metrics;
+  } });
+  var propagation_api_1 = require_propagation_api();
+  Object.defineProperty(exports, "propagation", { enumerable: true, get: function() {
+    return propagation_api_1.propagation;
+  } });
+  var trace_api_1 = require_trace_api();
+  Object.defineProperty(exports, "trace", { enumerable: true, get: function() {
+    return trace_api_1.trace;
+  } });
+  exports.default = {
+    context: context_api_1.context,
+    diag: diag_api_1.diag,
+    metrics: metrics_api_1.metrics,
+    propagation: propagation_api_1.propagation,
+    trace: trace_api_1.trace
+  };
+});
+
+// node_modules/@modelcontextprotocol/client/dist/src-4TMN2cj3.mjs
 function stampErrorBrands(instance, ctor) {
   const brands = /* @__PURE__ */ new Set;
   let current = ctor;
@@ -34869,22 +36378,6 @@ function legacyProtocolVersions(versions2) {
 }
 function modernProtocolVersions(versions2) {
   return versions2.filter((version2) => isModernProtocolVersion(version2));
-}
-function appendTextFallbackForNonObject(result) {
-  const sc = result.structuredContent;
-  if (sc === undefined)
-    return result;
-  if (!(typeof sc !== "object" || sc === null || Array.isArray(sc)))
-    return result;
-  if (result.content?.some((c) => c.type === "text") ?? false)
-    return result;
-  return {
-    ...result,
-    content: [...result.content ?? [], {
-      type: "text",
-      text: JSON.stringify(sc)
-    }]
-  };
 }
 function normalizeContentlessToolResult(value) {
   if (value === null || typeof value !== "object" || Array.isArray(value) || value.content !== undefined || TOOL_RESULT_FOREIGN_FAMILY_KEYS.some((key) => (key in value)))
@@ -35773,6 +37266,22 @@ function build$1() {
 }
 function buildSchemas2025() {
   return memo$1 ??= build$1();
+}
+function appendTextFallbackForNonObject(result) {
+  const sc = result.structuredContent;
+  if (sc === undefined)
+    return result;
+  if (!(typeof sc !== "object" || sc === null || Array.isArray(sc)))
+    return result;
+  if (result.content?.some((c) => c.type === "text") ?? false)
+    return result;
+  return {
+    ...result,
+    content: [...result.content ?? [], {
+      type: "text",
+      text: JSON.stringify(sc)
+    }]
+  };
 }
 function isNonObjectJsonSchemaRoot(json3) {
   return json3["type"] !== "object";
@@ -37013,8 +38522,106 @@ function isSpecRequestMethod(method) {
 function isSpecNotificationMethod(method) {
   return ALL_CODECS.some((codec2) => codec2.hasNotificationMethod(method));
 }
+function isCoreRequestReceivedBy(side, method) {
+  coreRequestsReceived ??= {
+    server: new Set([...methodsOf(buildSchemas2025().ClientRequestSchema), ...rev2026RequestMethods]),
+    client: new Set(methodsOf(buildSchemas2025().ServerRequestSchema))
+  };
+  return coreRequestsReceived[side].has(method);
+}
 function isExtensionReusedRequestMethod(method) {
   return method === "tasks/get" || method === "tasks/cancel";
+}
+function extensionStateOf(protocol) {
+  return states.get(protocol);
+}
+function assertExtensionCapabilitiesUnowned(protocol, capabilities) {
+  const state = states.get(protocol);
+  if (state === undefined || capabilities.extensions === undefined)
+    return;
+  for (const id of Object.keys(capabilities.extensions))
+    if (state.owned.has(id) && state.writing !== id)
+      throw new Error(`capabilities.extensions["${id}"] belongs to the installed "${id}" extension; set it from the extension with ctx.capability`);
+}
+function writeExtensionCapability(protocol, id, settings, register) {
+  const state = states.get(protocol);
+  if (state !== undefined)
+    state.writing = id;
+  try {
+    register({ extensions: { [id]: settings } });
+  } finally {
+    if (state !== undefined)
+      state.writing = undefined;
+  }
+}
+function assertWrappable(side, method) {
+  if (side === "server" && method === "subscriptions/listen")
+    throw new TypeError("use: subscriptions/listen is answered by the HTTP and stdio entries before middleware runs");
+  if (isSpecNotificationMethod(method))
+    throw new TypeError(`use: "${method}" is a notification; use() wraps requests this ${side} receives`);
+  if (isSpecRequestMethod(method) && !isCoreRequestReceivedBy(side, method))
+    throw new TypeError(`use: this ${side} never receives "${method}"; use() wraps requests this ${side} receives`);
+}
+function installExtensions(protocol, extensions, existing, register, contextFor) {
+  const ids = uniqueExtensionIds(extensions);
+  for (const extension of extensions)
+    if (typeof extension.setup !== "function")
+      throw new TypeError(`Extension "${String(extension.id)}" has no setup`);
+  for (const id of ids)
+    if (existing?.extensions !== undefined && id in existing.extensions)
+      throw new Error(`Extension "${id}" is also set in capabilities.extensions; drop that entry and set its settings from the extension with ctx.capability`);
+  if (ids.size === 0)
+    return;
+  const state = { owned: ids };
+  states.set(protocol, state);
+  const setUp = (extension) => {
+    writeExtensionCapability(protocol, extension.id, {}, register);
+    return extension.setup(contextFor(extension.id, ids));
+  };
+  let pending;
+  for (const extension of extensions) {
+    if (pending !== undefined) {
+      pending = pending.then(() => setUp(extension));
+      continue;
+    }
+    const result = setUp(extension);
+    if (isThenable(result))
+      pending = Promise.resolve(result);
+  }
+  if (pending !== undefined) {
+    state.ready = pending;
+    pending.then(() => {
+      state.ready = undefined;
+    }, () => {});
+  }
+}
+function isThenable(value) {
+  return (typeof value === "object" || typeof value === "function") && value !== null && typeof value.then === "function";
+}
+function uniqueExtensionIds(extensions) {
+  const ids = /* @__PURE__ */ new Set;
+  for (const { id } of extensions) {
+    if (ids.has(id))
+      throw new Error(`Extension "${id}" is listed more than once; pass each extension once`);
+    ids.add(id);
+  }
+  return ids;
+}
+function requireExtension(side, installed, extension, required2) {
+  if (!installed.has(required2))
+    throw new Error(`Extension "${extension}" requires the "${required2}" extension, which this ${side} does not install`);
+}
+function setExtensionRequestHandler(protocol, extension, name, schemas3, handler) {
+  if (isSpecNotificationMethod(name))
+    throw new Error(`Extension "${extension}" cannot register "${name}": it is a core notification`);
+  if (isSpecRequestMethod(name) && !isExtensionReusedRequestMethod(name))
+    throw new Error(`Extension "${extension}" cannot register "${name}": it is a core method; wrap it with use() instead`);
+  try {
+    protocol.assertCanSetRequestHandler(name);
+  } catch {
+    throw new Error(`Extension "${extension}" cannot register "${name}": another handler already serves it`);
+  }
+  protocol.setRequestHandler(name, schemas3, handler);
 }
 function scanXMcpHeaderDeclarations(inputSchema) {
   const declarations = [];
@@ -37163,9 +38770,6 @@ function isPlainObject$2(value) {
 function parseSchema(schema, data) {
   return safeParse2(schema, data);
 }
-function shapeKeys(schemas3) {
-  return new Set(schemas3.flatMap((schema) => Object.keys(schema.shape)));
-}
 function isStandardSchema(schema) {
   if (schema == null)
     return false;
@@ -37175,56 +38779,6 @@ function isStandardSchema(schema) {
   if (!("~standard" in schema))
     return false;
   return typeof schema["~standard"]?.validate === "function";
-}
-function standardSchemaToJsonSchema(schema, io = "input") {
-  const std = schema["~standard"];
-  let result;
-  if (std.jsonSchema)
-    result = std.jsonSchema[io]({ target: JSON_SCHEMA_CONVERSION_TARGET });
-  else if (std.vendor === "zod") {
-    if (!("_zod" in schema))
-      throw new Error("Schema appears to be from zod 3, which the SDK cannot convert to JSON Schema. Upgrade to zod >=4.2.0, or wrap your JSON Schema with fromJsonSchema().");
-    if (!warnedZodFallback) {
-      warnedZodFallback = true;
-      console.warn("[mcp-sdk] Your zod version does not implement `~standard.jsonSchema` (added in zod 4.2.0). Falling back to z.toJSONSchema(). Upgrade to zod >=4.2.0 to silence this warning.");
-    }
-    result = toJSONSchema(schema, {
-      target: JSON_SCHEMA_CONVERSION_TARGET,
-      io
-    });
-  } else
-    throw new Error(`Schema library "${std.vendor}" does not implement StandardJSONSchemaV1 (\`~standard.jsonSchema\`). Upgrade to a version that does, or wrap your JSON Schema with fromJsonSchema().`);
-  if (io === "output") {
-    if (result.type !== undefined)
-      return result;
-    return isProvablyObjectShapedRoot(result) ? {
-      type: "object",
-      ...result
-    } : result;
-  }
-  if (result.type !== undefined && result.type !== "object")
-    throw new Error(`MCP tool and prompt schemas must describe objects (got type: ${JSON.stringify(result.type)}). Wrap your schema in z.object({...}) or equivalent.`);
-  return {
-    type: "object",
-    ...result
-  };
-}
-function isProvablyObjectShapedRoot(schema, root = schema) {
-  if ("properties" in schema || "patternProperties" in schema || "additionalProperties" in schema || "required" in schema)
-    return true;
-  const ref2 = typeof schema.$ref === "string" && LOCAL_DEFINITION_REF.exec(schema.$ref);
-  if (ref2 && root[ref2[1]]?.[ref2[2]]?.type === "object")
-    return true;
-  for (const key of [
-    "oneOf",
-    "anyOf",
-    "allOf"
-  ]) {
-    const members2 = schema[key];
-    if (Array.isArray(members2) && members2.length > 0)
-      return members2.every((m) => m !== null && typeof m === "object" && (m.type === "object" || isProvablyObjectShapedRoot(m, "$id" in m ? {} : root)));
-  }
-  return false;
 }
 function formatIssue(issue2) {
   if (!issue2.path?.length)
@@ -37241,151 +38795,6 @@ async function validateStandardSchema(schema, data) {
   return {
     success: true,
     data: result.value
-  };
-}
-function zodEmittedPattern(schema) {
-  const jsonSchema = toJSONSchema(schema, {
-    target: JSON_SCHEMA_CONVERSION_TARGET,
-    io: "input"
-  });
-  return typeof jsonSchema.pattern === "string" ? jsonSchema.pattern : undefined;
-}
-function datetimeReferenceSchemas(pattern) {
-  const fractionDigits = DATETIME_FRACTION_DIGITS.exec(pattern);
-  const precisions = [
-    undefined,
-    -1,
-    0
-  ];
-  if (fractionDigits)
-    precisions.push(Number(fractionDigits[1]));
-  return [false, true].flatMap((local) => [false, true].flatMap((offset) => precisions.map((precision) => exports_iso.datetime({
-    local,
-    offset,
-    precision
-  }))));
-}
-function referencePatternsForFormat(format, pattern) {
-  let referenceSchemas;
-  switch (format) {
-    case "email":
-      referenceSchemas = [email2()];
-      break;
-    case "uri":
-      referenceSchemas = [url()];
-      break;
-    case "date":
-      referenceSchemas = [exports_iso.date()];
-      break;
-    case "date-time":
-      referenceSchemas = datetimeReferenceSchemas(pattern);
-      break;
-  }
-  return new Set(referenceSchemas.map((schema) => zodEmittedPattern(schema)).filter((emitted) => emitted !== undefined));
-}
-function isLibraryFormatPattern(format, pattern, vendor) {
-  if (vendor !== "zod")
-    return true;
-  return referencePatternsForFormat(format, pattern).has(pattern);
-}
-function isJsonObject(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-function convertStandardElicitationSchema(schema) {
-  try {
-    return standardSchemaToJsonSchema(schema, "input");
-  } catch (error62) {
-    const detail = error62 instanceof Error ? error62.message : String(error62);
-    throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Elicitation requestedSchema must describe an object with flat primitive properties: ${detail}`);
-  }
-}
-function isAnnotationOnlyJsonSchemaKeyword(key) {
-  return ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS.has(key) || key.startsWith("x-");
-}
-function walkProperty(node2, path4, vendor, unsupported2) {
-  if (!isJsonObject(node2))
-    return node2;
-  const allowedKeys = typeof node2.type === "string" && Object.hasOwn(PROPERTY_KEYS_BY_TYPE, node2.type) ? PROPERTY_KEYS_BY_TYPE[node2.type] : undefined;
-  if (allowedKeys === undefined)
-    return node2;
-  const pruned = {};
-  for (const [key, value] of Object.entries(node2))
-    if (allowedKeys.has(key) || isAnnotationOnlyJsonSchemaKeyword(key))
-      pruned[key] = value;
-    else if (key === "pattern" && node2.type === "string" && typeof node2.format === "string") {
-      if (!SUPPORTED_STRING_FORMATS.has(node2.format))
-        pruned[key] = value;
-      else if (typeof value !== "string" || !isLibraryFormatPattern(node2.format, value, vendor))
-        unsupported2.push(`${path4}.${key}`);
-    } else
-      unsupported2.push(`${path4}.${key}`);
-  return pruned;
-}
-function walkRequestedSchema(converted, vendor) {
-  const pruned = {};
-  const unsupported2 = [];
-  for (const [key, value] of Object.entries(converted))
-    if (key === "properties" && isJsonObject(value))
-      pruned[key] = Object.fromEntries(Object.entries(value).map(([name, node2]) => [name, walkProperty(node2, `properties.${name}`, vendor, unsupported2)]));
-    else if (ROOT_KEYS.has(key))
-      pruned[key] = value;
-    else if (!isAnnotationOnlyJsonSchemaKeyword(key))
-      unsupported2.push(key);
-  if (unsupported2.length > 0)
-    throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Elicitation requestedSchema contains unsupported JSON Schema constraint(s) after Standard Schema conversion: ${unsupported2.join(", ")}`);
-  return pruned;
-}
-function describeUnsupportedProperties(pruned, fallback) {
-  if (!isJsonObject(pruned.properties))
-    return fallback;
-  const offenders = Object.entries(pruned.properties).filter(([, node2]) => !parseSchema(PrimitiveSchemaDefinitionSchema, node2).success).map(([name]) => `properties.${name}`);
-  return offenders.length > 0 ? offenders.join(", ") : fallback;
-}
-function findDroppedConstraintPaths(original, parsed, path4 = "") {
-  if (Array.isArray(original) && Array.isArray(parsed))
-    return original.flatMap((item, index) => findDroppedConstraintPaths(item, parsed[index], `${path4}[${index}]`));
-  if (!isJsonObject(original) || !isJsonObject(parsed))
-    return [];
-  return Object.entries(original).flatMap(([key, value]) => {
-    const childPath = path4 ? `${path4}.${key}` : key;
-    if (!Object.prototype.hasOwnProperty.call(parsed, key))
-      return isAnnotationOnlyJsonSchemaKeyword(key) ? [] : [childPath];
-    return findDroppedConstraintPaths(value, parsed[key], childPath);
-  });
-}
-function normalizeElicitInputParams(input2) {
-  if (!isStandardSchema(input2.requestedSchema))
-    return {
-      ...input2,
-      mode: "form",
-      requestedSchema: input2.requestedSchema
-    };
-  const vendor = input2.requestedSchema["~standard"].vendor;
-  const pruned = walkRequestedSchema(convertStandardElicitationSchema(input2.requestedSchema), vendor);
-  const parsed = parseSchema(ElicitRequestFormParamsSchema.shape.requestedSchema, pruned);
-  if (!parsed.success)
-    throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Elicitation requestedSchema only supports flat primitive properties (string, number, integer, boolean, and string enums): ${describeUnsupportedProperties(pruned, parsed.error.message)}`);
-  const droppedConstraints = findDroppedConstraintPaths(pruned, parsed.data);
-  if (droppedConstraints.length > 0)
-    throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Elicitation requestedSchema contains unsupported JSON Schema constraint(s) after Standard Schema conversion: ${droppedConstraints.join(", ")}`);
-  const danglingRequired = (parsed.data.required ?? []).filter((key) => !Object.prototype.hasOwnProperty.call(parsed.data.properties, key));
-  if (danglingRequired.length > 0)
-    throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Elicitation requestedSchema lists required properties that are not defined in properties: ${danglingRequired.join(", ")}`);
-  return {
-    ...input2,
-    mode: "form",
-    requestedSchema: parsed.data
-  };
-}
-function buildInputRequired(spec) {
-  const hasInputRequests = spec.inputRequests !== undefined && Object.keys(spec.inputRequests).length > 0;
-  const hasRequestState = typeof spec.requestState === "string";
-  if (!hasInputRequests && !hasRequestState)
-    throw new TypeError("inputRequired() requires at least one of inputRequests (with at least one entry) or requestState (spec: every InputRequiredResult MUST include at least one of the two)");
-  return {
-    resultType: "input_required",
-    ...spec.inputRequests !== undefined && { inputRequests: spec.inputRequests },
-    ...spec.requestState !== undefined && { requestState: spec.requestState }
   };
 }
 function resolveInputRequiredDriverConfig(options) {
@@ -37496,10 +38905,9 @@ async function runInputRequiredDriver(args) {
     return result;
   }
 }
-function register(key, schema) {
-  const name = key.slice(0, -6);
-  _specTypeSchemas[name] = schema;
-  _isSpecType[name] = (v) => schema.safeParse(v).success;
+function byTypeName(value) {
+  const entries = [...SPEC_SCHEMA_KEYS.map((key) => [key, schemas_exports[key]]), ...Object.entries(authSchemas)];
+  return Object.freeze(Object.fromEntries(entries.map(([key, schema]) => [key.slice(0, -6), value(schema)])));
 }
 function bootstrapOutboundCodec(method) {
   switch (method) {
@@ -37511,6 +38919,106 @@ function bootstrapOutboundCodec(method) {
     default:
       return;
   }
+}
+function traceContextCarrier(meta3) {
+  const carrier = {};
+  if (meta3 === null || typeof meta3 !== "object")
+    return carrier;
+  for (const key of TRACE_CONTEXT_META_KEYS) {
+    const value = meta3[key];
+    if (typeof value === "string")
+      carrier[key] = value;
+  }
+  return carrier;
+}
+function startScope(start, report) {
+  let scope;
+  try {
+    scope = start();
+  } catch (error62) {
+    report(asInstrumentationError(error62));
+    return;
+  }
+  return scope === undefined ? undefined : guardScope(scope, report);
+}
+function runInScope(scope, fn) {
+  return scope === undefined ? fn() : scope.run(fn);
+}
+function outcomeForError(error62) {
+  if (error62 instanceof ProtocolError)
+    return {
+      type: "error",
+      error: {
+        code: error62.code,
+        message: error62.message
+      },
+      cause: error62
+    };
+  if (error62 instanceof SdkError) {
+    if (error62.code === SdkErrorCode.ConnectionClosed)
+      return { type: "closed" };
+    if (error62.code === SdkErrorCode.RequestTimeout)
+      return { type: "timeout" };
+  }
+  return {
+    type: "failed",
+    error: error62
+  };
+}
+function outcomeForAbort(reason) {
+  return reason instanceof SdkError && reason.code === SdkErrorCode.ConnectionClosed ? { type: "closed" } : { type: "cancelled" };
+}
+function guardScope(scope, report) {
+  let settled = false;
+  return {
+    run(fn) {
+      let state = "pending";
+      let value;
+      let thrown;
+      let runError;
+      try {
+        scope.run(() => {
+          try {
+            value = fn();
+            state = "ok";
+            return value;
+          } catch (error62) {
+            state = "threw";
+            thrown = error62;
+            throw error62;
+          }
+        });
+      } catch (error62) {
+        if (state !== "threw")
+          runError = error62;
+      }
+      if (runError !== undefined)
+        report(asInstrumentationError(runError));
+      if (state === "ok")
+        return value;
+      if (state === "threw")
+        throw thrown;
+      if (runError === undefined)
+        report(/* @__PURE__ */ new Error("Instrumentation failed: scope.run() did not call fn"));
+      return fn();
+    },
+    end(outcome) {
+      if (settled)
+        return;
+      settled = true;
+      try {
+        scope.end(outcome);
+      } catch (error62) {
+        report(asInstrumentationError(error62));
+      }
+    }
+  };
+}
+function asInstrumentationError(error62) {
+  return new Error(`Instrumentation failed: ${error62 instanceof Error ? error62.message : String(error62)}`, { cause: error62 });
+}
+function useAsExtension(protocol, method, middleware) {
+  addExtensionMiddleware(protocol, method, middleware);
 }
 function liftWireOnlyMaterial(message, kind) {
   const params = message.params;
@@ -37574,6 +39082,9 @@ function codecResultValidator(codec2, method) {
 }
 function requestStateAccessor(value) {
   return () => value;
+}
+function setProtocolInstrumentation(instance, instrumentation) {
+  writeInstrumentation(instance, instrumentation);
 }
 function isPlainObject$1(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -37700,6 +39211,35 @@ function manualInputRequiredValue(decoded) {
     ...decoded._meta !== undefined && { _meta: decoded._meta }
   };
 }
+function guardLogger(logger) {
+  if (logger === null || logger === undefined)
+    return {
+      debug: (...args) => console.debug(...args),
+      warn: (...args) => console.warn(...args)
+    };
+  const target = logger;
+  return {
+    debug: (...args) => {
+      try {
+        target.debug?.(...args);
+      } catch {}
+    },
+    warn: (...args) => {
+      try {
+        target.warn?.(...args);
+      } catch {}
+    }
+  };
+}
+function setInstanceLogger(instance, logger) {
+  Object.defineProperty(instance, LOGGER, {
+    value: guardLogger(logger),
+    configurable: true
+  });
+}
+function instanceLogger(instance) {
+  return instance[LOGGER] ?? guardLogger(undefined);
+}
 function mediaTypeEssence(header) {
   if (!header)
     return;
@@ -37711,6 +39251,195 @@ function mediaTypeEssence(header) {
       return;
     return essence;
   }
+}
+function openTelemetryInstrumentation(scopeName) {
+  const tracer = () => import_api8.trace.getTracer(scopeName);
+  let durations;
+  let durationsProvider;
+  const duration3 = (side) => {
+    const provider = import_api8.metrics.getMeterProvider();
+    if (durations === undefined || durationsProvider !== provider) {
+      durationsProvider = provider;
+      const meter = provider.getMeter(scopeName);
+      const histogram = (name, description) => meter.createHistogram(name, {
+        unit: "s",
+        description,
+        advice: { explicitBucketBoundaries: DURATION_BUCKETS }
+      });
+      durations = {
+        client: histogram("mcp.client.operation.duration", "The duration of the MCP request or notification as observed on the sender from the time it was sent until the response or ack is received."),
+        server: histogram("mcp.server.operation.duration", "MCP request or notification duration as observed on the receiver from the time it was received until the result or ack is sent.")
+      };
+    }
+    return durations[side];
+  };
+  const extract = (ctx, carrier) => import_api8.propagation.extract(ctx, carrier, metaGetter);
+  const finish = (span, side, method, target, metricAttributes, outcome, started) => {
+    let errorType;
+    switch (outcome.type) {
+      case "result":
+        if (method === "tools/call" && outcome.result.isError === true) {
+          errorType = "tool_error";
+          span.setStatus({ code: import_api8.SpanStatusCode.ERROR });
+        }
+        break;
+      case "error": {
+        const { code: code2, message } = outcome.error;
+        span.setAttribute("rpc.response.status_code", String(code2));
+        const metricCode = side === "client" && !isReservedErrorCode(code2) ? "_OTHER" : String(code2);
+        metricAttributes["rpc.response.status_code"] = metricCode;
+        if (side === "client" || !NOT_RECEIVER_ERRORS.has(code2)) {
+          errorType = String(code2);
+          metricAttributes["error.type"] = metricCode;
+          span.setStatus({
+            code: import_api8.SpanStatusCode.ERROR,
+            message
+          });
+          if (side === "server" && isUnexpectedException(outcome.cause))
+            span.recordException(outcome.cause);
+        }
+        break;
+      }
+      case "timeout":
+      case "cancelled":
+        errorType = outcome.type;
+        span.setStatus({ code: import_api8.SpanStatusCode.ERROR });
+        break;
+      case "closed":
+        errorType = "connection_closed";
+        span.setStatus({ code: import_api8.SpanStatusCode.ERROR });
+        break;
+      case "failed":
+        errorType = errorTypeOf(outcome.error);
+        span.setStatus({
+          code: import_api8.SpanStatusCode.ERROR,
+          ...outcome.error instanceof Error && { message: outcome.error.message }
+        });
+        break;
+      case "delivered":
+        break;
+    }
+    if (errorType !== undefined) {
+      span.setAttribute("error.type", errorType);
+      metricAttributes["error.type"] ??= errorType;
+    }
+    if (side === "server" && target !== undefined && !recognisedTarget(outcome)) {
+      span.updateName(method);
+      delete metricAttributes["gen_ai.tool.name"];
+      delete metricAttributes["gen_ai.prompt.name"];
+    }
+    span.end();
+    duration3(side).record((performance.now() - started) / 1000, metricAttributes);
+  };
+  return {
+    send(operation) {
+      if (SKIPPED_METHODS.has(operation.method))
+        return;
+      const target = targetOf(operation);
+      const attributes = startAttributes(operation, operation.method, target, "client");
+      const parent = extract(import_api8.context.active(), operation.carrier);
+      const span = tracer().startSpan(spanName(operation.method, target), {
+        kind: import_api8.SpanKind.CLIENT,
+        attributes
+      }, parent);
+      const spanContext = import_api8.trace.setSpan(parent, span);
+      const injected = {};
+      import_api8.context.with(spanContext, () => import_api8.propagation.inject(spanContext, injected, import_api8.defaultTextMapSetter));
+      Object.assign(operation.carrier, injected);
+      const metricAttributes = pickMetricAttributes(attributes);
+      const started = performance.now();
+      return {
+        run: (fn) => import_api8.context.with(spanContext, fn),
+        end: (outcome) => finish(span, "client", operation.method, target, metricAttributes, outcome, started)
+      };
+    },
+    receive(operation) {
+      if (SKIPPED_METHODS.has(operation.method))
+        return;
+      const method = operation.knownMethod ? operation.method : "_OTHER";
+      const target = operation.knownMethod ? targetOf(operation) : undefined;
+      const attributes = startAttributes(operation, method, target, "server");
+      if (operation.httpRequest !== undefined) {
+        attributes["network.protocol.name"] = "http";
+        attributes["network.transport"] = "tcp";
+      }
+      const active = import_api8.context.active();
+      const parent = operation.meta === undefined ? active : extract(active, operation.meta);
+      const ambient = import_api8.trace.getSpanContext(active);
+      const remote = import_api8.trace.getSpanContext(parent);
+      const links = remote !== undefined && remote !== ambient && import_api8.isSpanContextValid(remote) && ambient !== undefined && import_api8.isSpanContextValid(ambient) ? [{ context: ambient }] : [];
+      const span = tracer().startSpan(spanName(method, target), {
+        kind: import_api8.SpanKind.SERVER,
+        attributes,
+        links
+      }, parent);
+      const spanContext = import_api8.trace.setSpan(parent, span);
+      const metricAttributes = pickMetricAttributes(attributes);
+      const started = performance.now();
+      return {
+        run: (fn) => import_api8.context.with(spanContext, fn),
+        end: (outcome) => finish(span, "server", method, target, metricAttributes, outcome, started)
+      };
+    }
+  };
+}
+function targetOf(operation) {
+  if (operation.method !== "tools/call" && operation.method !== "prompts/get")
+    return;
+  const name = operation.params?.name;
+  return typeof name === "string" ? name : undefined;
+}
+function spanName(method, target) {
+  return target === undefined ? method : `${method} ${target}`;
+}
+function startAttributes(operation, method, target, side) {
+  const attributes = { "mcp.method.name": method };
+  if (operation.id !== undefined)
+    attributes["jsonrpc.request.id"] = String(operation.id);
+  const requested = operation.method === "initialize" ? operation.params?.protocolVersion : undefined;
+  const requestedVersion = typeof requested === "string" && (side === "client" || KNOWN_PROTOCOL_VERSIONS.has(requested)) ? requested : undefined;
+  const protocolVersion = operation.protocolVersion ?? requestedVersion;
+  if (protocolVersion !== undefined)
+    attributes["mcp.protocol.version"] = protocolVersion;
+  if (operation.sessionId !== undefined)
+    attributes["mcp.session.id"] = operation.sessionId;
+  if (method === "tools/call") {
+    attributes["gen_ai.operation.name"] = "execute_tool";
+    if (target !== undefined)
+      attributes["gen_ai.tool.name"] = target;
+  }
+  if (method === "prompts/get" && target !== undefined)
+    attributes["gen_ai.prompt.name"] = target;
+  if (RESOURCE_URI_METHODS.has(method)) {
+    const uri = operation.params?.uri;
+    if (typeof uri === "string")
+      attributes["mcp.resource.uri"] = uri;
+  }
+  return attributes;
+}
+function pickMetricAttributes(attributes) {
+  const picked = {};
+  for (const key of METRIC_ATTRIBUTES)
+    if (attributes[key] !== undefined)
+      picked[key] = attributes[key];
+  return picked;
+}
+function recognisedTarget(outcome) {
+  return outcome.type === "result" || outcome.type === "error" && outcome.cause !== undefined && outcome.error.code !== INVALID_PARAMS2;
+}
+function isReservedErrorCode(code2) {
+  return Number.isInteger(code2) && code2 >= -32768 && code2 <= -32000;
+}
+function isUnexpectedException(cause) {
+  return cause instanceof Error && typeof cause.code !== "number";
+}
+function errorTypeOf(error62) {
+  if (!(error62 instanceof Error))
+    return "_OTHER";
+  const code2 = error62.code;
+  if (typeof code2 === "string" && /^[A-Z][A-Z0-9_]*$/.test(code2))
+    return code2;
+  return STANDARD_ERROR_NAMES.has(error62.name) ? error62.name : "_OTHER";
 }
 function normalizeHeaders(headers) {
   if (!headers)
@@ -37794,12 +39523,13 @@ function unfollowedRedirect(url2, response) {
   }
   return `Redirect to ${target.href} not followed; use that URL as the endpoint if it is the intended server`;
 }
-var BRANDS, OAuthErrorCode, OAuthError, SdkErrorCode, SdkError, SdkHttpError, FIRST_MODERN_PROTOCOL_VERSION = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS, TOOL_RESULT_FOREIGN_FAMILY_KEYS, memo$1, REF_REWRITE_DATA_POSITION_KEYS, REF_REWRITE_NAME_MAP_KEYS, requestMethodKeys$1, notificationMethodKeys$1, resultMethodKeys, maps$1, rev2025RequestMethods, rev2025NotificationMethods, NOT_IN_ERA$1, rev2025Codec, memo2, CACHEABLE_RESULT_METHODS, RESULT_CACHE_HINT_FALLBACK, ProtocolErrorCode, ProtocolError, ResourceNotFoundError, UrlElicitationRequiredError, UnsupportedProtocolVersionError, MissingRequiredClientCapabilityError, DEFAULT_CACHE_TTL_MS = 0, DEFAULT_CACHE_SCOPE = "private", EXTENDED_RESULT_TYPE_METHODS, INPUT_REQUEST_METHODS_2026, maps, requestMethodKeys, notificationMethodKeys, rev2026RequestMethods, rev2026NotificationMethods, NOT_IN_ERA, REQUIRED_ENVELOPE_KEYS, rev2026Codec, wireResultSchemasMemo, MODERN_WIRE_REVISION = "2026-07-28", ALL_CODECS, schemas_exports, isJSONRPCRequest = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", isInitializeRequest = (value) => InitializeRequestSchema.safeParse(value).success, isInitializedNotification = (value) => InitializedNotificationSchema.safeParse(value).success, MCP_PARAM_HEADER_PREFIX = "Mcp-Param-", X_MCP_HEADER_KEY = "x-mcp-header", RFC9110_TOKEN, PERMITTED_X_MCP_HEADER_TYPES, NON_REACHABLE_SUBSCHEMA_KEYWORDS, OBJECT_VALUED_SUBSCHEMA_KEYWORDS, BASE64_SENTINEL_PREFIX = "=?base64?", BASE64_SENTINEL_SUFFIX = "?=", HEADER_MISMATCH_ERROR_CODE = -32020, INBOUND_VALIDATION_LADDER, LADDER_ERROR_HTTP_STATUS, MCP_NAME_HEADER_SOURCE, warnedZodFallback = false, JSON_SCHEMA_CONVERSION_TARGET = "draft-2020-12", LOCAL_DEFINITION_REF, DATETIME_FRACTION_DIGITS, ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS, ROOT_KEYS, PROPERTY_KEYS_BY_TYPE, SUPPORTED_STRING_FORMATS, inputRequired, DEFAULT_INPUT_REQUIRED_AUTO_FULFILL = true, DEFAULT_INPUT_REQUIRED_MAX_ROUNDS = 10, REQUEST_STATE_ONLY_LEG_PACING_MS = 250, SPEC_SCHEMA_KEYS, authSchemas, _specTypeSchemas, _isSpecType, specTypeSchemas, isSpecType, DEFAULT_REQUEST_TIMEOUT_MSEC = 60000, RESERVED_ENVELOPE_META_KEYS, RETRY_PARAMS_KEYS, NO_REQUEST_STATE, writeNegotiatedProtocolVersion, Protocol, require_content_type, import_content_type, STDIO_DEFAULT_MAX_BUFFER_SIZE, REDIRECT_STATUSES, MAX_REDIRECTS = 5, leftToFetch;
-var init_src_CeKsbNLO = __esm(() => {
+var import_api8, BRANDS, OAuthErrorCode, OAuthError, SdkErrorCode, SdkError, SdkHttpError, FIRST_MODERN_PROTOCOL_VERSION = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS, TOOL_RESULT_FOREIGN_FAMILY_KEYS, memo$1, REF_REWRITE_DATA_POSITION_KEYS, REF_REWRITE_NAME_MAP_KEYS, requestMethodKeys$1, notificationMethodKeys$1, resultMethodKeys, maps$1, rev2025RequestMethods, rev2025NotificationMethods, NOT_IN_ERA$1, rev2025Codec, memo2, CACHEABLE_RESULT_METHODS, RESULT_CACHE_HINT_FALLBACK, ProtocolErrorCode, ProtocolError, ResourceNotFoundError, UrlElicitationRequiredError, UnsupportedProtocolVersionError, MissingRequiredClientCapabilityError, DEFAULT_CACHE_TTL_MS = 0, DEFAULT_CACHE_SCOPE = "private", EXTENDED_RESULT_TYPE_METHODS, INPUT_REQUEST_METHODS_2026, maps, requestMethodKeys, notificationMethodKeys, rev2026RequestMethods, rev2026NotificationMethods, NOT_IN_ERA, REQUIRED_ENVELOPE_KEYS, rev2026Codec, wireResultSchemasMemo, MODERN_WIRE_REVISION = "2026-07-28", methodsOf = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived, ALL_CODECS, states, schemas_exports, isJSONRPCRequest = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", isInitializeRequest = (value) => InitializeRequestSchema.safeParse(value).success, isInitializedNotification = (value) => InitializedNotificationSchema.safeParse(value).success, MCP_PARAM_HEADER_PREFIX = "Mcp-Param-", X_MCP_HEADER_KEY = "x-mcp-header", RFC9110_TOKEN, PERMITTED_X_MCP_HEADER_TYPES, NON_REACHABLE_SUBSCHEMA_KEYWORDS, OBJECT_VALUED_SUBSCHEMA_KEYWORDS, BASE64_SENTINEL_PREFIX = "=?base64?", BASE64_SENTINEL_SUFFIX = "?=", HEADER_MISMATCH_ERROR_CODE = -32020, LADDER_ERROR_HTTP_STATUS, MCP_NAME_HEADER_SOURCE, DEFAULT_INPUT_REQUIRED_AUTO_FULFILL = true, DEFAULT_INPUT_REQUIRED_MAX_ROUNDS = 10, REQUEST_STATE_ONLY_LEG_PACING_MS = 250, SPEC_SCHEMA_KEYS, authSchemas, isSpecType, TRACE_CONTEXT_META_KEYS, DEFAULT_REQUEST_TIMEOUT_MSEC = 60000, RESERVED_ENVELOPE_META_KEYS, RETRY_PARAMS_KEYS, noHandlerErrors, noHandlerResponses, addExtensionMiddleware, NO_REQUEST_STATE, writeNegotiatedProtocolVersion, writeInstrumentation, Protocol, LOGGER, require_content_type, import_content_type, DURATION_BUCKETS, NOT_RECEIVER_ERRORS, INVALID_PARAMS2 = -32602, RESOURCE_URI_METHODS, SKIPPED_METHODS, KNOWN_PROTOCOL_VERSIONS, STANDARD_ERROR_NAMES, METRIC_ATTRIBUTES, metaGetter, STDIO_DEFAULT_MAX_BUFFER_SIZE, REDIRECT_STATUSES, MAX_REDIRECTS = 5, leftToFetch;
+var init_src_4TMN2cj3 = __esm(() => {
   init_chunk_DYPzFuB5();
   init_dialects_BAIiebX0();
   init_internal();
   init_v4();
+  import_api8 = __toESM(require_src(), 1);
   BRANDS = Symbol.for("mcp.sdk.errorBrands");
   OAuthErrorCode = /* @__PURE__ */ function(OAuthErrorCode$1) {
     OAuthErrorCode$1["InvalidRequest"] = "invalid_request";
@@ -38335,6 +40065,7 @@ var init_src_CeKsbNLO = __esm(() => {
     }
   };
   ALL_CODECS = [rev2025Codec, rev2026Codec];
+  states = /* @__PURE__ */ new WeakMap;
   schemas_exports = /* @__PURE__ */ __exportAll({
     AnnotationsSchema: () => AnnotationsSchema,
     AudioContentSchema: () => AudioContentSchema,
@@ -38535,84 +40266,6 @@ var init_src_CeKsbNLO = __esm(() => {
     "$defs",
     "definitions"
   ]);
-  INBOUND_VALIDATION_LADDER = [
-    {
-      rung: "http-method",
-      order: 1,
-      evaluatedAt: "edge",
-      codes: [-32000],
-      conformance: [],
-      rationale: "The modern era is POST-only; GET/DELETE are body-less 2025-era session operations and are method-routed to legacy serving (405 when legacy serving is not configured), before any body is read."
-    },
-    {
-      rung: "jsonrpc-shape",
-      order: 2,
-      evaluatedAt: "edge",
-      codes: [ProtocolErrorCode.InvalidRequest],
-      conformance: ["server-stateless"],
-      rationale: "The body must be a JSON-RPC request or notification: posted responses and batch arrays containing a modern or invalid element are rejected before classification (element-wise batch rule); all-legacy arrays stay legacy traffic."
-    },
-    {
-      rung: "era-classification",
-      order: 3,
-      evaluatedAt: "edge",
-      codes: [HEADER_MISMATCH_ERROR_CODE, ProtocolErrorCode.UnsupportedProtocolVersion],
-      conformance: [
-        "server-stateless",
-        "http-header-validation",
-        "http-custom-header-server-validation"
-      ],
-      rationale: "Body-primary era classification with the protocol-version header as a cross-check; a header/body disagreement is rejected with -32020 (HeaderMismatch), and an envelope-less request on a modern-only endpoint is answered with the unsupported-protocol-version error naming the supported revisions."
-    },
-    {
-      rung: "envelope",
-      order: 4,
-      evaluatedAt: "edge",
-      codes: [ProtocolErrorCode.InvalidParams],
-      conformance: ["server-stateless"],
-      rationale: "A present envelope claim with a malformed envelope — and a missing envelope on a request whose protocol-version header names a modern revision — is an invalid-params rejection naming the offending or missing key(s); never a silent fall back to legacy handling. This is the only place an invalid-params rejection maps to HTTP 400."
-    },
-    {
-      rung: "method-registry",
-      order: 5,
-      evaluatedAt: "dispatch",
-      codes: [ProtocolErrorCode.MethodNotFound],
-      conformance: ["server-stateless"],
-      rationale: "Method existence outranks parameter validity: a method absent from the negotiated revision’s registry (or with no handler installed) answers method-not-found before params or capabilities are looked at."
-    },
-    {
-      rung: "request-params",
-      order: 6,
-      evaluatedAt: "dispatch",
-      codes: [ProtocolErrorCode.InvalidParams],
-      conformance: [],
-      rationale: "Per-method params validation; emitted in-band by the dispatch layer (HTTP 200), never via the ladder status table."
-    },
-    {
-      rung: "standard-header-validation",
-      order: 7,
-      evaluatedAt: "pre-dispatch",
-      codes: [HEADER_MISMATCH_ERROR_CODE],
-      conformance: ["http-header-validation"],
-      rationale: "SEP-2243 standard `MCP-Protocol-Version` / `Mcp-Method` / `Mcp-Name` headers — presence, sentinel decoding, and `Mcp-Name` ↔ body cross-check — are validated by the HTTP entry on a modern-classified request after the supported-revision gate and before dispatch. The spec requires `MCP-Protocol-Version` and `Mcp-Method` on every modern *request* POST (`Mcp-Name` only for the methods that mirror `params.name` / `params.uri` / `params.taskId`, see `MCP_NAME_HEADER_SOURCE`) and names them in that order, so a request missing several is answered by the earliest. Notification POSTs are exempt: the presence half runs on requests only, so a modern-enveloped notification is dispatched even with no standard headers at all. The classifier’s own header-mismatch cells (protocol-version, `Mcp-Method` mismatch) stay on the edge `era-classification` rung; this rung carries the entry-layer presence/`Mcp-Name` half — including the missing `MCP-Protocol-Version` cell, which cannot live on the edge rung without breaking body-primary classification. Evaluated before the capability gate, the factory call, and the `Mcp-Param-*` rung so a request that fails several rungs is answered by the standard-header rung first. The documented order (after method-registry 5 and request-params 6) is NOT the observed precedence: serveModern evaluates this rung immediately after the supported-revision gate, so a request that also fails a dispatch rung is answered here before the dispatch rungs (5–6) are consulted."
-    },
-    {
-      rung: "client-capabilities",
-      order: 8,
-      evaluatedAt: "pre-dispatch",
-      codes: [ProtocolErrorCode.MissingRequiredClientCapability],
-      conformance: ["server-stateless"],
-      rationale: "The capability requirement is checked by the HTTP entry, pre-dispatch, against the validated envelope the classifier produced — pinning the spec-mandated HTTP 400 independently of how dispatch- and handler-produced errors are mapped. The documented order (after method resolution and params validation) is preserved observably only while the requirement table is empty: once a served method gains a requirement entry, a request that is missing the capability and would also fail a dispatch rung is answered by this gate first, so the entry must consult the method registry before the gate if the documented precedence is to stay observable."
-    },
-    {
-      rung: "param-header-validation",
-      order: 9,
-      evaluatedAt: "pre-dispatch",
-      codes: [HEADER_MISMATCH_ERROR_CODE],
-      conformance: ["http-custom-header-server-validation"],
-      rationale: "SEP-2243 `Mcp-Param-*` headers are validated against the named tool’s `x-mcp-header` declarations and the body `arguments` after the tool registry is known and before dispatch reaches the handler; a missing/disagreeing/malformed header is rejected 400 / -32020 with the same shape as the standard-header cross-checks. The documented order (after method resolution and params validation) is preserved observably only when the body `arguments` would otherwise validate: the check runs pre-dispatch, so a `tools/call` that fails BOTH this rung and a dispatch-time rung (e.g. order-6 `request-params`, -32602) is answered by this gate first with 400 / -32020, not by the earlier-ordered rung."
-    }
-  ];
   LADDER_ERROR_HTTP_STATUS = {
     [ProtocolErrorCode.ParseError]: 400,
     [ProtocolErrorCode.InvalidRequest]: 400,
@@ -38629,61 +40282,6 @@ var init_src_CeKsbNLO = __esm(() => {
     "tasks/update": "taskId",
     "tasks/cancel": "taskId"
   };
-  LOCAL_DEFINITION_REF = /^#\/(\$defs|definitions)\/([^/~%]+)$/;
-  DATETIME_FRACTION_DIGITS = /\\\.\\d\{(\d+)\}/;
-  ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS = new Set([
-    "$comment",
-    "deprecated",
-    "description",
-    "examples",
-    "readOnly",
-    "title",
-    "writeOnly"
-  ]);
-  ROOT_KEYS = new Set(["$schema", ...Object.keys(ElicitRequestFormParamsSchema.shape.requestedSchema.shape)]);
-  PROPERTY_KEYS_BY_TYPE = {
-    string: shapeKeys([
-      StringSchemaSchema,
-      UntitledSingleSelectEnumSchemaSchema,
-      TitledSingleSelectEnumSchemaSchema,
-      LegacyTitledEnumSchemaSchema
-    ]),
-    number: shapeKeys([NumberSchemaSchema]),
-    integer: shapeKeys([NumberSchemaSchema]),
-    boolean: shapeKeys([BooleanSchemaSchema]),
-    array: shapeKeys([UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema])
-  };
-  SUPPORTED_STRING_FORMATS = new Set(StringSchemaSchema.shape.format.unwrap().options);
-  inputRequired = Object.assign(buildInputRequired, {
-    elicit(params) {
-      try {
-        return {
-          method: "elicitation/create",
-          params: normalizeElicitInputParams(params)
-        };
-      } catch (error62) {
-        throw error62 instanceof ProtocolError ? new TypeError(error62.message, { cause: error62 }) : error62;
-      }
-    },
-    elicitUrl(params) {
-      return {
-        method: "elicitation/create",
-        params: {
-          ...params,
-          mode: "url"
-        }
-      };
-    },
-    createMessage(params) {
-      return {
-        method: "sampling/createMessage",
-        params
-      };
-    },
-    listRoots() {
-      return { method: "roots/list" };
-    }
-  });
   SPEC_SCHEMA_KEYS = [
     "AnnotationsSchema",
     "AudioContentSchema",
@@ -38861,14 +40459,12 @@ var init_src_CeKsbNLO = __esm(() => {
     OpenIdProviderDiscoveryMetadataSchema,
     OpenIdProviderMetadataSchema
   };
-  _specTypeSchemas = {};
-  _isSpecType = {};
-  for (const key of SPEC_SCHEMA_KEYS)
-    register(key, schemas_exports[key]);
-  for (const [key, schema] of Object.entries(authSchemas))
-    register(key, schema);
-  specTypeSchemas = Object.freeze(_specTypeSchemas);
-  isSpecType = Object.freeze(_isSpecType);
+  isSpecType = /* @__PURE__ */ byTypeName((schema) => (v) => schema.safeParse(v).success);
+  TRACE_CONTEXT_META_KEYS = [
+    TRACEPARENT_META_KEY,
+    TRACESTATE_META_KEY,
+    BAGGAGE_META_KEY
+  ];
   RESERVED_ENVELOPE_META_KEYS = [
     PROTOCOL_VERSION_META_KEY,
     CLIENT_INFO_META_KEY,
@@ -38876,12 +40472,17 @@ var init_src_CeKsbNLO = __esm(() => {
     LOG_LEVEL_META_KEY
   ];
   RETRY_PARAMS_KEYS = ["inputResponses", "requestState"];
+  noHandlerErrors = /* @__PURE__ */ new WeakSet;
+  noHandlerResponses = /* @__PURE__ */ new WeakSet;
   NO_REQUEST_STATE = requestStateAccessor(undefined);
   Protocol = class {
     _transport;
     _requestMessageId = 0;
     _requestHandlers = /* @__PURE__ */ new Map;
     _customSchemaRequestMethods = /* @__PURE__ */ new Set;
+    _requestMiddleware = [];
+    _extensionMiddleware = [];
+    _acceptedResultTypes = /* @__PURE__ */ new Map;
     _requestHandlerAbortControllers = /* @__PURE__ */ new Map;
     _notificationHandlers = /* @__PURE__ */ new Map;
     _responseHandlers = /* @__PURE__ */ new Map;
@@ -38893,7 +40494,11 @@ var init_src_CeKsbNLO = __esm(() => {
       writeNegotiatedProtocolVersion = (instance, version2) => {
         instance._negotiatedProtocolVersion = version2;
       };
+      writeInstrumentation = (instance, instrumentation) => {
+        instance._instrumentation = instrumentation;
+      };
     }
+    _instrumentation;
     _supportedProtocolVersions;
     onclose;
     onerror;
@@ -38935,7 +40540,8 @@ var init_src_CeKsbNLO = __esm(() => {
       }));
     }
     _getRequestHandler(method) {
-      return this._requestHandlers.get(method);
+      const handler = this._requestHandlers.get(method);
+      return handler === undefined ? undefined : this._withMiddleware(method, handler);
     }
     async _oncancel(notification) {
       if (notification.params.requestId === undefined)
@@ -38976,6 +40582,9 @@ var init_src_CeKsbNLO = __esm(() => {
       }
     }
     async connect(transport) {
+      const extensionsReady = extensionStateOf(this)?.ready;
+      if (extensionsReady !== undefined)
+        await extensionsReady;
       this._transport = transport;
       const _onclose = this.transport?.onclose;
       this._transport.onclose = () => {
@@ -39047,7 +40656,14 @@ var init_src_CeKsbNLO = __esm(() => {
       const fallback = this.fallbackNotificationHandler;
       if (handler === undefined && fallback === undefined)
         return;
-      Promise.resolve().then(() => handler === undefined ? fallback(notification) : handler(notification, codec2)).catch((error62) => this._onerror(/* @__PURE__ */ new Error(`Uncaught error in notification handler: ${error62}`)));
+      const scope = this._startInbound(rawNotification, this._notificationHandlers.has(notification.method) || isSpecNotificationMethod(notification.method), extra);
+      runInScope(scope, () => Promise.resolve().then(() => handler === undefined ? fallback(notification) : handler(notification, codec2))).then(() => scope?.end({ type: "delivered" }), (error62) => {
+        scope?.end({
+          type: "failed",
+          error: error62
+        });
+        this._onerror(/* @__PURE__ */ new Error(`Uncaught error in notification handler: ${error62}`));
+      });
     }
     _onrequest(rawRequest, extra) {
       const { message: request, lifted } = liftWireOnlyMaterial(rawRequest, "request");
@@ -39057,7 +40673,15 @@ var init_src_CeKsbNLO = __esm(() => {
         return;
       }
       const capturedTransport = this._transport;
+      const scope = this._startInbound(rawRequest, this._requestHandlers.has(request.method) || isSpecRequestMethod(request.method), extra);
       const sendErrorResponse = (code2, message, data) => {
+        scope?.end({
+          type: "error",
+          error: {
+            code: code2,
+            message
+          }
+        });
         const errorResponse = {
           jsonrpc: "2.0",
           id: request.id,
@@ -39085,7 +40709,7 @@ var init_src_CeKsbNLO = __esm(() => {
         sendErrorResponse(ProtocolErrorCode.MethodNotFound, "Method not found");
         return;
       }
-      const handler = this._requestHandlers.get(request.method) ?? this.fallbackRequestHandler;
+      const handler = this._resolveRequestHandler(request.method);
       if (handler === undefined) {
         sendErrorResponse(ProtocolErrorCode.MethodNotFound, "Method not found");
         return;
@@ -39099,10 +40723,10 @@ var init_src_CeKsbNLO = __esm(() => {
         ...options,
         relatedRequestId: request.id
       });
-      const sendRequest = (r, resultSchema, options) => this._requestWithSchemaViaCodec(this._resolveOutboundCodec(r.method), r, resultSchema, {
+      const sendRequest = (r, resultSchema, options, explicitSchema = false) => this._requestWithSchemaViaCodec(this._resolveOutboundCodec(r.method), r, resultSchema, {
         ...options,
         relatedRequestId: request.id
-      });
+      }, explicitSchema);
       const abortController = new AbortController;
       this._requestHandlerAbortControllers.set(request.id, abortController);
       const partitionedInputResponses = lifted.inputResponses === undefined ? undefined : partitionInputResponses(lifted.inputResponses);
@@ -39121,7 +40745,7 @@ var init_src_CeKsbNLO = __esm(() => {
             const sendCodec = this._resolveOutboundCodec(r.method);
             this._assertOutboundRequestInEra(sendCodec, r.method);
             if (isStandardSchema(schemaOrOptions))
-              return sendRequest(r, schemaOrOptions, maybeOptions);
+              return sendRequest(r, schemaOrOptions, maybeOptions, true);
             const validate2 = codecResultValidator(sendCodec, r.method);
             if (validate2 === undefined)
               throw new TypeError(`'${r.method}' is not a spec method; pass a result schema as the second argument to ctx.mcpReq.send().`);
@@ -39132,7 +40756,9 @@ var init_src_CeKsbNLO = __esm(() => {
         http: extra?.authInfo ? { authInfo: extra.authInfo } : undefined
       };
       const ctx = this.buildContext(baseCtx, extra);
-      Promise.resolve().then(() => handler(request, ctx)).then(async (result) => {
+      if (scope !== undefined)
+        abortController.signal.addEventListener("abort", () => scope.end(outcomeForAbort(abortController.signal.reason)), { once: true });
+      runInScope(scope, () => Promise.resolve().then(() => handler(request, ctx))).then(async (result) => {
         if (abortController.signal.aborted)
           return;
         let encoded;
@@ -39143,6 +40769,10 @@ var init_src_CeKsbNLO = __esm(() => {
           sendErrorResponse(ProtocolErrorCode.InternalError, "Internal error");
           return;
         }
+        scope?.end({
+          type: "result",
+          result: encoded
+        });
         const response = {
           result: encoded,
           jsonrpc: "2.0",
@@ -39162,6 +40792,16 @@ var init_src_CeKsbNLO = __esm(() => {
             ...error62["data"] !== undefined && { data: error62["data"] }
           }
         };
+        if (noHandlerErrors.has(error62))
+          noHandlerResponses.add(errorResponse);
+        scope?.end({
+          type: "error",
+          error: {
+            code: errorResponse.error.code,
+            message: errorResponse.error.message
+          },
+          cause: error62
+        });
         await capturedTransport?.send(errorResponse);
       }).catch((error62) => this._onerror(/* @__PURE__ */ new Error(`Failed to send response: ${error62}`))).finally(() => {
         if (this._requestHandlerAbortControllers.get(request.id) === abortController)
@@ -39216,7 +40856,7 @@ var init_src_CeKsbNLO = __esm(() => {
       if (isStandardSchema(schemaOrOptions)) {
         if (!isExtensionReusedRequestMethod(request.method))
           this._assertOutboundRequestInEra(codec2, request.method);
-        return this._requestWithSchemaViaCodec(codec2, request, schemaOrOptions, maybeOptions);
+        return this._requestWithSchemaViaCodec(codec2, request, schemaOrOptions, maybeOptions, true);
       }
       this._assertOutboundRequestInEra(codec2, request.method);
       const validate2 = codecResultValidator(codec2, request.method);
@@ -39250,7 +40890,7 @@ var init_src_CeKsbNLO = __esm(() => {
       this._assertOutboundRequestInEra(codec2, request.method);
       return this._requestWithSchemaViaCodec(codec2, request, resultSchema, options);
     }
-    _requestWithSchemaViaCodec(codec2, request, resultSchema, options) {
+    _requestWithSchemaViaCodec(codec2, request, resultSchema, options, acceptExtensionResultTypes = false) {
       const { relatedRequestId, resumptionToken, onresumptiontoken, headers } = options ?? {};
       const flowStartedAt = Date.now();
       let onAbort;
@@ -39292,15 +40932,16 @@ var init_src_CeKsbNLO = __esm(() => {
             }
           };
         }
-        const outbound = this._envelopeOutbound(jsonrpcRequest);
+        const { message: outbound, scope } = this._startOutbound(this._envelopeOutbound(jsonrpcRequest));
         let responseReceived = false;
-        const cancel = (reason) => {
+        const cancel = (reason, outcome) => {
           if (responseReceived)
             return;
           this._progressHandlers.delete(messageId);
+          scope?.end({ type: outcome });
           if (requestAbort === undefined) {
             if (request.method !== "initialize")
-              this._transport?.send(this._envelopeOutbound({
+              this._sendNotificationMessage(this._envelopeOutbound({
                 jsonrpc: "2.0",
                 method: "notifications/cancelled",
                 params: {
@@ -39320,17 +40961,50 @@ var init_src_CeKsbNLO = __esm(() => {
           if (options?.signal?.aborted)
             return;
           responseReceived = true;
-          if (response instanceof Error)
+          if (response instanceof Error) {
+            scope?.end(outcomeForError(response));
             return reject(response);
+          }
+          if (this._isAcceptedResultType(request.method, response.result)) {
+            if (!acceptExtensionResultTypes) {
+              const resultType = response.result.resultType;
+              reject(new SdkError(SdkErrorCode.UnsupportedResultType, `Unsupported result type '${resultType}' for ${request.method}: pass a result schema to request() to receive it`, {
+                resultType,
+                method: request.method
+              }));
+              return;
+            }
+            validateStandardSchema(resultSchema, response.result).then((parseResult) => {
+              if (parseResult.success)
+                resolve2(parseResult.data);
+              else
+                reject(new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
+            }, reject);
+            return;
+          }
           let decoded;
           try {
             decoded = codec2.decodeResult(request.method, response.result);
           } catch (error62) {
-            return reject(error62 instanceof Error ? error62 : new Error(String(error62)));
+            const decodeError = error62 instanceof Error ? error62 : new Error(String(error62));
+            scope?.end({
+              type: "failed",
+              error: decodeError
+            });
+            return reject(decodeError);
           }
-          if (decoded.kind === "invalid")
+          if (decoded.kind === "invalid") {
+            scope?.end({
+              type: "failed",
+              error: decoded.error
+            });
             return reject(decoded.error);
+          }
           if (decoded.kind === "input_required") {
+            scope?.end({
+              type: "result",
+              result: response.result
+            });
             if (options?.allowInputRequired === true)
               return resolve2(manualInputRequiredValue(decoded));
             const flow = {
@@ -39342,31 +41016,53 @@ var init_src_CeKsbNLO = __esm(() => {
               retry: (params, legOptions) => this._requestWithSchemaViaCodec(codec2, params === undefined ? { method: request.method } : {
                 method: request.method,
                 params
-              }, resultSchema, legOptions)
+              }, resultSchema, legOptions, acceptExtensionResultTypes)
             };
-            return resolve2(this._resolveNonCompleteResult(decoded, flow));
+            const inputRequired = decoded;
+            return resolve2(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired, flow)));
           }
           const result = decoded.result;
           validateStandardSchema(resultSchema, result).then((parseResult) => {
-            if (parseResult.success)
+            if (parseResult.success) {
+              scope?.end({
+                type: "result",
+                result: response.result
+              });
               resolve2(parseResult.data);
-            else
-              reject(new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
-          }, reject);
+            } else {
+              const error62 = new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`);
+              scope?.end({
+                type: "failed",
+                error: error62
+              });
+              reject(error62);
+            }
+          }, (error62) => {
+            scope?.end({
+              type: "failed",
+              error: error62
+            });
+            reject(error62);
+          });
         });
-        onAbort = () => cancel(options?.signal?.reason);
+        onAbort = () => cancel(options?.signal?.reason, "cancelled");
         options?.signal?.addEventListener("abort", onAbort, { once: true });
         const timeout = options?.timeout ?? DEFAULT_REQUEST_TIMEOUT_MSEC;
-        const timeoutHandler = () => cancel(new SdkError(SdkErrorCode.RequestTimeout, "Request timed out", { timeout }));
+        const timeoutHandler = () => cancel(new SdkError(SdkErrorCode.RequestTimeout, "Request timed out", { timeout }), "timeout");
         this._setupTimeout(messageId, timeout, options?.maxTotalTimeout, timeoutHandler, options?.resetTimeoutOnProgress ?? false);
-        this._transport.send(outbound, {
+        const transport = this._transport;
+        runInScope(scope, () => transport.send(outbound, {
           relatedRequestId,
           resumptionToken,
           onresumptiontoken,
           headers,
           requestSignal: requestAbort?.signal
-        }).catch((error62) => {
+        })).catch((error62) => {
           this._progressHandlers.delete(messageId);
+          scope?.end({
+            type: "failed",
+            error: error62
+          });
           reject(error62);
         });
       }).finally(() => {
@@ -39402,11 +41098,88 @@ var init_src_CeKsbNLO = __esm(() => {
           this._pendingDebouncedNotifications.delete(notification.method);
           if (!this._transport)
             return;
-          this._transport?.send(jsonrpcNotification, options).catch((error62) => this._onerror(error62));
+          this._sendNotificationMessage(jsonrpcNotification, options).catch((error62) => this._onerror(error62));
         });
         return;
       }
-      await this._transport.send(jsonrpcNotification, options);
+      await this._sendNotificationMessage(jsonrpcNotification, options);
+    }
+    async _sendNotificationMessage(message, options) {
+      const transport = this._transport;
+      if (!transport)
+        return;
+      const { message: outbound, scope } = this._startOutbound(message);
+      if (scope === undefined)
+        return transport.send(outbound, options);
+      try {
+        await scope.run(() => transport.send(outbound, options));
+      } catch (error62) {
+        scope.end({
+          type: "failed",
+          error: error62
+        });
+        throw error62;
+      }
+      scope.end({ type: "delivered" });
+    }
+    _startOutbound(message) {
+      const instrumentation = this._instrumentation;
+      if (instrumentation?.send === undefined)
+        return {
+          message,
+          scope: undefined
+        };
+      const params = message.params;
+      const carrier = traceContextCarrier(params?._meta);
+      const scope = startScope(() => instrumentation.send?.({
+        method: message.method,
+        ..."id" in message && { id: message.id },
+        ...params !== undefined && { params },
+        ...this._operationSession(),
+        carrier
+      }), (error62) => this._onerror(error62));
+      if (Object.keys(carrier).length === 0)
+        return {
+          message,
+          scope
+        };
+      return {
+        message: {
+          ...message,
+          params: {
+            ...params,
+            _meta: {
+              ...params?._meta,
+              ...carrier
+            }
+          }
+        },
+        scope
+      };
+    }
+    _startInbound(message, knownMethod, extra) {
+      const instrumentation = this._instrumentation;
+      if (instrumentation?.receive === undefined)
+        return;
+      const params = message.params;
+      const meta3 = params?._meta;
+      return startScope(() => instrumentation.receive?.({
+        method: message.method,
+        ..."id" in message && { id: message.id },
+        ...params !== undefined && { params },
+        ...isPlainObject$1(meta3) && { meta: meta3 },
+        ...this._operationSession(),
+        knownMethod,
+        ...extra?.request !== undefined && { httpRequest: extra.request }
+      }), (error62) => this._onerror(error62));
+    }
+    _operationSession() {
+      const sessionId = this._transport?.sessionId;
+      const protocolVersion = this._negotiatedProtocolVersion;
+      return {
+        ...sessionId !== undefined && { sessionId },
+        ...protocolVersion !== undefined && { protocolVersion }
+      };
     }
     setRequestHandler(method, schemasOrHandler, maybeHandler) {
       this.assertRequestHandlerCapability(method);
@@ -39440,6 +41213,73 @@ var init_src_CeKsbNLO = __esm(() => {
       else
         this._customSchemaRequestMethods.add(method);
       this._requestHandlers.set(method, this._wrapHandler(method, stored));
+    }
+    use(method, middleware) {
+      if (typeof middleware !== "function")
+        throw new TypeError("use: middleware is required");
+      this.assertMiddlewareMethod(method);
+      const entry = {
+        method,
+        middleware
+      };
+      this._requestMiddleware.push(entry);
+      return () => {
+        const index = this._requestMiddleware.indexOf(entry);
+        if (index !== -1)
+          this._requestMiddleware.splice(index, 1);
+      };
+    }
+    acceptResultType(method, resultType) {
+      const accepted = this._acceptedResultTypes.get(method) ?? /* @__PURE__ */ new Set;
+      accepted.add(resultType);
+      this._acceptedResultTypes.set(method, accepted);
+      return () => {
+        const current = this._acceptedResultTypes.get(method);
+        current?.delete(resultType);
+        if (current?.size === 0)
+          this._acceptedResultTypes.delete(method);
+      };
+    }
+    _isAcceptedResultType(method, raw) {
+      const accepted = this._acceptedResultTypes.get(method);
+      if (accepted === undefined || !isPlainObject$1(raw))
+        return false;
+      const resultType = raw["resultType"];
+      return typeof resultType === "string" && accepted.has(resultType);
+    }
+    _resolveRequestHandler(method) {
+      const base2 = this._requestHandlers.get(method) ?? this.fallbackRequestHandler;
+      if (this._middlewareFor(method).length === 0)
+        return base2;
+      return this._withMiddleware(method, base2 ?? (async () => {
+        const error62 = new ProtocolError(ProtocolErrorCode.MethodNotFound, "Method not found");
+        noHandlerErrors.add(error62);
+        throw error62;
+      }));
+    }
+    static {
+      addExtensionMiddleware = (protocol, method, middleware) => {
+        if (typeof middleware !== "function")
+          throw new TypeError("use: middleware is required");
+        protocol.assertMiddlewareMethod(method);
+        protocol._extensionMiddleware.push({
+          method,
+          middleware
+        });
+      };
+    }
+    assertMiddlewareMethod(_method) {}
+    _middlewareFor(method) {
+      return [...this._extensionMiddleware, ...this._requestMiddleware].filter((entry) => entry.method === method).map((entry) => entry.middleware);
+    }
+    _withMiddleware(method, handler) {
+      const stack = this._middlewareFor(method);
+      let composed = handler;
+      for (const middleware of stack.toReversed()) {
+        const next = composed;
+        composed = async (request, ctx) => middleware(request, ctx, next);
+      }
+      return composed;
     }
     _wrapHandler(_method, handler) {
       return handler;
@@ -39481,6 +41321,7 @@ var init_src_CeKsbNLO = __esm(() => {
       this._notificationHandlers.delete(method);
     }
   };
+  LOGGER = Symbol("sdkLogger");
   /*!
   * content-type
   * Copyright(c) 2015 Douglas Christopher Wilson
@@ -39540,7 +41381,62 @@ var init_src_CeKsbNLO = __esm(() => {
       this.type = type;
     }
   });
-  import_content_type = /* @__PURE__ */ __toESM(require_content_type(), 1);
+  import_content_type = /* @__PURE__ */ __toESM2(require_content_type(), 1);
+  DURATION_BUCKETS = [
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1,
+    2,
+    5,
+    10,
+    30,
+    60,
+    120,
+    300
+  ];
+  NOT_RECEIVER_ERRORS = new Set([
+    -32700,
+    -32600,
+    -32601,
+    -32602,
+    -32002
+  ]);
+  RESOURCE_URI_METHODS = new Set([
+    "resources/read",
+    "resources/subscribe",
+    "resources/unsubscribe",
+    "notifications/resources/updated"
+  ]);
+  SKIPPED_METHODS = new Set(["notifications/message"]);
+  KNOWN_PROTOCOL_VERSIONS = new Set([...SUPPORTED_PROTOCOL_VERSIONS, ...SUPPORTED_MODERN_PROTOCOL_VERSIONS]);
+  STANDARD_ERROR_NAMES = new Set([
+    "Error",
+    "TypeError",
+    "RangeError",
+    "SyntaxError",
+    "AbortError",
+    "TimeoutError"
+  ]);
+  METRIC_ATTRIBUTES = [
+    "mcp.method.name",
+    "mcp.protocol.version",
+    "gen_ai.operation.name",
+    "gen_ai.tool.name",
+    "gen_ai.prompt.name",
+    "network.transport",
+    "network.protocol.name"
+  ];
+  metaGetter = {
+    keys: (carrier) => Object.keys(carrier),
+    get: (carrier, key) => {
+      const value = carrier[key];
+      return typeof value === "string" ? value : undefined;
+    }
+  };
   STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
   REDIRECT_STATUSES = new Set([
     301,
@@ -39552,7 +41448,7 @@ var init_src_CeKsbNLO = __esm(() => {
   leftToFetch = /* @__PURE__ */ new WeakSet;
 });
 
-// node_modules/@modelcontextprotocol/client/dist/ajvProvider-BIwGVY6G.mjs
+// node_modules/@modelcontextprotocol/client/dist/ajvProvider-Ibat6S1A.mjs
 function createDefaultAjvInstance(engineClass) {
   const ajv = new engineClass({
     strict: false,
@@ -39563,7 +41459,7 @@ function createDefaultAjvInstance(engineClass) {
   addFormats(ajv);
   return ajv;
 }
-var require_code$1, require_scope, require_codegen, require_util, require_names, require_errors2, require_boolSchema, require_rules, require_applicability, require_dataType, require_defaults, require_code, require_keyword, require_subschema, require_fast_deep_equal, require_json_schema_traverse, require_resolve, require_validate, require_validation_error, require_ref_error, require_compile, require_data, require_utils, require_schemes, require_fast_uri, require_uri, require_core$3, require_id, require_ref, require_core$2, require_limitNumber, require_multipleOf, require_ucs2length, require_limitLength, require_pattern, require_limitProperties, require_required, require_limitItems, require_equal, require_uniqueItems, require_const, require_enum, require_validation$2, require_additionalItems, require_items, require_prefixItems, require_items2020, require_contains, require_dependencies, require_propertyNames, require_additionalProperties, require_properties, require_patternProperties, require_not, require_anyOf, require_oneOf, require_allOf, require_if, require_thenElse, require_applicator$2, require_format$2, require_format$1, require_metadata, require_draft7, require_types, require_discriminator, require_json_schema_draft_07, require_ajv, require_dynamicAnchor, require_dynamicRef, require_recursiveAnchor, require_recursiveRef, require_dynamic, require_dependentRequired, require_dependentSchemas, require_limitContains, require_next, require_unevaluatedProperties, require_unevaluatedItems, require_unevaluated$1, require_schema$1, require_applicator$1, require_content$1, require_core$1, require_format, require_meta_data$1, require_validation$1, require_json_schema_2019_09, require__2019, require_draft2020, require_schema4, require_applicator, require_unevaluated, require_content, require_core, require_format_annotation, require_meta_data, require_validation, require_json_schema_2020_12, require__2020, require_formats, require_limit, require_dist, import_ajv, import__2019, import__2020, import_dist, addFormats, AjvJsonSchemaValidator = class {
+var require_code$1, require_scope, require_codegen, require_util, require_names, require_errors2, require_boolSchema, require_rules, require_applicability, require_dataType, require_defaults, require_code, require_keyword, require_subschema, require_fast_deep_equal, require_json_schema_traverse, require_resolve, require_validate, require_validation_error, require_ref_error, require_compile, require_data, require_utils3, require_schemes, require_fast_uri, require_uri, require_core$3, require_id, require_ref, require_core$2, require_limitNumber, require_multipleOf, require_ucs2length, require_limitLength, require_pattern, require_limitProperties, require_required, require_limitItems, require_equal, require_uniqueItems, require_const, require_enum, require_validation$2, require_additionalItems, require_items, require_prefixItems, require_items2020, require_contains, require_dependencies, require_propertyNames, require_additionalProperties, require_properties, require_patternProperties, require_not, require_anyOf, require_oneOf, require_allOf, require_if, require_thenElse, require_applicator$2, require_format$2, require_format$1, require_metadata, require_draft7, require_types2, require_discriminator, require_json_schema_draft_07, require_ajv, require_dynamicAnchor, require_dynamicRef, require_recursiveAnchor, require_recursiveRef, require_dynamic, require_dependentRequired, require_dependentSchemas, require_limitContains, require_next, require_unevaluatedProperties, require_unevaluatedItems, require_unevaluated$1, require_schema$1, require_applicator$1, require_content$1, require_core$1, require_format, require_meta_data$1, require_validation$1, require_json_schema_2019_09, require__2019, require_draft2020, require_schema4, require_applicator, require_unevaluated, require_content, require_core, require_format_annotation, require_meta_data, require_validation, require_json_schema_2020_12, require__2020, require_formats, require_limit, require_dist, import_ajv, import__2019, import__2020, import_dist, addFormats, AjvJsonSchemaValidator = class {
   _ajv;
   _ajvDraft7;
   _ajv2019;
@@ -39601,7 +41497,7 @@ var require_code$1, require_scope, require_codegen, require_util, require_names,
     };
   }
 }, Ajv;
-var init_ajvProvider_BIwGVY6G = __esm(() => {
+var init_ajvProvider_Ibat6S1A = __esm(() => {
   init_chunk_DYPzFuB5();
   init_dialects_BAIiebX0();
   require_code$1 = /* @__PURE__ */ __commonJSMin((exports) => {
@@ -40634,12 +42530,12 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
     }
     exports.alwaysValidSchema = alwaysValidSchema;
     function checkUnknownRules(it, schema = it.schema) {
-      const { opts, self } = it;
+      const { opts, self: self2 } = it;
       if (!opts.strictSchema)
         return;
       if (typeof schema === "boolean")
         return;
-      const rules2 = self.RULES.keywords;
+      const rules2 = self2.RULES.keywords;
       for (const key in schema)
         if (!rules2[key])
           checkStrictMode(it, `unknown keyword: "${key}"`);
@@ -41003,8 +42899,8 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
   require_applicability = /* @__PURE__ */ __commonJSMin((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.shouldUseRule = exports.shouldUseGroup = exports.schemaHasRulesForType = undefined;
-    function schemaHasRulesForType({ schema, self }, type) {
-      const group = self.RULES.types[type];
+    function schemaHasRulesForType({ schema, self: self2 }, type) {
+      const group = self2.RULES.types[type];
       return group && group !== true && shouldUseGroup(schema, group);
     }
     exports.schemaHasRulesForType = schemaHasRulesForType;
@@ -41278,7 +43174,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       return allSchemaProperties(schemaMap).filter((p) => !(0, util_1.alwaysValidSchema)(it, schemaMap[p]));
     }
     exports.schemaProperties = schemaProperties;
-    function callValidateCode({ schemaCode, data, it: { gen, topSchemaRef, schemaPath, errorPath }, it }, func, context, passSchema) {
+    function callValidateCode({ schemaCode, data, it: { gen, topSchemaRef, schemaPath, errorPath }, it }, func, context2, passSchema) {
       const dataAndSchema = passSchema ? (0, codegen_1._)`${schemaCode}, ${data}, ${topSchemaRef}${schemaPath}` : data;
       const valCxt = [
         [names_1.default.instancePath, (0, codegen_1.strConcat)(names_1.default.instancePath, errorPath)],
@@ -41289,7 +43185,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       if (it.opts.dynamicRef)
         valCxt.push([names_1.default.dynamicAnchors, names_1.default.dynamicAnchors]);
       const args = (0, codegen_1._)`${dataAndSchema}, ${gen.object(...valCxt)}`;
-      return context !== codegen_1.nil ? (0, codegen_1._)`${func}.call(${context}, ${args})` : (0, codegen_1._)`${func}(${args})`;
+      return context2 !== codegen_1.nil ? (0, codegen_1._)`${func}.call(${context2}, ${args})` : (0, codegen_1._)`${func}(${args})`;
     }
     exports.callValidateCode = callValidateCode;
     const newRegExp = (0, codegen_1._)`new RegExp`;
@@ -41444,7 +43340,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       return !schemaType.length || schemaType.some((st) => st === "array" ? Array.isArray(schema) : st === "object" ? schema && typeof schema == "object" && !Array.isArray(schema) : typeof schema == st || allowUndefined && typeof schema == "undefined");
     }
     exports.validSchemaType = validSchemaType;
-    function validateKeywordUsage({ schema, opts, self, errSchemaPath }, def, keyword) {
+    function validateKeywordUsage({ schema, opts, self: self2, errSchemaPath }, def, keyword) {
       if (Array.isArray(def.keyword) ? !def.keyword.includes(keyword) : def.keyword !== keyword)
         throw new Error("ajv implementation error");
       const deps = def.dependencies;
@@ -41452,9 +43348,9 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
         throw new Error(`parent schema must have dependencies of ${keyword}: ${deps.join(",")}`);
       if (def.validateSchema) {
         if (!def.validateSchema(schema[keyword])) {
-          const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self.errorsText(def.validateSchema.errors);
+          const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self2.errorsText(def.validateSchema.errors);
           if (opts.validateSchema === "log")
-            self.logger.error(msg);
+            self2.logger.error(msg);
           else
             throw new Error(msg);
         }
@@ -41889,11 +43785,11 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       }
       (0, boolSchema_1.boolOrEmptySchema)(it, valid);
     }
-    function schemaCxtHasRules({ schema, self }) {
+    function schemaCxtHasRules({ schema, self: self2 }) {
       if (typeof schema == "boolean")
         return !schema;
       for (const key in schema)
-        if (self.RULES.all[key])
+        if (self2.RULES.all[key])
           return true;
       return false;
     }
@@ -41921,9 +43817,9 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       schemaKeywords(it, types, !(0, dataType_1.coerceAndCheckDataType)(it, types), errsCount);
     }
     function checkRefsAndKeywords(it) {
-      const { schema, errSchemaPath, opts, self } = it;
-      if (schema.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES))
-        self.logger.warn(`$ref: keywords ignored in schema at path "${errSchemaPath}"`);
+      const { schema, errSchemaPath, opts, self: self2 } = it;
+      if (schema.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self2.RULES))
+        self2.logger.warn(`$ref: keywords ignored in schema at path "${errSchemaPath}"`);
     }
     function checkNoDefault(it) {
       const { schema, opts } = it;
@@ -41967,8 +43863,8 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
         gen.assign((0, codegen_1._)`${evaluated2}.items`, items);
     }
     function schemaKeywords(it, types, typeErrors, errsCount) {
-      const { gen, schema, data, allErrors, opts, self } = it;
-      const { RULES: RULES2 } = self;
+      const { gen, schema, data, allErrors, opts, self: self2 } = it;
+      const { RULES: RULES2 } = self2;
       if (schema.$ref && (opts.ignoreKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES2))) {
         gen.block(() => keywordCode(it, "$ref", RULES2.all.$ref.definition));
         return;
@@ -42559,7 +44455,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       additionalProperties: false
     };
   });
-  require_utils = /* @__PURE__ */ __commonJSMin((exports, module) => {
+  require_utils3 = /* @__PURE__ */ __commonJSMin((exports, module) => {
     const isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     const isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
     const isPort = RegExp.prototype.test.bind(/^\d*$/u);
@@ -42817,6 +44713,31 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       }
       return output2.join("");
     }
+    function removeDotSegmentsRelative(path4) {
+      if (path4 === "" || path4[0] === "/")
+        return removeDotSegments(path4);
+      const segments = path4.split("/");
+      const last = segments.length - 1;
+      const output2 = [];
+      let trailingDirectory = false;
+      for (let i2 = 0;i2 <= last; i2++) {
+        const segment = segments[i2];
+        if (segment === "." || segment === "..") {
+          if (segment === "..")
+            if (output2.length !== 0 && output2[output2.length - 1] !== "..")
+              output2.pop();
+            else
+              output2.push("..");
+          trailingDirectory = i2 === last;
+        } else
+          output2.push(segment);
+      }
+      if (trailingDirectory && output2[output2.length - 1] !== "..")
+        output2.push("");
+      if (output2.length === 0 || output2[0] === "" || output2[0].includes(":"))
+        output2.unshift(".");
+      return output2.join("/");
+    }
     const HOST_DELIMS = {
       "@": "%40",
       "/": "%2F",
@@ -43068,6 +44989,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       encodeFragment,
       escapePreservingEscapes,
       removeDotSegments,
+      removeDotSegmentsRelative,
       isIPv4,
       isUUID,
       normalizeIPv6,
@@ -43075,7 +44997,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
     };
   });
   require_schemes = /* @__PURE__ */ __commonJSMin((exports, module) => {
-    const { isUUID } = require_utils();
+    const { isUUID } = require_utils3();
     const URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
     const supportedSchemeNames = [
       "http",
@@ -43236,15 +45158,17 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
     };
   });
   require_fast_uri = /* @__PURE__ */ __commonJSMin((exports, module) => {
-    const { normalizeIPv6, removeDotSegments, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
+    const { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils3();
     const { SCHEMES: SCHEMES2, getSchemeHandler } = require_schemes();
     const VALID_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/u;
     const MALFORMED_SCHEME_ERROR = "URI scheme is malformed.";
-    function decodeValidScheme(scheme) {
-      const decodedScheme = unescape(String(scheme));
-      if (!VALID_SCHEME.test(decodedScheme))
+    const MALFORMED_HOST_ERROR = "URI host is malformed.";
+    const FORBIDDEN_DOMAIN_HOST_CHARACTER = /[\0-\x20"#/:<>?@[\\\]^`{|}\x7F]/u;
+    function validateScheme(scheme) {
+      const stringScheme = String(scheme);
+      if (!VALID_SCHEME.test(stringScheme))
         throw new TypeError(MALFORMED_SCHEME_ERROR);
-      return decodedScheme;
+      return stringScheme;
     }
     function normalize2(uri, options) {
       if (typeof uri === "string")
@@ -43263,6 +45187,8 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved.scheme);
       const resolvedHost = resolved.host;
       const resolvedHostIsIP = resolvedHost !== undefined && resolvedHost !== "" && (isIPv4(resolvedHost) || normalizeIPv6(resolvedHost).isIPV6);
+      if (hasForbiddenDomainHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP))
+        throw new Error(MALFORMED_HOST_ERROR);
       canonicalizeHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
       const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !/\P{ASCII}/u.test(resolvedHost);
       if (resolved.error && !encodedASCIIHost)
@@ -43302,13 +45228,14 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
             if (relative.path[0] === "/")
               target.path = removeDotSegments(relative.path);
             else {
-              if ((base2.userinfo !== undefined || base2.host !== undefined || base2.port !== undefined) && !base2.path)
+              const baseHasAuthority = base2.userinfo !== undefined || base2.host !== undefined || base2.port !== undefined;
+              if (baseHasAuthority && !base2.path)
                 target.path = "/" + relative.path;
               else if (!base2.path)
                 target.path = relative.path;
               else
                 target.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative.path;
-              target.path = removeDotSegments(target.path);
+              target.path = base2.scheme === undefined && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
             target.query = relative.query;
           }
@@ -43346,19 +45273,20 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       const options = Object.assign({}, opts);
       const uriTokens = [];
       if (component.scheme)
-        component.scheme = decodeValidScheme(component.scheme);
+        component.scheme = validateScheme(component.scheme);
       const schemeHandler = getSchemeHandler(options.scheme || component.scheme);
       if (schemeHandler && schemeHandler.serialize)
         schemeHandler.serialize(component, options);
       const hasAuthority = component.userinfo !== undefined || component.host !== undefined || component.port !== undefined;
-      const pathNoScheme = !options.skipEscape && component.scheme === undefined && !hasAuthority;
+      const schemelessReference = (component.scheme === undefined || options.reference === "suffix") && !hasAuthority;
+      const pathNoScheme = !options.skipEscape && schemelessReference;
       if (component.path !== undefined)
         if (!options.skipEscape)
           component.path = serializePathEncoding(component.path, pathNoScheme);
         else
           component.path = normalizePercentEncoding(component.path);
       if (options.reference !== "suffix" && component.scheme) {
-        component.scheme = decodeValidScheme(component.scheme);
+        component.scheme = validateScheme(component.scheme);
         uriTokens.push(component.scheme, ":");
       }
       const authority = recomposeAuthority(component);
@@ -43372,8 +45300,8 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       if (component.path !== undefined) {
         let s = component.path;
         if (!options.absolutePath && (!schemeHandler || !schemeHandler.absolutePath))
-          s = removeDotSegments(s);
-        if (pathNoScheme)
+          s = schemelessReference && s[0] !== "/" ? removeDotSegmentsRelative(s) : removeDotSegments(s);
+        if (schemelessReference)
           s = serializePathEncoding(s, true);
         if (authority === undefined && s[0] === "/" && s[1] === "/")
           s = "/%2F" + s.slice(2);
@@ -43413,14 +45341,31 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       return hasMalformedPercentEncoding(matches[3]) || host !== undefined && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches[6]) || hasMalformedPercentEncoding(matches[7]) || hasMalformedPercentEncoding(matches[8]);
     }
     function canonicalizeHost(parsed, options, schemeHandler, isIP) {
-      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host))
+      if (hasForbiddenDomainHost(parsed, options, schemeHandler, isIP)) {
+        parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+        return true;
+      }
+      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
+        let url2;
         try {
-          parsed.host = new URL("http://" + parsed.host).hostname;
+          url2 = new URL("http://" + parsed.host);
         } catch (e) {
           parsed.error = parsed.error || "Host's domain name can not be converted to ASCII: " + e;
           return true;
         }
+        if (!isHostOnlyURL(url2)) {
+          parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+          return true;
+        }
+        parsed.host = url2.hostname;
+      }
       return false;
+    }
+    function hasForbiddenDomainHost(parsed, options, schemeHandler, isIP) {
+      return Boolean(parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed.host));
+    }
+    function isHostOnlyURL(url2) {
+      return url2.username === "" && url2.password === "" && url2.port === "" && url2.pathname === "/" && url2.search === "" && url2.hash === "" && url2.hostname !== "";
     }
     function parseWithStatus(uri, opts) {
       const options = Object.assign({}, opts);
@@ -43473,15 +45418,13 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
         parsed.path = matches[6] || "";
         parsed.query = matches[7];
         parsed.fragment = matches[8];
-        if (parsed.scheme !== undefined) {
-          const decodedScheme = unescape(parsed.scheme);
-          if (VALID_SCHEME.test(decodedScheme))
-            parsed.scheme = decodedScheme.toLowerCase();
+        if (parsed.scheme !== undefined)
+          if (VALID_SCHEME.test(parsed.scheme))
+            parsed.scheme = parsed.scheme.toLowerCase();
           else {
             parsed.error = parsed.error || MALFORMED_SCHEME_ERROR;
             malformedScheme = true;
           }
-        }
         malformedPercentEncoding = hasMalformedComponentPercentEncoding(matches);
         if (malformedPercentEncoding)
           parsed.error = parsed.error || "URI contains malformed percent-encoding.";
@@ -43501,7 +45444,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
             malformedIPLiteral = hasIPLiteralBracket && (!bracketedIPLiteral || ipv6result.error === true);
             parsed.host = isIP ? ipv6result.host : ipv6result.host.toLowerCase();
             if (malformedIPLiteral) {
-              parsed.error = parsed.error || "URI host is malformed.";
+              parsed.error = parsed.error || MALFORMED_HOST_ERROR;
               malformedAuthorityOrPort = true;
             }
           } else
@@ -43523,7 +45466,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
           let host = isIP ? parsed.host : normalizePercentEncoding(parsed.host, true);
           if (!isIP)
             host = normalizePercentEncoding(host.toLowerCase());
-          parsed.host = reescapeHostDelimiters(host, isIP);
+          parsed.host = isIP || options.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
         }
         if (!schemeHandler || schemeHandler && !schemeHandler.skipNormalize) {
           if (parsed.path)
@@ -44253,11 +46196,11 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       schemaType: "string",
       code(cxt) {
         const { gen, schema: $ref, it } = cxt;
-        const { baseId, schemaEnv: env, validateName, opts, self } = it;
+        const { baseId, schemaEnv: env, validateName, opts, self: self2 } = it;
         const { root } = env;
         if (($ref === "#" || $ref === "#/") && baseId === root.baseId)
           return callRootRef();
-        const schOrEnv = compile_1.resolveRef.call(self, root, baseId, $ref);
+        const schOrEnv = compile_1.resolveRef.call(self2, root, baseId, $ref);
         if (schOrEnv === undefined)
           throw new ref_error_1.default(it.opts.uriResolver, baseId, $ref);
         if (schOrEnv instanceof compile_1.SchemaEnv)
@@ -45609,7 +47552,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       },
       code(cxt, ruleType) {
         const { gen, data, $data, schema, schemaCode, it } = cxt;
-        const { opts, errSchemaPath, schemaEnv, self } = it;
+        const { opts, errSchemaPath, schemaEnv, self: self2 } = it;
         if (!opts.validateFormats)
           return;
         if ($data)
@@ -45618,7 +47561,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
           validateFormat();
         function validate$DataFormat() {
           const fmts = gen.scopeValue("formats", {
-            ref: self.formats,
+            ref: self2.formats,
             code: opts.code.formats
           });
           const fDef = gen.const("fDef", (0, codegen_1._)`${fmts}[${schemaCode}]`);
@@ -45638,7 +47581,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
           }
         }
         function validateFormat() {
-          const formatDef = self.formats[schema];
+          const formatDef = self2.formats[schema];
           if (!formatDef) {
             unknownFormat();
             return;
@@ -45650,7 +47593,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
             cxt.pass(validCondition());
           function unknownFormat() {
             if (opts.strictSchema === false) {
-              self.logger.warn(unknownMsg());
+              self2.logger.warn(unknownMsg());
               return;
             }
             throw new Error(unknownMsg());
@@ -45730,7 +47673,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
     ];
     exports.default = draft7Vocabularies;
   });
-  require_types = /* @__PURE__ */ __commonJSMin((exports) => {
+  require_types2 = /* @__PURE__ */ __commonJSMin((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DiscrError = undefined;
     var DiscrError;
@@ -45742,7 +47685,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
   require_discriminator = /* @__PURE__ */ __commonJSMin((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
     const codegen_1 = require_codegen();
-    const types_1 = require_types();
+    const types_1 = require_types2();
     const compile_1 = require_compile();
     const ref_error_1 = require_ref_error();
     const util_1 = require_util();
@@ -46093,9 +48036,9 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
     }
     exports.dynamicAnchor = dynamicAnchor;
     function _getValidate(cxt) {
-      const { schemaEnv, schema, self } = cxt.it;
+      const { schemaEnv, schema, self: self2 } = cxt.it;
       const { root, baseId, localRefs, meta: meta3 } = schemaEnv.root;
-      const { schemaId } = self.opts;
+      const { schemaId } = self2.opts;
       const sch = new compile_1.SchemaEnv({
         schema,
         schemaId,
@@ -46104,7 +48047,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
         localRefs,
         meta: meta3
       });
-      compile_1.compileSchema.call(self, sch);
+      compile_1.compileSchema.call(self2, sch);
       return (0, ref_1.getValidate)(cxt, sch);
     }
     exports.default = def;
@@ -47441,17 +49384,17 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
       error: error62,
       code(cxt) {
         const { gen, data, schemaCode, keyword, it } = cxt;
-        const { opts, self } = it;
+        const { opts, self: self2 } = it;
         if (!opts.validateFormats)
           return;
-        const fCxt = new ajv_1.KeywordCxt(it, self.RULES.all.format.definition, "format");
+        const fCxt = new ajv_1.KeywordCxt(it, self2.RULES.all.format.definition, "format");
         if (fCxt.$data)
           validate$DataFormat();
         else
           validateFormat();
         function validate$DataFormat() {
           const fmts = gen.scopeValue("formats", {
-            ref: self.formats,
+            ref: self2.formats,
             code: opts.code.formats
           });
           const fmt = gen.const("fmt", (0, codegen_1._)`${fmts}[${fCxt.schemaCode}]`);
@@ -47459,7 +49402,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
         }
         function validateFormat() {
           const format = fCxt.schema;
-          const fmtDef = self.formats[format];
+          const fmtDef = self2.formats[format];
           if (!fmtDef || fmtDef === true)
             return;
           if (typeof fmtDef != "object" || fmtDef instanceof RegExp || typeof fmtDef.compare != "function")
@@ -47521,7 +49464,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
   import_ajv = require_ajv();
   import__2019 = require__2019();
   import__2020 = require__2020();
-  import_dist = /* @__PURE__ */ __toESM(require_dist(), 1);
+  import_dist = /* @__PURE__ */ __toESM2(require_dist(), 1);
   addFormats = import_dist.default;
   Ajv = import_ajv.Ajv;
 });
@@ -47529,7 +49472,7 @@ var init_ajvProvider_BIwGVY6G = __esm(() => {
 // node_modules/@modelcontextprotocol/client/dist/shimsNode.mjs
 var CORS_IS_POSSIBLE = false;
 var init_shimsNode = __esm(() => {
-  init_ajvProvider_BIwGVY6G();
+  init_ajvProvider_Ibat6S1A();
 });
 
 // node_modules/pkce-challenge/dist/index.node.js
@@ -47575,13 +49518,13 @@ var init_index_node = __esm(() => {
   crypto2 = globalThis.crypto?.webcrypto ?? globalThis.crypto ?? import("node:crypto").then((m) => m.webcrypto);
 });
 
-// node_modules/@modelcontextprotocol/client/dist/public-CvV4ZHkX.mjs
+// node_modules/@modelcontextprotocol/client/dist/public-CDeESV79.mjs
 function discardIfIssuerMismatch(stored, issuer, opts) {
   if (!stored)
     return;
   if (typeof stored.issuer !== "string") {
     if (opts?.canPersistStamp !== false)
-      console.warn("[mcp-sdk] SEP-2352: stored OAuth credential has no 'issuer' stamp (pre-upgrade storage or provider not round-tripping the value). SEP-2352 isolation is inactive for this read; ensure your provider round-trips the issuer field.");
+      guardLogger(opts?.logger).warn?.("[mcp-sdk] SEP-2352: stored OAuth credential has no 'issuer' stamp (pre-upgrade storage or provider not round-tripping the value). SEP-2352 isolation is inactive for this read; ensure your provider round-trips the issuer field.");
     return stored.issuer === undefined ? stored : {
       ...stored,
       issuer: undefined
@@ -47779,7 +49722,7 @@ async function parseErrorResponse(input2) {
 }
 function warnCredentialInvalidation(provider, error62, invalidated) {
   const action = provider.invalidateCredentials === undefined ? `retrying authorization without discarding the stored ${invalidated} (provider implements no invalidateCredentials())` : `invalidating the stored ${invalidated} and retrying authorization`;
-  console.warn(`[mcp-sdk] OAuth ${JSON.stringify(error62.code)} — ${action}. Cause: ${JSON.stringify(error62.message)}`);
+  guardLogger(provider.sdkLogger).warn?.(`[mcp-sdk] OAuth ${JSON.stringify(error62.code)} — ${action}. Cause: ${JSON.stringify(error62.message)}`);
 }
 async function auth(provider, options) {
   try {
@@ -47808,6 +49751,7 @@ function determineScope(options) {
   return effectiveScope;
 }
 async function authInternal(provider, { serverUrl, authorizationCode, iss, scope, resourceMetadataUrl, fetchFn, skipIssuerMetadataValidation, forceReauthorization }) {
+  const logger = guardLogger(provider.sdkLogger);
   const clientMetadata = resolveClientMetadata(provider);
   const cachedState = await provider.discoveryState?.();
   let resourceMetadata;
@@ -47862,7 +49806,7 @@ async function authInternal(provider, { serverUrl, authorizationCode, iss, scope
     if (recordedIssuer === undefined) {
       if (provider.saveDiscoveryState !== undefined)
         throw new AuthorizationServerMismatchError("discoveryState was not available on the callback leg; ensure your provider persists discoveryState alongside codeVerifier", issuer);
-      console.warn("[mcp-sdk] OAuthClientProvider does not implement saveDiscoveryState()/discoveryState(); the SEP-2352 callback-leg authorization-server binding cannot be checked. Implement discoveryState (persist alongside codeVerifier) — see docs/migration/upgrade-to-v2.md §SEP-2352.");
+      logger.warn?.("[mcp-sdk] OAuthClientProvider does not implement saveDiscoveryState()/discoveryState(); the SEP-2352 callback-leg authorization-server binding cannot be checked. Implement discoveryState (persist alongside codeVerifier) — see docs/migration/upgrade-to-v2.md §SEP-2352.");
     } else if (!issuersMatch(recordedIssuer, issuer))
       throw new AuthorizationServerMismatchError(recordedIssuer, issuer);
   }
@@ -47879,7 +49823,10 @@ async function authInternal(provider, { serverUrl, authorizationCode, iss, scope
     clientMetadata: provider.clientMetadata
   });
   const rawClientInfo = await Promise.resolve(provider.clientInformation(infoCtx));
-  let clientInformation = discardIfIssuerMismatch(rawClientInfo, issuer, { canPersistStamp: provider.saveClientInformation !== undefined });
+  let clientInformation = discardIfIssuerMismatch(rawClientInfo, issuer, {
+    canPersistStamp: provider.saveClientInformation !== undefined,
+    logger
+  });
   if (clientInformation === undefined && rawClientInfo?.issuer && provider.saveClientInformation === undefined)
     throw new AuthorizationServerMismatchError(rawClientInfo.issuer, issuer);
   if (clientInformation && clientInformation.issuer === undefined) {
@@ -47939,7 +49886,7 @@ async function authInternal(provider, { serverUrl, authorizationCode, iss, scope
     }, infoCtx);
     return "AUTHORIZED";
   }
-  let tokens = discardIfIssuerMismatch(await provider.tokens(infoCtx), issuer);
+  let tokens = discardIfIssuerMismatch(await provider.tokens(infoCtx), issuer, { logger });
   if (tokens && tokens.issuer === undefined) {
     tokens = {
       ...tokens,
@@ -47965,7 +49912,7 @@ async function authInternal(provider, { serverUrl, authorizationCode, iss, scope
       if (error62 instanceof InsecureTokenEndpointError)
         throw error62;
       if (!(error62 instanceof OAuthError) || error62.code === OAuthErrorCode.ServerError)
-        console.warn(`[mcp-sdk] Could not refresh OAuth tokens; falling back to a new authorization request. Cause: ${JSON.stringify(error62 instanceof Error ? error62.message : String(error62))}`);
+        logger.warn?.(`[mcp-sdk] Could not refresh OAuth tokens; falling back to a new authorization request. Cause: ${JSON.stringify(error62 instanceof Error ? error62.message : String(error62))}`);
       else
         throw error62;
     }
@@ -47984,7 +49931,8 @@ async function authInternal(provider, { serverUrl, authorizationCode, iss, scope
     state,
     redirectUrl: provider.redirectUrl,
     scope: resolvedScope,
-    resource
+    resource,
+    skipOfflineAccessConsentPrompt: provider.skipOfflineAccessConsentPrompt
   });
   await provider.saveCodeVerifier(codeVerifier);
   await provider.redirectToAuthorization(authorizationUrl);
@@ -48193,7 +50141,7 @@ async function discoverOAuthServerInfo(serverUrl, opts) {
 function resourceIndicatorToString(resource) {
   return typeof resource === "string" ? resource : resource.href;
 }
-async function startAuthorization(authorizationServerUrl, { metadata, clientInformation, redirectUrl, scope, state, resource }) {
+async function startAuthorization(authorizationServerUrl, { metadata, clientInformation, redirectUrl, scope, state, resource, skipOfflineAccessConsentPrompt }) {
   let authorizationUrl;
   if (metadata) {
     authorizationUrl = new URL(metadata.authorization_endpoint);
@@ -48215,7 +50163,7 @@ async function startAuthorization(authorizationServerUrl, { metadata, clientInfo
     authorizationUrl.searchParams.set("state", state);
   if (scope)
     authorizationUrl.searchParams.set("scope", scope);
-  if (scope?.split(" ").includes("offline_access"))
+  if (!skipOfflineAccessConsentPrompt && scope?.split(" ").includes("offline_access"))
     authorizationUrl.searchParams.append("prompt", "consent");
   if (resource)
     authorizationUrl.searchParams.set("resource", resourceIndicatorToString(resource));
@@ -48361,6 +50309,32 @@ async function registerClient(authorizationServerUrl, { metadata, clientMetadata
     });
   return OAuthClientInformationFullSchema.parse(withoutIssuer(await response.json()));
 }
+function installClientExtensions(client, extensions, capabilities) {
+  installExtensions(client, extensions, capabilities, (capabilities$1) => client.registerCapabilities(capabilities$1), (id, installed) => contextFor(client, id, installed));
+}
+function contextFor(client, id, installed) {
+  return {
+    client,
+    capability(settings) {
+      writeExtensionCapability(client, id, settings, (capabilities) => client.registerCapabilities(capabilities));
+    },
+    require(extensionId) {
+      requireExtension("client", installed, id, extensionId);
+    },
+    use(method, middleware) {
+      useAsExtension(client, method, middleware);
+    },
+    setRequestHandler(name, schemas3, handler) {
+      setExtensionRequestHandler(client, id, name, schemas3, handler);
+    },
+    acceptResultType(method, resultType) {
+      client.acceptResultType(method, resultType);
+    }
+  };
+}
+function defaultInstrumentation() {
+  return shared ??= openTelemetryInstrumentation("@modelcontextprotocol/client");
+}
 function keyOf(key) {
   return `${key.method}\x00${JSON.stringify([key.partition ?? "", key.params ?? ""])}`;
 }
@@ -48391,16 +50365,16 @@ function markAuthSeamEscape(error62) {
 function isAuthSeamEscape(error62) {
   return (typeof error62 === "object" && error62 !== null || typeof error62 === "function") && error62[AUTH_SEAM] === true;
 }
-function classifyProbeOutcome(outcome, context) {
+function classifyProbeOutcome(outcome, context2) {
   switch (outcome.kind) {
     case "result":
-      return classifyResult(outcome.result, context);
+      return classifyResult(outcome.result, context2);
     case "rpc-error":
-      return classifyRpcError(outcome, context);
+      return classifyRpcError(outcome, context2);
     case "http-error":
-      return classifyHttpError(outcome, context);
+      return classifyHttpError(outcome, context2);
     case "network-error":
-      return classifyNetworkError(outcome.error, context);
+      return classifyNetworkError(outcome.error, context2);
     case "unusable-reply":
       return {
         kind: "error",
@@ -48412,11 +50386,11 @@ function classifyProbeOutcome(outcome, context) {
         error: outcome.error
       };
     case "closed":
-      if (context.transportKind === "stdio")
+      if (context2.transportKind === "stdio")
         return { kind: "legacy" };
-      return classifyNetworkError(/* @__PURE__ */ new Error("Connection closed during the version negotiation probe"), context);
+      return classifyNetworkError(/* @__PURE__ */ new Error("Connection closed during the version negotiation probe"), context2);
     case "timeout":
-      if (context.transportKind === "stdio")
+      if (context2.transportKind === "stdio")
         return { kind: "legacy" };
       return {
         kind: "error",
@@ -48424,29 +50398,29 @@ function classifyProbeOutcome(outcome, context) {
       };
   }
 }
-function classifyResult(result, context) {
+function classifyResult(result, context2) {
   const parsed = codecForVersion(MODERN_WIRE_REVISION).validateResult("server/discover", result);
   if (!parsed.ok)
     return { kind: "legacy" };
   const supportedVersions = parsed.value.supportedVersions;
-  const overlap = context.clientModernVersions.find((version2) => supportedVersions.includes(version2));
+  const overlap = context2.clientModernVersions.find((version2) => supportedVersions.includes(version2));
   if (overlap !== undefined)
     return {
       kind: "modern",
       version: overlap,
       discover: parsed.value
     };
-  if (context.fallbackAvailable)
+  if (context2.fallbackAvailable)
     return { kind: "legacy" };
   return {
     kind: "error",
     error: new UnsupportedProtocolVersionError({
       supported: [...supportedVersions],
-      requested: context.requestedVersion
+      requested: context2.requestedVersion
     })
   };
 }
-function classifyRpcError(outcome, context) {
+function classifyRpcError(outcome, context2) {
   const { code: code2, message, data } = outcome;
   if (code2 === UNSUPPORTED_PROTOCOL_VERSION) {
     const supported = parseSupportedList(data);
@@ -48454,10 +50428,10 @@ function classifyRpcError(outcome, context) {
       return { kind: "legacy" };
     const error62 = new UnsupportedProtocolVersionError({
       supported,
-      requested: parseRequested(data) ?? context.requestedVersion
+      requested: parseRequested(data) ?? context2.requestedVersion
     }, message);
     const supportedModern = modernProtocolVersions(supported);
-    const mutual = context.clientModernVersions.find((version2) => supportedModern.includes(version2));
+    const mutual = context2.clientModernVersions.find((version2) => supportedModern.includes(version2));
     if (mutual !== undefined)
       return {
         kind: "corrective",
@@ -48469,7 +50443,7 @@ function classifyRpcError(outcome, context) {
         kind: "error",
         error: error62
       };
-    return context.fallbackAvailable ? { kind: "legacy" } : {
+    return context2.fallbackAvailable ? { kind: "legacy" } : {
       kind: "error",
       error: error62
     };
@@ -48478,7 +50452,7 @@ function classifyRpcError(outcome, context) {
     return { kind: "legacy" };
   return { kind: "legacy" };
 }
-function classifyHttpError(outcome, context) {
+function classifyHttpError(outcome, context2) {
   if (outcome.status === 401 || outcome.status === 403) {
     const isDenial = outcome.status === 403;
     return {
@@ -48501,11 +50475,11 @@ function classifyHttpError(outcome, context) {
     };
   const rpcError = parseJsonRpcErrorBody(outcome.body);
   if (rpcError !== undefined)
-    return classifyRpcError(rpcError, context);
+    return classifyRpcError(rpcError, context2);
   return { kind: "legacy" };
 }
-function classifyNetworkError(error62, context) {
-  if (context.environment === "browser" && isOpaqueFetchTypeError(error62))
+function classifyNetworkError(error62, context2) {
+  if (context2.environment === "browser" && isOpaqueFetchTypeError(error62))
     return { kind: "legacy" };
   return {
     kind: "error",
@@ -48656,13 +50630,13 @@ async function negotiateEra(negotiation, deps) {
   const maxRetries = Math.max(0, negotiation.probe.maxRetries ?? 0);
   const clientModernVersions = negotiation.kind === "pin" ? [negotiation.version] : negotiation.modernVersions;
   const fallbackAvailable = negotiation.kind === "auto" && negotiation.fallbackAvailable;
-  const window = await ProbeWindow.open(deps.transport);
+  const window2 = await ProbeWindow.open(deps.transport);
   const probe = async () => {
     let requestedVersion = clientModernVersions[0];
     let correctiveUsed = false;
     let timeoutRetriesRemaining = maxRetries;
     for (;; ) {
-      const reply = await window.exchange((id) => buildProbeRequest(id, requestedVersion, deps.clientInfo, deps.capabilities), timeoutMs);
+      const reply = await window2.exchange((id) => buildProbeRequest(id, requestedVersion, deps.clientInfo, deps.capabilities), timeoutMs);
       if (reply.kind === "timeout" && timeoutRetriesRemaining > 0) {
         timeoutRetriesRemaining--;
         continue;
@@ -48707,10 +50681,10 @@ async function negotiateEra(negotiation, deps) {
   try {
     result = await probe();
   } catch (error62) {
-    window.detach();
+    window2.detach();
     throw error62;
   }
-  window.release();
+  window2.release();
   return result;
 }
 function readStdioServerParams(transport) {
@@ -48815,7 +50789,7 @@ function validatePrior(prior) {
   }
   throw new SdkError(SdkErrorCode.EraNegotiationFailed, "connect({ prior }): unrecognized prior — expected { kind: 'modern', discover } or { kind: 'legacy' }");
 }
-var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, InsecureTokenEndpointError, AuthorizationServerMismatchError, InsufficientScopeError, UnauthorizedError, AUTHORIZATION_CODE_RESPONSE_TYPE = "code", AUTHORIZATION_CODE_CHALLENGE_METHOD = "S256", RECOGNIZED_CHALLENGE_SCHEMES, CAP_EXEMPT_METHODS, InMemoryResponseCacheStore = class {
+var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, InsecureTokenEndpointError, AuthorizationServerMismatchError, InsufficientScopeError, UnauthorizedError, AUTHORIZATION_CODE_RESPONSE_TYPE = "code", AUTHORIZATION_CODE_CHALLENGE_METHOD = "S256", RECOGNIZED_CHALLENGE_SCHEMES, shared, CAP_EXEMPT_METHODS, InMemoryResponseCacheStore = class {
   _entries = /* @__PURE__ */ new Map;
   _maxEntries;
   _stamp = 0;
@@ -48904,11 +50878,11 @@ var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, Insecu
     const sharedPartition = this._partitionFor("public");
     if (sharedPartition === ownPartition)
       return;
-    const shared = await this._store.get({
+    const shared$1 = await this._store.get({
       ...key,
       partition: sharedPartition
     });
-    return shared?.scope === "public" ? shared : undefined;
+    return shared$1?.scope === "public" ? shared$1 : undefined;
   }
   async evict(method) {
     this._evictionGeneration.set(method, (this._evictionGeneration.get(method) ?? 0) + 1);
@@ -49069,11 +51043,11 @@ var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, Insecu
     this._savedOnClose = _transport.onclose;
   }
   static async open(transport) {
-    const window = new ProbeWindow2(transport);
+    const window2 = new ProbeWindow2(transport);
     transport.onmessage = (message) => {
-      const pending = window._pending;
+      const pending = window2._pending;
       if (pending !== undefined && (isJSONRPCResultResponse(message) || isJSONRPCErrorResponse(message)) && message.id === pending.id) {
-        window._pending = undefined;
+        window2._pending = undefined;
         if (isJSONRPCResultResponse(message))
           pending.resolve({
             kind: "response",
@@ -49088,24 +51062,24 @@ var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, Insecu
       }
     };
     transport.onerror = (error62) => {
-      window._savedOnError?.(error62);
+      window2._savedOnError?.(error62);
     };
     transport.onclose = () => {
-      const pending = window._pending;
+      const pending = window2._pending;
       if (pending !== undefined) {
-        window._pending = undefined;
+        window2._pending = undefined;
         pending.resolve({ kind: "closed" });
       }
-      window._closeDelivered = true;
-      window._savedOnClose?.();
+      window2._closeDelivered = true;
+      window2._savedOnClose?.();
     };
     try {
       await transport.start();
     } catch (error62) {
-      window.detach();
+      window2.detach();
       throw error62;
     }
-    return window;
+    return window2;
   }
   async exchange(buildRequest, timeoutMs) {
     const id = `server-discover-probe-${++this._probeCounter}`;
@@ -49168,9 +51142,9 @@ var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, Insecu
       return originalStart.call(transport);
     };
   }
-}, pendingSpentCloseGuards, LIST_CHANGED_EVICTIONS, DEFAULT_LIST_MAX_PAGES = 64, clientInternals, Client;
-var init_public_CvV4ZHkX = __esm(() => {
-  init_src_CeKsbNLO();
+}, pendingSpentCloseGuards, LIST_CHANGED_EVICTIONS, DEFAULT_LIST_MAX_PAGES = 64, Client;
+var init_public_CDeESV79 = __esm(() => {
+  init_src_4TMN2cj3();
   init_shimsNode();
   init_index_node();
   OAuthClientFlowError = class extends Error {
@@ -49291,7 +51265,6 @@ var init_public_CvV4ZHkX = __esm(() => {
     "notifications/prompts/list_changed": ["prompts/list"],
     "notifications/resources/list_changed": ["resources/list", "resources/templates/list"]
   };
-  clientInternals = {};
   Client = class extends Protocol {
     _serverCapabilities;
     _serverVersion;
@@ -49311,11 +51284,6 @@ var init_public_CvV4ZHkX = __esm(() => {
     _nextListenId = 0;
     _autoOpenedSubscription;
     _discoverResult;
-    static {
-      clientInternals.enforceStrictCapabilities = (client) => client._enforceStrictCapabilities;
-      clientInternals.walkPages = (client, method, fetchPage, items) => client._walkPages(method, fetchPage, items);
-      clientInternals.readResource = (client, params, options) => client._readResource(params, options);
-    }
     _resetConnectionState() {
       this._negotiatedProtocolVersion = undefined;
       this._serverCapabilities = undefined;
@@ -49347,6 +51315,9 @@ var init_public_CvV4ZHkX = __esm(() => {
     constructor(_clientInfo, options) {
       super(options);
       this._clientInfo = _clientInfo;
+      setInstanceLogger(this, options?.logger);
+      if (options?.openTelemetry === true)
+        setProtocolInstrumentation(this, defaultInstrumentation());
       this._capabilities = options?.capabilities ? { ...options.capabilities } : {};
       this._jsonSchemaValidator = options?.jsonSchemaValidator ?? new AjvJsonSchemaValidator;
       this._enforceStrictCapabilities = options?.enforceStrictCapabilities ?? false;
@@ -49358,6 +51329,7 @@ var init_public_CvV4ZHkX = __esm(() => {
       this._listMaxPages = options?.listMaxPages ?? DEFAULT_LIST_MAX_PAGES;
       if (options?.listChanged)
         this._listChangedConfig = options.listChanged;
+      installClientExtensions(this, options?.extensions ?? [], options?.capabilities);
     }
     buildContext(ctx, _transportInfo) {
       return ctx;
@@ -49405,6 +51377,7 @@ var init_public_CvV4ZHkX = __esm(() => {
     registerCapabilities(capabilities) {
       if (this.transport)
         throw new Error("Cannot register capabilities after connecting to transport");
+      assertExtensionCapabilitiesUnowned(this, capabilities);
       this._capabilities = mergeCapabilities(this._capabilities, capabilities);
     }
     setVersionNegotiation(options) {
@@ -49707,6 +51680,9 @@ var init_public_CvV4ZHkX = __esm(() => {
           break;
       }
     }
+    assertMiddlewareMethod(method) {
+      assertWrappable("client", method);
+    }
     assertRequestHandlerCapability(method) {
       switch (method) {
         case "sampling/createMessage":
@@ -49753,7 +51729,7 @@ var init_public_CvV4ZHkX = __esm(() => {
     }
     async listPrompts(params, options) {
       if (!this._serverCapabilities?.prompts && !this._enforceStrictCapabilities) {
-        console.debug("Client.listPrompts() called but server does not advertise prompts capability - returning empty list");
+        instanceLogger(this).debug?.("Client.listPrompts() called but server does not advertise prompts capability - returning empty list");
         return { prompts: [] };
       }
       if (params?.cursor !== undefined)
@@ -49768,7 +51744,7 @@ var init_public_CvV4ZHkX = __esm(() => {
     }
     async listResources(params, options) {
       if (!this._serverCapabilities?.resources && !this._enforceStrictCapabilities) {
-        console.debug("Client.listResources() called but server does not advertise resources capability - returning empty list");
+        instanceLogger(this).debug?.("Client.listResources() called but server does not advertise resources capability - returning empty list");
         return { resources: [] };
       }
       if (params?.cursor !== undefined)
@@ -49783,7 +51759,7 @@ var init_public_CvV4ZHkX = __esm(() => {
     }
     async listResourceTemplates(params, options) {
       if (!this._serverCapabilities?.resources && !this._enforceStrictCapabilities) {
-        console.debug("Client.listResourceTemplates() called but server does not advertise resources capability - returning empty list");
+        instanceLogger(this).debug?.("Client.listResourceTemplates() called but server does not advertise resources capability - returning empty list");
         return { resourceTemplates: [] };
       }
       if (params?.cursor !== undefined)
@@ -50178,7 +52154,7 @@ var init_public_CvV4ZHkX = __esm(() => {
     }
     async listTools(params, options) {
       if (!this._serverCapabilities?.tools && !this._enforceStrictCapabilities) {
-        console.debug("Client.listTools() called but server does not advertise tools capability - returning empty list");
+        instanceLogger(this).debug?.("Client.listTools() called but server does not advertise tools capability - returning empty list");
         return { tools: [] };
       }
       if (params?.cursor !== undefined) {
@@ -50200,7 +52176,7 @@ var init_public_CvV4ZHkX = __esm(() => {
       const filtered = result.tools.filter((tool) => {
         const scan = scanXMcpHeaderDeclarations(tool.inputSchema);
         if (!scan.valid) {
-          console.warn(`[mcp-sdk] excluding tool '${tool.name}' from tools/list: invalid x-mcp-header declaration — ${scan.reason}`);
+          instanceLogger(this).warn?.(`[mcp-sdk] excluding tool '${tool.name}' from tools/list: invalid x-mcp-header declaration — ${scan.reason}`);
           return false;
         }
         return true;
@@ -51045,9 +53021,8 @@ var withDpop = (session, getToken) => (next) => {
   }
 };
 var init_dist2 = __esm(() => {
-  init_src_CeKsbNLO();
-  init_public_CvV4ZHkX();
-  init_shimsNode();
+  init_src_4TMN2cj3();
+  init_public_CDeESV79();
   init_stream();
   SseError = class extends Error {
     static {
@@ -51086,23 +53061,11 @@ var init_dist2 = __esm(() => {
 });
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs
-var __create2, __defProp3, __getOwnPropDesc2, __getOwnPropNames2, __getProtoOf2, __hasOwnProp2, __commonJSMin2 = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports), __exportAll2 = (all, symbols) => {
-  let target = {};
-  for (var name in all) {
-    __defProp3(target, name, {
-      get: all[name],
-      enumerable: true
-    });
-  }
-  if (symbols) {
-    __defProp3(target, Symbol.toStringTag, { value: "Module" });
-  }
-  return target;
-}, __copyProps2 = (to, from, except, desc) => {
+var __create3, __defProp3, __getOwnPropDesc2, __getOwnPropNames3, __getProtoOf3, __hasOwnProp3, __commonJSMin2 = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports), __copyProps2 = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (var keys = __getOwnPropNames2(from), i2 = 0, n = keys.length, key;i2 < n; i2++) {
+    for (var keys = __getOwnPropNames3(from), i2 = 0, n = keys.length, key;i2 < n; i2++) {
       key = keys[i2];
-      if (!__hasOwnProp2.call(to, key) && key !== except) {
+      if (!__hasOwnProp3.call(to, key) && key !== except) {
         __defProp3(to, key, {
           get: ((k) => from[k]).bind(null, key),
           enumerable: !(desc = __getOwnPropDesc2(from, key)) || desc.enumerable
@@ -51111,17 +53074,17 @@ var __create2, __defProp3, __getOwnPropDesc2, __getOwnPropNames2, __getProtoOf2,
     }
   }
   return to;
-}, __toESM2 = (mod, isNodeMode, target) => (target = mod != null ? __create2(__getProtoOf2(mod)) : {}, __copyProps2(isNodeMode || !mod || !mod.__esModule ? __defProp3(target, "default", {
+}, __toESM3 = (mod, isNodeMode, target) => (target = mod != null ? __create3(__getProtoOf3(mod)) : {}, __copyProps2(isNodeMode || !mod || !mod.__esModule ? __defProp3(target, "default", {
   value: mod,
   enumerable: true
 }) : target, mod));
 var init_chunk_vYduTEsO = __esm(() => {
-  __create2 = Object.create;
+  __create3 = Object.create;
   __defProp3 = Object.defineProperty;
   __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
-  __getOwnPropNames2 = Object.getOwnPropertyNames;
-  __getProtoOf2 = Object.getPrototypeOf;
-  __hasOwnProp2 = Object.prototype.hasOwnProperty;
+  __getOwnPropNames3 = Object.getOwnPropertyNames;
+  __getProtoOf3 = Object.getPrototypeOf;
+  __hasOwnProp3 = Object.prototype.hasOwnProperty;
 });
 
 // node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs
@@ -51148,7 +53111,1487 @@ var init_dialects_CDpMbily = __esm(() => {
   DRAFT_06_URIS2 = new Set(["https://json-schema.org/draft-06/schema", "http://json-schema.org/draft-06/schema"]);
 });
 
-// node_modules/@modelcontextprotocol/server/dist/src-DdvbAHrR.mjs
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/version.js
+var require_version2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.VERSION = undefined;
+  exports.VERSION = "1.9.1";
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/internal/semver.js
+var require_semver2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.isCompatible = exports._makeCompatibilityCheck = undefined;
+  var version_1 = require_version2();
+  var re = /^(\d+)\.(\d+)\.(\d+)(-(.+))?$/;
+  function _makeCompatibilityCheck(ownVersion) {
+    const acceptedVersions = new Set([ownVersion]);
+    const rejectedVersions = new Set;
+    const myVersionMatch = ownVersion.match(re);
+    if (!myVersionMatch) {
+      return () => false;
+    }
+    const ownVersionParsed = {
+      major: +myVersionMatch[1],
+      minor: +myVersionMatch[2],
+      patch: +myVersionMatch[3],
+      prerelease: myVersionMatch[4]
+    };
+    if (ownVersionParsed.prerelease != null) {
+      return function isExactmatch(globalVersion) {
+        return globalVersion === ownVersion;
+      };
+    }
+    function _reject(v) {
+      rejectedVersions.add(v);
+      return false;
+    }
+    function _accept(v) {
+      acceptedVersions.add(v);
+      return true;
+    }
+    return function isCompatible(globalVersion) {
+      if (acceptedVersions.has(globalVersion)) {
+        return true;
+      }
+      if (rejectedVersions.has(globalVersion)) {
+        return false;
+      }
+      const globalVersionMatch = globalVersion.match(re);
+      if (!globalVersionMatch) {
+        return _reject(globalVersion);
+      }
+      const globalVersionParsed = {
+        major: +globalVersionMatch[1],
+        minor: +globalVersionMatch[2],
+        patch: +globalVersionMatch[3],
+        prerelease: globalVersionMatch[4]
+      };
+      if (globalVersionParsed.prerelease != null) {
+        return _reject(globalVersion);
+      }
+      if (ownVersionParsed.major !== globalVersionParsed.major) {
+        return _reject(globalVersion);
+      }
+      if (ownVersionParsed.major === 0) {
+        if (ownVersionParsed.minor === globalVersionParsed.minor && ownVersionParsed.patch <= globalVersionParsed.patch) {
+          return _accept(globalVersion);
+        }
+        return _reject(globalVersion);
+      }
+      if (ownVersionParsed.minor <= globalVersionParsed.minor) {
+        return _accept(globalVersion);
+      }
+      return _reject(globalVersion);
+    };
+  }
+  exports._makeCompatibilityCheck = _makeCompatibilityCheck;
+  exports.isCompatible = _makeCompatibilityCheck(version_1.VERSION);
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/internal/global-utils.js
+var require_global_utils2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.unregisterGlobal = exports.getGlobal = exports.registerGlobal = undefined;
+  var version_1 = require_version2();
+  var semver_1 = require_semver2();
+  var major = version_1.VERSION.split(".")[0];
+  var GLOBAL_OPENTELEMETRY_API_KEY = Symbol.for(`opentelemetry.js.api.${major}`);
+  var _global = typeof globalThis === "object" ? globalThis : typeof self === "object" ? self : typeof window === "object" ? window : typeof global === "object" ? global : {};
+  function registerGlobal(type, instance, diag, allowOverride = false) {
+    var _a4;
+    const api3 = _global[GLOBAL_OPENTELEMETRY_API_KEY] = (_a4 = _global[GLOBAL_OPENTELEMETRY_API_KEY]) !== null && _a4 !== undefined ? _a4 : {
+      version: version_1.VERSION
+    };
+    if (!allowOverride && api3[type]) {
+      const err2 = new Error(`@opentelemetry/api: Attempted duplicate registration of API: ${type}`);
+      diag.error(err2.stack || err2.message);
+      return false;
+    }
+    if (api3.version !== version_1.VERSION) {
+      const err2 = new Error(`@opentelemetry/api: Registration of version v${api3.version} for ${type} does not match previously registered API v${version_1.VERSION}`);
+      diag.error(err2.stack || err2.message);
+      return false;
+    }
+    api3[type] = instance;
+    diag.debug(`@opentelemetry/api: Registered a global for ${type} v${version_1.VERSION}.`);
+    return true;
+  }
+  exports.registerGlobal = registerGlobal;
+  function getGlobal(type) {
+    var _a4, _b2;
+    const globalVersion = (_a4 = _global[GLOBAL_OPENTELEMETRY_API_KEY]) === null || _a4 === undefined ? undefined : _a4.version;
+    if (!globalVersion || !(0, semver_1.isCompatible)(globalVersion)) {
+      return;
+    }
+    return (_b2 = _global[GLOBAL_OPENTELEMETRY_API_KEY]) === null || _b2 === undefined ? undefined : _b2[type];
+  }
+  exports.getGlobal = getGlobal;
+  function unregisterGlobal(type, diag) {
+    diag.debug(`@opentelemetry/api: Unregistering a global for ${type} v${version_1.VERSION}.`);
+    const api3 = _global[GLOBAL_OPENTELEMETRY_API_KEY];
+    if (api3) {
+      delete api3[type];
+    }
+  }
+  exports.unregisterGlobal = unregisterGlobal;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/diag/ComponentLogger.js
+var require_ComponentLogger2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DiagComponentLogger = undefined;
+  var global_utils_1 = require_global_utils2();
+
+  class DiagComponentLogger {
+    constructor(props) {
+      this._namespace = props.namespace || "DiagComponentLogger";
+    }
+    debug(...args) {
+      return logProxy("debug", this._namespace, args);
+    }
+    error(...args) {
+      return logProxy("error", this._namespace, args);
+    }
+    info(...args) {
+      return logProxy("info", this._namespace, args);
+    }
+    warn(...args) {
+      return logProxy("warn", this._namespace, args);
+    }
+    verbose(...args) {
+      return logProxy("verbose", this._namespace, args);
+    }
+  }
+  exports.DiagComponentLogger = DiagComponentLogger;
+  function logProxy(funcName, namespace, args) {
+    const logger = (0, global_utils_1.getGlobal)("diag");
+    if (!logger) {
+      return;
+    }
+    return logger[funcName](namespace, ...args);
+  }
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/diag/types.js
+var require_types3 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DiagLogLevel = undefined;
+  var DiagLogLevel;
+  (function(DiagLogLevel2) {
+    DiagLogLevel2[DiagLogLevel2["NONE"] = 0] = "NONE";
+    DiagLogLevel2[DiagLogLevel2["ERROR"] = 30] = "ERROR";
+    DiagLogLevel2[DiagLogLevel2["WARN"] = 50] = "WARN";
+    DiagLogLevel2[DiagLogLevel2["INFO"] = 60] = "INFO";
+    DiagLogLevel2[DiagLogLevel2["DEBUG"] = 70] = "DEBUG";
+    DiagLogLevel2[DiagLogLevel2["VERBOSE"] = 80] = "VERBOSE";
+    DiagLogLevel2[DiagLogLevel2["ALL"] = 9999] = "ALL";
+  })(DiagLogLevel = exports.DiagLogLevel || (exports.DiagLogLevel = {}));
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/diag/internal/logLevelLogger.js
+var require_logLevelLogger2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.createLogLevelDiagLogger = undefined;
+  var types_1 = require_types3();
+  function createLogLevelDiagLogger(maxLevel, logger) {
+    if (maxLevel < types_1.DiagLogLevel.NONE) {
+      maxLevel = types_1.DiagLogLevel.NONE;
+    } else if (maxLevel > types_1.DiagLogLevel.ALL) {
+      maxLevel = types_1.DiagLogLevel.ALL;
+    }
+    logger = logger || {};
+    function _filterFunc(funcName, theLevel) {
+      const theFunc = logger[funcName];
+      if (typeof theFunc === "function" && maxLevel >= theLevel) {
+        return theFunc.bind(logger);
+      }
+      return function() {};
+    }
+    return {
+      error: _filterFunc("error", types_1.DiagLogLevel.ERROR),
+      warn: _filterFunc("warn", types_1.DiagLogLevel.WARN),
+      info: _filterFunc("info", types_1.DiagLogLevel.INFO),
+      debug: _filterFunc("debug", types_1.DiagLogLevel.DEBUG),
+      verbose: _filterFunc("verbose", types_1.DiagLogLevel.VERBOSE)
+    };
+  }
+  exports.createLogLevelDiagLogger = createLogLevelDiagLogger;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/api/diag.js
+var require_diag2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DiagAPI = undefined;
+  var ComponentLogger_1 = require_ComponentLogger2();
+  var logLevelLogger_1 = require_logLevelLogger2();
+  var types_1 = require_types3();
+  var global_utils_1 = require_global_utils2();
+  var API_NAME = "diag";
+
+  class DiagAPI {
+    static instance() {
+      if (!this._instance) {
+        this._instance = new DiagAPI;
+      }
+      return this._instance;
+    }
+    constructor() {
+      function _logProxy(funcName) {
+        return function(...args) {
+          const logger = (0, global_utils_1.getGlobal)("diag");
+          if (!logger)
+            return;
+          return logger[funcName](...args);
+        };
+      }
+      const self2 = this;
+      const setLogger = (logger, optionsOrLogLevel = { logLevel: types_1.DiagLogLevel.INFO }) => {
+        var _a4, _b2, _c;
+        if (logger === self2) {
+          const err2 = new Error("Cannot use diag as the logger for itself. Please use a DiagLogger implementation like ConsoleDiagLogger or a custom implementation");
+          self2.error((_a4 = err2.stack) !== null && _a4 !== undefined ? _a4 : err2.message);
+          return false;
+        }
+        if (typeof optionsOrLogLevel === "number") {
+          optionsOrLogLevel = {
+            logLevel: optionsOrLogLevel
+          };
+        }
+        const oldLogger = (0, global_utils_1.getGlobal)("diag");
+        const newLogger = (0, logLevelLogger_1.createLogLevelDiagLogger)((_b2 = optionsOrLogLevel.logLevel) !== null && _b2 !== undefined ? _b2 : types_1.DiagLogLevel.INFO, logger);
+        if (oldLogger && !optionsOrLogLevel.suppressOverrideMessage) {
+          const stack = (_c = new Error().stack) !== null && _c !== undefined ? _c : "<failed to generate stacktrace>";
+          oldLogger.warn(`Current logger will be overwritten from ${stack}`);
+          newLogger.warn(`Current logger will overwrite one already registered from ${stack}`);
+        }
+        return (0, global_utils_1.registerGlobal)("diag", newLogger, self2, true);
+      };
+      self2.setLogger = setLogger;
+      self2.disable = () => {
+        (0, global_utils_1.unregisterGlobal)(API_NAME, self2);
+      };
+      self2.createComponentLogger = (options) => {
+        return new ComponentLogger_1.DiagComponentLogger(options);
+      };
+      self2.verbose = _logProxy("verbose");
+      self2.debug = _logProxy("debug");
+      self2.info = _logProxy("info");
+      self2.warn = _logProxy("warn");
+      self2.error = _logProxy("error");
+    }
+  }
+  exports.DiagAPI = DiagAPI;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/baggage/internal/baggage-impl.js
+var require_baggage_impl2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.BaggageImpl = undefined;
+
+  class BaggageImpl {
+    constructor(entries) {
+      this._entries = entries ? new Map(entries) : new Map;
+    }
+    getEntry(key) {
+      const entry = this._entries.get(key);
+      if (!entry) {
+        return;
+      }
+      return Object.assign({}, entry);
+    }
+    getAllEntries() {
+      return Array.from(this._entries.entries());
+    }
+    setEntry(key, entry) {
+      const newBaggage = new BaggageImpl(this._entries);
+      newBaggage._entries.set(key, entry);
+      return newBaggage;
+    }
+    removeEntry(key) {
+      const newBaggage = new BaggageImpl(this._entries);
+      newBaggage._entries.delete(key);
+      return newBaggage;
+    }
+    removeEntries(...keys) {
+      const newBaggage = new BaggageImpl(this._entries);
+      for (const key of keys) {
+        newBaggage._entries.delete(key);
+      }
+      return newBaggage;
+    }
+    clear() {
+      return new BaggageImpl;
+    }
+  }
+  exports.BaggageImpl = BaggageImpl;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/baggage/internal/symbol.js
+var require_symbol2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.baggageEntryMetadataSymbol = undefined;
+  exports.baggageEntryMetadataSymbol = Symbol("BaggageEntryMetadata");
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/baggage/utils.js
+var require_utils4 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.baggageEntryMetadataFromString = exports.createBaggage = undefined;
+  var diag_1 = require_diag2();
+  var baggage_impl_1 = require_baggage_impl2();
+  var symbol_1 = require_symbol2();
+  var diag = diag_1.DiagAPI.instance();
+  function createBaggage(entries = {}) {
+    return new baggage_impl_1.BaggageImpl(new Map(Object.entries(entries)));
+  }
+  exports.createBaggage = createBaggage;
+  function baggageEntryMetadataFromString(str3) {
+    if (typeof str3 !== "string") {
+      diag.error(`Cannot create baggage metadata from unknown type: ${typeof str3}`);
+      str3 = "";
+    }
+    return {
+      __TYPE__: symbol_1.baggageEntryMetadataSymbol,
+      toString() {
+        return str3;
+      }
+    };
+  }
+  exports.baggageEntryMetadataFromString = baggageEntryMetadataFromString;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/context/context.js
+var require_context3 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ROOT_CONTEXT = exports.createContextKey = undefined;
+  function createContextKey(description) {
+    return Symbol.for(description);
+  }
+  exports.createContextKey = createContextKey;
+
+  class BaseContext {
+    constructor(parentContext) {
+      const self2 = this;
+      self2._currentContext = parentContext ? new Map(parentContext) : new Map;
+      self2.getValue = (key) => self2._currentContext.get(key);
+      self2.setValue = (key, value) => {
+        const context2 = new BaseContext(self2._currentContext);
+        context2._currentContext.set(key, value);
+        return context2;
+      };
+      self2.deleteValue = (key) => {
+        const context2 = new BaseContext(self2._currentContext);
+        context2._currentContext.delete(key);
+        return context2;
+      };
+    }
+  }
+  exports.ROOT_CONTEXT = new BaseContext;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/diag/consoleLogger.js
+var require_consoleLogger2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.DiagConsoleLogger = exports._originalConsoleMethods = undefined;
+  var consoleMap = [
+    { n: "error", c: "error" },
+    { n: "warn", c: "warn" },
+    { n: "info", c: "info" },
+    { n: "debug", c: "debug" },
+    { n: "verbose", c: "trace" }
+  ];
+  exports._originalConsoleMethods = {};
+  if (typeof console !== "undefined") {
+    const keys = [
+      "error",
+      "warn",
+      "info",
+      "debug",
+      "trace",
+      "log"
+    ];
+    for (const key of keys) {
+      if (typeof console[key] === "function") {
+        exports._originalConsoleMethods[key] = console[key];
+      }
+    }
+  }
+
+  class DiagConsoleLogger {
+    constructor() {
+      function _consoleFunc(funcName) {
+        return function(...args) {
+          let theFunc = exports._originalConsoleMethods[funcName];
+          if (typeof theFunc !== "function") {
+            theFunc = exports._originalConsoleMethods["log"];
+          }
+          if (typeof theFunc !== "function" && console) {
+            theFunc = console[funcName];
+            if (typeof theFunc !== "function") {
+              theFunc = console.log;
+            }
+          }
+          if (typeof theFunc === "function") {
+            return theFunc.apply(console, args);
+          }
+        };
+      }
+      for (let i2 = 0;i2 < consoleMap.length; i2++) {
+        this[consoleMap[i2].n] = _consoleFunc(consoleMap[i2].c);
+      }
+    }
+  }
+  exports.DiagConsoleLogger = DiagConsoleLogger;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/metrics/NoopMeter.js
+var require_NoopMeter2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.createNoopMeter = exports.NOOP_OBSERVABLE_UP_DOWN_COUNTER_METRIC = exports.NOOP_OBSERVABLE_GAUGE_METRIC = exports.NOOP_OBSERVABLE_COUNTER_METRIC = exports.NOOP_UP_DOWN_COUNTER_METRIC = exports.NOOP_HISTOGRAM_METRIC = exports.NOOP_GAUGE_METRIC = exports.NOOP_COUNTER_METRIC = exports.NOOP_METER = exports.NoopObservableUpDownCounterMetric = exports.NoopObservableGaugeMetric = exports.NoopObservableCounterMetric = exports.NoopObservableMetric = exports.NoopHistogramMetric = exports.NoopGaugeMetric = exports.NoopUpDownCounterMetric = exports.NoopCounterMetric = exports.NoopMetric = exports.NoopMeter = undefined;
+
+  class NoopMeter {
+    constructor() {}
+    createGauge(_name, _options) {
+      return exports.NOOP_GAUGE_METRIC;
+    }
+    createHistogram(_name, _options) {
+      return exports.NOOP_HISTOGRAM_METRIC;
+    }
+    createCounter(_name, _options) {
+      return exports.NOOP_COUNTER_METRIC;
+    }
+    createUpDownCounter(_name, _options) {
+      return exports.NOOP_UP_DOWN_COUNTER_METRIC;
+    }
+    createObservableGauge(_name, _options) {
+      return exports.NOOP_OBSERVABLE_GAUGE_METRIC;
+    }
+    createObservableCounter(_name, _options) {
+      return exports.NOOP_OBSERVABLE_COUNTER_METRIC;
+    }
+    createObservableUpDownCounter(_name, _options) {
+      return exports.NOOP_OBSERVABLE_UP_DOWN_COUNTER_METRIC;
+    }
+    addBatchObservableCallback(_callback, _observables) {}
+    removeBatchObservableCallback(_callback) {}
+  }
+  exports.NoopMeter = NoopMeter;
+
+  class NoopMetric {
+  }
+  exports.NoopMetric = NoopMetric;
+
+  class NoopCounterMetric extends NoopMetric {
+    add(_value, _attributes) {}
+  }
+  exports.NoopCounterMetric = NoopCounterMetric;
+
+  class NoopUpDownCounterMetric extends NoopMetric {
+    add(_value, _attributes) {}
+  }
+  exports.NoopUpDownCounterMetric = NoopUpDownCounterMetric;
+
+  class NoopGaugeMetric extends NoopMetric {
+    record(_value, _attributes) {}
+  }
+  exports.NoopGaugeMetric = NoopGaugeMetric;
+
+  class NoopHistogramMetric extends NoopMetric {
+    record(_value, _attributes) {}
+  }
+  exports.NoopHistogramMetric = NoopHistogramMetric;
+
+  class NoopObservableMetric {
+    addCallback(_callback) {}
+    removeCallback(_callback) {}
+  }
+  exports.NoopObservableMetric = NoopObservableMetric;
+
+  class NoopObservableCounterMetric extends NoopObservableMetric {
+  }
+  exports.NoopObservableCounterMetric = NoopObservableCounterMetric;
+
+  class NoopObservableGaugeMetric extends NoopObservableMetric {
+  }
+  exports.NoopObservableGaugeMetric = NoopObservableGaugeMetric;
+
+  class NoopObservableUpDownCounterMetric extends NoopObservableMetric {
+  }
+  exports.NoopObservableUpDownCounterMetric = NoopObservableUpDownCounterMetric;
+  exports.NOOP_METER = new NoopMeter;
+  exports.NOOP_COUNTER_METRIC = new NoopCounterMetric;
+  exports.NOOP_GAUGE_METRIC = new NoopGaugeMetric;
+  exports.NOOP_HISTOGRAM_METRIC = new NoopHistogramMetric;
+  exports.NOOP_UP_DOWN_COUNTER_METRIC = new NoopUpDownCounterMetric;
+  exports.NOOP_OBSERVABLE_COUNTER_METRIC = new NoopObservableCounterMetric;
+  exports.NOOP_OBSERVABLE_GAUGE_METRIC = new NoopObservableGaugeMetric;
+  exports.NOOP_OBSERVABLE_UP_DOWN_COUNTER_METRIC = new NoopObservableUpDownCounterMetric;
+  function createNoopMeter() {
+    return exports.NOOP_METER;
+  }
+  exports.createNoopMeter = createNoopMeter;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/metrics/Metric.js
+var require_Metric2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ValueType = undefined;
+  var ValueType;
+  (function(ValueType2) {
+    ValueType2[ValueType2["INT"] = 0] = "INT";
+    ValueType2[ValueType2["DOUBLE"] = 1] = "DOUBLE";
+  })(ValueType = exports.ValueType || (exports.ValueType = {}));
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/propagation/TextMapPropagator.js
+var require_TextMapPropagator2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.defaultTextMapSetter = exports.defaultTextMapGetter = undefined;
+  exports.defaultTextMapGetter = {
+    get(carrier, key) {
+      if (carrier == null) {
+        return;
+      }
+      return carrier[key];
+    },
+    keys(carrier) {
+      if (carrier == null) {
+        return [];
+      }
+      return Object.keys(carrier);
+    }
+  };
+  exports.defaultTextMapSetter = {
+    set(carrier, key, value) {
+      if (carrier == null) {
+        return;
+      }
+      carrier[key] = value;
+    }
+  };
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/context/NoopContextManager.js
+var require_NoopContextManager2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NoopContextManager = undefined;
+  var context_1 = require_context3();
+
+  class NoopContextManager {
+    active() {
+      return context_1.ROOT_CONTEXT;
+    }
+    with(_context, fn, thisArg, ...args) {
+      return fn.call(thisArg, ...args);
+    }
+    bind(_context, target) {
+      return target;
+    }
+    enable() {
+      return this;
+    }
+    disable() {
+      return this;
+    }
+  }
+  exports.NoopContextManager = NoopContextManager;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/api/context.js
+var require_context4 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ContextAPI = undefined;
+  var NoopContextManager_1 = require_NoopContextManager2();
+  var global_utils_1 = require_global_utils2();
+  var diag_1 = require_diag2();
+  var API_NAME = "context";
+  var NOOP_CONTEXT_MANAGER = new NoopContextManager_1.NoopContextManager;
+
+  class ContextAPI {
+    constructor() {}
+    static getInstance() {
+      if (!this._instance) {
+        this._instance = new ContextAPI;
+      }
+      return this._instance;
+    }
+    setGlobalContextManager(contextManager) {
+      return (0, global_utils_1.registerGlobal)(API_NAME, contextManager, diag_1.DiagAPI.instance());
+    }
+    active() {
+      return this._getContextManager().active();
+    }
+    with(context2, fn, thisArg, ...args) {
+      return this._getContextManager().with(context2, fn, thisArg, ...args);
+    }
+    bind(context2, target) {
+      return this._getContextManager().bind(context2, target);
+    }
+    _getContextManager() {
+      return (0, global_utils_1.getGlobal)(API_NAME) || NOOP_CONTEXT_MANAGER;
+    }
+    disable() {
+      this._getContextManager().disable();
+      (0, global_utils_1.unregisterGlobal)(API_NAME, diag_1.DiagAPI.instance());
+    }
+  }
+  exports.ContextAPI = ContextAPI;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/trace_flags.js
+var require_trace_flags2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.TraceFlags = undefined;
+  var TraceFlags;
+  (function(TraceFlags2) {
+    TraceFlags2[TraceFlags2["NONE"] = 0] = "NONE";
+    TraceFlags2[TraceFlags2["SAMPLED"] = 1] = "SAMPLED";
+  })(TraceFlags = exports.TraceFlags || (exports.TraceFlags = {}));
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/invalid-span-constants.js
+var require_invalid_span_constants2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.INVALID_SPAN_CONTEXT = exports.INVALID_TRACEID = exports.INVALID_SPANID = undefined;
+  var trace_flags_1 = require_trace_flags2();
+  exports.INVALID_SPANID = "0000000000000000";
+  exports.INVALID_TRACEID = "00000000000000000000000000000000";
+  exports.INVALID_SPAN_CONTEXT = {
+    traceId: exports.INVALID_TRACEID,
+    spanId: exports.INVALID_SPANID,
+    traceFlags: trace_flags_1.TraceFlags.NONE
+  };
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/NonRecordingSpan.js
+var require_NonRecordingSpan2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NonRecordingSpan = undefined;
+  var invalid_span_constants_1 = require_invalid_span_constants2();
+
+  class NonRecordingSpan {
+    constructor(spanContext = invalid_span_constants_1.INVALID_SPAN_CONTEXT) {
+      this._spanContext = spanContext;
+    }
+    spanContext() {
+      return this._spanContext;
+    }
+    setAttribute(_key, _value) {
+      return this;
+    }
+    setAttributes(_attributes) {
+      return this;
+    }
+    addEvent(_name, _attributes) {
+      return this;
+    }
+    addLink(_link) {
+      return this;
+    }
+    addLinks(_links) {
+      return this;
+    }
+    setStatus(_status) {
+      return this;
+    }
+    updateName(_name) {
+      return this;
+    }
+    end(_endTime) {}
+    isRecording() {
+      return false;
+    }
+    recordException(_exception, _time) {}
+  }
+  exports.NonRecordingSpan = NonRecordingSpan;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/context-utils.js
+var require_context_utils2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.getSpanContext = exports.setSpanContext = exports.deleteSpan = exports.setSpan = exports.getActiveSpan = exports.getSpan = undefined;
+  var context_1 = require_context3();
+  var NonRecordingSpan_1 = require_NonRecordingSpan2();
+  var context_2 = require_context4();
+  var SPAN_KEY = (0, context_1.createContextKey)("OpenTelemetry Context Key SPAN");
+  function getSpan(context2) {
+    return context2.getValue(SPAN_KEY) || undefined;
+  }
+  exports.getSpan = getSpan;
+  function getActiveSpan() {
+    return getSpan(context_2.ContextAPI.getInstance().active());
+  }
+  exports.getActiveSpan = getActiveSpan;
+  function setSpan(context2, span) {
+    return context2.setValue(SPAN_KEY, span);
+  }
+  exports.setSpan = setSpan;
+  function deleteSpan(context2) {
+    return context2.deleteValue(SPAN_KEY);
+  }
+  exports.deleteSpan = deleteSpan;
+  function setSpanContext(context2, spanContext) {
+    return setSpan(context2, new NonRecordingSpan_1.NonRecordingSpan(spanContext));
+  }
+  exports.setSpanContext = setSpanContext;
+  function getSpanContext(context2) {
+    var _a4;
+    return (_a4 = getSpan(context2)) === null || _a4 === undefined ? undefined : _a4.spanContext();
+  }
+  exports.getSpanContext = getSpanContext;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/spancontext-utils.js
+var require_spancontext_utils2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.wrapSpanContext = exports.isSpanContextValid = exports.isValidSpanId = exports.isValidTraceId = undefined;
+  var invalid_span_constants_1 = require_invalid_span_constants2();
+  var NonRecordingSpan_1 = require_NonRecordingSpan2();
+  var isHex = new Uint8Array([
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]);
+  function isValidHex(id, length) {
+    if (typeof id !== "string" || id.length !== length)
+      return false;
+    let r = 0;
+    for (let i2 = 0;i2 < id.length; i2 += 4) {
+      r += (isHex[id.charCodeAt(i2)] | 0) + (isHex[id.charCodeAt(i2 + 1)] | 0) + (isHex[id.charCodeAt(i2 + 2)] | 0) + (isHex[id.charCodeAt(i2 + 3)] | 0);
+    }
+    return r === length;
+  }
+  function isValidTraceId(traceId) {
+    return isValidHex(traceId, 32) && traceId !== invalid_span_constants_1.INVALID_TRACEID;
+  }
+  exports.isValidTraceId = isValidTraceId;
+  function isValidSpanId(spanId) {
+    return isValidHex(spanId, 16) && spanId !== invalid_span_constants_1.INVALID_SPANID;
+  }
+  exports.isValidSpanId = isValidSpanId;
+  function isSpanContextValid2(spanContext) {
+    return isValidTraceId(spanContext.traceId) && isValidSpanId(spanContext.spanId);
+  }
+  exports.isSpanContextValid = isSpanContextValid2;
+  function wrapSpanContext(spanContext) {
+    return new NonRecordingSpan_1.NonRecordingSpan(spanContext);
+  }
+  exports.wrapSpanContext = wrapSpanContext;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/NoopTracer.js
+var require_NoopTracer2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NoopTracer = undefined;
+  var context_1 = require_context4();
+  var context_utils_1 = require_context_utils2();
+  var NonRecordingSpan_1 = require_NonRecordingSpan2();
+  var spancontext_utils_1 = require_spancontext_utils2();
+  var contextApi = context_1.ContextAPI.getInstance();
+
+  class NoopTracer {
+    startSpan(name, options, context2 = contextApi.active()) {
+      const root = Boolean(options === null || options === undefined ? undefined : options.root);
+      if (root) {
+        return new NonRecordingSpan_1.NonRecordingSpan;
+      }
+      const parentFromContext = context2 && (0, context_utils_1.getSpanContext)(context2);
+      if (isSpanContext(parentFromContext) && (0, spancontext_utils_1.isSpanContextValid)(parentFromContext)) {
+        return new NonRecordingSpan_1.NonRecordingSpan(parentFromContext);
+      } else {
+        return new NonRecordingSpan_1.NonRecordingSpan;
+      }
+    }
+    startActiveSpan(name, arg2, arg3, arg4) {
+      let opts;
+      let ctx;
+      let fn;
+      if (arguments.length < 2) {
+        return;
+      } else if (arguments.length === 2) {
+        fn = arg2;
+      } else if (arguments.length === 3) {
+        opts = arg2;
+        fn = arg3;
+      } else {
+        opts = arg2;
+        ctx = arg3;
+        fn = arg4;
+      }
+      const parentContext = ctx !== null && ctx !== undefined ? ctx : contextApi.active();
+      const span = this.startSpan(name, opts, parentContext);
+      const contextWithSpanSet = (0, context_utils_1.setSpan)(parentContext, span);
+      return contextApi.with(contextWithSpanSet, fn, undefined, span);
+    }
+  }
+  exports.NoopTracer = NoopTracer;
+  function isSpanContext(spanContext) {
+    return spanContext !== null && typeof spanContext === "object" && "spanId" in spanContext && typeof spanContext["spanId"] === "string" && "traceId" in spanContext && typeof spanContext["traceId"] === "string" && "traceFlags" in spanContext && typeof spanContext["traceFlags"] === "number";
+  }
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/ProxyTracer.js
+var require_ProxyTracer2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ProxyTracer = undefined;
+  var NoopTracer_1 = require_NoopTracer2();
+  var NOOP_TRACER = new NoopTracer_1.NoopTracer;
+
+  class ProxyTracer {
+    constructor(provider, name, version2, options) {
+      this._provider = provider;
+      this.name = name;
+      this.version = version2;
+      this.options = options;
+    }
+    startSpan(name, options, context2) {
+      return this._getTracer().startSpan(name, options, context2);
+    }
+    startActiveSpan(_name, _options, _context, _fn) {
+      const tracer = this._getTracer();
+      return Reflect.apply(tracer.startActiveSpan, tracer, arguments);
+    }
+    _getTracer() {
+      if (this._delegate) {
+        return this._delegate;
+      }
+      const tracer = this._provider.getDelegateTracer(this.name, this.version, this.options);
+      if (!tracer) {
+        return NOOP_TRACER;
+      }
+      this._delegate = tracer;
+      return this._delegate;
+    }
+  }
+  exports.ProxyTracer = ProxyTracer;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/NoopTracerProvider.js
+var require_NoopTracerProvider2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NoopTracerProvider = undefined;
+  var NoopTracer_1 = require_NoopTracer2();
+
+  class NoopTracerProvider {
+    getTracer(_name, _version, _options) {
+      return new NoopTracer_1.NoopTracer;
+    }
+  }
+  exports.NoopTracerProvider = NoopTracerProvider;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/ProxyTracerProvider.js
+var require_ProxyTracerProvider2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.ProxyTracerProvider = undefined;
+  var ProxyTracer_1 = require_ProxyTracer2();
+  var NoopTracerProvider_1 = require_NoopTracerProvider2();
+  var NOOP_TRACER_PROVIDER = new NoopTracerProvider_1.NoopTracerProvider;
+
+  class ProxyTracerProvider {
+    getTracer(name, version2, options) {
+      var _a4;
+      return (_a4 = this.getDelegateTracer(name, version2, options)) !== null && _a4 !== undefined ? _a4 : new ProxyTracer_1.ProxyTracer(this, name, version2, options);
+    }
+    getDelegate() {
+      var _a4;
+      return (_a4 = this._delegate) !== null && _a4 !== undefined ? _a4 : NOOP_TRACER_PROVIDER;
+    }
+    setDelegate(delegate) {
+      this._delegate = delegate;
+    }
+    getDelegateTracer(name, version2, options) {
+      var _a4;
+      return (_a4 = this._delegate) === null || _a4 === undefined ? undefined : _a4.getTracer(name, version2, options);
+    }
+  }
+  exports.ProxyTracerProvider = ProxyTracerProvider;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/SamplingResult.js
+var require_SamplingResult2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.SamplingDecision = undefined;
+  var SamplingDecision;
+  (function(SamplingDecision2) {
+    SamplingDecision2[SamplingDecision2["NOT_RECORD"] = 0] = "NOT_RECORD";
+    SamplingDecision2[SamplingDecision2["RECORD"] = 1] = "RECORD";
+    SamplingDecision2[SamplingDecision2["RECORD_AND_SAMPLED"] = 2] = "RECORD_AND_SAMPLED";
+  })(SamplingDecision = exports.SamplingDecision || (exports.SamplingDecision = {}));
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/span_kind.js
+var require_span_kind2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.SpanKind = undefined;
+  var SpanKind2;
+  (function(SpanKind3) {
+    SpanKind3[SpanKind3["INTERNAL"] = 0] = "INTERNAL";
+    SpanKind3[SpanKind3["SERVER"] = 1] = "SERVER";
+    SpanKind3[SpanKind3["CLIENT"] = 2] = "CLIENT";
+    SpanKind3[SpanKind3["PRODUCER"] = 3] = "PRODUCER";
+    SpanKind3[SpanKind3["CONSUMER"] = 4] = "CONSUMER";
+  })(SpanKind2 = exports.SpanKind || (exports.SpanKind = {}));
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/status.js
+var require_status2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.SpanStatusCode = undefined;
+  var SpanStatusCode2;
+  (function(SpanStatusCode3) {
+    SpanStatusCode3[SpanStatusCode3["UNSET"] = 0] = "UNSET";
+    SpanStatusCode3[SpanStatusCode3["OK"] = 1] = "OK";
+    SpanStatusCode3[SpanStatusCode3["ERROR"] = 2] = "ERROR";
+  })(SpanStatusCode2 = exports.SpanStatusCode || (exports.SpanStatusCode = {}));
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/internal/tracestate-validators.js
+var require_tracestate_validators2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.validateValue = exports.validateKey = undefined;
+  var VALID_KEY_CHAR_RANGE = "[_0-9a-z-*/]";
+  var VALID_KEY = `[a-z]${VALID_KEY_CHAR_RANGE}{0,255}`;
+  var VALID_VENDOR_KEY = `[a-z0-9]${VALID_KEY_CHAR_RANGE}{0,240}@[a-z]${VALID_KEY_CHAR_RANGE}{0,13}`;
+  var VALID_KEY_REGEX = new RegExp(`^(?:${VALID_KEY}|${VALID_VENDOR_KEY})$`);
+  var VALID_VALUE_BASE_REGEX = /^[ -~]{0,255}[!-~]$/;
+  var INVALID_VALUE_COMMA_EQUAL_REGEX = /,|=/;
+  function validateKey(key) {
+    return VALID_KEY_REGEX.test(key);
+  }
+  exports.validateKey = validateKey;
+  function validateValue(value) {
+    return VALID_VALUE_BASE_REGEX.test(value) && !INVALID_VALUE_COMMA_EQUAL_REGEX.test(value);
+  }
+  exports.validateValue = validateValue;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/internal/tracestate-impl.js
+var require_tracestate_impl2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.TraceStateImpl = undefined;
+  var tracestate_validators_1 = require_tracestate_validators2();
+  var MAX_TRACE_STATE_ITEMS = 32;
+  var MAX_TRACE_STATE_LEN = 512;
+  var LIST_MEMBERS_SEPARATOR = ",";
+  var LIST_MEMBER_KEY_VALUE_SPLITTER = "=";
+
+  class TraceStateImpl {
+    constructor(rawTraceState) {
+      this._internalState = new Map;
+      if (rawTraceState)
+        this._parse(rawTraceState);
+    }
+    set(key, value) {
+      const traceState = this._clone();
+      if (traceState._internalState.has(key)) {
+        traceState._internalState.delete(key);
+      }
+      traceState._internalState.set(key, value);
+      return traceState;
+    }
+    unset(key) {
+      const traceState = this._clone();
+      traceState._internalState.delete(key);
+      return traceState;
+    }
+    get(key) {
+      return this._internalState.get(key);
+    }
+    serialize() {
+      return Array.from(this._internalState.keys()).reduceRight((agg, key) => {
+        agg.push(key + LIST_MEMBER_KEY_VALUE_SPLITTER + this.get(key));
+        return agg;
+      }, []).join(LIST_MEMBERS_SEPARATOR);
+    }
+    _parse(rawTraceState) {
+      if (rawTraceState.length > MAX_TRACE_STATE_LEN)
+        return;
+      this._internalState = rawTraceState.split(LIST_MEMBERS_SEPARATOR).reduceRight((agg, part) => {
+        const listMember = part.trim();
+        const i2 = listMember.indexOf(LIST_MEMBER_KEY_VALUE_SPLITTER);
+        if (i2 !== -1) {
+          const key = listMember.slice(0, i2);
+          const value = listMember.slice(i2 + 1, part.length);
+          if ((0, tracestate_validators_1.validateKey)(key) && (0, tracestate_validators_1.validateValue)(value)) {
+            agg.set(key, value);
+          }
+        }
+        return agg;
+      }, new Map);
+      if (this._internalState.size > MAX_TRACE_STATE_ITEMS) {
+        this._internalState = new Map(Array.from(this._internalState.entries()).reverse().slice(0, MAX_TRACE_STATE_ITEMS));
+      }
+    }
+    _keys() {
+      return Array.from(this._internalState.keys()).reverse();
+    }
+    _clone() {
+      const traceState = new TraceStateImpl;
+      traceState._internalState = new Map(this._internalState);
+      return traceState;
+    }
+  }
+  exports.TraceStateImpl = TraceStateImpl;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace/internal/utils.js
+var require_utils5 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.createTraceState = undefined;
+  var tracestate_impl_1 = require_tracestate_impl2();
+  function createTraceState(rawTraceState) {
+    return new tracestate_impl_1.TraceStateImpl(rawTraceState);
+  }
+  exports.createTraceState = createTraceState;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/context-api.js
+var require_context_api2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.context = undefined;
+  var context_1 = require_context4();
+  exports.context = context_1.ContextAPI.getInstance();
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/diag-api.js
+var require_diag_api2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.diag = undefined;
+  var diag_1 = require_diag2();
+  exports.diag = diag_1.DiagAPI.instance();
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/metrics/NoopMeterProvider.js
+var require_NoopMeterProvider2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NOOP_METER_PROVIDER = exports.NoopMeterProvider = undefined;
+  var NoopMeter_1 = require_NoopMeter2();
+
+  class NoopMeterProvider {
+    getMeter(_name, _version, _options) {
+      return NoopMeter_1.NOOP_METER;
+    }
+  }
+  exports.NoopMeterProvider = NoopMeterProvider;
+  exports.NOOP_METER_PROVIDER = new NoopMeterProvider;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/api/metrics.js
+var require_metrics2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.MetricsAPI = undefined;
+  var NoopMeterProvider_1 = require_NoopMeterProvider2();
+  var global_utils_1 = require_global_utils2();
+  var diag_1 = require_diag2();
+  var API_NAME = "metrics";
+
+  class MetricsAPI {
+    constructor() {}
+    static getInstance() {
+      if (!this._instance) {
+        this._instance = new MetricsAPI;
+      }
+      return this._instance;
+    }
+    setGlobalMeterProvider(provider) {
+      return (0, global_utils_1.registerGlobal)(API_NAME, provider, diag_1.DiagAPI.instance());
+    }
+    getMeterProvider() {
+      return (0, global_utils_1.getGlobal)(API_NAME) || NoopMeterProvider_1.NOOP_METER_PROVIDER;
+    }
+    getMeter(name, version2, options) {
+      return this.getMeterProvider().getMeter(name, version2, options);
+    }
+    disable() {
+      (0, global_utils_1.unregisterGlobal)(API_NAME, diag_1.DiagAPI.instance());
+    }
+  }
+  exports.MetricsAPI = MetricsAPI;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/metrics-api.js
+var require_metrics_api2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.metrics = undefined;
+  var metrics_1 = require_metrics2();
+  exports.metrics = metrics_1.MetricsAPI.getInstance();
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/propagation/NoopTextMapPropagator.js
+var require_NoopTextMapPropagator2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.NoopTextMapPropagator = undefined;
+
+  class NoopTextMapPropagator {
+    inject(_context, _carrier) {}
+    extract(context2, _carrier) {
+      return context2;
+    }
+    fields() {
+      return [];
+    }
+  }
+  exports.NoopTextMapPropagator = NoopTextMapPropagator;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/baggage/context-helpers.js
+var require_context_helpers2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.deleteBaggage = exports.setBaggage = exports.getActiveBaggage = exports.getBaggage = undefined;
+  var context_1 = require_context4();
+  var context_2 = require_context3();
+  var BAGGAGE_KEY = (0, context_2.createContextKey)("OpenTelemetry Baggage Key");
+  function getBaggage(context2) {
+    return context2.getValue(BAGGAGE_KEY) || undefined;
+  }
+  exports.getBaggage = getBaggage;
+  function getActiveBaggage() {
+    return getBaggage(context_1.ContextAPI.getInstance().active());
+  }
+  exports.getActiveBaggage = getActiveBaggage;
+  function setBaggage(context2, baggage) {
+    return context2.setValue(BAGGAGE_KEY, baggage);
+  }
+  exports.setBaggage = setBaggage;
+  function deleteBaggage(context2) {
+    return context2.deleteValue(BAGGAGE_KEY);
+  }
+  exports.deleteBaggage = deleteBaggage;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/api/propagation.js
+var require_propagation2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.PropagationAPI = undefined;
+  var global_utils_1 = require_global_utils2();
+  var NoopTextMapPropagator_1 = require_NoopTextMapPropagator2();
+  var TextMapPropagator_1 = require_TextMapPropagator2();
+  var context_helpers_1 = require_context_helpers2();
+  var utils_1 = require_utils4();
+  var diag_1 = require_diag2();
+  var API_NAME = "propagation";
+  var NOOP_TEXT_MAP_PROPAGATOR = new NoopTextMapPropagator_1.NoopTextMapPropagator;
+
+  class PropagationAPI {
+    constructor() {
+      this.createBaggage = utils_1.createBaggage;
+      this.getBaggage = context_helpers_1.getBaggage;
+      this.getActiveBaggage = context_helpers_1.getActiveBaggage;
+      this.setBaggage = context_helpers_1.setBaggage;
+      this.deleteBaggage = context_helpers_1.deleteBaggage;
+    }
+    static getInstance() {
+      if (!this._instance) {
+        this._instance = new PropagationAPI;
+      }
+      return this._instance;
+    }
+    setGlobalPropagator(propagator) {
+      return (0, global_utils_1.registerGlobal)(API_NAME, propagator, diag_1.DiagAPI.instance());
+    }
+    inject(context2, carrier, setter = TextMapPropagator_1.defaultTextMapSetter) {
+      return this._getGlobalPropagator().inject(context2, carrier, setter);
+    }
+    extract(context2, carrier, getter = TextMapPropagator_1.defaultTextMapGetter) {
+      return this._getGlobalPropagator().extract(context2, carrier, getter);
+    }
+    fields() {
+      return this._getGlobalPropagator().fields();
+    }
+    disable() {
+      (0, global_utils_1.unregisterGlobal)(API_NAME, diag_1.DiagAPI.instance());
+    }
+    _getGlobalPropagator() {
+      return (0, global_utils_1.getGlobal)(API_NAME) || NOOP_TEXT_MAP_PROPAGATOR;
+    }
+  }
+  exports.PropagationAPI = PropagationAPI;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/propagation-api.js
+var require_propagation_api2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.propagation = undefined;
+  var propagation_1 = require_propagation2();
+  exports.propagation = propagation_1.PropagationAPI.getInstance();
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/api/trace.js
+var require_trace2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.TraceAPI = undefined;
+  var global_utils_1 = require_global_utils2();
+  var ProxyTracerProvider_1 = require_ProxyTracerProvider2();
+  var spancontext_utils_1 = require_spancontext_utils2();
+  var context_utils_1 = require_context_utils2();
+  var diag_1 = require_diag2();
+  var API_NAME = "trace";
+
+  class TraceAPI {
+    constructor() {
+      this._proxyTracerProvider = new ProxyTracerProvider_1.ProxyTracerProvider;
+      this.wrapSpanContext = spancontext_utils_1.wrapSpanContext;
+      this.isSpanContextValid = spancontext_utils_1.isSpanContextValid;
+      this.deleteSpan = context_utils_1.deleteSpan;
+      this.getSpan = context_utils_1.getSpan;
+      this.getActiveSpan = context_utils_1.getActiveSpan;
+      this.getSpanContext = context_utils_1.getSpanContext;
+      this.setSpan = context_utils_1.setSpan;
+      this.setSpanContext = context_utils_1.setSpanContext;
+    }
+    static getInstance() {
+      if (!this._instance) {
+        this._instance = new TraceAPI;
+      }
+      return this._instance;
+    }
+    setGlobalTracerProvider(provider) {
+      const success2 = (0, global_utils_1.registerGlobal)(API_NAME, this._proxyTracerProvider, diag_1.DiagAPI.instance());
+      if (success2) {
+        this._proxyTracerProvider.setDelegate(provider);
+      }
+      return success2;
+    }
+    getTracerProvider() {
+      return (0, global_utils_1.getGlobal)(API_NAME) || this._proxyTracerProvider;
+    }
+    getTracer(name, version2) {
+      return this.getTracerProvider().getTracer(name, version2);
+    }
+    disable() {
+      (0, global_utils_1.unregisterGlobal)(API_NAME, diag_1.DiagAPI.instance());
+      this._proxyTracerProvider = new ProxyTracerProvider_1.ProxyTracerProvider;
+    }
+  }
+  exports.TraceAPI = TraceAPI;
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/trace-api.js
+var require_trace_api2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.trace = undefined;
+  var trace_1 = require_trace2();
+  exports.trace = trace_1.TraceAPI.getInstance();
+});
+
+// node_modules/@modelcontextprotocol/server/node_modules/@opentelemetry/api/build/src/index.js
+var require_src2 = __commonJS((exports) => {
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.trace = exports.propagation = exports.metrics = exports.diag = exports.context = exports.INVALID_SPAN_CONTEXT = exports.INVALID_TRACEID = exports.INVALID_SPANID = exports.isValidSpanId = exports.isValidTraceId = exports.isSpanContextValid = exports.createTraceState = exports.TraceFlags = exports.SpanStatusCode = exports.SpanKind = exports.SamplingDecision = exports.ProxyTracerProvider = exports.ProxyTracer = exports.defaultTextMapSetter = exports.defaultTextMapGetter = exports.ValueType = exports.createNoopMeter = exports.DiagLogLevel = exports.DiagConsoleLogger = exports.ROOT_CONTEXT = exports.createContextKey = exports.baggageEntryMetadataFromString = undefined;
+  var utils_1 = require_utils4();
+  Object.defineProperty(exports, "baggageEntryMetadataFromString", { enumerable: true, get: function() {
+    return utils_1.baggageEntryMetadataFromString;
+  } });
+  var context_1 = require_context3();
+  Object.defineProperty(exports, "createContextKey", { enumerable: true, get: function() {
+    return context_1.createContextKey;
+  } });
+  Object.defineProperty(exports, "ROOT_CONTEXT", { enumerable: true, get: function() {
+    return context_1.ROOT_CONTEXT;
+  } });
+  var consoleLogger_1 = require_consoleLogger2();
+  Object.defineProperty(exports, "DiagConsoleLogger", { enumerable: true, get: function() {
+    return consoleLogger_1.DiagConsoleLogger;
+  } });
+  var types_1 = require_types3();
+  Object.defineProperty(exports, "DiagLogLevel", { enumerable: true, get: function() {
+    return types_1.DiagLogLevel;
+  } });
+  var NoopMeter_1 = require_NoopMeter2();
+  Object.defineProperty(exports, "createNoopMeter", { enumerable: true, get: function() {
+    return NoopMeter_1.createNoopMeter;
+  } });
+  var Metric_1 = require_Metric2();
+  Object.defineProperty(exports, "ValueType", { enumerable: true, get: function() {
+    return Metric_1.ValueType;
+  } });
+  var TextMapPropagator_1 = require_TextMapPropagator2();
+  Object.defineProperty(exports, "defaultTextMapGetter", { enumerable: true, get: function() {
+    return TextMapPropagator_1.defaultTextMapGetter;
+  } });
+  Object.defineProperty(exports, "defaultTextMapSetter", { enumerable: true, get: function() {
+    return TextMapPropagator_1.defaultTextMapSetter;
+  } });
+  var ProxyTracer_1 = require_ProxyTracer2();
+  Object.defineProperty(exports, "ProxyTracer", { enumerable: true, get: function() {
+    return ProxyTracer_1.ProxyTracer;
+  } });
+  var ProxyTracerProvider_1 = require_ProxyTracerProvider2();
+  Object.defineProperty(exports, "ProxyTracerProvider", { enumerable: true, get: function() {
+    return ProxyTracerProvider_1.ProxyTracerProvider;
+  } });
+  var SamplingResult_1 = require_SamplingResult2();
+  Object.defineProperty(exports, "SamplingDecision", { enumerable: true, get: function() {
+    return SamplingResult_1.SamplingDecision;
+  } });
+  var span_kind_1 = require_span_kind2();
+  Object.defineProperty(exports, "SpanKind", { enumerable: true, get: function() {
+    return span_kind_1.SpanKind;
+  } });
+  var status_1 = require_status2();
+  Object.defineProperty(exports, "SpanStatusCode", { enumerable: true, get: function() {
+    return status_1.SpanStatusCode;
+  } });
+  var trace_flags_1 = require_trace_flags2();
+  Object.defineProperty(exports, "TraceFlags", { enumerable: true, get: function() {
+    return trace_flags_1.TraceFlags;
+  } });
+  var utils_2 = require_utils5();
+  Object.defineProperty(exports, "createTraceState", { enumerable: true, get: function() {
+    return utils_2.createTraceState;
+  } });
+  var spancontext_utils_1 = require_spancontext_utils2();
+  Object.defineProperty(exports, "isSpanContextValid", { enumerable: true, get: function() {
+    return spancontext_utils_1.isSpanContextValid;
+  } });
+  Object.defineProperty(exports, "isValidTraceId", { enumerable: true, get: function() {
+    return spancontext_utils_1.isValidTraceId;
+  } });
+  Object.defineProperty(exports, "isValidSpanId", { enumerable: true, get: function() {
+    return spancontext_utils_1.isValidSpanId;
+  } });
+  var invalid_span_constants_1 = require_invalid_span_constants2();
+  Object.defineProperty(exports, "INVALID_SPANID", { enumerable: true, get: function() {
+    return invalid_span_constants_1.INVALID_SPANID;
+  } });
+  Object.defineProperty(exports, "INVALID_TRACEID", { enumerable: true, get: function() {
+    return invalid_span_constants_1.INVALID_TRACEID;
+  } });
+  Object.defineProperty(exports, "INVALID_SPAN_CONTEXT", { enumerable: true, get: function() {
+    return invalid_span_constants_1.INVALID_SPAN_CONTEXT;
+  } });
+  var context_api_1 = require_context_api2();
+  Object.defineProperty(exports, "context", { enumerable: true, get: function() {
+    return context_api_1.context;
+  } });
+  var diag_api_1 = require_diag_api2();
+  Object.defineProperty(exports, "diag", { enumerable: true, get: function() {
+    return diag_api_1.diag;
+  } });
+  var metrics_api_1 = require_metrics_api2();
+  Object.defineProperty(exports, "metrics", { enumerable: true, get: function() {
+    return metrics_api_1.metrics;
+  } });
+  var propagation_api_1 = require_propagation_api2();
+  Object.defineProperty(exports, "propagation", { enumerable: true, get: function() {
+    return propagation_api_1.propagation;
+  } });
+  var trace_api_1 = require_trace_api2();
+  Object.defineProperty(exports, "trace", { enumerable: true, get: function() {
+    return trace_api_1.trace;
+  } });
+  exports.default = {
+    context: context_api_1.context,
+    diag: diag_api_1.diag,
+    metrics: metrics_api_1.metrics,
+    propagation: propagation_api_1.propagation,
+    trace: trace_api_1.trace
+  };
+});
+
+// node_modules/@modelcontextprotocol/server/dist/src-DVkcFPAa.mjs
 function stampErrorBrands2(instance, ctor) {
   const brands = /* @__PURE__ */ new Set;
   let current = ctor;
@@ -51229,22 +54672,6 @@ function legacyProtocolVersions2(versions2) {
 }
 function modernProtocolVersions2(versions2) {
   return versions2.filter((version2) => isModernProtocolVersion2(version2));
-}
-function appendTextFallbackForNonObject2(result) {
-  const sc = result.structuredContent;
-  if (sc === undefined)
-    return result;
-  if (!(typeof sc !== "object" || sc === null || Array.isArray(sc)))
-    return result;
-  if (result.content?.some((c) => c.type === "text") ?? false)
-    return result;
-  return {
-    ...result,
-    content: [...result.content ?? [], {
-      type: "text",
-      text: JSON.stringify(sc)
-    }]
-  };
 }
 function normalizeContentlessToolResult2(value) {
   if (value === null || typeof value !== "object" || Array.isArray(value) || value.content !== undefined || TOOL_RESULT_FOREIGN_FAMILY_KEYS2.some((key) => (key in value)))
@@ -52133,6 +55560,22 @@ function build$12() {
 }
 function buildSchemas20252() {
   return memo$12 ??= build$12();
+}
+function appendTextFallbackForNonObject2(result) {
+  const sc = result.structuredContent;
+  if (sc === undefined)
+    return result;
+  if (!(typeof sc !== "object" || sc === null || Array.isArray(sc)))
+    return result;
+  if (result.content?.some((c) => c.type === "text") ?? false)
+    return result;
+  return {
+    ...result,
+    content: [...result.content ?? [], {
+      type: "text",
+      text: JSON.stringify(sc)
+    }]
+  };
 }
 function isNonObjectJsonSchemaRoot2(json3) {
   return json3["type"] !== "object";
@@ -53200,11 +56643,11 @@ function isValidCacheTtlMs2(value) {
 function isValidCacheScope2(value) {
   return value === "public" || value === "private";
 }
-function assertValidCacheHint(hint, context) {
+function assertValidCacheHint(hint, context$1) {
   if (hint.ttlMs !== undefined && !isValidCacheTtlMs2(hint.ttlMs))
-    throw new RangeError(`Invalid cache hint for ${context}: ttlMs must be a non-negative safe integer (got ${String(hint.ttlMs)})`);
+    throw new RangeError(`Invalid cache hint for ${context$1}: ttlMs must be a non-negative safe integer (got ${String(hint.ttlMs)})`);
   if (hint.cacheScope !== undefined && !isValidCacheScope2(hint.cacheScope))
-    throw new RangeError(`Invalid cache hint for ${context}: cacheScope must be 'public' or 'private' (got ${String(hint.cacheScope)})`);
+    throw new RangeError(`Invalid cache hint for ${context$1}: cacheScope must be 'public' or 'private' (got ${String(hint.cacheScope)})`);
 }
 function stampResultType2(method, result) {
   const provided = result["resultType"];
@@ -53400,6 +56843,13 @@ function isSpecRequestMethod2(method) {
 function isSpecNotificationMethod2(method) {
   return ALL_CODECS2.some((codec2) => codec2.hasNotificationMethod(method));
 }
+function isCoreRequestReceivedBy2(side, method) {
+  coreRequestsReceived2 ??= {
+    server: new Set([...methodsOf2(buildSchemas20252().ClientRequestSchema), ...rev2026RequestMethods2]),
+    client: new Set(methodsOf2(buildSchemas20252().ServerRequestSchema))
+  };
+  return coreRequestsReceived2[side].has(method);
+}
 function isExtensionReusedRequestMethod2(method) {
   return method === "tasks/get" || method === "tasks/cancel";
 }
@@ -53422,6 +56872,102 @@ function envelopeClaimVersion(params) {
 }
 function validateEnvelopeMeta(meta3) {
   return codecForVersion2(MODERN_WIRE_REVISION2).validateEnvelopeMeta(meta3);
+}
+function extensionStateOf2(protocol) {
+  return states2.get(protocol);
+}
+async function extensionsSettled(protocol) {
+  const ready = states2.get(protocol)?.ready;
+  if (ready !== undefined)
+    await ready;
+}
+function assertExtensionCapabilitiesUnowned2(protocol, capabilities) {
+  const state = states2.get(protocol);
+  if (state === undefined || capabilities.extensions === undefined)
+    return;
+  for (const id of Object.keys(capabilities.extensions))
+    if (state.owned.has(id) && state.writing !== id)
+      throw new Error(`capabilities.extensions["${id}"] belongs to the installed "${id}" extension; set it from the extension with ctx.capability`);
+}
+function writeExtensionCapability2(protocol, id, settings, register) {
+  const state = states2.get(protocol);
+  if (state !== undefined)
+    state.writing = id;
+  try {
+    register({ extensions: { [id]: settings } });
+  } finally {
+    if (state !== undefined)
+      state.writing = undefined;
+  }
+}
+function assertWrappable2(side, method) {
+  if (side === "server" && method === "subscriptions/listen")
+    throw new TypeError("use: subscriptions/listen is answered by the HTTP and stdio entries before middleware runs");
+  if (isSpecNotificationMethod2(method))
+    throw new TypeError(`use: "${method}" is a notification; use() wraps requests this ${side} receives`);
+  if (isSpecRequestMethod2(method) && !isCoreRequestReceivedBy2(side, method))
+    throw new TypeError(`use: this ${side} never receives "${method}"; use() wraps requests this ${side} receives`);
+}
+function installExtensions2(protocol, extensions, existing, register, contextFor2) {
+  const ids = uniqueExtensionIds2(extensions);
+  for (const extension of extensions)
+    if (typeof extension.setup !== "function")
+      throw new TypeError(`Extension "${String(extension.id)}" has no setup`);
+  for (const id of ids)
+    if (existing?.extensions !== undefined && id in existing.extensions)
+      throw new Error(`Extension "${id}" is also set in capabilities.extensions; drop that entry and set its settings from the extension with ctx.capability`);
+  if (ids.size === 0)
+    return;
+  const state = { owned: ids };
+  states2.set(protocol, state);
+  const setUp = (extension) => {
+    writeExtensionCapability2(protocol, extension.id, {}, register);
+    return extension.setup(contextFor2(extension.id, ids));
+  };
+  let pending;
+  for (const extension of extensions) {
+    if (pending !== undefined) {
+      pending = pending.then(() => setUp(extension));
+      continue;
+    }
+    const result = setUp(extension);
+    if (isThenable2(result))
+      pending = Promise.resolve(result);
+  }
+  if (pending !== undefined) {
+    state.ready = pending;
+    pending.then(() => {
+      state.ready = undefined;
+    }, () => {});
+  }
+}
+function isThenable2(value) {
+  return (typeof value === "object" || typeof value === "function") && value !== null && typeof value.then === "function";
+}
+function uniqueExtensionIds2(extensions) {
+  const ids = /* @__PURE__ */ new Set;
+  for (const { id } of extensions) {
+    if (ids.has(id))
+      throw new Error(`Extension "${id}" is listed more than once; pass each extension once`);
+    ids.add(id);
+  }
+  return ids;
+}
+function requireExtension2(side, installed, extension, required2) {
+  if (!installed.has(required2))
+    throw new Error(`Extension "${extension}" requires the "${required2}" extension, which this ${side} does not install`);
+}
+function setExtensionRequestHandler2(protocol, extension, name, schemas3, handler) {
+  if (isSpecNotificationMethod2(name))
+    throw new Error(`Extension "${extension}" cannot register "${name}": it is a core notification`);
+  if (isSpecRequestMethod2(name) && !isExtensionReusedRequestMethod2(name))
+    throw new Error(`Extension "${extension}" cannot register "${name}": it is a core method; wrap it with use() instead`);
+  try {
+    protocol.assertCanSetRequestHandler(name);
+  } catch {
+    throw new Error(`Extension "${extension}" cannot register "${name}": another handler already serves it`);
+  }
+  protocol.setRequestHandler(name, schemas3, handler);
 }
 function assertCompleteRequestPrompt2(request) {
   if (request.params.ref.type !== "ref/prompt")
@@ -53546,9 +57092,6 @@ function modernOnlyStrictRejection(route, supportedVersions) {
 function parseSchema2(schema, data) {
   return safeParse2(schema, data);
 }
-function shapeKeys2(schemas3) {
-  return new Set(schemas3.flatMap((schema) => Object.keys(schema.shape)));
-}
 function isStandardSchema2(schema) {
   if (schema == null)
     return false;
@@ -53559,20 +57102,20 @@ function isStandardSchema2(schema) {
     return false;
   return typeof schema["~standard"]?.validate === "function";
 }
-function standardSchemaToJsonSchema2(schema, io = "input") {
+function standardSchemaToJsonSchema(schema, io = "input", logger = console) {
   const std = schema["~standard"];
   let result;
   if (std.jsonSchema)
-    result = std.jsonSchema[io]({ target: JSON_SCHEMA_CONVERSION_TARGET2 });
+    result = std.jsonSchema[io]({ target: JSON_SCHEMA_CONVERSION_TARGET });
   else if (std.vendor === "zod") {
     if (!("_zod" in schema))
       throw new Error("Schema appears to be from zod 3, which the SDK cannot convert to JSON Schema. Upgrade to zod >=4.2.0, or wrap your JSON Schema with fromJsonSchema().");
-    if (!warnedZodFallback2) {
-      warnedZodFallback2 = true;
-      console.warn("[mcp-sdk] Your zod version does not implement `~standard.jsonSchema` (added in zod 4.2.0). Falling back to z.toJSONSchema(). Upgrade to zod >=4.2.0 to silence this warning.");
+    if (!warnedZodFallback) {
+      warnedZodFallback = true;
+      logger.warn?.("[mcp-sdk] Your zod version does not implement `~standard.jsonSchema` (added in zod 4.2.0). Falling back to z.toJSONSchema(). Upgrade to zod >=4.2.0 to silence this warning.");
     }
     result = toJSONSchema(schema, {
-      target: JSON_SCHEMA_CONVERSION_TARGET2,
+      target: JSON_SCHEMA_CONVERSION_TARGET,
       io
     });
   } else
@@ -53580,7 +57123,7 @@ function standardSchemaToJsonSchema2(schema, io = "input") {
   if (io === "output") {
     if (result.type !== undefined)
       return result;
-    return isProvablyObjectShapedRoot2(result) ? {
+    return isProvablyObjectShapedRoot(result) ? {
       type: "object",
       ...result
     } : result;
@@ -53592,10 +57135,10 @@ function standardSchemaToJsonSchema2(schema, io = "input") {
     ...result
   };
 }
-function isProvablyObjectShapedRoot2(schema, root = schema) {
+function isProvablyObjectShapedRoot(schema, root = schema) {
   if ("properties" in schema || "patternProperties" in schema || "additionalProperties" in schema || "required" in schema)
     return true;
-  const ref2 = typeof schema.$ref === "string" && LOCAL_DEFINITION_REF2.exec(schema.$ref);
+  const ref2 = typeof schema.$ref === "string" && LOCAL_DEFINITION_REF.exec(schema.$ref);
   if (ref2 && root[ref2[1]]?.[ref2[2]]?.type === "object")
     return true;
   for (const key of [
@@ -53605,7 +57148,7 @@ function isProvablyObjectShapedRoot2(schema, root = schema) {
   ]) {
     const members2 = schema[key];
     if (Array.isArray(members2) && members2.length > 0)
-      return members2.every((m) => m !== null && typeof m === "object" && (m.type === "object" || isProvablyObjectShapedRoot2(m, "$id" in m ? {} : root)));
+      return members2.every((m) => m !== null && typeof m === "object" && (m.type === "object" || isProvablyObjectShapedRoot(m, "$id" in m ? {} : root)));
   }
   return false;
 }
@@ -53626,53 +57169,8 @@ async function validateStandardSchema2(schema, data) {
     data: result.value
   };
 }
-function zodEmittedPattern2(schema) {
-  const jsonSchema = toJSONSchema(schema, {
-    target: JSON_SCHEMA_CONVERSION_TARGET2,
-    io: "input"
-  });
-  return typeof jsonSchema.pattern === "string" ? jsonSchema.pattern : undefined;
-}
-function datetimeReferenceSchemas2(pattern) {
-  const fractionDigits = DATETIME_FRACTION_DIGITS2.exec(pattern);
-  const precisions = [
-    undefined,
-    -1,
-    0
-  ];
-  if (fractionDigits)
-    precisions.push(Number(fractionDigits[1]));
-  return [false, true].flatMap((local) => [false, true].flatMap((offset) => precisions.map((precision) => exports_iso.datetime({
-    local,
-    offset,
-    precision
-  }))));
-}
-function referencePatternsForFormat2(format, pattern) {
-  let referenceSchemas;
-  switch (format) {
-    case "email":
-      referenceSchemas = [email2()];
-      break;
-    case "uri":
-      referenceSchemas = [url()];
-      break;
-    case "date":
-      referenceSchemas = [exports_iso.date()];
-      break;
-    case "date-time":
-      referenceSchemas = datetimeReferenceSchemas2(pattern);
-      break;
-  }
-  return new Set(referenceSchemas.map((schema) => zodEmittedPattern2(schema)).filter((emitted) => emitted !== undefined));
-}
-function isLibraryFormatPattern2(format, pattern, vendor) {
-  if (vendor !== "zod")
-    return true;
-  return referencePatternsForFormat2(format, pattern).has(pattern);
-}
-function promptArgumentsFromStandardSchema(schema) {
-  const jsonSchema = standardSchemaToJsonSchema2(schema, "input");
+function promptArgumentsFromStandardSchema(schema, logger = console) {
+  const jsonSchema = standardSchemaToJsonSchema(schema, "input", logger);
   const properties = jsonSchema.properties || {};
   const required2 = jsonSchema.required || [];
   return Object.entries(properties).map(([name, prop]) => ({
@@ -53680,106 +57178,6 @@ function promptArgumentsFromStandardSchema(schema) {
     description: prop?.description,
     required: required2.includes(name)
   }));
-}
-function isJsonObject2(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-function convertStandardElicitationSchema2(schema) {
-  try {
-    return standardSchemaToJsonSchema2(schema, "input");
-  } catch (error62) {
-    const detail = error62 instanceof Error ? error62.message : String(error62);
-    throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Elicitation requestedSchema must describe an object with flat primitive properties: ${detail}`);
-  }
-}
-function isAnnotationOnlyJsonSchemaKeyword2(key) {
-  return ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS2.has(key) || key.startsWith("x-");
-}
-function walkProperty2(node2, path4, vendor, unsupported2) {
-  if (!isJsonObject2(node2))
-    return node2;
-  const allowedKeys = typeof node2.type === "string" && Object.hasOwn(PROPERTY_KEYS_BY_TYPE2, node2.type) ? PROPERTY_KEYS_BY_TYPE2[node2.type] : undefined;
-  if (allowedKeys === undefined)
-    return node2;
-  const pruned = {};
-  for (const [key, value] of Object.entries(node2))
-    if (allowedKeys.has(key) || isAnnotationOnlyJsonSchemaKeyword2(key))
-      pruned[key] = value;
-    else if (key === "pattern" && node2.type === "string" && typeof node2.format === "string") {
-      if (!SUPPORTED_STRING_FORMATS2.has(node2.format))
-        pruned[key] = value;
-      else if (typeof value !== "string" || !isLibraryFormatPattern2(node2.format, value, vendor))
-        unsupported2.push(`${path4}.${key}`);
-    } else
-      unsupported2.push(`${path4}.${key}`);
-  return pruned;
-}
-function walkRequestedSchema2(converted, vendor) {
-  const pruned = {};
-  const unsupported2 = [];
-  for (const [key, value] of Object.entries(converted))
-    if (key === "properties" && isJsonObject2(value))
-      pruned[key] = Object.fromEntries(Object.entries(value).map(([name, node2]) => [name, walkProperty2(node2, `properties.${name}`, vendor, unsupported2)]));
-    else if (ROOT_KEYS2.has(key))
-      pruned[key] = value;
-    else if (!isAnnotationOnlyJsonSchemaKeyword2(key))
-      unsupported2.push(key);
-  if (unsupported2.length > 0)
-    throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Elicitation requestedSchema contains unsupported JSON Schema constraint(s) after Standard Schema conversion: ${unsupported2.join(", ")}`);
-  return pruned;
-}
-function describeUnsupportedProperties2(pruned, fallback) {
-  if (!isJsonObject2(pruned.properties))
-    return fallback;
-  const offenders = Object.entries(pruned.properties).filter(([, node2]) => !parseSchema2(PrimitiveSchemaDefinitionSchema, node2).success).map(([name]) => `properties.${name}`);
-  return offenders.length > 0 ? offenders.join(", ") : fallback;
-}
-function findDroppedConstraintPaths2(original, parsed, path4 = "") {
-  if (Array.isArray(original) && Array.isArray(parsed))
-    return original.flatMap((item, index) => findDroppedConstraintPaths2(item, parsed[index], `${path4}[${index}]`));
-  if (!isJsonObject2(original) || !isJsonObject2(parsed))
-    return [];
-  return Object.entries(original).flatMap(([key, value]) => {
-    const childPath = path4 ? `${path4}.${key}` : key;
-    if (!Object.prototype.hasOwnProperty.call(parsed, key))
-      return isAnnotationOnlyJsonSchemaKeyword2(key) ? [] : [childPath];
-    return findDroppedConstraintPaths2(value, parsed[key], childPath);
-  });
-}
-function normalizeElicitInputParams2(input2) {
-  if (!isStandardSchema2(input2.requestedSchema))
-    return {
-      ...input2,
-      mode: "form",
-      requestedSchema: input2.requestedSchema
-    };
-  const vendor = input2.requestedSchema["~standard"].vendor;
-  const pruned = walkRequestedSchema2(convertStandardElicitationSchema2(input2.requestedSchema), vendor);
-  const parsed = parseSchema2(ElicitRequestFormParamsSchema.shape.requestedSchema, pruned);
-  if (!parsed.success)
-    throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Elicitation requestedSchema only supports flat primitive properties (string, number, integer, boolean, and string enums): ${describeUnsupportedProperties2(pruned, parsed.error.message)}`);
-  const droppedConstraints = findDroppedConstraintPaths2(pruned, parsed.data);
-  if (droppedConstraints.length > 0)
-    throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Elicitation requestedSchema contains unsupported JSON Schema constraint(s) after Standard Schema conversion: ${droppedConstraints.join(", ")}`);
-  const danglingRequired = (parsed.data.required ?? []).filter((key) => !Object.prototype.hasOwnProperty.call(parsed.data.properties, key));
-  if (danglingRequired.length > 0)
-    throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Elicitation requestedSchema lists required properties that are not defined in properties: ${danglingRequired.join(", ")}`);
-  return {
-    ...input2,
-    mode: "form",
-    requestedSchema: parsed.data
-  };
-}
-function buildInputRequired2(spec) {
-  const hasInputRequests = spec.inputRequests !== undefined && Object.keys(spec.inputRequests).length > 0;
-  const hasRequestState = typeof spec.requestState === "string";
-  if (!hasInputRequests && !hasRequestState)
-    throw new TypeError("inputRequired() requires at least one of inputRequests (with at least one entry) or requestState (spec: every InputRequiredResult MUST include at least one of the two)");
-  return {
-    resultType: "input_required",
-    ...spec.inputRequests !== undefined && { inputRequests: spec.inputRequests },
-    ...spec.requestState !== undefined && { requestState: spec.requestState }
-  };
 }
 function inputRequiredRoundsExceededMessage2(method, maxRounds) {
   return `Multi-round-trip request '${method}' still required input after ${maxRounds} rounds (inputRequired.maxRounds)`;
@@ -53813,11 +57211,6 @@ function linkedRoundAbort2(outer) {
     dispose: () => outer?.removeEventListener("abort", onOuterAbort)
   };
 }
-function register2(key, schema) {
-  const name = key.slice(0, -6);
-  _specTypeSchemas2[name] = schema;
-  _isSpecType2[name] = (v) => schema.safeParse(v).success;
-}
 function bootstrapOutboundCodec2(method) {
   switch (method) {
     case "initialize":
@@ -53828,6 +57221,109 @@ function bootstrapOutboundCodec2(method) {
     default:
       return;
   }
+}
+function traceContextCarrier2(meta3) {
+  const carrier = {};
+  if (meta3 === null || typeof meta3 !== "object")
+    return carrier;
+  for (const key of TRACE_CONTEXT_META_KEYS2) {
+    const value = meta3[key];
+    if (typeof value === "string")
+      carrier[key] = value;
+  }
+  return carrier;
+}
+function startScope2(start, report) {
+  let scope;
+  try {
+    scope = start();
+  } catch (error62) {
+    report(asInstrumentationError2(error62));
+    return;
+  }
+  return scope === undefined ? undefined : guardScope2(scope, report);
+}
+function runInScope2(scope, fn) {
+  return scope === undefined ? fn() : scope.run(fn);
+}
+function outcomeForError2(error62) {
+  if (error62 instanceof ProtocolError3)
+    return {
+      type: "error",
+      error: {
+        code: error62.code,
+        message: error62.message
+      },
+      cause: error62
+    };
+  if (error62 instanceof SdkError2) {
+    if (error62.code === SdkErrorCode2.ConnectionClosed)
+      return { type: "closed" };
+    if (error62.code === SdkErrorCode2.RequestTimeout)
+      return { type: "timeout" };
+  }
+  return {
+    type: "failed",
+    error: error62
+  };
+}
+function outcomeForAbort2(reason) {
+  return reason instanceof SdkError2 && reason.code === SdkErrorCode2.ConnectionClosed ? { type: "closed" } : { type: "cancelled" };
+}
+function guardScope2(scope, report) {
+  let settled = false;
+  return {
+    run(fn) {
+      let state = "pending";
+      let value;
+      let thrown;
+      let runError;
+      try {
+        scope.run(() => {
+          try {
+            value = fn();
+            state = "ok";
+            return value;
+          } catch (error62) {
+            state = "threw";
+            thrown = error62;
+            throw error62;
+          }
+        });
+      } catch (error62) {
+        if (state !== "threw")
+          runError = error62;
+      }
+      if (runError !== undefined)
+        report(asInstrumentationError2(runError));
+      if (state === "ok")
+        return value;
+      if (state === "threw")
+        throw thrown;
+      if (runError === undefined)
+        report(/* @__PURE__ */ new Error("Instrumentation failed: scope.run() did not call fn"));
+      return fn();
+    },
+    end(outcome) {
+      if (settled)
+        return;
+      settled = true;
+      try {
+        scope.end(outcome);
+      } catch (error62) {
+        report(asInstrumentationError2(error62));
+      }
+    }
+  };
+}
+function asInstrumentationError2(error62) {
+  return new Error(`Instrumentation failed: ${error62 instanceof Error ? error62.message : String(error62)}`, { cause: error62 });
+}
+function isNoHandlerResponse(message) {
+  return noHandlerResponses2.has(message);
+}
+function useAsExtension2(protocol, method, middleware) {
+  addExtensionMiddleware2(protocol, method, middleware);
 }
 function liftWireOnlyMaterial2(message, kind) {
   const params = message.params;
@@ -53904,6 +57400,9 @@ function withRequestStateValue(ctx, value) {
 function setNegotiatedProtocolVersion(instance, version2) {
   writeNegotiatedProtocolVersion2(instance, version2);
 }
+function setProtocolInstrumentation2(instance, instrumentation) {
+  writeInstrumentation2(instance, instrumentation);
+}
 function isPlainObject$12(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -53953,6 +57452,224 @@ function manualInputRequiredValue2(decoded) {
     ...decoded._meta !== undefined && { _meta: decoded._meta }
   };
 }
+function guardLogger2(logger) {
+  if (logger === null || logger === undefined)
+    return {
+      debug: (...args) => console.debug(...args),
+      warn: (...args) => console.warn(...args)
+    };
+  const target = logger;
+  return {
+    debug: (...args) => {
+      try {
+        target.debug?.(...args);
+      } catch {}
+    },
+    warn: (...args) => {
+      try {
+        target.warn?.(...args);
+      } catch {}
+    }
+  };
+}
+function setInstanceLogger2(instance, logger) {
+  Object.defineProperty(instance, LOGGER2, {
+    value: guardLogger2(logger),
+    configurable: true
+  });
+}
+function instanceLogger2(instance) {
+  return instance[LOGGER2] ?? guardLogger2(undefined);
+}
+function openTelemetryInstrumentation2(scopeName) {
+  const tracer = () => import_api9.trace.getTracer(scopeName);
+  let durations;
+  let durationsProvider;
+  const duration3 = (side) => {
+    const provider = import_api9.metrics.getMeterProvider();
+    if (durations === undefined || durationsProvider !== provider) {
+      durationsProvider = provider;
+      const meter = provider.getMeter(scopeName);
+      const histogram = (name, description) => meter.createHistogram(name, {
+        unit: "s",
+        description,
+        advice: { explicitBucketBoundaries: DURATION_BUCKETS2 }
+      });
+      durations = {
+        client: histogram("mcp.client.operation.duration", "The duration of the MCP request or notification as observed on the sender from the time it was sent until the response or ack is received."),
+        server: histogram("mcp.server.operation.duration", "MCP request or notification duration as observed on the receiver from the time it was received until the result or ack is sent.")
+      };
+    }
+    return durations[side];
+  };
+  const extract = (ctx, carrier) => import_api9.propagation.extract(ctx, carrier, metaGetter2);
+  const finish = (span, side, method, target, metricAttributes, outcome, started) => {
+    let errorType;
+    switch (outcome.type) {
+      case "result":
+        if (method === "tools/call" && outcome.result.isError === true) {
+          errorType = "tool_error";
+          span.setStatus({ code: import_api9.SpanStatusCode.ERROR });
+        }
+        break;
+      case "error": {
+        const { code: code2, message } = outcome.error;
+        span.setAttribute("rpc.response.status_code", String(code2));
+        const metricCode = side === "client" && !isReservedErrorCode2(code2) ? "_OTHER" : String(code2);
+        metricAttributes["rpc.response.status_code"] = metricCode;
+        if (side === "client" || !NOT_RECEIVER_ERRORS2.has(code2)) {
+          errorType = String(code2);
+          metricAttributes["error.type"] = metricCode;
+          span.setStatus({
+            code: import_api9.SpanStatusCode.ERROR,
+            message
+          });
+          if (side === "server" && isUnexpectedException2(outcome.cause))
+            span.recordException(outcome.cause);
+        }
+        break;
+      }
+      case "timeout":
+      case "cancelled":
+        errorType = outcome.type;
+        span.setStatus({ code: import_api9.SpanStatusCode.ERROR });
+        break;
+      case "closed":
+        errorType = "connection_closed";
+        span.setStatus({ code: import_api9.SpanStatusCode.ERROR });
+        break;
+      case "failed":
+        errorType = errorTypeOf2(outcome.error);
+        span.setStatus({
+          code: import_api9.SpanStatusCode.ERROR,
+          ...outcome.error instanceof Error && { message: outcome.error.message }
+        });
+        break;
+      case "delivered":
+        break;
+    }
+    if (errorType !== undefined) {
+      span.setAttribute("error.type", errorType);
+      metricAttributes["error.type"] ??= errorType;
+    }
+    if (side === "server" && target !== undefined && !recognisedTarget2(outcome)) {
+      span.updateName(method);
+      delete metricAttributes["gen_ai.tool.name"];
+      delete metricAttributes["gen_ai.prompt.name"];
+    }
+    span.end();
+    duration3(side).record((performance.now() - started) / 1000, metricAttributes);
+  };
+  return {
+    send(operation) {
+      if (SKIPPED_METHODS2.has(operation.method))
+        return;
+      const target = targetOf2(operation);
+      const attributes = startAttributes2(operation, operation.method, target, "client");
+      const parent = extract(import_api9.context.active(), operation.carrier);
+      const span = tracer().startSpan(spanName2(operation.method, target), {
+        kind: import_api9.SpanKind.CLIENT,
+        attributes
+      }, parent);
+      const spanContext = import_api9.trace.setSpan(parent, span);
+      const injected = {};
+      import_api9.context.with(spanContext, () => import_api9.propagation.inject(spanContext, injected, import_api9.defaultTextMapSetter));
+      Object.assign(operation.carrier, injected);
+      const metricAttributes = pickMetricAttributes2(attributes);
+      const started = performance.now();
+      return {
+        run: (fn) => import_api9.context.with(spanContext, fn),
+        end: (outcome) => finish(span, "client", operation.method, target, metricAttributes, outcome, started)
+      };
+    },
+    receive(operation) {
+      if (SKIPPED_METHODS2.has(operation.method))
+        return;
+      const method = operation.knownMethod ? operation.method : "_OTHER";
+      const target = operation.knownMethod ? targetOf2(operation) : undefined;
+      const attributes = startAttributes2(operation, method, target, "server");
+      if (operation.httpRequest !== undefined) {
+        attributes["network.protocol.name"] = "http";
+        attributes["network.transport"] = "tcp";
+      }
+      const active = import_api9.context.active();
+      const parent = operation.meta === undefined ? active : extract(active, operation.meta);
+      const ambient = import_api9.trace.getSpanContext(active);
+      const remote = import_api9.trace.getSpanContext(parent);
+      const links = remote !== undefined && remote !== ambient && import_api9.isSpanContextValid(remote) && ambient !== undefined && import_api9.isSpanContextValid(ambient) ? [{ context: ambient }] : [];
+      const span = tracer().startSpan(spanName2(method, target), {
+        kind: import_api9.SpanKind.SERVER,
+        attributes,
+        links
+      }, parent);
+      const spanContext = import_api9.trace.setSpan(parent, span);
+      const metricAttributes = pickMetricAttributes2(attributes);
+      const started = performance.now();
+      return {
+        run: (fn) => import_api9.context.with(spanContext, fn),
+        end: (outcome) => finish(span, "server", method, target, metricAttributes, outcome, started)
+      };
+    }
+  };
+}
+function targetOf2(operation) {
+  if (operation.method !== "tools/call" && operation.method !== "prompts/get")
+    return;
+  const name = operation.params?.name;
+  return typeof name === "string" ? name : undefined;
+}
+function spanName2(method, target) {
+  return target === undefined ? method : `${method} ${target}`;
+}
+function startAttributes2(operation, method, target, side) {
+  const attributes = { "mcp.method.name": method };
+  if (operation.id !== undefined)
+    attributes["jsonrpc.request.id"] = String(operation.id);
+  const requested = operation.method === "initialize" ? operation.params?.protocolVersion : undefined;
+  const requestedVersion = typeof requested === "string" && (side === "client" || KNOWN_PROTOCOL_VERSIONS2.has(requested)) ? requested : undefined;
+  const protocolVersion = operation.protocolVersion ?? requestedVersion;
+  if (protocolVersion !== undefined)
+    attributes["mcp.protocol.version"] = protocolVersion;
+  if (operation.sessionId !== undefined)
+    attributes["mcp.session.id"] = operation.sessionId;
+  if (method === "tools/call") {
+    attributes["gen_ai.operation.name"] = "execute_tool";
+    if (target !== undefined)
+      attributes["gen_ai.tool.name"] = target;
+  }
+  if (method === "prompts/get" && target !== undefined)
+    attributes["gen_ai.prompt.name"] = target;
+  if (RESOURCE_URI_METHODS2.has(method)) {
+    const uri = operation.params?.uri;
+    if (typeof uri === "string")
+      attributes["mcp.resource.uri"] = uri;
+  }
+  return attributes;
+}
+function pickMetricAttributes2(attributes) {
+  const picked = {};
+  for (const key of METRIC_ATTRIBUTES2)
+    if (attributes[key] !== undefined)
+      picked[key] = attributes[key];
+  return picked;
+}
+function recognisedTarget2(outcome) {
+  return outcome.type === "result" || outcome.type === "error" && outcome.cause !== undefined && outcome.error.code !== INVALID_PARAMS3;
+}
+function isReservedErrorCode2(code2) {
+  return Number.isInteger(code2) && code2 >= -32768 && code2 <= -32000;
+}
+function isUnexpectedException2(cause) {
+  return cause instanceof Error && typeof cause.code !== "number";
+}
+function errorTypeOf2(error62) {
+  if (!(error62 instanceof Error))
+    return "_OTHER";
+  const code2 = error62.code;
+  if (typeof code2 === "string" && /^[A-Z][A-Z0-9_]*$/.test(code2))
+    return code2;
+  return STANDARD_ERROR_NAMES2.has(error62.name) ? error62.name : "_OTHER";
+}
 function deserializeMessage2(line) {
   return JSONRPCMessageSchema.parse(JSON.parse(line));
 }
@@ -53993,19 +57710,19 @@ function validateToolName(name) {
     warnings
   };
 }
-function issueToolNameWarning(name, warnings) {
+function issueToolNameWarning(name, warnings, logger = console) {
   if (warnings.length > 0) {
-    console.warn(`Tool name validation warning for "${name}":`);
+    logger.warn?.(`Tool name validation warning for "${name}":`);
     for (const warning of warnings)
-      console.warn(`  - ${warning}`);
-    console.warn("Tool registration will proceed, but this may cause compatibility issues.");
-    console.warn("Consider updating the tool name to conform to the MCP tool naming standard.");
-    console.warn("See SEP: Specify Format for Tool Names (https://github.com/modelcontextprotocol/modelcontextprotocol/issues/986) for more details.");
+      logger.warn?.(`  - ${warning}`);
+    logger.warn?.("Tool registration will proceed, but this may cause compatibility issues.");
+    logger.warn?.("Consider updating the tool name to conform to the MCP tool naming standard.");
+    logger.warn?.("See SEP: Specify Format for Tool Names (https://github.com/modelcontextprotocol/modelcontextprotocol/issues/986) for more details.");
   }
 }
-function validateAndWarnToolName(name) {
+function validateAndWarnToolName(name, logger) {
   const result = validateToolName(name);
-  issueToolNameWarning(name, result.warnings);
+  issueToolNameWarning(name, result.warnings, logger);
   return result.isValid;
 }
 function isZodV4Schema(v) {
@@ -54035,7 +57752,7 @@ function normalizeRawShapeSchema(schema) {
     throw new TypeError("inputSchema/outputSchema/argsSchema must be a Standard Schema (e.g. z.object({...})) or a raw Zod shape ({ field: z.string() }).");
   return schema;
 }
-var BRANDS2, OAuthError3, SdkErrorCode2, SdkError2, SdkHttpError2, FIRST_MODERN_PROTOCOL_VERSION2 = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS2, TOOL_RESULT_FOREIGN_FAMILY_KEYS2, memo$12, REF_REWRITE_DATA_POSITION_KEYS2, REF_REWRITE_NAME_MAP_KEYS2, requestMethodKeys$12, notificationMethodKeys$12, resultMethodKeys2, maps$12, rev2025RequestMethods2, rev2025NotificationMethods2, NOT_IN_ERA$12, rev2025Codec2, memo3, CACHEABLE_RESULT_METHODS2, RESULT_CACHE_HINT_FALLBACK2, ProtocolErrorCode2, ProtocolError3, ResourceNotFoundError2, UrlElicitationRequiredError2, UnsupportedProtocolVersionError2, MissingRequiredClientCapabilityError2, DEFAULT_CACHE_TTL_MS2 = 0, DEFAULT_CACHE_SCOPE2 = "private", EXTENDED_RESULT_TYPE_METHODS2, INPUT_REQUEST_METHODS_20262, maps2, requestMethodKeys2, notificationMethodKeys2, rev2026RequestMethods2, rev2026NotificationMethods2, NOT_IN_ERA2, REQUIRED_ENVELOPE_KEYS2, rev2026Codec2, wireResultSchemasMemo2, MODERN_WIRE_REVISION2 = "2026-07-28", ALL_CODECS2, schemas_exports2, isJSONRPCRequest2 = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification2 = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse2 = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse2 = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult2 = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", X_MCP_HEADER_KEY2 = "x-mcp-header", RFC9110_TOKEN2, PERMITTED_X_MCP_HEADER_TYPES2, NON_REACHABLE_SUBSCHEMA_KEYWORDS2, OBJECT_VALUED_SUBSCHEMA_KEYWORDS2, HEADER_MISMATCH_ERROR_CODE2 = -32020, INBOUND_VALIDATION_LADDER2, LADDER_ERROR_HTTP_STATUS2, warnedZodFallback2 = false, JSON_SCHEMA_CONVERSION_TARGET2 = "draft-2020-12", LOCAL_DEFINITION_REF2, DATETIME_FRACTION_DIGITS2, ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS2, ROOT_KEYS2, PROPERTY_KEYS_BY_TYPE2, SUPPORTED_STRING_FORMATS2, inputRequired2, REQUEST_STATE_ONLY_LEG_PACING_MS2 = 250, SPEC_SCHEMA_KEYS2, authSchemas2, _specTypeSchemas2, _isSpecType2, specTypeSchemas2, isSpecType2, DEFAULT_REQUEST_TIMEOUT_MSEC2 = 60000, RESERVED_ENVELOPE_META_KEYS2, RETRY_PARAMS_KEYS2, NO_REQUEST_STATE2, writeNegotiatedProtocolVersion2, Protocol2, require_content_type2, import_content_type2, STDIO_DEFAULT_MAX_BUFFER_SIZE2, ReadBuffer2 = class {
+var import_api9, BRANDS2, OAuthError3, SdkErrorCode2, SdkError2, SdkHttpError2, FIRST_MODERN_PROTOCOL_VERSION2 = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS2, TOOL_RESULT_FOREIGN_FAMILY_KEYS2, memo$12, REF_REWRITE_DATA_POSITION_KEYS2, REF_REWRITE_NAME_MAP_KEYS2, requestMethodKeys$12, notificationMethodKeys$12, resultMethodKeys2, maps$12, rev2025RequestMethods2, rev2025NotificationMethods2, NOT_IN_ERA$12, rev2025Codec2, memo3, CACHEABLE_RESULT_METHODS2, RESULT_CACHE_HINT_FALLBACK2, ProtocolErrorCode2, ProtocolError3, ResourceNotFoundError2, UrlElicitationRequiredError2, UnsupportedProtocolVersionError2, MissingRequiredClientCapabilityError2, DEFAULT_CACHE_TTL_MS2 = 0, DEFAULT_CACHE_SCOPE2 = "private", EXTENDED_RESULT_TYPE_METHODS2, INPUT_REQUEST_METHODS_20262, maps2, requestMethodKeys2, notificationMethodKeys2, rev2026RequestMethods2, rev2026NotificationMethods2, NOT_IN_ERA2, REQUIRED_ENVELOPE_KEYS2, rev2026Codec2, wireResultSchemasMemo2, MODERN_WIRE_REVISION2 = "2026-07-28", methodsOf2 = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived2, ALL_CODECS2, states2, isJSONRPCRequest2 = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification2 = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse2 = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse2 = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult2 = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", X_MCP_HEADER_KEY2 = "x-mcp-header", RFC9110_TOKEN2, PERMITTED_X_MCP_HEADER_TYPES2, NON_REACHABLE_SUBSCHEMA_KEYWORDS2, OBJECT_VALUED_SUBSCHEMA_KEYWORDS2, HEADER_MISMATCH_ERROR_CODE2 = -32020, LADDER_ERROR_HTTP_STATUS2, warnedZodFallback = false, JSON_SCHEMA_CONVERSION_TARGET = "draft-2020-12", LOCAL_DEFINITION_REF, ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS, REQUEST_STATE_ONLY_LEG_PACING_MS2 = 250, TRACE_CONTEXT_META_KEYS2, DEFAULT_REQUEST_TIMEOUT_MSEC2 = 60000, RESERVED_ENVELOPE_META_KEYS2, RETRY_PARAMS_KEYS2, noHandlerErrors2, noHandlerResponses2, addExtensionMiddleware2, NO_REQUEST_STATE2, writeNegotiatedProtocolVersion2, writeInstrumentation2, Protocol2, LOGGER2, require_content_type2, import_content_type2, DURATION_BUCKETS2, NOT_RECEIVER_ERRORS2, INVALID_PARAMS3 = -32602, RESOURCE_URI_METHODS2, SKIPPED_METHODS2, KNOWN_PROTOCOL_VERSIONS2, STANDARD_ERROR_NAMES2, METRIC_ATTRIBUTES2, metaGetter2, STDIO_DEFAULT_MAX_BUFFER_SIZE2, ReadBuffer2 = class {
   _buffer;
   _maxBufferSize;
   constructor(options) {
@@ -54070,11 +57787,12 @@ var BRANDS2, OAuthError3, SdkErrorCode2, SdkError2, SdkHttpError2, FIRST_MODERN_
     this._buffer = undefined;
   }
 }, TOOL_NAME_REGEX;
-var init_src_DdvbAHrR = __esm(() => {
+var init_src_DVkcFPAa = __esm(() => {
   init_chunk_vYduTEsO();
   init_dialects_CDpMbily();
   init_internal();
   init_v4();
+  import_api9 = __toESM(require_src2(), 1);
   BRANDS2 = Symbol.for("mcp.sdk.errorBrands");
   OAuthError3 = class OAuthError4 extends Error {
     static {
@@ -54587,174 +58305,7 @@ var init_src_DdvbAHrR = __esm(() => {
     }
   };
   ALL_CODECS2 = [rev2025Codec2, rev2026Codec2];
-  schemas_exports2 = /* @__PURE__ */ __exportAll2({
-    AnnotationsSchema: () => AnnotationsSchema,
-    AudioContentSchema: () => AudioContentSchema,
-    BaseMetadataSchema: () => BaseMetadataSchema,
-    BaseRequestParamsSchema: () => BaseRequestParamsSchema,
-    BlobResourceContentsSchema: () => BlobResourceContentsSchema,
-    BooleanSchemaSchema: () => BooleanSchemaSchema,
-    CallToolRequestParamsSchema: () => CallToolRequestParamsSchema,
-    CallToolRequestSchema: () => CallToolRequestSchema,
-    CallToolResultSchema: () => CallToolResultSchema,
-    CancelTaskRequestSchema: () => CancelTaskRequestSchema,
-    CancelTaskResultSchema: () => CancelTaskResultSchema,
-    CancelledNotificationParamsSchema: () => CancelledNotificationParamsSchema,
-    CancelledNotificationSchema: () => CancelledNotificationSchema,
-    ClientCapabilitiesSchema: () => ClientCapabilitiesSchema,
-    ClientNotificationSchema: () => ClientNotificationSchema,
-    ClientRequestSchema: () => ClientRequestSchema,
-    ClientResultSchema: () => ClientResultSchema,
-    ClientTasksCapabilitySchema: () => ClientTasksCapabilitySchema,
-    CompatibilityCallToolResultSchema: () => CompatibilityCallToolResultSchema,
-    CompleteRequestParamsSchema: () => CompleteRequestParamsSchema,
-    CompleteRequestSchema: () => CompleteRequestSchema,
-    CompleteResultSchema: () => CompleteResultSchema,
-    ContentBlockSchema: () => ContentBlockSchema,
-    CreateMessageRequestParamsSchema: () => CreateMessageRequestParamsSchema,
-    CreateMessageRequestSchema: () => CreateMessageRequestSchema,
-    CreateMessageResultSchema: () => CreateMessageResultSchema,
-    CreateMessageResultWithToolsSchema: () => CreateMessageResultWithToolsSchema,
-    CreateTaskResultSchema: () => CreateTaskResultSchema,
-    CursorSchema: () => CursorSchema,
-    DiscoverRequestSchema: () => DiscoverRequestSchema,
-    DiscoverResultSchema: () => DiscoverResultSchema,
-    ElicitRequestFormParamsSchema: () => ElicitRequestFormParamsSchema,
-    ElicitRequestParamsSchema: () => ElicitRequestParamsSchema,
-    ElicitRequestSchema: () => ElicitRequestSchema,
-    ElicitRequestURLParamsSchema: () => ElicitRequestURLParamsSchema,
-    ElicitResultSchema: () => ElicitResultSchema,
-    ElicitationCompleteNotificationParamsSchema: () => ElicitationCompleteNotificationParamsSchema,
-    ElicitationCompleteNotificationSchema: () => ElicitationCompleteNotificationSchema,
-    EmbeddedResourceSchema: () => EmbeddedResourceSchema,
-    EmptyResultSchema: () => EmptyResultSchema,
-    EnumSchemaSchema: () => EnumSchemaSchema,
-    GetPromptRequestParamsSchema: () => GetPromptRequestParamsSchema,
-    GetPromptRequestSchema: () => GetPromptRequestSchema,
-    GetPromptResultSchema: () => GetPromptResultSchema,
-    GetTaskPayloadRequestSchema: () => GetTaskPayloadRequestSchema,
-    GetTaskPayloadResultSchema: () => GetTaskPayloadResultSchema,
-    GetTaskRequestSchema: () => GetTaskRequestSchema,
-    GetTaskResultSchema: () => GetTaskResultSchema,
-    IconSchema: () => IconSchema,
-    IconsSchema: () => IconsSchema,
-    ImageContentSchema: () => ImageContentSchema,
-    ImplementationSchema: () => ImplementationSchema,
-    InitializeRequestParamsSchema: () => InitializeRequestParamsSchema,
-    InitializeRequestSchema: () => InitializeRequestSchema,
-    InitializeResultSchema: () => InitializeResultSchema,
-    InitializedNotificationSchema: () => InitializedNotificationSchema,
-    JSONArraySchema: () => JSONArraySchema,
-    JSONObjectSchema: () => JSONObjectSchema,
-    JSONRPCErrorResponseSchema: () => JSONRPCErrorResponseSchema,
-    JSONRPCMessageSchema: () => JSONRPCMessageSchema,
-    JSONRPCNotificationSchema: () => JSONRPCNotificationSchema,
-    JSONRPCRequestSchema: () => JSONRPCRequestSchema,
-    JSONRPCResponseSchema: () => JSONRPCResponseSchema,
-    JSONRPCResultResponseSchema: () => JSONRPCResultResponseSchema,
-    JSONValueSchema: () => JSONValueSchema,
-    LegacyTitledEnumSchemaSchema: () => LegacyTitledEnumSchemaSchema,
-    ListChangedOptionsBaseSchema: () => ListChangedOptionsBaseSchema,
-    ListPromptsRequestSchema: () => ListPromptsRequestSchema,
-    ListPromptsResultSchema: () => ListPromptsResultSchema,
-    ListResourceTemplatesRequestSchema: () => ListResourceTemplatesRequestSchema,
-    ListResourceTemplatesResultSchema: () => ListResourceTemplatesResultSchema,
-    ListResourcesRequestSchema: () => ListResourcesRequestSchema,
-    ListResourcesResultSchema: () => ListResourcesResultSchema,
-    ListRootsRequestSchema: () => ListRootsRequestSchema,
-    ListRootsResultSchema: () => ListRootsResultSchema,
-    ListTasksRequestSchema: () => ListTasksRequestSchema,
-    ListTasksResultSchema: () => ListTasksResultSchema,
-    ListToolsRequestSchema: () => ListToolsRequestSchema,
-    ListToolsResultSchema: () => ListToolsResultSchema,
-    LoggingLevelSchema: () => LoggingLevelSchema,
-    LoggingMessageNotificationParamsSchema: () => LoggingMessageNotificationParamsSchema,
-    LoggingMessageNotificationSchema: () => LoggingMessageNotificationSchema,
-    ModelHintSchema: () => ModelHintSchema,
-    ModelPreferencesSchema: () => ModelPreferencesSchema,
-    MultiSelectEnumSchemaSchema: () => MultiSelectEnumSchemaSchema,
-    NotificationSchema: () => NotificationSchema,
-    NotificationsParamsSchema: () => NotificationsParamsSchema,
-    NumberSchemaSchema: () => NumberSchemaSchema,
-    PaginatedRequestParamsSchema: () => PaginatedRequestParamsSchema,
-    PaginatedRequestSchema: () => PaginatedRequestSchema,
-    PaginatedResultSchema: () => PaginatedResultSchema,
-    PingRequestSchema: () => PingRequestSchema,
-    PrimitiveSchemaDefinitionSchema: () => PrimitiveSchemaDefinitionSchema,
-    ProgressNotificationParamsSchema: () => ProgressNotificationParamsSchema,
-    ProgressNotificationSchema: () => ProgressNotificationSchema,
-    ProgressSchema: () => ProgressSchema,
-    ProgressTokenSchema: () => ProgressTokenSchema,
-    PromptArgumentSchema: () => PromptArgumentSchema,
-    PromptListChangedNotificationSchema: () => PromptListChangedNotificationSchema,
-    PromptMessageSchema: () => PromptMessageSchema,
-    PromptReferenceSchema: () => PromptReferenceSchema,
-    PromptSchema: () => PromptSchema,
-    ReadResourceRequestParamsSchema: () => ReadResourceRequestParamsSchema,
-    ReadResourceRequestSchema: () => ReadResourceRequestSchema,
-    ReadResourceResultSchema: () => ReadResourceResultSchema,
-    RelatedTaskMetadataSchema: () => RelatedTaskMetadataSchema,
-    RequestIdSchema: () => RequestIdSchema,
-    RequestMetaSchema: () => RequestMetaSchema,
-    RequestSchema: () => RequestSchema,
-    ResourceContentsSchema: () => ResourceContentsSchema,
-    ResourceLinkSchema: () => ResourceLinkSchema,
-    ResourceListChangedNotificationSchema: () => ResourceListChangedNotificationSchema,
-    ResourceRequestParamsSchema: () => ResourceRequestParamsSchema,
-    ResourceSchema: () => ResourceSchema,
-    ResourceTemplateReferenceSchema: () => ResourceTemplateReferenceSchema,
-    ResourceTemplateSchema: () => ResourceTemplateSchema,
-    ResourceUpdatedNotificationParamsSchema: () => ResourceUpdatedNotificationParamsSchema,
-    ResourceUpdatedNotificationSchema: () => ResourceUpdatedNotificationSchema,
-    ResultMetaObjectSchema: () => ResultMetaObjectSchema,
-    ResultSchema: () => ResultSchema,
-    RoleSchema: () => RoleSchema,
-    RootSchema: () => RootSchema,
-    RootsListChangedNotificationSchema: () => RootsListChangedNotificationSchema,
-    SamplingContentSchema: () => SamplingContentSchema,
-    SamplingMessageContentBlockSchema: () => SamplingMessageContentBlockSchema,
-    SamplingMessageSchema: () => SamplingMessageSchema,
-    ServerCapabilitiesSchema: () => ServerCapabilitiesSchema,
-    ServerNotificationSchema: () => ServerNotificationSchema,
-    ServerRequestSchema: () => ServerRequestSchema,
-    ServerResultSchema: () => ServerResultSchema,
-    ServerTasksCapabilitySchema: () => ServerTasksCapabilitySchema,
-    SetLevelRequestParamsSchema: () => SetLevelRequestParamsSchema,
-    SetLevelRequestSchema: () => SetLevelRequestSchema,
-    SingleSelectEnumSchemaSchema: () => SingleSelectEnumSchemaSchema,
-    StringSchemaSchema: () => StringSchemaSchema,
-    SubscribeRequestParamsSchema: () => SubscribeRequestParamsSchema,
-    SubscribeRequestSchema: () => SubscribeRequestSchema,
-    SubscriptionFilterSchema: () => SubscriptionFilterSchema,
-    SubscriptionsAcknowledgedNotificationParamsSchema: () => SubscriptionsAcknowledgedNotificationParamsSchema,
-    SubscriptionsAcknowledgedNotificationSchema: () => SubscriptionsAcknowledgedNotificationSchema,
-    SubscriptionsListenRequestParamsSchema: () => SubscriptionsListenRequestParamsSchema,
-    SubscriptionsListenRequestSchema: () => SubscriptionsListenRequestSchema,
-    SubscriptionsListenResultMetaSchema: () => SubscriptionsListenResultMetaSchema,
-    SubscriptionsListenResultSchema: () => SubscriptionsListenResultSchema,
-    TaskAugmentedRequestParamsSchema: () => TaskAugmentedRequestParamsSchema,
-    TaskCreationParamsSchema: () => TaskCreationParamsSchema,
-    TaskMetadataSchema: () => TaskMetadataSchema,
-    TaskSchema: () => TaskSchema,
-    TaskStatusNotificationParamsSchema: () => TaskStatusNotificationParamsSchema,
-    TaskStatusNotificationSchema: () => TaskStatusNotificationSchema,
-    TaskStatusSchema: () => TaskStatusSchema,
-    TextContentSchema: () => TextContentSchema,
-    TextResourceContentsSchema: () => TextResourceContentsSchema,
-    TitledMultiSelectEnumSchemaSchema: () => TitledMultiSelectEnumSchemaSchema,
-    TitledSingleSelectEnumSchemaSchema: () => TitledSingleSelectEnumSchemaSchema,
-    ToolAnnotationsSchema: () => ToolAnnotationsSchema,
-    ToolChoiceSchema: () => ToolChoiceSchema,
-    ToolExecutionSchema: () => ToolExecutionSchema,
-    ToolListChangedNotificationSchema: () => ToolListChangedNotificationSchema,
-    ToolResultContentSchema: () => ToolResultContentSchema,
-    ToolSchema: () => ToolSchema,
-    ToolUseContentSchema: () => ToolUseContentSchema,
-    UnsubscribeRequestParamsSchema: () => UnsubscribeRequestParamsSchema,
-    UnsubscribeRequestSchema: () => UnsubscribeRequestSchema,
-    UntitledMultiSelectEnumSchemaSchema: () => UntitledMultiSelectEnumSchemaSchema,
-    UntitledSingleSelectEnumSchemaSchema: () => UntitledSingleSelectEnumSchemaSchema
-  });
+  states2 = /* @__PURE__ */ new WeakMap;
   RFC9110_TOKEN2 = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
   PERMITTED_X_MCP_HEADER_TYPES2 = new Set([
     "string",
@@ -54787,84 +58338,6 @@ var init_src_DdvbAHrR = __esm(() => {
     "$defs",
     "definitions"
   ]);
-  INBOUND_VALIDATION_LADDER2 = [
-    {
-      rung: "http-method",
-      order: 1,
-      evaluatedAt: "edge",
-      codes: [-32000],
-      conformance: [],
-      rationale: "The modern era is POST-only; GET/DELETE are body-less 2025-era session operations and are method-routed to legacy serving (405 when legacy serving is not configured), before any body is read."
-    },
-    {
-      rung: "jsonrpc-shape",
-      order: 2,
-      evaluatedAt: "edge",
-      codes: [ProtocolErrorCode2.InvalidRequest],
-      conformance: ["server-stateless"],
-      rationale: "The body must be a JSON-RPC request or notification: posted responses and batch arrays containing a modern or invalid element are rejected before classification (element-wise batch rule); all-legacy arrays stay legacy traffic."
-    },
-    {
-      rung: "era-classification",
-      order: 3,
-      evaluatedAt: "edge",
-      codes: [HEADER_MISMATCH_ERROR_CODE2, ProtocolErrorCode2.UnsupportedProtocolVersion],
-      conformance: [
-        "server-stateless",
-        "http-header-validation",
-        "http-custom-header-server-validation"
-      ],
-      rationale: "Body-primary era classification with the protocol-version header as a cross-check; a header/body disagreement is rejected with -32020 (HeaderMismatch), and an envelope-less request on a modern-only endpoint is answered with the unsupported-protocol-version error naming the supported revisions."
-    },
-    {
-      rung: "envelope",
-      order: 4,
-      evaluatedAt: "edge",
-      codes: [ProtocolErrorCode2.InvalidParams],
-      conformance: ["server-stateless"],
-      rationale: "A present envelope claim with a malformed envelope — and a missing envelope on a request whose protocol-version header names a modern revision — is an invalid-params rejection naming the offending or missing key(s); never a silent fall back to legacy handling. This is the only place an invalid-params rejection maps to HTTP 400."
-    },
-    {
-      rung: "method-registry",
-      order: 5,
-      evaluatedAt: "dispatch",
-      codes: [ProtocolErrorCode2.MethodNotFound],
-      conformance: ["server-stateless"],
-      rationale: "Method existence outranks parameter validity: a method absent from the negotiated revision’s registry (or with no handler installed) answers method-not-found before params or capabilities are looked at."
-    },
-    {
-      rung: "request-params",
-      order: 6,
-      evaluatedAt: "dispatch",
-      codes: [ProtocolErrorCode2.InvalidParams],
-      conformance: [],
-      rationale: "Per-method params validation; emitted in-band by the dispatch layer (HTTP 200), never via the ladder status table."
-    },
-    {
-      rung: "standard-header-validation",
-      order: 7,
-      evaluatedAt: "pre-dispatch",
-      codes: [HEADER_MISMATCH_ERROR_CODE2],
-      conformance: ["http-header-validation"],
-      rationale: "SEP-2243 standard `MCP-Protocol-Version` / `Mcp-Method` / `Mcp-Name` headers — presence, sentinel decoding, and `Mcp-Name` ↔ body cross-check — are validated by the HTTP entry on a modern-classified request after the supported-revision gate and before dispatch. The spec requires `MCP-Protocol-Version` and `Mcp-Method` on every modern *request* POST (`Mcp-Name` only for the methods that mirror `params.name` / `params.uri` / `params.taskId`, see `MCP_NAME_HEADER_SOURCE`) and names them in that order, so a request missing several is answered by the earliest. Notification POSTs are exempt: the presence half runs on requests only, so a modern-enveloped notification is dispatched even with no standard headers at all. The classifier’s own header-mismatch cells (protocol-version, `Mcp-Method` mismatch) stay on the edge `era-classification` rung; this rung carries the entry-layer presence/`Mcp-Name` half — including the missing `MCP-Protocol-Version` cell, which cannot live on the edge rung without breaking body-primary classification. Evaluated before the capability gate, the factory call, and the `Mcp-Param-*` rung so a request that fails several rungs is answered by the standard-header rung first. The documented order (after method-registry 5 and request-params 6) is NOT the observed precedence: serveModern evaluates this rung immediately after the supported-revision gate, so a request that also fails a dispatch rung is answered here before the dispatch rungs (5–6) are consulted."
-    },
-    {
-      rung: "client-capabilities",
-      order: 8,
-      evaluatedAt: "pre-dispatch",
-      codes: [ProtocolErrorCode2.MissingRequiredClientCapability],
-      conformance: ["server-stateless"],
-      rationale: "The capability requirement is checked by the HTTP entry, pre-dispatch, against the validated envelope the classifier produced — pinning the spec-mandated HTTP 400 independently of how dispatch- and handler-produced errors are mapped. The documented order (after method resolution and params validation) is preserved observably only while the requirement table is empty: once a served method gains a requirement entry, a request that is missing the capability and would also fail a dispatch rung is answered by this gate first, so the entry must consult the method registry before the gate if the documented precedence is to stay observable."
-    },
-    {
-      rung: "param-header-validation",
-      order: 9,
-      evaluatedAt: "pre-dispatch",
-      codes: [HEADER_MISMATCH_ERROR_CODE2],
-      conformance: ["http-custom-header-server-validation"],
-      rationale: "SEP-2243 `Mcp-Param-*` headers are validated against the named tool’s `x-mcp-header` declarations and the body `arguments` after the tool registry is known and before dispatch reaches the handler; a missing/disagreeing/malformed header is rejected 400 / -32020 with the same shape as the standard-header cross-checks. The documented order (after method resolution and params validation) is preserved observably only when the body `arguments` would otherwise validate: the check runs pre-dispatch, so a `tools/call` that fails BOTH this rung and a dispatch-time rung (e.g. order-6 `request-params`, -32602) is answered by this gate first with 400 / -32020, not by the earlier-ordered rung."
-    }
-  ];
   LADDER_ERROR_HTTP_STATUS2 = {
     [ProtocolErrorCode2.ParseError]: 400,
     [ProtocolErrorCode2.InvalidRequest]: 400,
@@ -54873,9 +58346,8 @@ var init_src_DdvbAHrR = __esm(() => {
     [ProtocolErrorCode2.MissingRequiredClientCapability]: 400,
     [HEADER_MISMATCH_ERROR_CODE2]: 400
   };
-  LOCAL_DEFINITION_REF2 = /^#\/(\$defs|definitions)\/([^/~%]+)$/;
-  DATETIME_FRACTION_DIGITS2 = /\\\.\\d\{(\d+)\}/;
-  ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS2 = new Set([
+  LOCAL_DEFINITION_REF = /^#\/(\$defs|definitions)\/([^/~%]+)$/;
+  ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS = new Set([
     "$comment",
     "deprecated",
     "description",
@@ -54884,235 +58356,11 @@ var init_src_DdvbAHrR = __esm(() => {
     "title",
     "writeOnly"
   ]);
-  ROOT_KEYS2 = new Set(["$schema", ...Object.keys(ElicitRequestFormParamsSchema.shape.requestedSchema.shape)]);
-  PROPERTY_KEYS_BY_TYPE2 = {
-    string: shapeKeys2([
-      StringSchemaSchema,
-      UntitledSingleSelectEnumSchemaSchema,
-      TitledSingleSelectEnumSchemaSchema,
-      LegacyTitledEnumSchemaSchema
-    ]),
-    number: shapeKeys2([NumberSchemaSchema]),
-    integer: shapeKeys2([NumberSchemaSchema]),
-    boolean: shapeKeys2([BooleanSchemaSchema]),
-    array: shapeKeys2([UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema])
-  };
-  SUPPORTED_STRING_FORMATS2 = new Set(StringSchemaSchema.shape.format.unwrap().options);
-  inputRequired2 = Object.assign(buildInputRequired2, {
-    elicit(params) {
-      try {
-        return {
-          method: "elicitation/create",
-          params: normalizeElicitInputParams2(params)
-        };
-      } catch (error62) {
-        throw error62 instanceof ProtocolError3 ? new TypeError(error62.message, { cause: error62 }) : error62;
-      }
-    },
-    elicitUrl(params) {
-      return {
-        method: "elicitation/create",
-        params: {
-          ...params,
-          mode: "url"
-        }
-      };
-    },
-    createMessage(params) {
-      return {
-        method: "sampling/createMessage",
-        params
-      };
-    },
-    listRoots() {
-      return { method: "roots/list" };
-    }
-  });
-  SPEC_SCHEMA_KEYS2 = [
-    "AnnotationsSchema",
-    "AudioContentSchema",
-    "BaseMetadataSchema",
-    "BlobResourceContentsSchema",
-    "BooleanSchemaSchema",
-    "CallToolRequestSchema",
-    "CallToolRequestParamsSchema",
-    "CallToolResultSchema",
-    "CancelledNotificationSchema",
-    "CancelledNotificationParamsSchema",
-    "CancelTaskRequestSchema",
-    "CancelTaskResultSchema",
-    "ClientCapabilitiesSchema",
-    "ClientNotificationSchema",
-    "ClientRequestSchema",
-    "ClientResultSchema",
-    "CompatibilityCallToolResultSchema",
-    "CompleteRequestSchema",
-    "CompleteRequestParamsSchema",
-    "CompleteResultSchema",
-    "ContentBlockSchema",
-    "CreateMessageRequestSchema",
-    "CreateMessageRequestParamsSchema",
-    "CreateMessageResultSchema",
-    "CreateMessageResultWithToolsSchema",
-    "CreateTaskResultSchema",
-    "CursorSchema",
-    "DiscoverRequestSchema",
-    "DiscoverResultSchema",
-    "ElicitationCompleteNotificationSchema",
-    "ElicitationCompleteNotificationParamsSchema",
-    "ElicitRequestSchema",
-    "ElicitRequestFormParamsSchema",
-    "ElicitRequestParamsSchema",
-    "ElicitRequestURLParamsSchema",
-    "ElicitResultSchema",
-    "EmbeddedResourceSchema",
-    "EmptyResultSchema",
-    "EnumSchemaSchema",
-    "GetPromptRequestSchema",
-    "GetPromptRequestParamsSchema",
-    "GetPromptResultSchema",
-    "GetTaskPayloadRequestSchema",
-    "GetTaskPayloadResultSchema",
-    "GetTaskRequestSchema",
-    "GetTaskResultSchema",
-    "IconSchema",
-    "IconsSchema",
-    "ImageContentSchema",
-    "ImplementationSchema",
-    "InitializedNotificationSchema",
-    "InitializeRequestSchema",
-    "InitializeRequestParamsSchema",
-    "InitializeResultSchema",
-    "JSONArraySchema",
-    "JSONObjectSchema",
-    "JSONRPCErrorResponseSchema",
-    "JSONRPCMessageSchema",
-    "JSONRPCNotificationSchema",
-    "JSONRPCRequestSchema",
-    "JSONRPCResponseSchema",
-    "JSONRPCResultResponseSchema",
-    "JSONValueSchema",
-    "LegacyTitledEnumSchemaSchema",
-    "ListPromptsRequestSchema",
-    "ListPromptsResultSchema",
-    "ListResourcesRequestSchema",
-    "ListResourcesResultSchema",
-    "ListResourceTemplatesRequestSchema",
-    "ListResourceTemplatesResultSchema",
-    "ListRootsRequestSchema",
-    "ListRootsResultSchema",
-    "ListTasksRequestSchema",
-    "ListTasksResultSchema",
-    "ListToolsRequestSchema",
-    "ListToolsResultSchema",
-    "LoggingLevelSchema",
-    "LoggingMessageNotificationSchema",
-    "LoggingMessageNotificationParamsSchema",
-    "ModelHintSchema",
-    "ModelPreferencesSchema",
-    "MultiSelectEnumSchemaSchema",
-    "NotificationSchema",
-    "NumberSchemaSchema",
-    "PaginatedRequestSchema",
-    "PaginatedRequestParamsSchema",
-    "PaginatedResultSchema",
-    "PingRequestSchema",
-    "PrimitiveSchemaDefinitionSchema",
-    "ProgressSchema",
-    "ProgressNotificationSchema",
-    "ProgressNotificationParamsSchema",
-    "ProgressTokenSchema",
-    "PromptSchema",
-    "PromptArgumentSchema",
-    "PromptListChangedNotificationSchema",
-    "PromptMessageSchema",
-    "PromptReferenceSchema",
-    "ReadResourceRequestSchema",
-    "ReadResourceRequestParamsSchema",
-    "ReadResourceResultSchema",
-    "RelatedTaskMetadataSchema",
-    "RequestSchema",
-    "RequestIdSchema",
-    "RequestMetaSchema",
-    "ResourceSchema",
-    "ResourceContentsSchema",
-    "ResourceLinkSchema",
-    "ResourceListChangedNotificationSchema",
-    "ResourceRequestParamsSchema",
-    "ResourceTemplateSchema",
-    "ResourceTemplateReferenceSchema",
-    "ResourceUpdatedNotificationSchema",
-    "ResourceUpdatedNotificationParamsSchema",
-    "ResultMetaObjectSchema",
-    "ResultSchema",
-    "RoleSchema",
-    "RootSchema",
-    "RootsListChangedNotificationSchema",
-    "SamplingContentSchema",
-    "SamplingMessageSchema",
-    "SamplingMessageContentBlockSchema",
-    "ServerCapabilitiesSchema",
-    "ServerNotificationSchema",
-    "ServerRequestSchema",
-    "ServerResultSchema",
-    "SetLevelRequestSchema",
-    "SetLevelRequestParamsSchema",
-    "SingleSelectEnumSchemaSchema",
-    "StringSchemaSchema",
-    "SubscribeRequestSchema",
-    "SubscribeRequestParamsSchema",
-    "SubscriptionFilterSchema",
-    "SubscriptionsAcknowledgedNotificationSchema",
-    "SubscriptionsAcknowledgedNotificationParamsSchema",
-    "SubscriptionsListenRequestSchema",
-    "SubscriptionsListenRequestParamsSchema",
-    "SubscriptionsListenResultSchema",
-    "SubscriptionsListenResultMetaSchema",
-    "TaskAugmentedRequestParamsSchema",
-    "TaskCreationParamsSchema",
-    "TaskMetadataSchema",
-    "TaskSchema",
-    "TaskStatusSchema",
-    "TaskStatusNotificationSchema",
-    "TaskStatusNotificationParamsSchema",
-    "TextContentSchema",
-    "TextResourceContentsSchema",
-    "TitledMultiSelectEnumSchemaSchema",
-    "TitledSingleSelectEnumSchemaSchema",
-    "ToolSchema",
-    "ToolAnnotationsSchema",
-    "ToolChoiceSchema",
-    "ToolExecutionSchema",
-    "ToolListChangedNotificationSchema",
-    "ToolResultContentSchema",
-    "ToolUseContentSchema",
-    "UnsubscribeRequestSchema",
-    "UnsubscribeRequestParamsSchema",
-    "UntitledMultiSelectEnumSchemaSchema",
-    "UntitledSingleSelectEnumSchemaSchema"
+  TRACE_CONTEXT_META_KEYS2 = [
+    TRACEPARENT_META_KEY,
+    TRACESTATE_META_KEY,
+    BAGGAGE_META_KEY
   ];
-  authSchemas2 = {
-    IdJagTokenExchangeResponseSchema,
-    OAuthClientInformationFullSchema,
-    OAuthClientInformationSchema,
-    OAuthClientMetadataSchema,
-    OAuthClientRegistrationErrorSchema,
-    OAuthErrorResponseSchema,
-    OAuthMetadataSchema,
-    OAuthProtectedResourceMetadataSchema,
-    OAuthTokenRevocationRequestSchema,
-    OAuthTokensSchema,
-    OpenIdProviderDiscoveryMetadataSchema,
-    OpenIdProviderMetadataSchema
-  };
-  _specTypeSchemas2 = {};
-  _isSpecType2 = {};
-  for (const key of SPEC_SCHEMA_KEYS2)
-    register2(key, schemas_exports2[key]);
-  for (const [key, schema] of Object.entries(authSchemas2))
-    register2(key, schema);
-  specTypeSchemas2 = Object.freeze(_specTypeSchemas2);
-  isSpecType2 = Object.freeze(_isSpecType2);
   RESERVED_ENVELOPE_META_KEYS2 = [
     PROTOCOL_VERSION_META_KEY,
     CLIENT_INFO_META_KEY,
@@ -55120,12 +58368,17 @@ var init_src_DdvbAHrR = __esm(() => {
     LOG_LEVEL_META_KEY
   ];
   RETRY_PARAMS_KEYS2 = ["inputResponses", "requestState"];
+  noHandlerErrors2 = /* @__PURE__ */ new WeakSet;
+  noHandlerResponses2 = /* @__PURE__ */ new WeakSet;
   NO_REQUEST_STATE2 = requestStateAccessor2(undefined);
   Protocol2 = class {
     _transport;
     _requestMessageId = 0;
     _requestHandlers = /* @__PURE__ */ new Map;
     _customSchemaRequestMethods = /* @__PURE__ */ new Set;
+    _requestMiddleware = [];
+    _extensionMiddleware = [];
+    _acceptedResultTypes = /* @__PURE__ */ new Map;
     _requestHandlerAbortControllers = /* @__PURE__ */ new Map;
     _notificationHandlers = /* @__PURE__ */ new Map;
     _responseHandlers = /* @__PURE__ */ new Map;
@@ -55137,7 +58390,11 @@ var init_src_DdvbAHrR = __esm(() => {
       writeNegotiatedProtocolVersion2 = (instance, version2) => {
         instance._negotiatedProtocolVersion = version2;
       };
+      writeInstrumentation2 = (instance, instrumentation) => {
+        instance._instrumentation = instrumentation;
+      };
     }
+    _instrumentation;
     _supportedProtocolVersions;
     onclose;
     onerror;
@@ -55179,7 +58436,8 @@ var init_src_DdvbAHrR = __esm(() => {
       }));
     }
     _getRequestHandler(method) {
-      return this._requestHandlers.get(method);
+      const handler = this._requestHandlers.get(method);
+      return handler === undefined ? undefined : this._withMiddleware(method, handler);
     }
     async _oncancel(notification) {
       if (notification.params.requestId === undefined)
@@ -55220,6 +58478,9 @@ var init_src_DdvbAHrR = __esm(() => {
       }
     }
     async connect(transport) {
+      const extensionsReady = extensionStateOf2(this)?.ready;
+      if (extensionsReady !== undefined)
+        await extensionsReady;
       this._transport = transport;
       const _onclose = this.transport?.onclose;
       this._transport.onclose = () => {
@@ -55291,7 +58552,14 @@ var init_src_DdvbAHrR = __esm(() => {
       const fallback = this.fallbackNotificationHandler;
       if (handler === undefined && fallback === undefined)
         return;
-      Promise.resolve().then(() => handler === undefined ? fallback(notification) : handler(notification, codec2)).catch((error62) => this._onerror(/* @__PURE__ */ new Error(`Uncaught error in notification handler: ${error62}`)));
+      const scope = this._startInbound(rawNotification, this._notificationHandlers.has(notification.method) || isSpecNotificationMethod2(notification.method), extra);
+      runInScope2(scope, () => Promise.resolve().then(() => handler === undefined ? fallback(notification) : handler(notification, codec2))).then(() => scope?.end({ type: "delivered" }), (error62) => {
+        scope?.end({
+          type: "failed",
+          error: error62
+        });
+        this._onerror(/* @__PURE__ */ new Error(`Uncaught error in notification handler: ${error62}`));
+      });
     }
     _onrequest(rawRequest, extra) {
       const { message: request, lifted } = liftWireOnlyMaterial2(rawRequest, "request");
@@ -55301,7 +58569,15 @@ var init_src_DdvbAHrR = __esm(() => {
         return;
       }
       const capturedTransport = this._transport;
+      const scope = this._startInbound(rawRequest, this._requestHandlers.has(request.method) || isSpecRequestMethod2(request.method), extra);
       const sendErrorResponse = (code2, message, data) => {
+        scope?.end({
+          type: "error",
+          error: {
+            code: code2,
+            message
+          }
+        });
         const errorResponse = {
           jsonrpc: "2.0",
           id: request.id,
@@ -55329,7 +58605,7 @@ var init_src_DdvbAHrR = __esm(() => {
         sendErrorResponse(ProtocolErrorCode2.MethodNotFound, "Method not found");
         return;
       }
-      const handler = this._requestHandlers.get(request.method) ?? this.fallbackRequestHandler;
+      const handler = this._resolveRequestHandler(request.method);
       if (handler === undefined) {
         sendErrorResponse(ProtocolErrorCode2.MethodNotFound, "Method not found");
         return;
@@ -55343,10 +58619,10 @@ var init_src_DdvbAHrR = __esm(() => {
         ...options,
         relatedRequestId: request.id
       });
-      const sendRequest = (r, resultSchema, options) => this._requestWithSchemaViaCodec(this._resolveOutboundCodec(r.method), r, resultSchema, {
+      const sendRequest = (r, resultSchema, options, explicitSchema = false) => this._requestWithSchemaViaCodec(this._resolveOutboundCodec(r.method), r, resultSchema, {
         ...options,
         relatedRequestId: request.id
-      });
+      }, explicitSchema);
       const abortController = new AbortController;
       this._requestHandlerAbortControllers.set(request.id, abortController);
       const partitionedInputResponses = lifted.inputResponses === undefined ? undefined : partitionInputResponses2(lifted.inputResponses);
@@ -55365,7 +58641,7 @@ var init_src_DdvbAHrR = __esm(() => {
             const sendCodec = this._resolveOutboundCodec(r.method);
             this._assertOutboundRequestInEra(sendCodec, r.method);
             if (isStandardSchema2(schemaOrOptions))
-              return sendRequest(r, schemaOrOptions, maybeOptions);
+              return sendRequest(r, schemaOrOptions, maybeOptions, true);
             const validate2 = codecResultValidator2(sendCodec, r.method);
             if (validate2 === undefined)
               throw new TypeError(`'${r.method}' is not a spec method; pass a result schema as the second argument to ctx.mcpReq.send().`);
@@ -55376,7 +58652,9 @@ var init_src_DdvbAHrR = __esm(() => {
         http: extra?.authInfo ? { authInfo: extra.authInfo } : undefined
       };
       const ctx = this.buildContext(baseCtx, extra);
-      Promise.resolve().then(() => handler(request, ctx)).then(async (result) => {
+      if (scope !== undefined)
+        abortController.signal.addEventListener("abort", () => scope.end(outcomeForAbort2(abortController.signal.reason)), { once: true });
+      runInScope2(scope, () => Promise.resolve().then(() => handler(request, ctx))).then(async (result) => {
         if (abortController.signal.aborted)
           return;
         let encoded;
@@ -55387,6 +58665,10 @@ var init_src_DdvbAHrR = __esm(() => {
           sendErrorResponse(ProtocolErrorCode2.InternalError, "Internal error");
           return;
         }
+        scope?.end({
+          type: "result",
+          result: encoded
+        });
         const response = {
           result: encoded,
           jsonrpc: "2.0",
@@ -55406,6 +58688,16 @@ var init_src_DdvbAHrR = __esm(() => {
             ...error62["data"] !== undefined && { data: error62["data"] }
           }
         };
+        if (noHandlerErrors2.has(error62))
+          noHandlerResponses2.add(errorResponse);
+        scope?.end({
+          type: "error",
+          error: {
+            code: errorResponse.error.code,
+            message: errorResponse.error.message
+          },
+          cause: error62
+        });
         await capturedTransport?.send(errorResponse);
       }).catch((error62) => this._onerror(/* @__PURE__ */ new Error(`Failed to send response: ${error62}`))).finally(() => {
         if (this._requestHandlerAbortControllers.get(request.id) === abortController)
@@ -55460,7 +58752,7 @@ var init_src_DdvbAHrR = __esm(() => {
       if (isStandardSchema2(schemaOrOptions)) {
         if (!isExtensionReusedRequestMethod2(request.method))
           this._assertOutboundRequestInEra(codec2, request.method);
-        return this._requestWithSchemaViaCodec(codec2, request, schemaOrOptions, maybeOptions);
+        return this._requestWithSchemaViaCodec(codec2, request, schemaOrOptions, maybeOptions, true);
       }
       this._assertOutboundRequestInEra(codec2, request.method);
       const validate2 = codecResultValidator2(codec2, request.method);
@@ -55494,7 +58786,7 @@ var init_src_DdvbAHrR = __esm(() => {
       this._assertOutboundRequestInEra(codec2, request.method);
       return this._requestWithSchemaViaCodec(codec2, request, resultSchema, options);
     }
-    _requestWithSchemaViaCodec(codec2, request, resultSchema, options) {
+    _requestWithSchemaViaCodec(codec2, request, resultSchema, options, acceptExtensionResultTypes = false) {
       const { relatedRequestId, resumptionToken, onresumptiontoken, headers } = options ?? {};
       const flowStartedAt = Date.now();
       let onAbort;
@@ -55536,15 +58828,16 @@ var init_src_DdvbAHrR = __esm(() => {
             }
           };
         }
-        const outbound = this._envelopeOutbound(jsonrpcRequest);
+        const { message: outbound, scope } = this._startOutbound(this._envelopeOutbound(jsonrpcRequest));
         let responseReceived = false;
-        const cancel = (reason) => {
+        const cancel = (reason, outcome) => {
           if (responseReceived)
             return;
           this._progressHandlers.delete(messageId);
+          scope?.end({ type: outcome });
           if (requestAbort === undefined) {
             if (request.method !== "initialize")
-              this._transport?.send(this._envelopeOutbound({
+              this._sendNotificationMessage(this._envelopeOutbound({
                 jsonrpc: "2.0",
                 method: "notifications/cancelled",
                 params: {
@@ -55564,17 +58857,50 @@ var init_src_DdvbAHrR = __esm(() => {
           if (options?.signal?.aborted)
             return;
           responseReceived = true;
-          if (response instanceof Error)
+          if (response instanceof Error) {
+            scope?.end(outcomeForError2(response));
             return reject(response);
+          }
+          if (this._isAcceptedResultType(request.method, response.result)) {
+            if (!acceptExtensionResultTypes) {
+              const resultType = response.result.resultType;
+              reject(new SdkError2(SdkErrorCode2.UnsupportedResultType, `Unsupported result type '${resultType}' for ${request.method}: pass a result schema to request() to receive it`, {
+                resultType,
+                method: request.method
+              }));
+              return;
+            }
+            validateStandardSchema2(resultSchema, response.result).then((parseResult) => {
+              if (parseResult.success)
+                resolve2(parseResult.data);
+              else
+                reject(new SdkError2(SdkErrorCode2.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
+            }, reject);
+            return;
+          }
           let decoded;
           try {
             decoded = codec2.decodeResult(request.method, response.result);
           } catch (error62) {
-            return reject(error62 instanceof Error ? error62 : new Error(String(error62)));
+            const decodeError = error62 instanceof Error ? error62 : new Error(String(error62));
+            scope?.end({
+              type: "failed",
+              error: decodeError
+            });
+            return reject(decodeError);
           }
-          if (decoded.kind === "invalid")
+          if (decoded.kind === "invalid") {
+            scope?.end({
+              type: "failed",
+              error: decoded.error
+            });
             return reject(decoded.error);
+          }
           if (decoded.kind === "input_required") {
+            scope?.end({
+              type: "result",
+              result: response.result
+            });
             if (options?.allowInputRequired === true)
               return resolve2(manualInputRequiredValue2(decoded));
             const flow = {
@@ -55586,31 +58912,53 @@ var init_src_DdvbAHrR = __esm(() => {
               retry: (params, legOptions) => this._requestWithSchemaViaCodec(codec2, params === undefined ? { method: request.method } : {
                 method: request.method,
                 params
-              }, resultSchema, legOptions)
+              }, resultSchema, legOptions, acceptExtensionResultTypes)
             };
-            return resolve2(this._resolveNonCompleteResult(decoded, flow));
+            const inputRequired$1 = decoded;
+            return resolve2(runInScope2(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
           }
           const result = decoded.result;
           validateStandardSchema2(resultSchema, result).then((parseResult) => {
-            if (parseResult.success)
+            if (parseResult.success) {
+              scope?.end({
+                type: "result",
+                result: response.result
+              });
               resolve2(parseResult.data);
-            else
-              reject(new SdkError2(SdkErrorCode2.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
-          }, reject);
+            } else {
+              const error62 = new SdkError2(SdkErrorCode2.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`);
+              scope?.end({
+                type: "failed",
+                error: error62
+              });
+              reject(error62);
+            }
+          }, (error62) => {
+            scope?.end({
+              type: "failed",
+              error: error62
+            });
+            reject(error62);
+          });
         });
-        onAbort = () => cancel(options?.signal?.reason);
+        onAbort = () => cancel(options?.signal?.reason, "cancelled");
         options?.signal?.addEventListener("abort", onAbort, { once: true });
         const timeout = options?.timeout ?? DEFAULT_REQUEST_TIMEOUT_MSEC2;
-        const timeoutHandler = () => cancel(new SdkError2(SdkErrorCode2.RequestTimeout, "Request timed out", { timeout }));
+        const timeoutHandler = () => cancel(new SdkError2(SdkErrorCode2.RequestTimeout, "Request timed out", { timeout }), "timeout");
         this._setupTimeout(messageId, timeout, options?.maxTotalTimeout, timeoutHandler, options?.resetTimeoutOnProgress ?? false);
-        this._transport.send(outbound, {
+        const transport = this._transport;
+        runInScope2(scope, () => transport.send(outbound, {
           relatedRequestId,
           resumptionToken,
           onresumptiontoken,
           headers,
           requestSignal: requestAbort?.signal
-        }).catch((error62) => {
+        })).catch((error62) => {
           this._progressHandlers.delete(messageId);
+          scope?.end({
+            type: "failed",
+            error: error62
+          });
           reject(error62);
         });
       }).finally(() => {
@@ -55646,11 +58994,88 @@ var init_src_DdvbAHrR = __esm(() => {
           this._pendingDebouncedNotifications.delete(notification.method);
           if (!this._transport)
             return;
-          this._transport?.send(jsonrpcNotification, options).catch((error62) => this._onerror(error62));
+          this._sendNotificationMessage(jsonrpcNotification, options).catch((error62) => this._onerror(error62));
         });
         return;
       }
-      await this._transport.send(jsonrpcNotification, options);
+      await this._sendNotificationMessage(jsonrpcNotification, options);
+    }
+    async _sendNotificationMessage(message, options) {
+      const transport = this._transport;
+      if (!transport)
+        return;
+      const { message: outbound, scope } = this._startOutbound(message);
+      if (scope === undefined)
+        return transport.send(outbound, options);
+      try {
+        await scope.run(() => transport.send(outbound, options));
+      } catch (error62) {
+        scope.end({
+          type: "failed",
+          error: error62
+        });
+        throw error62;
+      }
+      scope.end({ type: "delivered" });
+    }
+    _startOutbound(message) {
+      const instrumentation = this._instrumentation;
+      if (instrumentation?.send === undefined)
+        return {
+          message,
+          scope: undefined
+        };
+      const params = message.params;
+      const carrier = traceContextCarrier2(params?._meta);
+      const scope = startScope2(() => instrumentation.send?.({
+        method: message.method,
+        ..."id" in message && { id: message.id },
+        ...params !== undefined && { params },
+        ...this._operationSession(),
+        carrier
+      }), (error62) => this._onerror(error62));
+      if (Object.keys(carrier).length === 0)
+        return {
+          message,
+          scope
+        };
+      return {
+        message: {
+          ...message,
+          params: {
+            ...params,
+            _meta: {
+              ...params?._meta,
+              ...carrier
+            }
+          }
+        },
+        scope
+      };
+    }
+    _startInbound(message, knownMethod, extra) {
+      const instrumentation = this._instrumentation;
+      if (instrumentation?.receive === undefined)
+        return;
+      const params = message.params;
+      const meta3 = params?._meta;
+      return startScope2(() => instrumentation.receive?.({
+        method: message.method,
+        ..."id" in message && { id: message.id },
+        ...params !== undefined && { params },
+        ...isPlainObject$12(meta3) && { meta: meta3 },
+        ...this._operationSession(),
+        knownMethod,
+        ...extra?.request !== undefined && { httpRequest: extra.request }
+      }), (error62) => this._onerror(error62));
+    }
+    _operationSession() {
+      const sessionId = this._transport?.sessionId;
+      const protocolVersion = this._negotiatedProtocolVersion;
+      return {
+        ...sessionId !== undefined && { sessionId },
+        ...protocolVersion !== undefined && { protocolVersion }
+      };
     }
     setRequestHandler(method, schemasOrHandler, maybeHandler) {
       this.assertRequestHandlerCapability(method);
@@ -55684,6 +59109,73 @@ var init_src_DdvbAHrR = __esm(() => {
       else
         this._customSchemaRequestMethods.add(method);
       this._requestHandlers.set(method, this._wrapHandler(method, stored));
+    }
+    use(method, middleware) {
+      if (typeof middleware !== "function")
+        throw new TypeError("use: middleware is required");
+      this.assertMiddlewareMethod(method);
+      const entry = {
+        method,
+        middleware
+      };
+      this._requestMiddleware.push(entry);
+      return () => {
+        const index = this._requestMiddleware.indexOf(entry);
+        if (index !== -1)
+          this._requestMiddleware.splice(index, 1);
+      };
+    }
+    acceptResultType(method, resultType) {
+      const accepted = this._acceptedResultTypes.get(method) ?? /* @__PURE__ */ new Set;
+      accepted.add(resultType);
+      this._acceptedResultTypes.set(method, accepted);
+      return () => {
+        const current = this._acceptedResultTypes.get(method);
+        current?.delete(resultType);
+        if (current?.size === 0)
+          this._acceptedResultTypes.delete(method);
+      };
+    }
+    _isAcceptedResultType(method, raw) {
+      const accepted = this._acceptedResultTypes.get(method);
+      if (accepted === undefined || !isPlainObject$12(raw))
+        return false;
+      const resultType = raw["resultType"];
+      return typeof resultType === "string" && accepted.has(resultType);
+    }
+    _resolveRequestHandler(method) {
+      const base2 = this._requestHandlers.get(method) ?? this.fallbackRequestHandler;
+      if (this._middlewareFor(method).length === 0)
+        return base2;
+      return this._withMiddleware(method, base2 ?? (async () => {
+        const error62 = new ProtocolError3(ProtocolErrorCode2.MethodNotFound, "Method not found");
+        noHandlerErrors2.add(error62);
+        throw error62;
+      }));
+    }
+    static {
+      addExtensionMiddleware2 = (protocol, method, middleware) => {
+        if (typeof middleware !== "function")
+          throw new TypeError("use: middleware is required");
+        protocol.assertMiddlewareMethod(method);
+        protocol._extensionMiddleware.push({
+          method,
+          middleware
+        });
+      };
+    }
+    assertMiddlewareMethod(_method) {}
+    _middlewareFor(method) {
+      return [...this._extensionMiddleware, ...this._requestMiddleware].filter((entry) => entry.method === method).map((entry) => entry.middleware);
+    }
+    _withMiddleware(method, handler) {
+      const stack = this._middlewareFor(method);
+      let composed = handler;
+      for (const middleware of stack.toReversed()) {
+        const next = composed;
+        composed = async (request, ctx) => middleware(request, ctx, next);
+      }
+      return composed;
     }
     _wrapHandler(_method, handler) {
       return handler;
@@ -55725,6 +59217,7 @@ var init_src_DdvbAHrR = __esm(() => {
       this._notificationHandlers.delete(method);
     }
   };
+  LOGGER2 = Symbol("sdkLogger");
   /*!
   * content-type
   * Copyright(c) 2015 Douglas Christopher Wilson
@@ -55784,12 +59277,67 @@ var init_src_DdvbAHrR = __esm(() => {
       this.type = type;
     }
   });
-  import_content_type2 = /* @__PURE__ */ __toESM2(require_content_type2(), 1);
+  import_content_type2 = /* @__PURE__ */ __toESM3(require_content_type2(), 1);
+  DURATION_BUCKETS2 = [
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1,
+    2,
+    5,
+    10,
+    30,
+    60,
+    120,
+    300
+  ];
+  NOT_RECEIVER_ERRORS2 = new Set([
+    -32700,
+    -32600,
+    -32601,
+    -32602,
+    -32002
+  ]);
+  RESOURCE_URI_METHODS2 = new Set([
+    "resources/read",
+    "resources/subscribe",
+    "resources/unsubscribe",
+    "notifications/resources/updated"
+  ]);
+  SKIPPED_METHODS2 = new Set(["notifications/message"]);
+  KNOWN_PROTOCOL_VERSIONS2 = new Set([...SUPPORTED_PROTOCOL_VERSIONS, ...SUPPORTED_MODERN_PROTOCOL_VERSIONS2]);
+  STANDARD_ERROR_NAMES2 = new Set([
+    "Error",
+    "TypeError",
+    "RangeError",
+    "SyntaxError",
+    "AbortError",
+    "TimeoutError"
+  ]);
+  METRIC_ATTRIBUTES2 = [
+    "mcp.method.name",
+    "mcp.protocol.version",
+    "gen_ai.operation.name",
+    "gen_ai.tool.name",
+    "gen_ai.prompt.name",
+    "network.transport",
+    "network.protocol.name"
+  ];
+  metaGetter2 = {
+    keys: (carrier) => Object.keys(carrier),
+    get: (carrier, key) => {
+      const value = carrier[key];
+      return typeof value === "string" ? value : undefined;
+    }
+  };
   STDIO_DEFAULT_MAX_BUFFER_SIZE2 = 10 * 1024 * 1024;
   TOOL_NAME_REGEX = /^[A-Za-z0-9._-]{1,128}$/;
 });
 
-// node_modules/@modelcontextprotocol/server/dist/ajvProvider-DyjnscPj.mjs
+// node_modules/@modelcontextprotocol/server/dist/ajvProvider-_BPY-P_q.mjs
 function createDefaultAjvInstance2(engineClass) {
   const ajv = new engineClass({
     strict: false,
@@ -55800,7 +59348,7 @@ function createDefaultAjvInstance2(engineClass) {
   addFormats2(ajv);
   return ajv;
 }
-var require_code$12, require_scope2, require_codegen2, require_util2, require_names2, require_errors3, require_boolSchema2, require_rules2, require_applicability2, require_dataType2, require_defaults2, require_code2, require_keyword2, require_subschema2, require_fast_deep_equal2, require_json_schema_traverse2, require_resolve2, require_validate2, require_validation_error2, require_ref_error2, require_compile2, require_data2, require_utils2, require_schemes2, require_fast_uri2, require_uri2, require_core$32, require_id2, require_ref2, require_core$22, require_limitNumber2, require_multipleOf2, require_ucs2length2, require_limitLength2, require_pattern2, require_limitProperties2, require_required2, require_limitItems2, require_equal2, require_uniqueItems2, require_const2, require_enum2, require_validation$22, require_additionalItems2, require_items2, require_prefixItems2, require_items20202, require_contains2, require_dependencies2, require_propertyNames2, require_additionalProperties2, require_properties2, require_patternProperties2, require_not2, require_anyOf2, require_oneOf2, require_allOf2, require_if2, require_thenElse2, require_applicator$22, require_format$22, require_format$12, require_metadata2, require_draft72, require_types2, require_discriminator2, require_json_schema_draft_072, require_ajv2, require_dynamicAnchor2, require_dynamicRef2, require_recursiveAnchor2, require_recursiveRef2, require_dynamic2, require_dependentRequired2, require_dependentSchemas2, require_limitContains2, require_next2, require_unevaluatedProperties2, require_unevaluatedItems2, require_unevaluated$12, require_schema$12, require_applicator$12, require_content$12, require_core$12, require_format2, require_meta_data$12, require_validation$12, require_json_schema_2019_092, require__20192, require_draft20202, require_schema5, require_applicator2, require_unevaluated2, require_content2, require_core2, require_format_annotation2, require_meta_data2, require_validation2, require_json_schema_2020_122, require__20202, require_formats2, require_limit2, require_dist2, import_ajv2, import__20192, import__20202, import_dist2, addFormats2, AjvJsonSchemaValidator2 = class {
+var require_code$12, require_scope2, require_codegen2, require_util2, require_names2, require_errors3, require_boolSchema2, require_rules2, require_applicability2, require_dataType2, require_defaults2, require_code2, require_keyword2, require_subschema2, require_fast_deep_equal2, require_json_schema_traverse2, require_resolve2, require_validate2, require_validation_error2, require_ref_error2, require_compile2, require_data2, require_utils6, require_schemes2, require_fast_uri2, require_uri2, require_core$32, require_id2, require_ref2, require_core$22, require_limitNumber2, require_multipleOf2, require_ucs2length2, require_limitLength2, require_pattern2, require_limitProperties2, require_required2, require_limitItems2, require_equal2, require_uniqueItems2, require_const2, require_enum2, require_validation$22, require_additionalItems2, require_items2, require_prefixItems2, require_items20202, require_contains2, require_dependencies2, require_propertyNames2, require_additionalProperties2, require_properties2, require_patternProperties2, require_not2, require_anyOf2, require_oneOf2, require_allOf2, require_if2, require_thenElse2, require_applicator$22, require_format$22, require_format$12, require_metadata2, require_draft72, require_types4, require_discriminator2, require_json_schema_draft_072, require_ajv2, require_dynamicAnchor2, require_dynamicRef2, require_recursiveAnchor2, require_recursiveRef2, require_dynamic2, require_dependentRequired2, require_dependentSchemas2, require_limitContains2, require_next2, require_unevaluatedProperties2, require_unevaluatedItems2, require_unevaluated$12, require_schema$12, require_applicator$12, require_content$12, require_core$12, require_format2, require_meta_data$12, require_validation$12, require_json_schema_2019_092, require__20192, require_draft20202, require_schema5, require_applicator2, require_unevaluated2, require_content2, require_core2, require_format_annotation2, require_meta_data2, require_validation2, require_json_schema_2020_122, require__20202, require_formats2, require_limit2, require_dist2, import_ajv2, import__20192, import__20202, import_dist2, addFormats2, AjvJsonSchemaValidator2 = class {
   _ajv;
   _ajvDraft7;
   _ajv2019;
@@ -55838,7 +59386,7 @@ var require_code$12, require_scope2, require_codegen2, require_util2, require_na
     };
   }
 }, Ajv2;
-var init_ajvProvider_DyjnscPj = __esm(() => {
+var init_ajvProvider__BPY_P_q = __esm(() => {
   init_chunk_vYduTEsO();
   init_dialects_CDpMbily();
   require_code$12 = /* @__PURE__ */ __commonJSMin2((exports) => {
@@ -56871,12 +60419,12 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
     }
     exports.alwaysValidSchema = alwaysValidSchema;
     function checkUnknownRules(it, schema = it.schema) {
-      const { opts, self } = it;
+      const { opts, self: self2 } = it;
       if (!opts.strictSchema)
         return;
       if (typeof schema === "boolean")
         return;
-      const rules2 = self.RULES.keywords;
+      const rules2 = self2.RULES.keywords;
       for (const key in schema)
         if (!rules2[key])
           checkStrictMode(it, `unknown keyword: "${key}"`);
@@ -57240,8 +60788,8 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
   require_applicability2 = /* @__PURE__ */ __commonJSMin2((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.shouldUseRule = exports.shouldUseGroup = exports.schemaHasRulesForType = undefined;
-    function schemaHasRulesForType({ schema, self }, type) {
-      const group = self.RULES.types[type];
+    function schemaHasRulesForType({ schema, self: self2 }, type) {
+      const group = self2.RULES.types[type];
       return group && group !== true && shouldUseGroup(schema, group);
     }
     exports.schemaHasRulesForType = schemaHasRulesForType;
@@ -57515,7 +61063,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       return allSchemaProperties(schemaMap).filter((p) => !(0, util_1.alwaysValidSchema)(it, schemaMap[p]));
     }
     exports.schemaProperties = schemaProperties;
-    function callValidateCode({ schemaCode, data, it: { gen, topSchemaRef, schemaPath, errorPath }, it }, func, context, passSchema) {
+    function callValidateCode({ schemaCode, data, it: { gen, topSchemaRef, schemaPath, errorPath }, it }, func, context3, passSchema) {
       const dataAndSchema = passSchema ? (0, codegen_1._)`${schemaCode}, ${data}, ${topSchemaRef}${schemaPath}` : data;
       const valCxt = [
         [names_1.default.instancePath, (0, codegen_1.strConcat)(names_1.default.instancePath, errorPath)],
@@ -57526,7 +61074,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       if (it.opts.dynamicRef)
         valCxt.push([names_1.default.dynamicAnchors, names_1.default.dynamicAnchors]);
       const args = (0, codegen_1._)`${dataAndSchema}, ${gen.object(...valCxt)}`;
-      return context !== codegen_1.nil ? (0, codegen_1._)`${func}.call(${context}, ${args})` : (0, codegen_1._)`${func}(${args})`;
+      return context3 !== codegen_1.nil ? (0, codegen_1._)`${func}.call(${context3}, ${args})` : (0, codegen_1._)`${func}(${args})`;
     }
     exports.callValidateCode = callValidateCode;
     const newRegExp = (0, codegen_1._)`new RegExp`;
@@ -57681,7 +61229,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       return !schemaType.length || schemaType.some((st) => st === "array" ? Array.isArray(schema) : st === "object" ? schema && typeof schema == "object" && !Array.isArray(schema) : typeof schema == st || allowUndefined && typeof schema == "undefined");
     }
     exports.validSchemaType = validSchemaType;
-    function validateKeywordUsage({ schema, opts, self, errSchemaPath }, def, keyword) {
+    function validateKeywordUsage({ schema, opts, self: self2, errSchemaPath }, def, keyword) {
       if (Array.isArray(def.keyword) ? !def.keyword.includes(keyword) : def.keyword !== keyword)
         throw new Error("ajv implementation error");
       const deps = def.dependencies;
@@ -57689,9 +61237,9 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
         throw new Error(`parent schema must have dependencies of ${keyword}: ${deps.join(",")}`);
       if (def.validateSchema) {
         if (!def.validateSchema(schema[keyword])) {
-          const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self.errorsText(def.validateSchema.errors);
+          const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self2.errorsText(def.validateSchema.errors);
           if (opts.validateSchema === "log")
-            self.logger.error(msg);
+            self2.logger.error(msg);
           else
             throw new Error(msg);
         }
@@ -58126,11 +61674,11 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       }
       (0, boolSchema_1.boolOrEmptySchema)(it, valid);
     }
-    function schemaCxtHasRules({ schema, self }) {
+    function schemaCxtHasRules({ schema, self: self2 }) {
       if (typeof schema == "boolean")
         return !schema;
       for (const key in schema)
-        if (self.RULES.all[key])
+        if (self2.RULES.all[key])
           return true;
       return false;
     }
@@ -58158,9 +61706,9 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       schemaKeywords(it, types, !(0, dataType_1.coerceAndCheckDataType)(it, types), errsCount);
     }
     function checkRefsAndKeywords(it) {
-      const { schema, errSchemaPath, opts, self } = it;
-      if (schema.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES))
-        self.logger.warn(`$ref: keywords ignored in schema at path "${errSchemaPath}"`);
+      const { schema, errSchemaPath, opts, self: self2 } = it;
+      if (schema.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self2.RULES))
+        self2.logger.warn(`$ref: keywords ignored in schema at path "${errSchemaPath}"`);
     }
     function checkNoDefault(it) {
       const { schema, opts } = it;
@@ -58204,8 +61752,8 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
         gen.assign((0, codegen_1._)`${evaluated2}.items`, items);
     }
     function schemaKeywords(it, types, typeErrors, errsCount) {
-      const { gen, schema, data, allErrors, opts, self } = it;
-      const { RULES: RULES2 } = self;
+      const { gen, schema, data, allErrors, opts, self: self2 } = it;
+      const { RULES: RULES2 } = self2;
       if (schema.$ref && (opts.ignoreKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES2))) {
         gen.block(() => keywordCode(it, "$ref", RULES2.all.$ref.definition));
         return;
@@ -58796,7 +62344,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       additionalProperties: false
     };
   });
-  require_utils2 = /* @__PURE__ */ __commonJSMin2((exports, module) => {
+  require_utils6 = /* @__PURE__ */ __commonJSMin2((exports, module) => {
     const isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     const isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
     const isPort = RegExp.prototype.test.bind(/^\d*$/u);
@@ -59054,6 +62602,31 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       }
       return output2.join("");
     }
+    function removeDotSegmentsRelative(path4) {
+      if (path4 === "" || path4[0] === "/")
+        return removeDotSegments(path4);
+      const segments = path4.split("/");
+      const last = segments.length - 1;
+      const output2 = [];
+      let trailingDirectory = false;
+      for (let i2 = 0;i2 <= last; i2++) {
+        const segment = segments[i2];
+        if (segment === "." || segment === "..") {
+          if (segment === "..")
+            if (output2.length !== 0 && output2[output2.length - 1] !== "..")
+              output2.pop();
+            else
+              output2.push("..");
+          trailingDirectory = i2 === last;
+        } else
+          output2.push(segment);
+      }
+      if (trailingDirectory && output2[output2.length - 1] !== "..")
+        output2.push("");
+      if (output2.length === 0 || output2[0] === "" || output2[0].includes(":"))
+        output2.unshift(".");
+      return output2.join("/");
+    }
     const HOST_DELIMS = {
       "@": "%40",
       "/": "%2F",
@@ -59305,6 +62878,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       encodeFragment,
       escapePreservingEscapes,
       removeDotSegments,
+      removeDotSegmentsRelative,
       isIPv4,
       isUUID,
       normalizeIPv6,
@@ -59312,7 +62886,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
     };
   });
   require_schemes2 = /* @__PURE__ */ __commonJSMin2((exports, module) => {
-    const { isUUID } = require_utils2();
+    const { isUUID } = require_utils6();
     const URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
     const supportedSchemeNames = [
       "http",
@@ -59473,15 +63047,17 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
     };
   });
   require_fast_uri2 = /* @__PURE__ */ __commonJSMin2((exports, module) => {
-    const { normalizeIPv6, removeDotSegments, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils2();
+    const { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils6();
     const { SCHEMES: SCHEMES2, getSchemeHandler } = require_schemes2();
     const VALID_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/u;
     const MALFORMED_SCHEME_ERROR = "URI scheme is malformed.";
-    function decodeValidScheme(scheme) {
-      const decodedScheme = unescape(String(scheme));
-      if (!VALID_SCHEME.test(decodedScheme))
+    const MALFORMED_HOST_ERROR = "URI host is malformed.";
+    const FORBIDDEN_DOMAIN_HOST_CHARACTER = /[\0-\x20"#/:<>?@[\\\]^`{|}\x7F]/u;
+    function validateScheme(scheme) {
+      const stringScheme = String(scheme);
+      if (!VALID_SCHEME.test(stringScheme))
         throw new TypeError(MALFORMED_SCHEME_ERROR);
-      return decodedScheme;
+      return stringScheme;
     }
     function normalize2(uri, options) {
       if (typeof uri === "string")
@@ -59500,6 +63076,8 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved.scheme);
       const resolvedHost = resolved.host;
       const resolvedHostIsIP = resolvedHost !== undefined && resolvedHost !== "" && (isIPv4(resolvedHost) || normalizeIPv6(resolvedHost).isIPV6);
+      if (hasForbiddenDomainHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP))
+        throw new Error(MALFORMED_HOST_ERROR);
       canonicalizeHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
       const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !/\P{ASCII}/u.test(resolvedHost);
       if (resolved.error && !encodedASCIIHost)
@@ -59539,13 +63117,14 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
             if (relative.path[0] === "/")
               target.path = removeDotSegments(relative.path);
             else {
-              if ((base2.userinfo !== undefined || base2.host !== undefined || base2.port !== undefined) && !base2.path)
+              const baseHasAuthority = base2.userinfo !== undefined || base2.host !== undefined || base2.port !== undefined;
+              if (baseHasAuthority && !base2.path)
                 target.path = "/" + relative.path;
               else if (!base2.path)
                 target.path = relative.path;
               else
                 target.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative.path;
-              target.path = removeDotSegments(target.path);
+              target.path = base2.scheme === undefined && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
             target.query = relative.query;
           }
@@ -59583,19 +63162,20 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       const options = Object.assign({}, opts);
       const uriTokens = [];
       if (component.scheme)
-        component.scheme = decodeValidScheme(component.scheme);
+        component.scheme = validateScheme(component.scheme);
       const schemeHandler = getSchemeHandler(options.scheme || component.scheme);
       if (schemeHandler && schemeHandler.serialize)
         schemeHandler.serialize(component, options);
       const hasAuthority = component.userinfo !== undefined || component.host !== undefined || component.port !== undefined;
-      const pathNoScheme = !options.skipEscape && component.scheme === undefined && !hasAuthority;
+      const schemelessReference = (component.scheme === undefined || options.reference === "suffix") && !hasAuthority;
+      const pathNoScheme = !options.skipEscape && schemelessReference;
       if (component.path !== undefined)
         if (!options.skipEscape)
           component.path = serializePathEncoding(component.path, pathNoScheme);
         else
           component.path = normalizePercentEncoding(component.path);
       if (options.reference !== "suffix" && component.scheme) {
-        component.scheme = decodeValidScheme(component.scheme);
+        component.scheme = validateScheme(component.scheme);
         uriTokens.push(component.scheme, ":");
       }
       const authority = recomposeAuthority(component);
@@ -59609,8 +63189,8 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       if (component.path !== undefined) {
         let s = component.path;
         if (!options.absolutePath && (!schemeHandler || !schemeHandler.absolutePath))
-          s = removeDotSegments(s);
-        if (pathNoScheme)
+          s = schemelessReference && s[0] !== "/" ? removeDotSegmentsRelative(s) : removeDotSegments(s);
+        if (schemelessReference)
           s = serializePathEncoding(s, true);
         if (authority === undefined && s[0] === "/" && s[1] === "/")
           s = "/%2F" + s.slice(2);
@@ -59650,14 +63230,31 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       return hasMalformedPercentEncoding(matches[3]) || host !== undefined && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches[6]) || hasMalformedPercentEncoding(matches[7]) || hasMalformedPercentEncoding(matches[8]);
     }
     function canonicalizeHost(parsed, options, schemeHandler, isIP) {
-      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host))
+      if (hasForbiddenDomainHost(parsed, options, schemeHandler, isIP)) {
+        parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+        return true;
+      }
+      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
+        let url2;
         try {
-          parsed.host = new URL("http://" + parsed.host).hostname;
+          url2 = new URL("http://" + parsed.host);
         } catch (e) {
           parsed.error = parsed.error || "Host's domain name can not be converted to ASCII: " + e;
           return true;
         }
+        if (!isHostOnlyURL(url2)) {
+          parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+          return true;
+        }
+        parsed.host = url2.hostname;
+      }
       return false;
+    }
+    function hasForbiddenDomainHost(parsed, options, schemeHandler, isIP) {
+      return Boolean(parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed.host));
+    }
+    function isHostOnlyURL(url2) {
+      return url2.username === "" && url2.password === "" && url2.port === "" && url2.pathname === "/" && url2.search === "" && url2.hash === "" && url2.hostname !== "";
     }
     function parseWithStatus(uri, opts) {
       const options = Object.assign({}, opts);
@@ -59710,15 +63307,13 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
         parsed.path = matches[6] || "";
         parsed.query = matches[7];
         parsed.fragment = matches[8];
-        if (parsed.scheme !== undefined) {
-          const decodedScheme = unescape(parsed.scheme);
-          if (VALID_SCHEME.test(decodedScheme))
-            parsed.scheme = decodedScheme.toLowerCase();
+        if (parsed.scheme !== undefined)
+          if (VALID_SCHEME.test(parsed.scheme))
+            parsed.scheme = parsed.scheme.toLowerCase();
           else {
             parsed.error = parsed.error || MALFORMED_SCHEME_ERROR;
             malformedScheme = true;
           }
-        }
         malformedPercentEncoding = hasMalformedComponentPercentEncoding(matches);
         if (malformedPercentEncoding)
           parsed.error = parsed.error || "URI contains malformed percent-encoding.";
@@ -59738,7 +63333,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
             malformedIPLiteral = hasIPLiteralBracket && (!bracketedIPLiteral || ipv6result.error === true);
             parsed.host = isIP ? ipv6result.host : ipv6result.host.toLowerCase();
             if (malformedIPLiteral) {
-              parsed.error = parsed.error || "URI host is malformed.";
+              parsed.error = parsed.error || MALFORMED_HOST_ERROR;
               malformedAuthorityOrPort = true;
             }
           } else
@@ -59760,7 +63355,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
           let host = isIP ? parsed.host : normalizePercentEncoding(parsed.host, true);
           if (!isIP)
             host = normalizePercentEncoding(host.toLowerCase());
-          parsed.host = reescapeHostDelimiters(host, isIP);
+          parsed.host = isIP || options.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
         }
         if (!schemeHandler || schemeHandler && !schemeHandler.skipNormalize) {
           if (parsed.path)
@@ -60490,11 +64085,11 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       schemaType: "string",
       code(cxt) {
         const { gen, schema: $ref, it } = cxt;
-        const { baseId, schemaEnv: env, validateName, opts, self } = it;
+        const { baseId, schemaEnv: env, validateName, opts, self: self2 } = it;
         const { root } = env;
         if (($ref === "#" || $ref === "#/") && baseId === root.baseId)
           return callRootRef();
-        const schOrEnv = compile_1.resolveRef.call(self, root, baseId, $ref);
+        const schOrEnv = compile_1.resolveRef.call(self2, root, baseId, $ref);
         if (schOrEnv === undefined)
           throw new ref_error_1.default(it.opts.uriResolver, baseId, $ref);
         if (schOrEnv instanceof compile_1.SchemaEnv)
@@ -61846,7 +65441,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       },
       code(cxt, ruleType) {
         const { gen, data, $data, schema, schemaCode, it } = cxt;
-        const { opts, errSchemaPath, schemaEnv, self } = it;
+        const { opts, errSchemaPath, schemaEnv, self: self2 } = it;
         if (!opts.validateFormats)
           return;
         if ($data)
@@ -61855,7 +65450,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
           validateFormat();
         function validate$DataFormat() {
           const fmts = gen.scopeValue("formats", {
-            ref: self.formats,
+            ref: self2.formats,
             code: opts.code.formats
           });
           const fDef = gen.const("fDef", (0, codegen_1._)`${fmts}[${schemaCode}]`);
@@ -61875,7 +65470,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
           }
         }
         function validateFormat() {
-          const formatDef = self.formats[schema];
+          const formatDef = self2.formats[schema];
           if (!formatDef) {
             unknownFormat();
             return;
@@ -61887,7 +65482,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
             cxt.pass(validCondition());
           function unknownFormat() {
             if (opts.strictSchema === false) {
-              self.logger.warn(unknownMsg());
+              self2.logger.warn(unknownMsg());
               return;
             }
             throw new Error(unknownMsg());
@@ -61967,7 +65562,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
     ];
     exports.default = draft7Vocabularies;
   });
-  require_types2 = /* @__PURE__ */ __commonJSMin2((exports) => {
+  require_types4 = /* @__PURE__ */ __commonJSMin2((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DiscrError = undefined;
     var DiscrError;
@@ -61979,7 +65574,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
   require_discriminator2 = /* @__PURE__ */ __commonJSMin2((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
     const codegen_1 = require_codegen2();
-    const types_1 = require_types2();
+    const types_1 = require_types4();
     const compile_1 = require_compile2();
     const ref_error_1 = require_ref_error2();
     const util_1 = require_util2();
@@ -62330,9 +65925,9 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
     }
     exports.dynamicAnchor = dynamicAnchor;
     function _getValidate(cxt) {
-      const { schemaEnv, schema, self } = cxt.it;
+      const { schemaEnv, schema, self: self2 } = cxt.it;
       const { root, baseId, localRefs, meta: meta3 } = schemaEnv.root;
-      const { schemaId } = self.opts;
+      const { schemaId } = self2.opts;
       const sch = new compile_1.SchemaEnv({
         schema,
         schemaId,
@@ -62341,7 +65936,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
         localRefs,
         meta: meta3
       });
-      compile_1.compileSchema.call(self, sch);
+      compile_1.compileSchema.call(self2, sch);
       return (0, ref_1.getValidate)(cxt, sch);
     }
     exports.default = def;
@@ -63678,17 +67273,17 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
       error: error62,
       code(cxt) {
         const { gen, data, schemaCode, keyword, it } = cxt;
-        const { opts, self } = it;
+        const { opts, self: self2 } = it;
         if (!opts.validateFormats)
           return;
-        const fCxt = new ajv_1.KeywordCxt(it, self.RULES.all.format.definition, "format");
+        const fCxt = new ajv_1.KeywordCxt(it, self2.RULES.all.format.definition, "format");
         if (fCxt.$data)
           validate$DataFormat();
         else
           validateFormat();
         function validate$DataFormat() {
           const fmts = gen.scopeValue("formats", {
-            ref: self.formats,
+            ref: self2.formats,
             code: opts.code.formats
           });
           const fmt = gen.const("fmt", (0, codegen_1._)`${fmts}[${fCxt.schemaCode}]`);
@@ -63696,7 +67291,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
         }
         function validateFormat() {
           const format = fCxt.schema;
-          const fmtDef = self.formats[format];
+          const fmtDef = self2.formats[format];
           if (!fmtDef || fmtDef === true)
             return;
           if (typeof fmtDef != "object" || fmtDef instanceof RegExp || typeof fmtDef.compare != "function")
@@ -63758,7 +67353,7 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
   import_ajv2 = require_ajv2();
   import__20192 = require__20192();
   import__20202 = require__20202();
-  import_dist2 = /* @__PURE__ */ __toESM2(require_dist2(), 1);
+  import_dist2 = /* @__PURE__ */ __toESM3(require_dist2(), 1);
   addFormats2 = import_dist2.default;
   Ajv2 = import_ajv2.Ajv;
 });
@@ -63766,10 +67361,10 @@ var init_ajvProvider_DyjnscPj = __esm(() => {
 // node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs
 import process2 from "node:process";
 var init_shimsNode2 = __esm(() => {
-  init_ajvProvider_DyjnscPj();
+  init_ajvProvider__BPY_P_q();
 });
 
-// node_modules/@modelcontextprotocol/server/dist/mcp-oHn3ureC.mjs
+// node_modules/@modelcontextprotocol/server/dist/mcp-CmoAeoeF.mjs
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
 }
@@ -63785,6 +67380,28 @@ function armSseKeepAlive(intervalMs, onTick) {
 }
 function perRequestClassificationOf(transport) {
   return transport instanceof PerRequestHTTPServerTransport ? readClassification(transport) : undefined;
+}
+function installServerExtensions(mcp, extensions) {
+  const server = mcp.server;
+  installExtensions2(server, extensions, server.getCapabilities(), (capabilities) => server.registerCapabilities(capabilities), (id, installed) => contextFor2(mcp, id, installed));
+}
+function contextFor2(mcp, id, installed) {
+  const server = mcp.server;
+  return {
+    mcp,
+    capability(settings) {
+      writeExtensionCapability2(server, id, settings, (capabilities) => server.registerCapabilities(capabilities));
+    },
+    require(extensionId) {
+      requireExtension2("server", installed, id, extensionId);
+    },
+    use(method, middleware) {
+      useAsExtension2(server, method, middleware);
+    },
+    setRequestHandler(name, schemas3, handler) {
+      setExtensionRequestHandler2(server, id, name, schemas3, handler);
+    }
+  };
 }
 function supportsScopeChallengeResolver(transport) {
   return typeof transport === "object" && transport !== null && "setScopeChallengeResolver" in transport && typeof transport.setScopeChallengeResolver === "function";
@@ -63834,6 +67451,9 @@ function legacyShimFailure(method, message) {
     };
   throw new ProtocolError3(ProtocolErrorCode2.InternalError, message);
 }
+function defaultInstrumentation2() {
+  return shared2 ??= openTelemetryInstrumentation2("@modelcontextprotocol/server");
+}
 function installModernOnlyHandlers(server, servedModernVersions) {
   installDiscoverHandler(server, servedModernVersions);
 }
@@ -63877,6 +67497,17 @@ function resolveMaxToolInputElements(value) {
     throw new RangeError(`maxToolInputElements must be a number of at least 1, or Infinity, got ${String(value)}`);
   return value;
 }
+function withStructuredContentText(result) {
+  if (result.content !== undefined || result.structuredContent === undefined || TOOL_RESULT_FOREIGN_FAMILY_KEYS2.some((key) => (key in result)))
+    return result;
+  return {
+    ...result,
+    content: [{
+      type: "text",
+      text: JSON.stringify(result.structuredContent)
+    }]
+  };
+}
 function createToolExecutor(inputSchema, handler) {
   if (inputSchema) {
     const callback$1 = handler;
@@ -63885,18 +67516,18 @@ function createToolExecutor(inputSchema, handler) {
   const callback = handler;
   return async (_args, ctx) => callback(ctx);
 }
-function convertListedInputSchema(name, inputSchema) {
-  const json3 = standardSchemaToJsonSchema2(inputSchema, "input");
+function convertListedInputSchema(name, inputSchema, logger) {
+  const json3 = standardSchemaToJsonSchema(inputSchema, "input", logger);
   const scan = scanXMcpHeaderDeclarations2(json3);
   if (!scan.valid)
-    console.warn(`[mcp-sdk] tool '${name}' carries an invalid x-mcp-header declaration and will be excluded by conforming Streamable HTTP clients: ${scan.reason}`);
+    logger.warn?.(`[mcp-sdk] tool '${name}' carries an invalid x-mcp-header declaration and will be excluded by conforming Streamable HTTP clients: ${scan.reason}`);
   return json3;
 }
-function convertOutputSchemaJson(outputSchema) {
+function convertOutputSchemaJson(outputSchema, logger) {
   if (outputSchema === undefined)
     return;
   try {
-    return standardSchemaToJsonSchema2(outputSchema, "output");
+    return standardSchemaToJsonSchema(outputSchema, "output", logger);
   } catch {
     return;
   }
@@ -64031,7 +67662,7 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
         return await this._host.listRoots(embedded.params, options);
     }
   }
-}, INPUT_REQUIRED_CAPABLE_METHODS, writeClientIdentity, installDiscoverHandler, readServerIdentity, Server, McpServer = class {
+}, shared2, INPUT_REQUIRED_CAPABLE_METHODS, writeClientIdentity, installDiscoverHandler, readServerIdentity, Server, McpServer = class {
   server;
   _maxToolInputElements;
   _registeredResources = {};
@@ -64048,7 +67679,7 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
     if (tool.inputSchema === undefined)
       return EMPTY_OBJECT_JSON_SCHEMA;
     try {
-      const json3 = standardSchemaToJsonSchema2(tool.inputSchema, "input");
+      const json3 = standardSchemaToJsonSchema(tool.inputSchema, "input", instanceLogger2(this));
       this._toolInputSchemaJson[name] = json3;
       return json3;
     } catch {
@@ -64056,6 +67687,7 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
     }
   }
   constructor(serverInfo, options) {
+    setInstanceLogger2(this, options?.logger);
     this.server = new Server(serverInfo, options);
     this._maxToolInputElements = resolveMaxToolInputElements(options?.maxToolInputElements);
     if (options?.capabilities?.tools)
@@ -64064,28 +67696,29 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
       this.setResourceRequestHandlers();
     if (options?.capabilities?.prompts)
       this.setPromptRequestHandlers();
+    installServerExtensions(this, options?.extensions ?? []);
   }
   async connect(transport) {
     if (supportsScopeChallengeResolver(transport))
-      transport.setScopeChallengeResolver((context) => this.resolveScopeChallenge(context));
+      transport.setScopeChallengeResolver((context3) => this.resolveScopeChallenge(context3));
     return await this.server.connect(transport);
   }
   async close() {
     await this.server.close();
   }
-  resolveScopeChallenge = (context) => {
-    switch (context.request.method) {
+  resolveScopeChallenge = (context3) => {
+    switch (context3.request.method) {
       case "tools/call": {
-        const toolName = context.request.params?.name;
+        const toolName = context3.request.params?.name;
         if (typeof toolName !== "string")
           return;
         const tool = this._registeredTools[toolName];
         if (tool === undefined || !tool.enabled)
           return;
-        return tool.scopeChallenge?.(context);
+        return tool.scopeChallenge?.(context3);
       }
       case "resources/read": {
-        const resourceUri = context.request.params?.uri;
+        const resourceUri = context3.request.params?.uri;
         if (typeof resourceUri !== "string")
           return;
         let uri;
@@ -64096,20 +67729,20 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
         }
         const resource = this._registeredResources[uri.toString()];
         if (resource !== undefined)
-          return resource.enabled ? resource.scopeChallenge?.(context) : undefined;
+          return resource.enabled ? resource.scopeChallenge?.(context3) : undefined;
         for (const template of Object.values(this._registeredResourceTemplates))
           if (template.resourceTemplate.uriTemplate.match(uri.toString()))
-            return template.enabled ? template.scopeChallenge?.(context) : undefined;
+            return template.enabled ? template.scopeChallenge?.(context3) : undefined;
         return;
       }
       case "prompts/get": {
-        const promptName = context.request.params?.name;
+        const promptName = context3.request.params?.name;
         if (typeof promptName !== "string")
           return;
         const prompt = this._registeredPrompts[promptName];
         if (prompt === undefined || !prompt.enabled)
           return;
-        return prompt.scopeChallenge?.(context);
+        return prompt.scopeChallenge?.(context3);
       }
       default:
         return;
@@ -64127,14 +67760,14 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
         name,
         title: tool.title,
         description: tool.description,
-        inputSchema: tool.inputSchema ? convertListedInputSchema(name, tool.inputSchema) : EMPTY_OBJECT_JSON_SCHEMA,
+        inputSchema: tool.inputSchema ? convertListedInputSchema(name, tool.inputSchema, instanceLogger2(this)) : EMPTY_OBJECT_JSON_SCHEMA,
         annotations: tool.annotations,
         icons: tool.icons,
         execution: tool.execution,
         _meta: tool._meta
       };
       if (tool.outputSchema)
-        toolDefinition.outputSchema = standardSchemaToJsonSchema2(tool.outputSchema, "output");
+        toolDefinition.outputSchema = standardSchemaToJsonSchema(tool.outputSchema, "output", instanceLogger2(this));
       return toolDefinition;
     }) }));
     this.server.setRequestHandler("tools/call", async (request, ctx) => {
@@ -64149,7 +67782,8 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
         await this.validateToolOutput(tool, result, request.params.name);
         if (isInputRequiredResult2(result))
           return result;
-        return this.server.projectCallToolResult(result, tool.outputSchemaJson);
+        const completed = withStructuredContentText(result);
+        return this.server.projectCallToolResult(completed, tool.outputSchemaJson);
       } catch (error62) {
         if (error62 instanceof ProtocolError3 && error62.code === ProtocolErrorCode2.UrlElicitationRequired)
           throw error62;
@@ -64315,7 +67949,7 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
         name,
         title: prompt.title,
         description: prompt.description,
-        arguments: prompt.argsSchema ? promptArgumentsFromStandardSchema(prompt.argsSchema) : undefined,
+        arguments: prompt.argsSchema ? promptArgumentsFromStandardSchema(prompt.argsSchema, instanceLogger2(this)) : undefined,
         icons: prompt.icons,
         _meta: prompt._meta
       };
@@ -64499,16 +68133,17 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
     return registeredPrompt;
   }
   _createRegisteredTool(name, title, description, inputSchema, outputSchema, annotations, icons, execution, scopeChallenge, _meta, handler) {
-    validateAndWarnToolName(name);
+    validateAndWarnToolName(name, instanceLogger2(this));
     let currentHandler = handler;
     let outputSchemaJson;
+    const logger = instanceLogger2(this);
     const registeredTool = {
       title,
       description,
       inputSchema,
       outputSchema,
       get outputSchemaJson() {
-        return outputSchemaJson ??= convertOutputSchemaJson(registeredTool.outputSchema);
+        return outputSchemaJson ??= convertOutputSchemaJson(registeredTool.outputSchema, logger);
       },
       set outputSchemaJson(value) {
         outputSchemaJson = value;
@@ -64527,7 +68162,7 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
       update: (updates) => {
         if (updates.name !== undefined && updates.name !== name) {
           if (typeof updates.name === "string")
-            validateAndWarnToolName(updates.name);
+            validateAndWarnToolName(updates.name, instanceLogger2(this));
           delete this._registeredTools[name];
           delete this._toolInputSchemaJson[name];
           if (updates.name) {
@@ -64547,15 +68182,15 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
           needsExecutorRegen = true;
         }
         if (updates.callback !== undefined) {
-          registeredTool.handler = updates.callback;
           currentHandler = updates.callback;
+          registeredTool.handler = currentHandler;
           needsExecutorRegen = true;
         }
         if (needsExecutorRegen)
           registeredTool.executor = createToolExecutor(registeredTool.inputSchema, currentHandler);
         if (updates.outputSchema !== undefined) {
           registeredTool.outputSchema = updates.outputSchema;
-          registeredTool.outputSchemaJson = convertOutputSchemaJson(updates.outputSchema);
+          registeredTool.outputSchemaJson = convertOutputSchemaJson(updates.outputSchema, instanceLogger2(this));
         }
         if (updates.annotations !== undefined)
           registeredTool.annotations = updates.annotations;
@@ -64609,8 +68244,8 @@ var COMPLETABLE_SYMBOL, DEFAULT_SSE_KEEP_ALIVE_MS = 15000, MAX_TIMER_DELAY_MS, r
       this.server.sendPromptListChanged();
   }
 }, EMPTY_OBJECT_JSON_SCHEMA, EMPTY_COMPLETION_RESULT;
-var init_mcp_oHn3ureC = __esm(() => {
-  init_src_DdvbAHrR();
+var init_mcp_CmoAeoeF = __esm(() => {
+  init_src_DVkcFPAa();
   init_shimsNode2();
   COMPLETABLE_SYMBOL = Symbol.for("mcp.completable");
   MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
@@ -64708,7 +68343,7 @@ var init_mcp_oHn3ureC = __esm(() => {
           return;
         this._terminalDelivered = true;
         const errorCode = isJSONRPCErrorResponse2(message) ? message.error.code : undefined;
-        const ladderStatus = errorCode !== undefined && (this._dispatchWindowOpen || errorCode === ProtocolErrorCode2.MissingRequiredClientCapability) ? LADDER_ERROR_HTTP_STATUS2[errorCode] : undefined;
+        const ladderStatus = errorCode !== undefined && (this._dispatchWindowOpen || errorCode === ProtocolErrorCode2.MissingRequiredClientCapability || isNoHandlerResponse(message)) ? LADDER_ERROR_HTTP_STATUS2[errorCode] : undefined;
         if (ladderStatus !== undefined && this._sse === undefined) {
           this.settleResponse(Response.json(message, {
             status: ladderStatus,
@@ -64872,6 +68507,8 @@ data: ${JSON.stringify(message)}
     constructor(_serverInfo, options) {
       super(options);
       this._serverInfo = _serverInfo;
+      if (options?.openTelemetry === true)
+        setProtocolInstrumentation2(this, defaultInstrumentation2());
       this._capabilities = options?.capabilities ? { ...options.capabilities } : {};
       this._instructions = options?.instructions;
       this._jsonSchemaValidator = options?.jsonSchemaValidator ?? new AjvJsonSchemaValidator2;
@@ -64891,6 +68528,9 @@ data: ${JSON.stringify(message)}
         this._registerLoggingHandler();
     }
     async connect(transport) {
+      const extensionsReady = extensionStateOf2(this)?.ready;
+      if (extensionsReady !== undefined)
+        await extensionsReady;
       if (this.transport !== undefined)
         throw new SdkError2(SdkErrorCode2.AlreadyConnected, "Use a separate Server instance per connection: this instance is already connected to a transport. To connect it to a new transport, call close() first.");
       if (this._boundFromTransport) {
@@ -64961,6 +68601,7 @@ data: ${JSON.stringify(message)}
     registerCapabilities(capabilities) {
       if (this.transport)
         throw new SdkError2(SdkErrorCode2.AlreadyConnected, "Cannot register capabilities after connecting to transport");
+      assertExtensionCapabilitiesUnowned2(this, capabilities);
       const hadLogging = !!this._capabilities.logging;
       this._capabilities = mergeCapabilities2(this._capabilities, capabilities);
       if (!hadLogging && this._capabilities.logging)
@@ -65116,6 +68757,9 @@ data: ${JSON.stringify(message)}
         case "notifications/progress":
           break;
       }
+    }
+    assertMiddlewareMethod(method) {
+      assertWrappable2("server", method);
     }
     assertRequestHandlerCapability(method) {
       switch (method) {
@@ -65322,7 +68966,7 @@ data: ${JSON.stringify(message)}
   } };
 });
 
-// node_modules/@modelcontextprotocol/server/dist/listenRouter-Bartj63y.mjs
+// node_modules/@modelcontextprotocol/server/dist/listenRouter-Bd_k7n68.mjs
 function listenFilterAccepts(filter, event) {
   switch (event.kind) {
     case "tools_list_changed":
@@ -65461,9 +69105,8 @@ var DEFAULT_MAX_SUBSCRIPTIONS = 1024, CHANGE_NOTIFICATION_METHODS, StdioListenRo
     return out;
   }
 };
-var init_listenRouter_Bartj63y = __esm(() => {
-  init_mcp_oHn3ureC();
-  init_src_DdvbAHrR();
+var init_listenRouter_Bd_k7n68 = __esm(() => {
+  init_src_DVkcFPAa();
   CHANGE_NOTIFICATION_METHODS = new Set([
     "notifications/tools/list_changed",
     "notifications/prompts/list_changed",
@@ -65475,10 +69118,7 @@ var init_listenRouter_Bartj63y = __esm(() => {
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE;
 var init_dist3 = __esm(() => {
-  init_mcp_oHn3ureC();
-  init_src_DdvbAHrR();
-  init_listenRouter_Bartj63y();
-  init_shimsNode2();
+  init_mcp_CmoAeoeF();
   DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 });
 
@@ -65743,6 +69383,7 @@ function serveStdio(factory, options = {}) {
   const connectInstance = async (era, revision) => {
     const product = await factory({ era });
     const server = product instanceof McpServer ? product.server : product;
+    await extensionsSettled(server);
     if (era === "modern") {
       setNegotiatedProtocolVersion(server, revision);
       installModernOnlyHandlers(server, SUPPORTED_MODERN_PROTOCOL_VERSIONS2);
@@ -66131,9 +69772,9 @@ var swallowsErrorsAfterClose, StdioServerTransport = class {
   }
 };
 var init_stdio = __esm(() => {
-  init_mcp_oHn3ureC();
-  init_src_DdvbAHrR();
-  init_listenRouter_Bartj63y();
+  init_mcp_CmoAeoeF();
+  init_src_DVkcFPAa();
+  init_listenRouter_Bd_k7n68();
   init_shimsNode2();
   swallowsErrorsAfterClose = Symbol("swallowsErrorsAfterClose");
 });
@@ -69171,10 +72812,10 @@ function toMatched(entry, rootName, knownBad2) {
   };
   return file2;
 }
-function closest(path, folders, self = null) {
+function closest(path, folders, self2 = null) {
   let best = null;
   for (const p of folders) {
-    if (p === self)
+    if (p === self2)
       continue;
     const inside = p === "" || path === p || path.startsWith(`${p}/`);
     if (inside && (best === null || p.length > best.length))
@@ -69183,10 +72824,10 @@ function closest(path, folders, self = null) {
   return best;
 }
 var under = (path, folder) => folder === "" || path === folder || path.startsWith(`${folder}/`);
-function pluginHolding(path, type, plugins, declared, self) {
+function pluginHolding(path, type, plugins, declared, self2) {
   let best = null;
   for (const p of plugins) {
-    if (p === self || !under(path, p))
+    if (p === self2 || !under(path, p))
       continue;
     const places = declared.get(p);
     const decides = places !== undefined && path !== p && !(p === "" && isRepositorySetup({ path, type }));
@@ -90841,11 +94482,12 @@ var ec = [
   ,
   "no callback",
   "invalid UTF-8 data",
-  "extra field too long",
+  "invalid extra field",
   "date not in range 1980-2099",
   "filename too long",
   "stream finishing",
-  "invalid zip data"
+  "invalid zip data",
+  "comment too long"
 ];
 var err = function(ind, msg, nt) {
   var e = new Error(msg || ec[ind]);
@@ -90857,12 +94499,12 @@ var err = function(ind, msg, nt) {
   return e;
 };
 var inflt = function(dat, st, buf, dict) {
-  var sl = dat.length, dl = dict ? dict.length : 0;
-  if (!sl || st.f && !st.l)
-    return buf || new u8(0);
-  var noBuf = !buf;
-  var resize = noBuf || st.i != 2;
-  var noSt = st.i;
+  var sl = dat.length, dl = dict ? dict.length : 0, tbts = sl * 8;
+  var noBuf = !buf, fst = st.i;
+  var resize = noBuf || fst != 2;
+  var final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
+  if (!sl || final && !lm)
+    return noBuf ? new u8(0) : buf.subarray(0, st.b || 0);
   if (noBuf)
     buf = new u8(sl * 3);
   var cbuf = function(l2) {
@@ -90873,8 +94515,6 @@ var inflt = function(dat, st, buf, dict) {
       buf = nbuf;
     }
   };
-  var final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
-  var tbts = sl * 8;
   do {
     if (!lm) {
       final = bits(dat, pos, 1);
@@ -90883,13 +94523,13 @@ var inflt = function(dat, st, buf, dict) {
       if (!type) {
         var s = shft(pos) + 4, l = dat[s - 4] | dat[s - 3] << 8, t = s + l;
         if (t > sl) {
-          if (noSt)
+          if (fst)
             err(0);
           break;
         }
         if (resize)
           cbuf(bt + l);
-        buf.set(dat.subarray(s, t), bt);
+        buf.set(dat.subarray(s, Math.min(t, s + buf.length - bt)), bt);
         st.b = bt += l, st.p = pos = t * 8, st.f = final;
         continue;
       } else if (type == 1)
@@ -90932,7 +94572,7 @@ var inflt = function(dat, st, buf, dict) {
       } else
         err(1);
       if (pos > tbts) {
-        if (noSt)
+        if (fst)
           err(0);
         break;
       }
@@ -90945,7 +94585,7 @@ var inflt = function(dat, st, buf, dict) {
       var c = lm[bits16(dat, pos) & lms], sym = c >> 4;
       pos += c & 15;
       if (pos > tbts) {
-        if (noSt)
+        if (fst)
           err(0);
         break;
       }
@@ -90973,7 +94613,7 @@ var inflt = function(dat, st, buf, dict) {
           dt += bits16(dat, pos) & (1 << b) - 1, pos += b;
         }
         if (pos > tbts) {
-          if (noSt)
+          if (fst)
             err(0);
           break;
         }
@@ -90994,7 +94634,7 @@ var inflt = function(dat, st, buf, dict) {
     st.l = lm, st.p = lpos, st.b = bt, st.f = final;
     if (lm)
       final = 1, st.m = lbt, st.d = dm, st.n = dbt;
-  } while (!final);
+  } while (!final && (resize || bt < buf.length));
   return bt != buf.length && noBuf ? slc(buf, 0, bt) : buf.subarray(0, bt);
 };
 var et = /* @__PURE__ */ new u8(0);
@@ -91038,7 +94678,13 @@ var Inflate = /* @__PURE__ */ function() {
     var bts = this.s.b;
     var dt = inflt(this.p, this.s, this.o);
     this.ondata(slc(dt, bts, this.s.b), this.d);
-    this.o = slc(dt, this.s.b - 32768), this.s.b = this.o.length;
+    this.o = new u8(dt.buffer, dt.byteOffset);
+    if (this.s.b > 262144) {
+      var w = this.o.subarray(this.s.b - 32768, this.s.b);
+      if (this.o.length > 1048575)
+        this.o = new u8(524288);
+      this.o.set(w), this.s.b = 32768;
+    }
     this.p = slc(this.p, this.s.p / 8 | 0), this.s.p &= 7;
   };
   Inflate2.prototype.push = function(chunk, final) {
@@ -91053,26 +94699,29 @@ var Gunzip = /* @__PURE__ */ function() {
     Inflate.call(this, opts, cb);
   }
   Gunzip2.prototype.push = function(chunk, final) {
-    Inflate.prototype.e.call(this, chunk);
-    this.r += chunk.length;
-    if (this.v) {
-      var p = this.p.subarray(this.v - 1);
-      var s = p.length > 3 ? gzs(p) : 4;
-      if (s > p.length) {
-        if (!final)
-          return;
-      } else if (this.v > 1 && this.onmember) {
-        this.onmember(this.r - p.length);
+    for (;; ) {
+      Inflate.prototype.e.call(this, chunk);
+      this.r += chunk.length;
+      if (this.v) {
+        var p = this.p.subarray(this.v - 1);
+        var s = p.length > 3 ? gzs(p) : 4;
+        if (s > p.length) {
+          if (!final)
+            return;
+        } else if (this.v > 1 && this.onmember) {
+          this.onmember(this.r - p.length);
+        }
+        this.p = p.subarray(s), this.v = 0;
       }
-      this.p = p.subarray(s), this.v = 0;
-    }
-    Inflate.prototype.c.call(this, 0);
-    if (this.s.f && !this.s.l) {
+      Inflate.prototype.c.call(this, 0);
+      if (!this.s.f || this.s.l)
+        break;
       this.v = shft(this.s.p) + 9;
       this.s = { i: 0 };
       this.o = new u8(0);
-      this.push(new u8(0), final);
-    } else if (final) {
+      chunk = new u8(0);
+    }
+    if (final) {
       Inflate.prototype.c.call(this, final);
     }
   };
@@ -94273,7 +97922,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.22";
+var VERSION = "0.3.23";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
