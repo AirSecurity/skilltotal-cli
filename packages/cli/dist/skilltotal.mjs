@@ -20393,6 +20393,12 @@ var init_scannable = __esm(() => {
 });
 
 // packages/contracts/src/domain.ts
+function isRepositorySetup(a) {
+  if (a.type === "rule" || a.type === "instructions")
+    return true;
+  const [top = "", ...below] = a.path.split("#")[0].split("/");
+  return below.length > 0 && top.startsWith(".") && top !== ".claude-plugin";
+}
 var Verdict, VERDICT_RANK, ReviewStatus, ReportReview, AddonType, PUBLIC_SCAN_TYPE_CHOICES, McpShape, SecretKind, McpCredential, Severity, SEVERITY_RANK, Category, Evidence, FactTable, Finding, InventoryKey, InventoryItem, ArchiveRegistry, AddonSource, ArchiveRun, SourceKind, ContentHash, AddonFile, Visibility, ToolScanStatus, RepoHead, NotLatest, SkippedKind, SkippedEntry, PluginParts, PluginPartRow, McpEntry, FetchedAtRun, ReportReferences, McpServerReport, ReportedMalicious, AddonReport, RepoReport, ReportFileKind, ReportFiles, ReportFileContent;
 var init_domain = __esm(() => {
   init_zod();
@@ -20579,6 +20585,7 @@ var init_domain = __esm(() => {
     type: AddonType,
     verdict: Verdict.nullable(),
     source: AddonSource,
+    alsoAt: exports_external.array(exports_external.string()).optional(),
     visibility: Visibility,
     files: exports_external.array(AddonFile).default([]),
     filesFrom: exports_external.string().regex(/^\.\.(\/\.\.)*$/).optional(),
@@ -21255,7 +21262,8 @@ var init_api2 = __esm(() => {
     reported: exports_external.boolean().optional(),
     partOf: exports_external.string().optional(),
     configEntry: ConfigEntryRef.optional(),
-    checked: exports_external.literal(true).optional()
+    checked: exports_external.literal(true).optional(),
+    alsoAt: exports_external.array(exports_external.string()).optional()
   });
   ScanViewTool = exports_external.object({
     id: exports_external.string(),
@@ -68666,6 +68674,30 @@ function repoPath(base, source) {
   }
   return out.join("/");
 }
+var COMPONENT_KEYS = {
+  skills: "./skills",
+  agents: "./agents",
+  commands: "./commands",
+  hooks: "./hooks",
+  mcpServers: "./.mcp.json"
+};
+function pluginComponents(root, json3) {
+  const out = new Set([root ? `${root}/.claude-plugin` : ".claude-plugin"]);
+  let named = false;
+  for (const [key, fallback] of Object.entries(COMPONENT_KEYS)) {
+    const value = json3[key];
+    const list = typeof value === "string" ? [value] : Array.isArray(value) ? value : [];
+    const paths = list.filter((e) => typeof e === "string");
+    if (paths.length)
+      named = true;
+    for (const entry of paths.length ? paths : [fallback]) {
+      const at = repoPath(root, entry.startsWith(".") ? entry : `./${entry}`);
+      if (at !== null)
+        out.add(at);
+    }
+  }
+  return named ? [...out] : null;
+}
 function marketplaceEntries(path, dir, json3) {
   if (!isObject3(json3) || !Array.isArray(json3.plugins))
     return [];
@@ -68714,7 +68746,14 @@ var DISCOVERY_RULES = [
     found: (f) => {
       const root = parentOf(f.dir);
       const json3 = f.json();
-      return [{ path: root, name: isObject3(json3) && str2(json3.name) || (f.folderName(root) ?? "plugin") }];
+      const components = isObject3(json3) ? pluginComponents(root, json3) : null;
+      return [
+        {
+          path: root,
+          name: isObject3(json3) && str2(json3.name) || (f.folderName(root) ?? "plugin"),
+          ...components ? { components } : {}
+        }
+      ];
     }
   },
   { type: "mcp", match: /(^|\/)\.?mcp\.json$/, found: (f) => mcpServers2(f, ["mcpServers", "servers"]) },
@@ -68891,6 +68930,21 @@ function closest(path, folders, self = null) {
   }
   return best;
 }
+var under = (path, folder) => folder === "" || path === folder || path.startsWith(`${folder}/`);
+function pluginHolding(path, type, plugins, declared, self) {
+  let best = null;
+  for (const p of plugins) {
+    if (p === self || !under(path, p))
+      continue;
+    const places = declared.get(p);
+    const decides = places !== undefined && path !== p && !(p === "" && isRepositorySetup({ path, type }));
+    if (decides && !places.some((at) => under(path, at)))
+      continue;
+    if (best === null || p.length > best.length)
+      best = p;
+  }
+  return best;
+}
 var SKILL_FILES = new Set(["command", "subagent"]);
 function skillsOwn(path, skills, plugins) {
   const skill = closest(path, skills);
@@ -68939,7 +68993,8 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
           type: rule.type,
           scannable: isScannable(scanTypes, rule.type, f.mcp?.shape),
           ...f.mcp ? { mcp: f.mcp } : {},
-          ...f.ownConfig ? { ownConfig: f.ownConfig } : {}
+          ...f.ownConfig ? { ownConfig: f.ownConfig } : {},
+          ...f.components ? { components: f.components } : {}
         });
       }
     }
@@ -68949,9 +69004,10 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
   const plugins = all.filter((a) => a.type === "plugin").map((a) => a.path);
   const skills = all.filter((a) => a.type === "skill").map((a) => a.path);
   const skillAt = new Set(skills);
-  return all.filter((a) => !(SKILL_FILES.has(a.type) && skillsOwn(a.path, skills, plugins))).map((a) => ({
+  const declared = new Map(all.flatMap((a) => a.type === "plugin" && a.components ? [[a.path, a.components]] : []));
+  return all.filter((a) => !(SKILL_FILES.has(a.type) && skillsOwn(a.path, skills, plugins))).map(({ components: _declared, ...a }) => ({
     ...a,
-    pluginPath: closest(a.path.split("#")[0], plugins, a.type === "plugin" ? a.path : null),
+    pluginPath: pluginHolding(a.path.split("#")[0], a.type, plugins, declared, a.type === "plugin" ? a.path : null),
     ...a.type === "plugin" && skillAt.has(a.path) ? { withSkill: true } : {}
   })).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : a.type < b.type ? -1 : a.type > b.type ? 1 : 0);
 }
@@ -89008,7 +89064,7 @@ var MAX_CODE_BYTES = 2 * 1024 * 1024;
 var MAX_CODE_NESTING = 256;
 var MAX_PER_CHECK = 10;
 var join2 = (dir, rel) => dir ? `${dir}/${rel}` : rel;
-var under = (folder, path) => folder === "" || path.startsWith(`${folder}/`);
+var under2 = (folder, path) => folder === "" || path.startsWith(`${folder}/`);
 var MCP_CODE = /@modelcontextprotocol\/sdk|["']@modelcontextprotocol\/server["'/]|\bfastmcp\b|\bFastMCP\b|\bMcpServer\b|\bListToolsRequestSchema\b|\bfrom\s+mcp\b|\bimport\s+mcp\b|\bmcp\.server\b|\bmcp-framework\b/;
 function codeTargetOf(server, served, paths) {
   if (served.length)
@@ -89154,7 +89210,7 @@ function codeReadsWanted(read, extra = []) {
     if (want.has(path))
       return true;
     for (const f of fallback)
-      if (under(f, path) && path.slice(f ? f.length + 1 : 0).split("/").length <= 4)
+      if (under2(f, path) && path.slice(f ? f.length + 1 : 0).split("/").length <= 4)
         return true;
     return false;
   };
@@ -89506,7 +89562,7 @@ var blobId = (text) => {
   return createHash3("sha1").update(`blob ${bytes.byteLength}\x00`).update(bytes).digest("hex");
 };
 function serverFiles(texts, server, imports) {
-  const code = [...texts.keys()].filter((p) => isCodePath(p) && server.serves.some((s) => under(s, p)));
+  const code = [...texts.keys()].filter((p) => isCodePath(p) && server.serves.some((s) => under2(s, p)));
   const mcp = (p) => MCP_CODE.test(texts.get(p));
   if (!server.connection)
     return code.filter(mcp);
@@ -93946,7 +94002,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.19";
+var VERSION = "0.3.20";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
