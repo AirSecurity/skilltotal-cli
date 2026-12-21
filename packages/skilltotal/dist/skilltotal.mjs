@@ -25592,7 +25592,6 @@ var init_flags = __esm(() => {
     "content-threats": exports_external.boolean(),
     "open-data": exports_external.boolean(),
     "repo-summary": exports_external.boolean(),
-    "install-first": exports_external.boolean(),
     "home-questions": exports_external.boolean(),
     "home-guides": exports_external.boolean(),
     "agent-nudge": exports_external.boolean(),
@@ -97922,7 +97921,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.23";
+var VERSION = "0.3.24";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
