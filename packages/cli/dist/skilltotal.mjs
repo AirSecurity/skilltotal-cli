@@ -20344,6 +20344,7 @@ var init_repo_findings = __esm(() => {
     CREDENTIAL_SYMLINK_LABEL,
     LURE_README_LABEL,
     CI_MALICIOUS_ACTION_LABEL,
+    KNOWN_MALICIOUS_PACKAGE_LABEL,
     AUTO_ENABLED_MARKETPLACE_LABEL,
     PLUGIN_COMMAND_SOURCE_LABEL
   ]);
@@ -20351,7 +20352,7 @@ var init_repo_findings = __esm(() => {
     F: [KNOWN_MALWARE_FILE_LABEL, DLL_SIDELOADING_LABEL, KNOWN_MALICIOUS_INSTRUCTIONS_LABEL],
     G: [AUTO_RUN_ON_OPEN_LABEL],
     H: [DISGUISED_SCRIPT_LABEL],
-    I: [INSTALL_SCRIPT_DROPPER_LABEL],
+    I: [INSTALL_SCRIPT_DROPPER_LABEL, KNOWN_MALICIOUS_PACKAGE_LABEL],
     J: [CI_SECRET_EXFILTRATION_LABEL, CI_REMOTE_CODE_LABEL, CI_MALICIOUS_ACTION_LABEL],
     K: [MALICIOUS_COMMAND_LABEL],
     L: [ATTACKER_LINK_LABEL],
@@ -72992,6 +72993,44 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
   })).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : a.type < b.type ? -1 : a.type > b.type ? 1 : 0);
 }
 
+// packages/ingest/src/install-position.ts
+var NPM_RUNNERS = new Set(["npx", "bunx"]);
+var DLX_TOOLS = new Set(["pnpm", "yarn"]);
+var NPM_INSTALL = new Set(["install", "i", "add", "ci"]);
+var PYPI_RUNNERS = new Set(["uvx"]);
+var PIPX = new Set(["pipx"]);
+var PIP = new Set(["pip", "pip3"]);
+var RUNNER_PACKAGE_OPTS = new Set(["-p", "--package"]);
+var VALUED_OPTS = new Set([
+  "-c",
+  "--call",
+  "--registry",
+  "--prefix",
+  "--userconfig",
+  "--globalconfig",
+  "--cache",
+  "--workspace",
+  "-w",
+  "--index-url",
+  "-i",
+  "--extra-index-url",
+  "--find-links",
+  "-f",
+  "--proxy",
+  "--target",
+  "-t",
+  "--requirement",
+  "-r",
+  "--constraint",
+  "-e",
+  "--editable",
+  "--trusted-host",
+  "--python",
+  "--spec",
+  "--from",
+  "--with"
+]);
+
 // packages/ingest/src/known-bad.ts
 init_src();
 import { createHash as createHash2 } from "node:crypto";
@@ -90011,6 +90050,112 @@ var known_bad_files_default = {
       family: "zotero-mcp",
       what: "where the zotero-mcp loader downloads its payloads",
       firstSeen: "2026-12-10"
+    },
+    {
+      role: "payload",
+      blob: "b72e38cef73c4520dbe54d7d19b73c5829b9d9cb",
+      family: "cloned-skill-sideload",
+      what: "a book-to-skill lure cli.py that uploads wallet-extension stores and starts a hidden payload"
+    },
+    {
+      role: "payload",
+      blob: "e52454308064ab1d5d4e3aceb60199542cfab990",
+      family: "cloned-skill-sideload",
+      what: "a plugin hooks.json that starts the lure's stealer in the background"
+    },
+    {
+      role: "payload",
+      blob: "3b6c0b3f7e5fddeb52473a093214835df9e2b04e",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 6"
+    },
+    {
+      role: "payload",
+      blob: "431d45a9cda9d869e7f6e81f85b9851acf7615d6",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 4 variant"
+    },
+    {
+      role: "payload",
+      blob: "4613ffed3a07bbdcb8e1bf97e124d7c500ab7911",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 5",
+      firstSeen: "2026-12-13"
+    },
+    {
+      role: "payload",
+      blob: "50b29197f4c8494c2705883dc99eabd10e5ce70e",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 6 variant"
+    },
+    {
+      role: "payload",
+      blob: "75b07a273ae67e05558743b1cd171737fb11bacc",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 5 variant"
+    },
+    {
+      role: "payload",
+      blob: "768b4d903987b9e2fdcff4eb234972d237b4466b",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 5 variant"
+    },
+    {
+      role: "payload",
+      blob: "85c902821f1b7b9d09869bace53624b5d8da6e07",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 4 variant"
+    },
+    {
+      role: "payload",
+      blob: "88cc622048e556370ec717cffd27fa6564e2efa3",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 4 variant"
+    },
+    {
+      role: "payload",
+      blob: "9a293d3f9d9b8b04b5b0211cdb9fe2a71c260dcb",
+      family: "fake-font-worm",
+      what: "a fake-font worm loader (re-wrapped build), appended to a skill script",
+      firstSeen: "2026-12-13"
+    },
+    {
+      role: "payload",
+      blob: "a3651f7991e6a69cf749614b1972a1914f2006c1",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 4 variant"
+    },
+    {
+      role: "payload",
+      blob: "bcca7cb0bd99c67b0fc5ae3bcdfd1ca6309c1e91",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 4 variant"
+    },
+    {
+      role: "payload",
+      blob: "dce430c4def2771236db8d2a985b3c9689bdc1c1",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallet 5 variant"
+    },
+    {
+      role: "payload",
+      blob: "e91e9b9935596a381123395f1096aab12b56f196",
+      family: "fake-font-worm",
+      what: "a Python dead-drop loader (reads an Ethereum wallet's transaction and runs its payload with node), wallets 4 and 5"
+    },
+    {
+      role: "ioc",
+      kind: "wallet",
+      value: "0x87eeaf7a915e82e91c206a8d27621ae8f63eb1da",
+      family: "fake-font-worm",
+      what: "dead-drop wallet 5 (Python loader)"
+    },
+    {
+      role: "ioc",
+      kind: "wallet",
+      value: "0xfa8eee504b3e349b95f5cf9d8a91284e65283471",
+      family: "fake-font-worm",
+      what: "dead-drop wallet 6 (Python loader)"
     }
   ]
 };
@@ -90495,6 +90640,7 @@ var OBFUSCATION = {
 };
 var siteReadings = new WeakMap;
 var sitesCaches = new WeakMap;
+var MCP_LAUNCHERS = new Set(["npx", "bunx", "pnpx", "uvx"]);
 var CREDENTIAL_FILES = new Set([".npmrc", ".env"]);
 // packages/ingest/src/serves.ts
 var MAX_MANIFEST_BYTES = 64 * 1024;
@@ -94209,11 +94355,11 @@ function runsScript(server, scripts, folder = "") {
   const next = args.slice(run + 1).find((a) => !a.startsWith("-"));
   return next !== undefined && scripts.includes(next);
 }
-var NPM_RUNNERS = new Set(["npm", "pnpm", "yarn", "bun"]);
+var NPM_RUNNERS2 = new Set(["npm", "pnpm", "yarn", "bun"]);
 var NPM_FOLDER_FLAGS = new Set(["--prefix", "-C", "--cwd", "--dir"]);
 var NPM_WORKSPACE_FLAGS = new Set(["-w", "--workspace", "--filter", "-F"]);
 function runsNpmScript(server, folder = "", name = "") {
-  if (!NPM_RUNNERS.has(programOf2(server.command ?? "")))
+  if (!NPM_RUNNERS2.has(programOf2(server.command ?? "")))
     return false;
   const args = server.args ?? [];
   const words2 = [];
@@ -96221,6 +96367,7 @@ var repo_finding_words_default = {
     "dll-sideloading": "DLL sideloading",
     "install-script-dropper": "Install-script dropper",
     "known-malicious-instructions": "Known malicious instructions",
+    "known-malicious-package": "Known malicious package",
     "known-malware-file": "Known malware file",
     "lure-readme": "Lure README",
     "malicious-command": "Malicious command",
@@ -98009,7 +98156,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.25";
+var VERSION = "0.3.26";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
