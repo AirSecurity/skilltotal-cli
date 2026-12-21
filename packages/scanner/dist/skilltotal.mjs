@@ -20585,6 +20585,7 @@ var init_domain = __esm(() => {
   });
   ReportReferences = exports_external.object({
     complete: exports_external.boolean(),
+    walking: exports_external.boolean().optional(),
     resolvedAt: exports_external.string(),
     nodes: exports_external.array(exports_external.object({
       id: exports_external.number().int(),
@@ -22518,7 +22519,15 @@ var init_admin_metrics = __esm(() => {
   });
   ADMIN_METRICS_TILES = {
     pulse: {
-      kpis: ["north-star-kpi", "protected-kpi", "new-accounts-kpi", "activated-kpi", "paying-kpi"],
+      kpis: [
+        "north-star-kpi",
+        "protected-kpi",
+        "returning-agents-kpi",
+        "api-keys-kpi",
+        "new-accounts-kpi",
+        "activated-kpi",
+        "paying-kpi"
+      ],
       series: ["north-star", "addons-by-source", "signups-by-channel", "public-reports"],
       tables: []
     },
@@ -98156,7 +98165,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.26";
+var VERSION = "0.3.27";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
