@@ -25766,6 +25766,7 @@ var init_flags = __esm(() => {
     "report-publish": exports_external.boolean(),
     "scan-delete": exports_external.boolean(),
     "list-filters": exports_external.boolean(),
+    "repo-inventory": exports_external.boolean(),
     "help-panel": exports_external.boolean(),
     "help-assistant": exports_external.boolean(),
     "help-people": exports_external.boolean(),
@@ -26492,11 +26493,74 @@ var init_org_lists_admin = __esm(() => {
 });
 
 // packages/contracts/src/org-lists-inventory.ts
-var OrgAddonsPage, OrgReposPage;
+var ORG_ADDONS_SPEC, OrgAddonsPage, OrgReposPage;
 var init_org_lists_inventory = __esm(() => {
   init_zod();
   init_ci();
   init_list_query();
+  ORG_ADDONS_SPEC = {
+    id: "orgAddons",
+    fields: [
+      {
+        key: "verdict",
+        kind: "enum",
+        label: "Verdict",
+        help: "Its report's verdict, as the badge shows it",
+        values: [
+          { value: "unsafe", label: "Unsafe" },
+          { value: "potential_risk", label: "Potential risk" },
+          { value: "repo_unprotected", label: "Repo not protected" },
+          { value: "scan_limit", label: "Out of scans" },
+          { value: "unknown", label: "Waiting for a scan" },
+          { value: "safe", label: "Safe" },
+          { value: "not_scanned", label: "Not scanned" }
+        ]
+      },
+      {
+        key: "decision",
+        kind: "enum",
+        label: "Decision",
+        help: "What the check does with it",
+        values: [
+          { value: "block", label: "Block" },
+          { value: "review", label: "Review" },
+          { value: "allow", label: "Allow" },
+          { value: "unknown", label: "Unknown" }
+        ]
+      },
+      {
+        key: "type",
+        kind: "enum",
+        label: "Type",
+        help: "Skill, MCP server, plugin…",
+        values: [
+          { value: "skill", label: "Skill" },
+          { value: "mcp", label: "MCP server" },
+          { value: "plugin", label: "Plugin" },
+          { value: "subagent", label: "Sub-agent" },
+          { value: "hook", label: "Hook" },
+          { value: "command", label: "Command" },
+          { value: "rule", label: "Rule" },
+          { value: "instructions", label: "CLAUDE.md / AGENTS.md" }
+        ]
+      },
+      {
+        key: "repo",
+        kind: "text",
+        label: "Repo",
+        help: "A repository it's in: acme/api",
+        suggest: true,
+        aliases: ["repository"]
+      },
+      { key: "name", kind: "text", label: "Name", help: "The add-on's name: pdf-tools", suggest: true }
+    ],
+    sorts: [
+      { value: "worst", label: "Worst verdict first" },
+      { value: "name", label: "Name" },
+      { value: "used", label: "Most used" }
+    ],
+    pageSize: 25
+  };
   OrgAddonsPage = listPageSchema(OrgAddon).extend({ planNote: OrgAddonsPlanNote });
   OrgReposPage = listPageSchema(CiRepo).extend({
     privateRepos: OrgCount,
@@ -26592,6 +26656,77 @@ var init_quote = __esm(() => {
   SCHEME = /\b(https?|ftp|wss?|file)(:\/\/)([^\s/?#)\]]*)/gi;
   INLINE_SCHEME = /\b(javascript|data|vbscript):/gi;
   MARKDOWN = /[\\`[\]<>]/g;
+});
+
+// packages/contracts/src/repo-addons.ts
+var orgField = (key) => {
+  const f = ORG_ADDONS_SPEC.fields.find((x) => x.key === key);
+  if (!f)
+    throw new Error(`ORG_ADDONS_SPEC has no ${key}`);
+  return f;
+}, REPO_ADDONS_SPEC, RepoAddonOrg, RepoAddonRow, RepoAddonsPlanNote, RepoAddonsPage, RepoInventoryConnection, Count4, RepoAddonsSummary;
+var init_repo_addons = __esm(() => {
+  init_zod();
+  init_ci();
+  init_list_query();
+  init_org_lists_inventory();
+  REPO_ADDONS_SPEC = {
+    id: "repoAddons",
+    fields: [
+      orgField("verdict"),
+      orgField("type"),
+      {
+        key: "repo",
+        kind: "text",
+        label: "Repo",
+        help: "A repository it's in: acme/api",
+        suggest: true,
+        aliases: ["repository"]
+      },
+      {
+        key: "org",
+        kind: "text",
+        label: "Organization",
+        help: "The organization whose repos it's in",
+        suggest: true
+      },
+      { key: "name", kind: "text", label: "Name", help: "The add-on's name: pdf-tools", suggest: true }
+    ],
+    sorts: ORG_ADDONS_SPEC.sorts,
+    pageSize: 25
+  };
+  RepoAddonOrg = exports_external.object({
+    slug: OrgSlug,
+    name: exports_external.string(),
+    personal: exports_external.boolean()
+  });
+  RepoAddonRow = OrgAddon.extend({
+    id: exports_external.string(),
+    org: RepoAddonOrg,
+    private: exports_external.boolean()
+  });
+  RepoAddonsPlanNote = exports_external.object({
+    org: RepoAddonOrg,
+    planNote: OrgAddonsPlanNote,
+    owner: exports_external.boolean()
+  });
+  RepoAddonsPage = listPageSchema(RepoAddonRow).extend({
+    planNotes: exports_external.array(RepoAddonsPlanNote),
+    orgs: exports_external.number().int().nonnegative()
+  });
+  RepoInventoryConnection = exports_external.enum(["none", "read_app", "ci"]);
+  Count4 = exports_external.number().int().nonnegative();
+  RepoAddonsSummary = exports_external.object({
+    connection: RepoInventoryConnection,
+    orgs: Count4,
+    addons: Count4,
+    repos: Count4,
+    reposReading: Count4,
+    needsLook: Count4,
+    potentialRisk: Count4,
+    notScanned: Count4,
+    notChecked: Count4
+  });
 });
 
 // packages/contracts/src/report-math.ts
@@ -26789,6 +26924,7 @@ var init_src = __esm(() => {
   init_public_api();
   init_quote();
   init_quoted_text();
+  init_repo_addons();
   init_repo_findings();
   init_report_math();
   init_report_path();
@@ -98165,7 +98301,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.27";
+var VERSION = "0.3.28";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
