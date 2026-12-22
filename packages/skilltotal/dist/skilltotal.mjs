@@ -25906,15 +25906,12 @@ var init_flags = __esm(() => {
     "ci-integration": exports_external.boolean(),
     "ci-watch": exports_external.boolean(),
     "site-template": exports_external.enum(SITE_TEMPLATES),
-    "report-files": exports_external.boolean(),
-    "report-publish": exports_external.boolean(),
     "scan-delete": exports_external.boolean(),
     "list-filters": exports_external.boolean(),
     "repo-inventory": exports_external.boolean(),
     "help-panel": exports_external.boolean(),
     "help-assistant": exports_external.boolean(),
     "help-people": exports_external.boolean(),
-    "crosshair-left-click": exports_external.boolean(),
     "help-instant-answers": exports_external.boolean(),
     "scan-tool": exports_external.boolean(),
     "head-freshness": exports_external.boolean(),
@@ -25926,6 +25923,7 @@ var init_flags = __esm(() => {
     "home-questions": exports_external.boolean(),
     "home-guides": exports_external.boolean(),
     "agent-nudge": exports_external.boolean(),
+    "scan-polish": exports_external.boolean(),
     "browser-extension": exports_external.boolean(),
     "mcp-own-checks": exports_external.boolean(),
     "signup-source": exports_external.boolean(),
@@ -99275,7 +99273,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.32";
+var VERSION = "0.3.33";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
