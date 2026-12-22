@@ -33,6 +33,26 @@ a file, and they need no key (a small per-IP limit applies). With `SKILLTOTAL_AP
 The API behind them is documented at https://skilltotal.com/openapi.json and
 https://skilltotal.com/developers.
 
+## `skilltotal check <folder>`: add-ons on this computer
+
+```sh
+npx @air-security/skilltotal check ~/.claude/skills            # each skill there, by its content
+npx @air-security/skilltotal check ./.claude --scan            # and scan the ones SkillTotal doesn't know
+```
+
+An argument that is a path (it starts with `./`, `../`, `/`, `~` or a drive like `C:\`, or is `.`) is
+read on this computer. Each add-on in it is checked by its **content hash**, this exact version, never by
+its name: a skill called `pdf` on your disk isn't someone else's `pdf`. Only the hashes are sent, it
+never uses a scan, and it works without a key. A version SkillTotal has no report for prints as not
+checked: never a pass, and never a same-named add-on's verdict.
+
+`--scan` sends the add-ons SkillTotal has no report for, and only those: their own files, with MCP `env`
+and `headers` removed first, to `POST /v1/public/uploads` with `SKILLTOTAL_API_KEY`. It says how many of
+your scans that can use and asks first (off a terminal, `--yes` says yes), then waits up to `--wait`
+seconds (default 300) for the verdicts. The reports are private to you. Past your plan's scans, the rest
+stay not checked. Exit codes are `check`'s; 2 also means `--scan` without a key, or without `--yes` off a
+terminal.
+
 ## `skilltotal init`: SkillTotal in every agent on this machine
 
 ```sh
@@ -68,7 +88,7 @@ For an MCP client that can't reach a remote server, add this as a local (stdio) 
 
 It lists the same tools as `https://api.skilltotal.com/mcp`, with the same descriptions, and each call is
 answered by that server. With `SKILLTOTAL_API_KEY` in its environment, calls count as your plan's and the
-scan tools are listed too.
+scan tools are listed too, among them `scan_local` and `start_upload` for add-ons on this computer.
 
 The rest of this page is `skilltotal scan`.
 
