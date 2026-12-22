@@ -91373,6 +91373,25 @@ function knownBadListFor(testEntries) {
   return shippedWithTests;
 }
 
+// packages/ingest/src/packed-loader.ts
+var SCANNER_UNREAD_FOLDERS = new Set([
+  ".in_use",
+  "__pycache__",
+  "node_modules",
+  ".venv",
+  "venv",
+  ".cache",
+  ".pytest_cache",
+  ".mypy_cache",
+  ".ruff_cache",
+  ".idea",
+  ".vscode",
+  ".ipynb_checkpoints",
+  ".playwright-cli",
+  ".js-cache"
+]);
+var HOLDERS = new Set(["skill", "plugin"]);
+
 // packages/ingest/src/command-rules.ts
 var COMMAND_RULE_CAPS = {
   fileBytes: 1024 * 1024,
@@ -99256,7 +99275,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.31";
+var VERSION = "0.3.32";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
