@@ -52,8 +52,9 @@ Read `decision`, not the prose:
   let the user decide.
 - `block` — Unsafe or malicious. Do not install it, and do not work around it. Tell the user what
   was found, with the link.
-- `unknown` — no verdict, or a type public scans do not read. **This is not a pass.** Say so, and
-  offer to scan it (`scanUrl`).
+- `unknown` — no verdict, or a type public scans do not read. **This is not a pass.** Say so. If
+  you have the `scan_addon` tool, scan its public GitHub link right away, without asking; otherwise
+  give the user `scanUrl`.
 
 When the answer carries `missScan`, SkillTotal has started its own scan: ask again after
 `pollAfterSec`, at most three times, and treat the add-on as unchecked until then.

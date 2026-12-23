@@ -48,10 +48,9 @@ checked: never a pass, and never a same-named add-on's verdict.
 
 `--scan` sends the add-ons SkillTotal has no report for, and only those: their own files, with MCP `env`
 and `headers` removed first, to `POST /v1/public/uploads` with `SKILLTOTAL_API_KEY`. It says how many of
-your scans that can use and asks first (off a terminal, `--yes` says yes), then waits up to `--wait`
+your scans that can use, starts at once, then waits up to `--wait`
 seconds (default 300) for the verdicts. The reports are private to you. Past your plan's scans, the rest
-stay not checked. Exit codes are `check`'s; 2 also means `--scan` without a key, or without `--yes` off a
-terminal.
+stay not checked. Exit codes are `check`'s; 2 also means `--scan` without a key.
 
 ## `skilltotal init`: SkillTotal in every agent on this machine
 
