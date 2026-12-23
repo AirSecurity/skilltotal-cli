@@ -72274,6 +72274,29 @@ var DOT = "(?:\\.|\\[\\.\\]|\\(\\.\\))";
 var SUBDOMAINS = "(?:[a-z0-9_-]+\\.)*";
 var USERINFO = "(?:[^\\s/?#@()<>\\[\\]]*@)?";
 var SCHEMES = "(?:https?|ftp|ssh|git(?:\\+(?:https?|ssh))?)";
+function valuesPattern(values) {
+  const root = new Map;
+  for (const v of values) {
+    let n = root;
+    for (const c of v.toLowerCase()) {
+      let next = n.get(c);
+      if (!next) {
+        next = new Map;
+        n.set(c, next);
+      }
+      n = next;
+    }
+    n.end = true;
+  }
+  const emit = (n) => {
+    const branches = [...n.entries()].map(([c, child]) => (c === "." ? DOT : escapeRe(c)) + emit(child));
+    if (!branches.length)
+      return "";
+    const body = branches.length === 1 ? branches[0] ?? "" : `(?:${branches.join("|")})`;
+    return n.end ? `(?:${body})?` : body;
+  };
+  return emit(root);
+}
 var compiledLists;
 function compile3(list) {
   compiledLists ??= new WeakMap;
@@ -72308,9 +72331,18 @@ function compile3(list) {
       });
     }
   }
-  const any2 = iocs.length ? new RegExp(iocs.map((i) => escapeRe(i.entry.value).replaceAll("\\.", DOT)).join("|"), "gi") : null;
+  const any2 = iocs.length ? new RegExp(valuesPattern(iocs.map((i) => i.entry.value)), "gi") : null;
+  const byFirst = new Map;
+  for (const ioc of iocs) {
+    const first = ioc.entry.value.charAt(0).toLowerCase();
+    const group = byFirst.get(first);
+    if (group)
+      group.push(ioc);
+    else
+      byFirst.set(first, [ioc]);
+  }
   const anyWallet = wallets.size ? new RegExp(`(?<![0-9a-z_])(?:${[...wallets.keys()].join("|")})(?![0-9a-z_])`, "gi") : null;
-  const out = { lure, iocs, any: any2, wallets, anyWallet };
+  const out = { lure, iocs: byFirst, any: any2, wallets, anyWallet };
   compiledLists.set(list, out);
   return out;
 }
@@ -72443,7 +72475,7 @@ function knownBadTextHits(text, list, path) {
     for (let m = any2.exec(text);m; m = any2.exec(text)) {
       const at = m.index;
       any2.lastIndex = at + 1;
-      for (const ioc of iocs) {
+      for (const ioc of iocs.get((text[at] ?? "").toLowerCase()) ?? []) {
         ioc.at.lastIndex = at;
         const hit = ioc.at.exec(text);
         if (!hit)
@@ -99624,7 +99656,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.43";
+var VERSION = "0.3.44";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
