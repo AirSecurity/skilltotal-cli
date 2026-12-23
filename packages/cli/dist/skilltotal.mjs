@@ -23221,6 +23221,7 @@ var init_install_clients = __esm(() => {
         const ask = agentVerify(o);
         return pair ? `SKILLTOTAL_PAIR=${pair} claude "${ask}"` : `claude "${ask}"`;
       },
+      promptLink: (o) => `claude-cli://open?q=${encodeURIComponent(agentPrompt("Claude Code")(o))}`,
       agentPrompt: agentPrompt("Claude Code")
     },
     {
@@ -25501,7 +25502,7 @@ var init_ci_slack = __esm(() => {
 });
 
 // packages/contracts/src/connect.ts
-var PairCodeShape, ConnectPairingCreated, ConnectPairingState;
+var PairCodeShape, INSTALL_SURFACES, InstallSurface, INSTALL_CODE_KEEP_MS, ConnectPairingAsk, ConnectPairingCreated, INSTALL_CODES_REMEMBERED = 20, INSTALL_CODES_REMEMBERED_MS, ConnectPairingForget, ConnectPairingState;
 var init_connect = __esm(() => {
   init_zod();
   init_analytics();
@@ -25509,9 +25510,24 @@ var init_connect = __esm(() => {
   init_install_clients();
   init_public_api();
   PairCodeShape = exports_external.string().refine((v) => normalizePairCode(v) !== null, "Not a pairing code");
+  INSTALL_SURFACES = [
+    "home_hero",
+    "agent_nudge",
+    "agents_page",
+    "connect_panel",
+    "scan_page"
+  ];
+  InstallSurface = exports_external.enum(INSTALL_SURFACES);
+  INSTALL_CODE_KEEP_MS = 30 * 24 * 60 * 60000;
+  ConnectPairingAsk = exports_external.object({ surface: InstallSurface.optional() });
   ConnectPairingCreated = exports_external.object({
     code: PairCodeShape,
-    expiresAt: exports_external.string()
+    expiresAt: exports_external.string(),
+    kept: exports_external.literal(true).optional()
+  });
+  INSTALL_CODES_REMEMBERED_MS = 365 * 24 * 60 * 60000;
+  ConnectPairingForget = exports_external.object({
+    codes: exports_external.array(exports_external.string().max(32)).min(1).max(INSTALL_CODES_REMEMBERED)
   });
   ConnectPairingState = exports_external.discriminatedUnion("status", [
     exports_external.object({ status: exports_external.literal("waiting"), expiresAt: exports_external.string() }),
@@ -25955,6 +25971,7 @@ var init_flags = __esm(() => {
     "content-scan-top": exports_external.boolean(),
     "guest-first-scan": exports_external.boolean(),
     "hide-signed-out-quota": exports_external.boolean(),
+    "install-attribution": exports_external.boolean(),
     "install-hero": exports_external.enum(["control", "offer"]),
     "local-uploads": exports_external.boolean()
   });
@@ -99298,7 +99315,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.35";
+var VERSION = "0.3.36";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
