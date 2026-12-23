@@ -21128,6 +21128,7 @@ var init_api2 = __esm(() => {
     emailWhenDone: exports_external.boolean().default(false),
     turnstileToken: exports_external.string().optional(),
     paths: exports_external.array(exports_external.string()).max(PICKED_PATHS_MAX).optional(),
+    offered: exports_external.number().int().positive().optional(),
     rescan: exports_external.boolean().default(false),
     privateRepo: exports_external.boolean().default(false),
     scanLeftOut: exports_external.boolean().optional()
@@ -99884,7 +99885,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.45";
+var VERSION = "0.3.46";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
