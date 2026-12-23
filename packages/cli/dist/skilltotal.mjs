@@ -19894,6 +19894,28 @@ var init_admin_list = __esm(() => {
   });
 });
 
+// packages/contracts/src/decision.ts
+function repoSpeaks(r) {
+  const repo = r.repo;
+  if (!repo)
+    return null;
+  if (repo.own?.decision === "block")
+    return repo;
+  const gave = repo.own?.decision === r.decision || repo.verdict !== null && decisionOf(repo.verdict) === r.decision;
+  const addons = r.addons ?? (r.addon ? [r.addon] : []);
+  return gave && addons.every((a) => a.decision !== r.decision) ? repo : null;
+}
+var DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", repoMention = (r) => r.repo?.own && !repoSpeaks(r) ? r.repo : null, partlySafe = (a) => a.verdict === "safe" && a.decision === "unknown", NO_SCAN_HELPS;
+var init_decision = __esm(() => {
+  DECISION = {
+    safe: "allow",
+    potential_risk: "review",
+    unsafe: "block",
+    malicious: "block"
+  };
+  NO_SCAN_HELPS = new Set(["content_too_large", "unsupported_content"]);
+});
+
 // packages/contracts/src/fetch-policy.ts
 var unique = (list) => new Set(list.map((s) => s.toLowerCase())).size === list.length, Segment, Extension, names = (item) => exports_external.array(item).refine(unique, "each entry once (case-insensitively)"), FetchPolicy, FetchLeftOutReason;
 var init_fetch_policy = __esm(() => {
@@ -23115,27 +23137,6 @@ var init_billing = __esm(() => {
   AdminNoteRequest = exports_external.object({ note: exports_external.string().trim().max(2000).optional() });
 });
 
-// packages/contracts/src/decision.ts
-function repoSpeaks(r) {
-  const repo = r.repo;
-  if (!repo)
-    return null;
-  if (repo.own?.decision === "block")
-    return repo;
-  const gave = repo.own?.decision === r.decision || repo.verdict !== null && decisionOf(repo.verdict) === r.decision;
-  const addons = r.addons ?? (r.addon ? [r.addon] : []);
-  return gave && addons.every((a) => a.decision !== r.decision) ? repo : null;
-}
-var DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", repoMention = (r) => r.repo?.own && !repoSpeaks(r) ? r.repo : null;
-var init_decision = __esm(() => {
-  DECISION = {
-    safe: "allow",
-    potential_risk: "review",
-    unsafe: "block",
-    malicious: "block"
-  };
-});
-
 // packages/contracts/src/install-clients.ts
 function isPairCode(v) {
   return PAIR_CODE_PATTERN.test(v);
@@ -23784,7 +23785,7 @@ function guidanceOf(r) {
   };
   return byDecision[r.decision];
 }
-var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoOwnFindings, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too). SkillTotal doesn't read websites: a link to one answers only when the site is on its known-malicious list (`block`), and is a 400 otherwise.", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LOOKUP_SITE = "The website a skill is installed from, as its host alone (`docs.example.com`): never a path, query or credential. Matched against SkillTotal's known-malicious sites only; any other site is not checked, never safe.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, MissAllowance, MissSignIn, MissPrompt, LookupResult, LOOKUP_BATCH_MAX = 50, ANONYMOUS_LOOKUP_BATCH_MAX = 10, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, partlyDecision = (decision, partly) => partly && decision === "allow" ? "unknown" : decision, CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, ScanSource, ScanUrlAlias, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, CONFIRM_UNUSED = "No longer used: the scan starts without it", ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
+var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoOwnFindings, LEFT_SKILLS_MAX = 200, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too). SkillTotal doesn't read websites: a link to one answers only when the site is on its known-malicious list (`block`), and is a 400 otherwise.", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LOOKUP_SITE = "The website a skill is installed from, as its host alone (`docs.example.com`): never a path, query or credential. Matched against SkillTotal's known-malicious sites only; any other site is not checked, never safe.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, MissAllowance, MissSignIn, MissPrompt, LookupResult, LOOKUP_BATCH_MAX = 50, ANONYMOUS_LOOKUP_BATCH_MAX = 10, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, partlyDecision = (decision, partly) => partly && decision === "allow" ? "unknown" : decision, CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, ScanSource, ScanUrlAlias, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, CONFIRM_UNUSED = "No longer used: the scan starts without it", ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
 var init_public_api = __esm(() => {
   init_zod();
   init_api2();
@@ -23925,6 +23926,9 @@ var init_public_api = __esm(() => {
     addon: AddonSummary.optional(),
     addons: exports_external.array(AddonSummary).max(25).optional(),
     repo: RepoSummary.optional(),
+    leftToScan: exports_external.literal(true).optional(),
+    cantScan: exports_external.literal(true).optional(),
+    leftSkills: exports_external.array(exports_external.string()).max(LEFT_SKILLS_MAX).optional(),
     matches: exports_external.array(AddonSummary).max(10).optional(),
     scanUrl: exports_external.string().optional(),
     checks: LookupChecks.optional(),
@@ -44737,8 +44741,8 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
           return data;
       }
       let expr = data;
-      const segments = jsonPointer.split("/");
-      for (const segment of segments)
+      const segments2 = jsonPointer.split("/");
+      for (const segment of segments2)
         if (segment) {
           data = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)((0, util_1.unescapeJsonPointer)(segment))}`;
           expr = (0, codegen_1._)`${expr} && ${data}`;
@@ -45284,12 +45288,12 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
     function removeDotSegmentsRelative(path5) {
       if (path5 === "" || path5[0] === "/")
         return removeDotSegments(path5);
-      const segments = path5.split("/");
-      const last = segments.length - 1;
+      const segments2 = path5.split("/");
+      const last = segments2.length - 1;
       const output2 = [];
       let trailingDirectory = false;
       for (let i2 = 0;i2 <= last; i2++) {
-        const segment = segments[i2];
+        const segment = segments2[i2];
         if (segment === "." || segment === "..") {
           if (segment === "..")
             if (output2.length !== 0 && output2[output2.length - 1] !== "..")
@@ -46525,9 +46529,9 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         const rules2 = this.RULES.all;
         metaSchema = JSON.parse(JSON.stringify(metaSchema));
         for (const jsonPointer of keywordsJsonPointers) {
-          const segments = jsonPointer.split("/").slice(1);
+          const segments2 = jsonPointer.split("/").slice(1);
           let keywords = metaSchema;
-          for (const seg of segments)
+          for (const seg of segments2)
             keywords = keywords[seg];
           for (const key in rules2) {
             const rule = rules2[key];
@@ -46939,8 +46943,8 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         const { gen, data, schemaCode, it } = cxt;
         const prec = it.opts.multipleOfPrecision;
         const res = gen.let("res");
-        const invalid = prec ? (0, codegen_1._)`Math.abs(Math.round(${res}) - ${res}) > 1e-${prec}` : (0, codegen_1._)`${res} !== parseInt(${res})`;
-        cxt.fail$data((0, codegen_1._)`(${schemaCode} === 0 || (${res} = ${data}/${schemaCode}, ${invalid}))`);
+        const invalid2 = prec ? (0, codegen_1._)`Math.abs(Math.round(${res}) - ${res}) > 1e-${prec}` : (0, codegen_1._)`${res} !== parseInt(${res})`;
+        cxt.fail$data((0, codegen_1._)`(${schemaCode} === 0 || (${res} = ${data}/${schemaCode}, ${invalid2}))`);
       }
     };
     exports.default = def;
@@ -63177,8 +63181,8 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
           return data;
       }
       let expr = data;
-      const segments = jsonPointer.split("/");
-      for (const segment of segments)
+      const segments2 = jsonPointer.split("/");
+      for (const segment of segments2)
         if (segment) {
           data = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)((0, util_1.unescapeJsonPointer)(segment))}`;
           expr = (0, codegen_1._)`${expr} && ${data}`;
@@ -63724,12 +63728,12 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
     function removeDotSegmentsRelative(path5) {
       if (path5 === "" || path5[0] === "/")
         return removeDotSegments(path5);
-      const segments = path5.split("/");
-      const last = segments.length - 1;
+      const segments2 = path5.split("/");
+      const last = segments2.length - 1;
       const output2 = [];
       let trailingDirectory = false;
       for (let i2 = 0;i2 <= last; i2++) {
-        const segment = segments[i2];
+        const segment = segments2[i2];
         if (segment === "." || segment === "..") {
           if (segment === "..")
             if (output2.length !== 0 && output2[output2.length - 1] !== "..")
@@ -64965,9 +64969,9 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         const rules2 = this.RULES.all;
         metaSchema = JSON.parse(JSON.stringify(metaSchema));
         for (const jsonPointer of keywordsJsonPointers) {
-          const segments = jsonPointer.split("/").slice(1);
+          const segments2 = jsonPointer.split("/").slice(1);
           let keywords = metaSchema;
-          for (const seg of segments)
+          for (const seg of segments2)
             keywords = keywords[seg];
           for (const key in rules2) {
             const rule = rules2[key];
@@ -65379,8 +65383,8 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         const { gen, data, schemaCode, it } = cxt;
         const prec = it.opts.multipleOfPrecision;
         const res = gen.let("res");
-        const invalid = prec ? (0, codegen_1._)`Math.abs(Math.round(${res}) - ${res}) > 1e-${prec}` : (0, codegen_1._)`${res} !== parseInt(${res})`;
-        cxt.fail$data((0, codegen_1._)`(${schemaCode} === 0 || (${res} = ${data}/${schemaCode}, ${invalid}))`);
+        const invalid2 = prec ? (0, codegen_1._)`Math.abs(Math.round(${res}) - ${res}) > 1e-${prec}` : (0, codegen_1._)`${res} !== parseInt(${res})`;
+        cxt.fail$data((0, codegen_1._)`(${schemaCode} === 0 || (${res} = ${data}/${schemaCode}, ${invalid2}))`);
       }
     };
     exports.default = def;
@@ -97277,6 +97281,7 @@ var REPO_LIMITS = {
 // packages/ingest/src/url.ts
 init_src();
 var SHA40 = /^[0-9a-f]{40}$/i;
+var HEX64 = /^[0-9a-f]{64}$/i;
 var COMMIT = /^[0-9a-f]{7,40}$/i;
 var GIST_ID = /^(?:[0-9a-f]{20}|[0-9a-f]{32}|\d{1,12})$/i;
 var COMING_SOON_HOSTS = new Set([
@@ -97290,6 +97295,8 @@ var OWNER = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 var REPO = /^[A-Za-z0-9._-]{1,100}$/;
 var SKILL = /^[^\s"'`\\/\p{Cc}](?:[^"'`\\/\p{Cc}]{0,126}[^\s"'`\\/\p{Cc}])?$/u;
 var CODELOAD_FORMATS = new Set(["zip", "tar.gz", "legacy.zip", "legacy.tar.gz"]);
+var SCP = /^git@([A-Za-z0-9.-]+):([^\s]*)$/;
+var GIT_SCHEME = /^(?:git\+https?|git\+ssh|ssh|git):\/\//i;
 function looksLikeUrl(s) {
   return /^https?:\/\//i.test(s) || /^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(s);
 }
@@ -97304,8 +97311,143 @@ function lookupQueryOf(source, type) {
     return { url: `https://github.com/${short[1]}/${short[2]}${short[3] ? `/tree/HEAD/${short[3]}` : ""}` };
   return { name: s, ...type ? { type } : {} };
 }
+function parseInput(raw) {
+  const input2 = raw.trim();
+  if (!input2)
+    return { kind: "error", code: "empty" };
+  if (HEX64.test(input2))
+    return { kind: "search", q: input2.toLowerCase() };
+  const command = skillsAddLine(input2);
+  if (command)
+    return readSkillsAdd(command.args ?? "");
+  const link = readLink(input2);
+  if (link === undefined)
+    return { kind: "search", q: input2 };
+  return link ?? invalid();
+}
 function gistFileSlug(name) {
   return trimChars(name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-"), "-");
+}
+var invalid = () => ({ kind: "error", code: "invalid_url" });
+var isBlank2 = (c) => c === 32 || c === 9;
+var isLineEnd2 = (c) => c === 10 || c === 13 || c === 8232 || c === 8233;
+function afterLastLineEnd2(s) {
+  for (let i2 = s.length - 1;i2 >= 0; i2--)
+    if (isLineEnd2(s.charCodeAt(i2)))
+      return i2 + 1;
+  return 0;
+}
+function skipBlanks(s, i2) {
+  let j = i2;
+  while (j < s.length && isBlank2(s.charCodeAt(j)))
+    j++;
+  return j;
+}
+var isVersionChar = (c) => c >= 97 && c <= 122 || c >= 65 && c <= 90 || c >= 48 && c <= 57 || c === 95 || c === 46 || c === 94 || c === 126 || c === 45;
+function skillsAddLine(s) {
+  let i2;
+  if (s.startsWith("npx"))
+    i2 = 3;
+  else if (s.startsWith("bunx"))
+    i2 = 4;
+  else if (s.startsWith("pnpm")) {
+    const j2 = skipBlanks(s, 4);
+    if (j2 === 4 || !s.startsWith("dlx", j2))
+      return null;
+    i2 = j2 + 3;
+  } else
+    return null;
+  const blanks = skipBlanks(s, i2);
+  if (blanks > i2 && s.startsWith("-y", blanks))
+    i2 = blanks + 2;
+  else if (blanks > i2 && s.startsWith("--yes", blanks))
+    i2 = blanks + 5;
+  let j = skipBlanks(s, i2);
+  if (j === i2 || !s.startsWith("skills", j))
+    return null;
+  i2 = j + 6;
+  if (s.charCodeAt(i2) === 64 && isVersionChar(s.charCodeAt(i2 + 1))) {
+    i2 += 2;
+    while (i2 < s.length && isVersionChar(s.charCodeAt(i2)))
+      i2++;
+  }
+  j = skipBlanks(s, i2);
+  if (j === i2 || !s.startsWith("add", j))
+    return null;
+  i2 = j + 3;
+  if (i2 === s.length)
+    return { args: undefined };
+  j = skipBlanks(s, i2);
+  if (j === i2 || afterLastLineEnd2(s) > j)
+    return null;
+  return { args: s.slice(j) };
+}
+function withoutQuery(s) {
+  for (let i2 = afterLastLineEnd2(s);i2 < s.length; i2++) {
+    const c = s.charCodeAt(i2);
+    if (c === 63 || c === 35)
+      return s.slice(0, i2);
+  }
+  return s;
+}
+function readLink(input2) {
+  const scp = SCP.exec(input2);
+  if (scp) {
+    const host2 = (scp[1] ?? "").toLowerCase();
+    const path = withoutQuery(scp[2] ?? "");
+    return readCloneUrl(host2, path);
+  }
+  const gitScheme = GIT_SCHEME.test(input2);
+  if (!gitScheme && !looksLikeUrl(input2))
+    return;
+  let url2;
+  try {
+    url2 = new URL(gitScheme || /^https?:\/\//i.test(input2) ? input2 : `https://${input2}`);
+  } catch {
+    return null;
+  }
+  const host = url2.hostname.toLowerCase();
+  if (COMING_SOON_HOSTS.has(host))
+    return { kind: "error", code: "coming_soon_host" };
+  if (gitScheme) {
+    if (!HOSTS.has(host))
+      return { kind: "error", code: "unsupported_host" };
+    if (url2.password || url2.username && url2.username !== "git")
+      return null;
+    return readCloneUrl(host, url2.pathname);
+  }
+  const reader = HOSTS.get(host);
+  if (!reader)
+    return { kind: "error", code: "unsupported_host" };
+  if (url2.username || url2.password)
+    return null;
+  const parts = segments(url2.pathname);
+  return parts ? reader(parts, url2) : null;
+}
+function readCloneUrl(host, pathname) {
+  if (COMING_SOON_HOSTS.has(host))
+    return { kind: "error", code: "coming_soon_host" };
+  const parts = segments(pathname);
+  if (!parts)
+    return null;
+  if (host === "github.com" || host === "www.github.com") {
+    const [owner, repo, ...rest] = parts;
+    return rest.length ? null : repoTarget(owner, repo);
+  }
+  if (host === "gist.github.com") {
+    const [id, ...rest] = parts;
+    const gistId = id?.replace(/\.git$/i, "");
+    return !rest.length && gistId && GIST_ID.test(gistId) ? { kind: "gist", id: gistId.toLowerCase() } : null;
+  }
+  return HOSTS.has(host) ? null : { kind: "error", code: "unsupported_host" };
+}
+function segments(pathname) {
+  try {
+    const parts = pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    return parts.some((p) => p === "." || p === ".." || /\p{Cc}/u.test(p)) ? null : parts;
+  } catch {
+    return null;
+  }
 }
 var githubHost = (parts) => githubPath(parts);
 var HOSTS = new Map([
@@ -97460,6 +97602,62 @@ function gistRaw(user, id, rest) {
     ...slug ? { file: slug } : {}
   };
 }
+function readSkillsAdd(args) {
+  const tokens = [...args.matchAll(/"([^"]*)"|'([^']*)'|(\S+)/g)].map((m) => m[1] ?? m[2] ?? m[3] ?? "");
+  let source;
+  const skills = [];
+  let all = false;
+  const isFlag = (t) => t?.startsWith("-") ?? false;
+  for (let i2 = 0;i2 < tokens.length; i2++) {
+    const t = tokens[i2] ?? "";
+    const valued = /^(--skill|-s)=(.*)$/.exec(t);
+    if (valued) {
+      skills.push(unquote2(valued[2] ?? ""));
+    } else if (t === "--skill" || t === "-s") {
+      while (i2 + 1 < tokens.length && !isFlag(tokens[i2 + 1]))
+        skills.push(tokens[++i2] ?? "");
+    } else if (t === "--agent" || t === "-a") {
+      if (source === undefined)
+        i2++;
+      else
+        while (i2 + 1 < tokens.length && !isFlag(tokens[i2 + 1]))
+          i2++;
+    } else if (t === "--all") {
+      all = true;
+    } else if (!isFlag(t) && source === undefined) {
+      source = t;
+    }
+  }
+  if (!source)
+    return invalid();
+  const named = skills.filter((s) => s !== "*");
+  if (named.length > 1 || named.some((s) => !SKILL.test(s)))
+    return invalid();
+  const flagSkill = all || named.length < skills.length ? undefined : named[0];
+  let target;
+  const short = /^([^/@\s]+)\/([^/@\s]+?)(?:@(.+))?$/.exec(source);
+  if (short) {
+    const repo = repoTarget(short[1], short[2]);
+    const skill = short[3];
+    if (repo && skill !== undefined && !SKILL.test(skill))
+      return invalid();
+    target = repo && skill !== undefined ? { ...repo, skill } : repo;
+  } else {
+    target = readLink(source);
+  }
+  if (!target)
+    return invalid();
+  if (target.kind === "error")
+    return target;
+  if (target.kind === "gist")
+    return flagSkill ? invalid() : target;
+  if (!flagSkill)
+    return target;
+  if (target.skill && target.skill.toLowerCase() !== flagSkill.toLowerCase())
+    return invalid();
+  return { ...target, skill: target.skill ?? flagSkill };
+}
+var unquote2 = (s) => s.replace(/^(["'])(.*)\1$/, "$2");
 function targetPath(path, kind) {
   if (kind !== "blob")
     return path;
@@ -97468,6 +97666,10 @@ function targetPath(path, kind) {
   return path.replace(/\/SKILL\.md$/i, "");
 }
 var COMMON_REFS = new Set(["main", "master", "HEAD"]);
+function isRepoLink(raw) {
+  const p = parseInput(raw);
+  return p.kind === "github" && !p.path && !p.skill;
+}
 // actions/scan/src/sarif.ts
 init_src();
 import { createHash as createHash4 } from "node:crypto";
@@ -98475,9 +98677,14 @@ async function lookupOne(io, o, query) {
     throw new ApiError("SkillTotal's API has no lookups here (HTTP 404). Check --api-url.");
   return got.data;
 }
-async function fullReport(io, o, found) {
+var wholeRepo = (r, asked) => asked === undefined || isRepoLink(asked) ? r.repo : undefined;
+var partlyRepo = (r, asked) => {
+  const repo = wholeRepo(r, asked);
+  return Boolean(repo && (repo.counts.leftOut || r.leftToScan));
+};
+async function fullReport(io, o, found, asked) {
   const unknown2 = found.decision === "unknown";
-  if (found.addon && !found.repo?.counts.leftOut && !repoSpeaks(found)) {
+  if (found.addon && !partlyRepo(found, asked) && !repoSpeaks(found)) {
     const got = await getJson(io, o, `/addons/${encodeURIComponent(found.addon.id)}`, PublicAddonReport);
     if ("missing" in got)
       return { gone: got.detail };
@@ -98492,7 +98699,8 @@ async function fullReport(io, o, found) {
       return { gone: got.detail };
     const partly = unknown2 || Boolean(got.data.counts.leftOut);
     const decision2 = partlyDecision(decisionOf(got.data.verdict), partly);
-    return { kind: "repo", report: { ...got.data, decision: decision2 } };
+    const partlyAddon = holdsPartlySafe(found) || partlyRepo(found, asked);
+    return { kind: "repo", report: { ...got.data, decision: decision2 }, partlyAddon };
   }
   return null;
 }
@@ -98501,6 +98709,7 @@ function fails(guidance, strict) {
 }
 var SEVERITIES = ["critical", "high", "medium", "low"];
 var word = (verdict, label, checked) => verdict ? inlineName(label ?? shownLabel(verdict), 40) : checked ? CHECKED_WORDS.label : "Not scanned";
+var addonWord = (a, label) => partlySafe(a) ? "Partly scanned" : word(a.verdict, label, Boolean(a.checked));
 var DECISION_WORDS = {
   allow: "allow",
   review: "review: read the findings before installing it",
@@ -98516,7 +98725,7 @@ function riskLine(a) {
 }
 function addonLines(a) {
   const lines = [
-    `${word(a.verdict, a.label, a.checked)}: ${inlineName(a.name, 100)} (${a.type})`,
+    `${addonWord(a, a.label)}: ${inlineName(a.name, 100)} (${a.type})`,
     `  Decision: ${DECISION_WORDS[a.decision]}`
   ];
   if (!a.verdict && a.checked)
@@ -98536,9 +98745,10 @@ function addonLines(a) {
 function rowLines(list) {
   const names2 = list.map((a) => inlineName(a.name, 70));
   const w = Math.max(4, ...names2.map((n) => n.length));
-  return list.map((a, i2) => `  ${word(a.verdict, a.label, a.checked).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${names2[i2].padEnd(w)}  ${link(a.reportUrl)}`);
+  return list.map((a, i2) => `  ${addonWord(a, a.label).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${names2[i2].padEnd(w)}  ${link(a.reportUrl)}`);
 }
-var repoWord = (r, label) => r.counts.leftOut && r.verdict === "safe" ? "Partly scanned" : word(r.verdict, label, r.checked);
+var repoWord = (r, partlyAddon, label) => r.verdict === "safe" && (r.counts.leftOut || partlyAddon) ? "Partly scanned" : word(r.verdict, label, r.checked);
+var holdsPartlySafe = (r) => [...r.addons ?? [], ...r.addon ? [r.addon] : []].some(partlySafe);
 function leftOutLines(r) {
   const n = r.counts.leftOut;
   if (!n)
@@ -98565,10 +98775,22 @@ function mentionLines(r) {
   ];
 }
 var NOT_ALL_SCANNED = "  Not every add-on at this link has a verdict, so this isn't a pass.";
-function repoLine(r) {
-  return `  Repository ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}: ${repoWord(r, r.label)}${r.review === "pending" ? " (review pending: it may change)" : ""}`;
+function restLines(r, asked) {
+  const found = r.addons ?? (r.addon ? [r.addon] : []);
+  const [first] = found;
+  if (!asked || !first || r.cantScan || wholeRepo(r, asked) || !URL.canParse(first.reportUrl))
+    return [];
+  const beyond = r.decision === "unknown" && found.every((a) => a.decision === "allow");
+  if (!r.leftToScan && !beyond)
+    return [];
+  return [
+    `  Scan the rest: ${link(`${new URL(first.reportUrl).origin}/?scan=${encodeURIComponent(asked)}`)}`
+  ];
 }
-function checkText(r) {
+function repoLine(r, partlyAddon) {
+  return `  Repository ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}: ${repoWord(r, partlyAddon, r.label)}${r.review === "pending" ? " (review pending: it may change)" : ""}`;
+}
+function checkText(r, asked) {
   switch (r.status) {
     case "not_found":
       if (r.missScan?.status === "queued" || r.missScan?.status === "running")
@@ -98604,9 +98826,14 @@ function checkText(r) {
 `);
     }
     case "found": {
-      if (r.addon && !r.repo?.counts.leftOut && !repoSpeaks(r) && r.decision === r.addon.decision)
-        return [`SkillTotal: ${addonLines(r.addon).join(`
-`)}`, ...mentionLines(r)].join(`
+      const whole = wholeRepo(r, asked);
+      if (r.addon && !partlyRepo(r, asked) && !repoSpeaks(r) && r.decision === r.addon.decision)
+        return [
+          `SkillTotal: ${addonLines(r.addon).join(`
+`)}`,
+          ...mentionLines(r),
+          ...restLines(r, asked)
+        ].join(`
 `);
       const listed = r.checks?.knownBad[0];
       if (listed && !r.addons && !r.addon)
@@ -98616,14 +98843,14 @@ function checkText(r) {
         `SkillTotal: ${list.length ? `${plural3(list.length, "add-on")} at this link, worst first` : "no add-ons at this link"}. Decision: ${DECISION_WORDS[r.decision]}`
       ];
       if (r.repo)
-        lines.push(repoLine(r.repo), ...ownLines(r.repo));
+        lines.push(repoLine(r.repo, holdsPartlySafe(r) || partlyRepo(r, asked)), ...ownLines(r.repo));
       lines.push(...rowLines(list));
       if (list.some((a) => a.review === "pending"))
         lines.push(`  ${REVIEW_PENDING}`);
-      if (r.repo?.counts.leftOut)
-        lines.push(...leftOutLines(r.repo));
-      else if (r.decision === "unknown" && list.some((a) => a.decision === "allow"))
-        lines.push(NOT_ALL_SCANNED);
+      if (whole?.counts.leftOut)
+        lines.push(...leftOutLines(whole));
+      else if (r.leftToScan || r.decision === "unknown" && list.some((a) => a.decision === "allow"))
+        lines.push(NOT_ALL_SCANNED, ...restLines(r, asked));
       if (r.repo)
         lines.push(`  Report: ${link(r.repo.reportUrl)}`);
       return lines.join(`
@@ -98631,13 +98858,13 @@ function checkText(r) {
     }
   }
 }
-function addonReportText(r, label) {
+function addonReportText(r, label, rest = []) {
   const src = r.source;
   const where = src.kind === "github" ? `${src.owner}/${src.repo}${src.path ? `/${src.path}` : ""} at ${src.commit.slice(0, 7)}` : src.kind === "archive" ? `${src.registry} ${src.publisher}/${src.slug}${src.version ? ` ${src.version}` : ""} (archived)` : "an upload";
   const checked = !r.verdict && r.checked ? r.checked : null;
   const lines = [
     `SkillTotal report: ${inlineName(r.name, 100)} (${r.type})`,
-    `  Verdict: ${word(r.verdict, label, checked !== null)}. Decision: ${DECISION_WORDS[r.decision]}`,
+    `  Verdict: ${addonWord({ verdict: r.verdict, decision: r.decision, checked }, label)}. Decision: ${DECISION_WORDS[r.decision]}`,
     `  From: ${inlineName(where, 300)}`
   ];
   if (r.flaggedRepo)
@@ -98650,6 +98877,7 @@ function addonReportText(r, label) {
     lines.push(`  ${REVIEW_PENDING}`);
   if (r.decision === "unknown" && r.verdict === "safe")
     lines.push(NOT_ALL_SCANNED);
+  lines.push(...rest);
   const findings = [...r.findings].sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);
   lines.push(findings.length ? `  Findings (${findings.length}):` : "  Findings: none.");
   for (const f of findings) {
@@ -98663,7 +98891,7 @@ function addonReportText(r, label) {
   return lines.join(`
 `);
 }
-function repoReportText(r, label) {
+function repoReportText(r, partlyAddon, label) {
   const counted = new Map;
   for (const v of ["safe", "potential_risk", "unsafe", "malicious"]) {
     const n = r.counts.byVerdict[v] ?? 0;
@@ -98673,7 +98901,7 @@ function repoReportText(r, label) {
   const by = [...counted].map(([w, n]) => `${n} ${w}`);
   const lines = [
     `SkillTotal report: ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}${r.branch ? ` (${inlineName(r.branch, 100)})` : ""}`,
-    `  Verdict: ${repoWord(r, label)}. Decision: ${DECISION_WORDS[r.decision]}`,
+    `  Verdict: ${repoWord(r, partlyAddon, label)}. Decision: ${DECISION_WORDS[r.decision]}`,
     `  Add-ons: ${r.counts.scanned} scanned${by.length ? ` (${by.join(", ")})` : ""}, ${r.counts.checked ? `${r.counts.checked} Checked, ` : ""}${r.counts.notScanned} not scanned, ${r.counts.failed} failed`
   ];
   if (r.review === "pending")
@@ -98700,8 +98928,8 @@ function repoReportText(r, label) {
   return lines.join(`
 `);
 }
-function reportText(full, label) {
-  return full.kind === "addon" ? addonReportText(full.report, label) : repoReportText(full.report, label);
+function reportText(full, label, rest) {
+  return full.kind === "addon" ? addonReportText(full.report, label, rest) : repoReportText(full.report, full.partlyAddon, label);
 }
 function reportGuidance(full) {
   const verdict = full.report.verdict;
@@ -99656,7 +99884,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.44";
+var VERSION = "0.3.45";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
@@ -99966,10 +100194,11 @@ async function runLookup(args, io) {
   if (args.type && !("name" in query))
     io.err("skilltotal: --type narrows a name; a link or a hash is already one add-on.");
   const params = "hash" in query ? { hash: query.hash } : ("url" in query) ? { url: query.url } : ("name" in query) ? { name: query.name, ...query.type ? { type: query.type } : {} } : {};
+  const asked = params.url ?? "";
   const answer = await lookupOne(io, o, params);
   for (const claim2 of claimsIn(answer))
     keys.remember(claim2);
-  const found = withoutClaims(answer);
+  const { leftSkills: _names, ...found } = withoutClaims(answer);
   const guidance = guidanceOf(found);
   if (found.missPrompt)
     io.err(inlineLine(found.missPrompt.line));
@@ -99979,7 +100208,7 @@ async function runLookup(args, io) {
     if (args.json)
       io.out(JSON.stringify({ ...found, guidance }, null, 2));
     else
-      io.out(checkText(found));
+      io.out(checkText(found, asked));
     return fails(guidance, args.strict) ? CLI_EXIT.policy : CLI_EXIT.pass;
   }
   const full = await fullReport(io, {
@@ -99987,21 +100216,22 @@ async function runLookup(args, io) {
     apiKey: o.apiKey,
     userAgent: o.userAgent,
     ...o.deviceKeyRefused ? { deviceKeyRefused: o.deviceKeyRefused } : {}
-  }, found);
+  }, found, asked);
   if (full === null || "gone" in full) {
     if ("gone" in (full ?? {}))
       io.err("skilltotal: the full report isn't public any more; this is the lookup's answer.");
     if (args.json)
       io.out(JSON.stringify({ ...found, guidance }, null, 2));
     else
-      io.out(checkText(found));
+      io.out(checkText(found, asked));
     return fails(guidance, args.strict) ? CLI_EXIT.policy : CLI_EXIT.pass;
   }
   const own2 = reportGuidance(full);
   if (args.json)
     io.out(JSON.stringify({ kind: full.kind, ...full.report, guidance: own2 }, null, 2));
   else {
-    io.out(reportText(full, full.kind === "addon" ? found.addon?.label : found.repo?.label));
+    const label = full.kind === "addon" ? found.addon?.label : found.repo?.label;
+    io.out(reportText(full, label, restLines(found, asked)));
     if (full.kind === "addon")
       for (const l of mentionLines(found))
         io.out(l);

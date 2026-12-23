@@ -26,7 +26,8 @@ a file, and they need no key (a small per-IP limit applies). With `SKILLTOTAL_AP
   what it does when it runs. Its decision is unknown.
 - **Partly scanned is never a pass.** A repository or folder with add-ons no scan has read yet answers
   unknown, even where everything scanned is Safe, says how many are left and links the report that scans
-  them. A risk found still blocks.
+  them. A risk found still blocks. A repository with an add-on that can't be scanned (too large for the
+  scanner) stays unknown, so `--strict` fails there.
 - **`--json`** prints the API's answer with `guidance`, the same as SkillTotal's MCP server gives:
   `proceed`, `ask_user`, `do_not_install`, `not_checked` or `checked_only`.
 - **Exit codes**: 1 when the decision is block, else 0. With `--strict`, anything but a plain allow
