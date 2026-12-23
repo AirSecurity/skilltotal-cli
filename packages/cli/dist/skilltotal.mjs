@@ -25923,6 +25923,7 @@ var init_flags = __esm(() => {
     "home-questions": exports_external.boolean(),
     "home-guides": exports_external.boolean(),
     "agent-nudge": exports_external.boolean(),
+    "one-click-agents": exports_external.boolean(),
     "scan-polish": exports_external.boolean(),
     "browser-extension": exports_external.boolean(),
     "mcp-own-checks": exports_external.boolean(),
@@ -99273,7 +99274,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.33";
+var VERSION = "0.3.34";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
