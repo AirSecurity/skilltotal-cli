@@ -25973,7 +25973,14 @@ var init_flags = __esm(() => {
     "hide-signed-out-quota": exports_external.boolean(),
     "install-attribution": exports_external.boolean(),
     "install-hero": exports_external.enum(["control", "offer"]),
-    "local-uploads": exports_external.boolean()
+    "local-uploads": exports_external.boolean(),
+    "signin-work-email": exports_external.boolean(),
+    "picker-polish": exports_external.boolean(),
+    "scan-first": exports_external.boolean(),
+    "named-locked-rows": exports_external.boolean(),
+    "air-credibility": exports_external.boolean(),
+    "add-work-email": exports_external.boolean(),
+    "scan-rest": exports_external.boolean()
   });
   MeWebFlags = WebFlagValues.partial();
   MeFlags = exports_external.object({
@@ -99545,7 +99552,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.40";
+var VERSION = "0.3.41";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
