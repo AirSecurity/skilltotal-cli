@@ -91410,6 +91410,215 @@ function knownBadListFor(testEntries) {
   return shippedWithTests;
 }
 
+// packages/ingest/src/gitignore.ts
+class GitignoreWorkSpent extends Error {
+}
+
+class GitignoreRules {
+  byFolder = new Map;
+  folders = new Map;
+  work;
+  constructor(work = { left: Number.POSITIVE_INFINITY }) {
+    this.work = work;
+  }
+  add(patterns, folder) {
+    const key = folder.join("/");
+    this.byFolder.set(key, [...this.byFolder.get(key) ?? [], ...patterns]);
+    this.folders.clear();
+  }
+  isIgnored(path) {
+    return this.isFolderIgnored(path.slice(0, -1)) || this.named(path, false);
+  }
+  isFolderIgnored(folder) {
+    if (!folder.length)
+      return false;
+    const key = folder.join("/");
+    const had = this.folders.get(key);
+    if (had !== undefined)
+      return had;
+    const out = this.isFolderIgnored(folder.slice(0, -1)) || this.named(folder, true);
+    this.folders.set(key, out);
+    return out;
+  }
+  named(path, isDir) {
+    for (let depth = path.length - 1;depth >= 0; depth--) {
+      const patterns = this.byFolder.get(path.slice(0, depth).join("/"));
+      if (!patterns)
+        continue;
+      const relative = path.slice(depth);
+      for (let i = patterns.length - 1;i >= 0; i--) {
+        if (this.work.left-- <= 0)
+          throw new GitignoreWorkSpent;
+        const p = patterns[i];
+        if (p.anchored ? matchAnchored(p, relative, isDir) : matchName(p, relative, isDir))
+          return !p.inclusion;
+      }
+    }
+    return false;
+  }
+}
+function matchName(p, path, isDir) {
+  const at = path.findIndex((name) => matchSegment(p.segments[0], name));
+  return at !== -1 && !(p.dirOnly && !isDir && at === path.length - 1);
+}
+function matchAnchored(p, path, isDir) {
+  let matched = false;
+  let anyDepth = false;
+  let i = 0;
+  for (const [n, segment] of p.segments.entries()) {
+    if (segment.text === "") {
+      anyDepth = false;
+      continue;
+    }
+    if (segment.text === "**") {
+      if (n === p.segments.length - 1)
+        break;
+      anyDepth = true;
+      continue;
+    }
+    if (segment.text.includes("**"))
+      return false;
+    if (i >= path.length)
+      return false;
+    if (anyDepth) {
+      anyDepth = false;
+      while (i < path.length) {
+        if (matchSegment(segment, path[i++])) {
+          matched = true;
+          break;
+        }
+        if (i >= path.length)
+          matched = false;
+      }
+    } else {
+      if (!matchSegment(segment, path[i]))
+        return false;
+      matched = true;
+      i++;
+    }
+  }
+  return matched && !(p.dirOnly && !isDir && i >= path.length);
+}
+
+class BadPattern extends Error {
+}
+function matchSegment(segment, name) {
+  if (segment.plain)
+    return segment.text === name;
+  try {
+    return goMatch(segment.chars, [...name]);
+  } catch (e) {
+    if (e instanceof BadPattern)
+      return false;
+    throw e;
+  }
+}
+function goMatch(pattern, name) {
+  let p = 0;
+  let n = 0;
+  while (p < pattern.length) {
+    let star = false;
+    while (pattern[p] === "*") {
+      star = true;
+      p++;
+    }
+    const end = chunkEnd(pattern, p);
+    const chunk = pattern.slice(p, end);
+    p = end;
+    if (star && !chunk.length)
+      return true;
+    const last = p >= pattern.length;
+    let next = matchChunk(chunk, name, n);
+    if (next === null || last && next < name.length) {
+      next = null;
+      if (star)
+        for (let i = n + 1;i <= name.length && next === null; i++) {
+          const to = matchChunk(chunk, name, i);
+          if (to !== null && !(last && to < name.length))
+            next = to;
+        }
+    }
+    if (next === null)
+      return false;
+    n = next;
+  }
+  return n >= name.length;
+}
+function chunkEnd(pattern, from) {
+  let inClass = false;
+  let i = from;
+  for (;i < pattern.length; i++) {
+    const c = pattern[i];
+    if (c === "\\") {
+      if (i + 1 < pattern.length)
+        i++;
+    } else if (c === "[")
+      inClass = true;
+    else if (c === "]")
+      inClass = false;
+    else if (c === "*" && !inClass)
+      break;
+  }
+  return i;
+}
+function matchChunk(chunk, name, from) {
+  let n = from;
+  let failed = false;
+  let i = 0;
+  while (i < chunk.length) {
+    if (!failed && n >= name.length)
+      failed = true;
+    const head = chunk[i];
+    if (head === "[") {
+      const c = failed ? -1 : codeOf(name[n++]);
+      i++;
+      const negated = chunk[i] === "^";
+      if (negated)
+        i++;
+      let inClass = false;
+      for (let ranges = 0;; ranges++) {
+        if (chunk[i] === "]" && ranges > 0) {
+          i++;
+          break;
+        }
+        let high;
+        const low = classChar();
+        if (chunk[i] === "-") {
+          i++;
+          high = classChar();
+        } else
+          high = low;
+        if (!failed && low <= c && c <= high)
+          inClass = true;
+      }
+      if (inClass === negated)
+        failed = true;
+    } else if (head === "?") {
+      n++;
+      i++;
+    } else {
+      if (head === "\\" && ++i >= chunk.length)
+        throw new BadPattern;
+      if (!failed && chunk[i] !== name[n])
+        failed = true;
+      n++;
+      i++;
+    }
+  }
+  return failed ? null : n;
+  function classChar() {
+    if (i >= chunk.length || chunk[i] === "-" || chunk[i] === "]")
+      throw new BadPattern;
+    if (chunk[i] === "\\" && ++i >= chunk.length)
+      throw new BadPattern;
+    const code = codeOf(chunk[i++]);
+    if (i >= chunk.length)
+      throw new BadPattern;
+    return code;
+  }
+}
+var codeOf = (c) => c?.codePointAt(0) ?? -1;
+
 // packages/ingest/src/packed-loader.ts
 var SCANNER_UNREAD_FOLDERS = new Set([
   ".in_use",
@@ -91427,6 +91636,13 @@ var SCANNER_UNREAD_FOLDERS = new Set([
   ".playwright-cli",
   ".js-cache"
 ]);
+var PACKED_LOADER_CAPS = {
+  files: 40,
+  gitignores: 100,
+  gitignoreBytes: 64 * 1024,
+  links: 300,
+  matches: 5000000
+};
 var HOLDERS = new Set(["skill", "plugin"]);
 
 // packages/ingest/src/command-rules.ts
@@ -99309,7 +99525,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.38";
+var VERSION = "0.3.39";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
