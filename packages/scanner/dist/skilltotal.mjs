@@ -21202,6 +21202,7 @@ var init_api2 = __esm(() => {
   AuthProvider = exports_external.enum(["google", "microsoft", "github", "email"]);
   AuthOptions = exports_external.object({ providers: exports_external.array(AuthProvider), devSignIn: exports_external.boolean() });
   SignInErrorCode = exports_external.enum([
+    "added_email",
     "disposable_email",
     "email_alias",
     "relay_email",
@@ -21639,6 +21640,7 @@ var init_api2 = __esm(() => {
   SERVER_LEAD_SOURCE_IDS = [
     "skilltotal-work-signup",
     "skilltotal-personal-signup",
+    "skilltotal-work-email",
     "skilltotal-waitlist",
     "skilltotal-code"
   ];
@@ -23599,6 +23601,50 @@ var init_common = __esm(() => {
         current: "OWASP Agentic Skills Top 10, AST01: skills built to act as an attack vector."
       },
       recentFlagged: "Recent reports"
+    },
+    workEmail: {
+      addedToast: "Your work email is added.",
+      change: "Use another email",
+      codeLabel: "6-digit code",
+      codePlaceholder: "6-digit code",
+      codeSent: "We sent a code to <b>{email}</b>. It works for 10 minutes.",
+      confirm: "Confirm",
+      done: "<b>{email}</b> is added. You now get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}{capped, select, yes {{period, select, month {, up to {day, number} a day} other {}}} other {}}.",
+      error: {
+        alreadyAdded: "Your account already has a work email. Remove it in Account settings to add another.",
+        alreadyWork: "Your account already has the work-email limits.",
+        botCheck: "The bot check didn't pass. Try again.",
+        disposable: "That's a disposable address. Add one from your company.",
+        expiredCode: "That code doesn't work any more. Ask for a new one.",
+        failed: "The email couldn't be sent. Try again.",
+        invalid: "Enter an email address.",
+        invalidCode: "That code isn't right. Check it and try again.",
+        ownAddress: "That's the address you sign in with.",
+        personal: "That's a personal address. Add one from your company.",
+        plus: "Add the address without the part after the plus sign.",
+        rateLimited: "Too many tries. Try again later.",
+        rateLimitedFor: "Too many tries. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+        relay: "That's a forwarding address. Add your own work address.",
+        resting: "This address was on another account. It can be added {days} days after it left that one.",
+        shortCode: "Enter the 6 digits from the email.",
+        signedOut: "You're signed out. Sign in again to add it.",
+        taken: "This address belongs to another SkillTotal account.",
+        unavailable: "Adding a work email isn't available right now.",
+        unchecked: "We can't check this address right now. Try again later.",
+        unknown: "Something went wrong. Try again."
+      },
+      label: "Your work email",
+      line: "Add your work email and get {workEmail}. We'll send a code to confirm it.",
+      lineUnknown: "Add your work email and get more scans. We'll send a code to confirm it.",
+      placeholder: "you@company.com",
+      remove: "Remove",
+      removed: "Your work email was removed.",
+      removeHint: "Removing it takes its limits back. Scans you've used stay used.",
+      resend: "Send a new code",
+      resendIn: "Send a new code in {seconds}s",
+      resent: "We sent a new code.",
+      send: "Send code",
+      title: "Work email"
     }
   };
 });
@@ -25996,7 +26042,8 @@ var init_email_domains = __esm(() => {
     decidedBy: exports_external.string().nullable(),
     checkedAt: exports_external.iso.datetime(),
     liveAccounts: exports_external.number().int(),
-    removedAccounts: exports_external.number().int()
+    removedAccounts: exports_external.number().int(),
+    addedWorkEmails: exports_external.number().int()
   });
   AdminEmailDomainsResponse = listPageSchema(AdminEmailDomainRow);
   AdminEmailDomainsQuery = listQuerySchema(ADMIN_EMAIL_DOMAINS_SPEC);
@@ -26009,7 +26056,9 @@ var init_email_domains = __esm(() => {
     domain: AdminEmailDomainRow,
     removed: exports_external.number().int(),
     skipped: exports_external.number().int(),
-    restored: exports_external.number().int()
+    restored: exports_external.number().int(),
+    leftRemoved: exports_external.number().int(),
+    workEmailsRemoved: exports_external.number().int()
   });
 });
 
@@ -27084,6 +27133,48 @@ var init_tool_scans = __esm(() => {
   });
 });
 
+// packages/contracts/src/work-email.ts
+var WORK_EMAIL_CODE_TTL_MS, ADDED_EMAIL_TTL_MS, WorkEmailSurface, AddedWorkEmail, WorkEmailStartRequest, WorkEmailStartResponse, WorkEmailVerifyRequest, WorkEmailAdded, WorkEmailRemoved, WorkEmailErrorCode, AddedEmailPending;
+var init_work_email = __esm(() => {
+  init_zod();
+  init_api2();
+  WORK_EMAIL_CODE_TTL_MS = 10 * 60000;
+  ADDED_EMAIL_TTL_MS = 10 * 60000;
+  WorkEmailSurface = exports_external.enum(["settings", "limit_dialog", "scan_first", "rest_row"]);
+  AddedWorkEmail = exports_external.object({ email: exports_external.string(), verifiedAt: exports_external.iso.datetime() });
+  WorkEmailStartRequest = exports_external.object({
+    email: exports_external.email().max(320),
+    surface: WorkEmailSurface,
+    turnstileToken: exports_external.string().max(4096).optional()
+  });
+  WorkEmailStartResponse = exports_external.object({ sent: exports_external.literal(true) });
+  WorkEmailVerifyRequest = exports_external.object({
+    email: exports_external.email().max(320),
+    code: exports_external.string().regex(/^\d{6}$/)
+  });
+  WorkEmailAdded = exports_external.object({ workEmail: AddedWorkEmail, quota: QuotaView });
+  WorkEmailRemoved = exports_external.object({ quota: QuotaView });
+  WorkEmailErrorCode = exports_external.enum([
+    "personal_email",
+    "relay_email",
+    "disposable_email",
+    "plus_address",
+    "domain_unchecked",
+    "own_address",
+    "already_work",
+    "already_added",
+    "rate_limited",
+    "bot_check_failed",
+    "failed",
+    "invalid_code",
+    "expired_code",
+    "address_taken",
+    "address_resting",
+    "not_found"
+  ]);
+  AddedEmailPending = exports_external.object({ email: exports_external.email() });
+});
+
 // packages/contracts/src/index.ts
 var init_src = __esm(() => {
   init_access();
@@ -27159,6 +27250,7 @@ var init_src = __esm(() => {
   init_tool_scans();
   init_verdict_words();
   init_watches();
+  init_work_email();
 });
 
 // packages/agent-hook/src/device-key.ts
@@ -39822,11 +39914,11 @@ function mediaTypeEssence(header) {
   }
 }
 function openTelemetryInstrumentation(scopeName) {
-  const tracer = () => import_api9.trace.getTracer(scopeName);
+  const tracer = () => import_api10.trace.getTracer(scopeName);
   let durations;
   let durationsProvider;
   const duration3 = (side) => {
-    const provider = import_api9.metrics.getMeterProvider();
+    const provider = import_api10.metrics.getMeterProvider();
     if (durations === undefined || durationsProvider !== provider) {
       durationsProvider = provider;
       const meter = provider.getMeter(scopeName);
@@ -39842,14 +39934,14 @@ function openTelemetryInstrumentation(scopeName) {
     }
     return durations[side];
   };
-  const extract = (ctx, carrier) => import_api9.propagation.extract(ctx, carrier, metaGetter);
+  const extract = (ctx, carrier) => import_api10.propagation.extract(ctx, carrier, metaGetter);
   const finish2 = (span, side, method, target, metricAttributes, outcome, started) => {
     let errorType;
     switch (outcome.type) {
       case "result":
         if (method === "tools/call" && outcome.result.isError === true) {
           errorType = "tool_error";
-          span.setStatus({ code: import_api9.SpanStatusCode.ERROR });
+          span.setStatus({ code: import_api10.SpanStatusCode.ERROR });
         }
         break;
       case "error": {
@@ -39861,7 +39953,7 @@ function openTelemetryInstrumentation(scopeName) {
           errorType = String(code2);
           metricAttributes["error.type"] = metricCode;
           span.setStatus({
-            code: import_api9.SpanStatusCode.ERROR,
+            code: import_api10.SpanStatusCode.ERROR,
             message
           });
           if (side === "server" && isUnexpectedException(outcome.cause))
@@ -39872,16 +39964,16 @@ function openTelemetryInstrumentation(scopeName) {
       case "timeout":
       case "cancelled":
         errorType = outcome.type;
-        span.setStatus({ code: import_api9.SpanStatusCode.ERROR });
+        span.setStatus({ code: import_api10.SpanStatusCode.ERROR });
         break;
       case "closed":
         errorType = "connection_closed";
-        span.setStatus({ code: import_api9.SpanStatusCode.ERROR });
+        span.setStatus({ code: import_api10.SpanStatusCode.ERROR });
         break;
       case "failed":
         errorType = errorTypeOf(outcome.error);
         span.setStatus({
-          code: import_api9.SpanStatusCode.ERROR,
+          code: import_api10.SpanStatusCode.ERROR,
           ...outcome.error instanceof Error && { message: outcome.error.message }
         });
         break;
@@ -39906,19 +39998,19 @@ function openTelemetryInstrumentation(scopeName) {
         return;
       const target = targetOf(operation);
       const attributes = startAttributes(operation, operation.method, target, "client");
-      const parent = extract(import_api9.context.active(), operation.carrier);
+      const parent = extract(import_api10.context.active(), operation.carrier);
       const span = tracer().startSpan(spanName(operation.method, target), {
-        kind: import_api9.SpanKind.CLIENT,
+        kind: import_api10.SpanKind.CLIENT,
         attributes
       }, parent);
-      const spanContext = import_api9.trace.setSpan(parent, span);
+      const spanContext = import_api10.trace.setSpan(parent, span);
       const injected = {};
-      import_api9.context.with(spanContext, () => import_api9.propagation.inject(spanContext, injected, import_api9.defaultTextMapSetter));
+      import_api10.context.with(spanContext, () => import_api10.propagation.inject(spanContext, injected, import_api10.defaultTextMapSetter));
       Object.assign(operation.carrier, injected);
       const metricAttributes = pickMetricAttributes(attributes);
       const started = performance.now();
       return {
-        run: (fn) => import_api9.context.with(spanContext, fn),
+        run: (fn) => import_api10.context.with(spanContext, fn),
         end: (outcome) => finish2(span, "client", operation.method, target, metricAttributes, outcome, started)
       };
     },
@@ -39932,21 +40024,21 @@ function openTelemetryInstrumentation(scopeName) {
         attributes["network.protocol.name"] = "http";
         attributes["network.transport"] = "tcp";
       }
-      const active = import_api9.context.active();
+      const active = import_api10.context.active();
       const parent = operation.meta === undefined ? active : extract(active, operation.meta);
-      const ambient = import_api9.trace.getSpanContext(active);
-      const remote = import_api9.trace.getSpanContext(parent);
-      const links = remote !== undefined && remote !== ambient && import_api9.isSpanContextValid(remote) && ambient !== undefined && import_api9.isSpanContextValid(ambient) ? [{ context: ambient }] : [];
+      const ambient = import_api10.trace.getSpanContext(active);
+      const remote = import_api10.trace.getSpanContext(parent);
+      const links = remote !== undefined && remote !== ambient && import_api10.isSpanContextValid(remote) && ambient !== undefined && import_api10.isSpanContextValid(ambient) ? [{ context: ambient }] : [];
       const span = tracer().startSpan(spanName(method, target), {
-        kind: import_api9.SpanKind.SERVER,
+        kind: import_api10.SpanKind.SERVER,
         attributes,
         links
       }, parent);
-      const spanContext = import_api9.trace.setSpan(parent, span);
+      const spanContext = import_api10.trace.setSpan(parent, span);
       const metricAttributes = pickMetricAttributes(attributes);
       const started = performance.now();
       return {
-        run: (fn) => import_api9.context.with(spanContext, fn),
+        run: (fn) => import_api10.context.with(spanContext, fn),
         end: (outcome) => finish2(span, "server", method, target, metricAttributes, outcome, started)
       };
     }
@@ -40092,13 +40184,13 @@ function unfollowedRedirect(url2, response) {
   }
   return `Redirect to ${target.href} not followed; use that URL as the endpoint if it is the intended server`;
 }
-var import_api9, BRANDS, OAuthErrorCode, OAuthError, SdkErrorCode, SdkError, SdkHttpError, FIRST_MODERN_PROTOCOL_VERSION = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS, MAX_ISSUES2 = 10, TOOL_RESULT_FOREIGN_FAMILY_KEYS, memo$1, MAX_LENGTH = 8192, REF_REWRITE_DATA_POSITION_KEYS, REF_REWRITE_NAME_MAP_KEYS, requestMethodKeys$1, notificationMethodKeys$1, resultMethodKeys, maps$1, rev2025RequestMethods, rev2025NotificationMethods, NOT_IN_ERA$1, rev2025Codec, memo2, CACHEABLE_RESULT_METHODS, RESULT_CACHE_HINT_FALLBACK, ProtocolErrorCode, ProtocolError, ResourceNotFoundError, UrlElicitationRequiredError, UnsupportedProtocolVersionError, MissingRequiredClientCapabilityError, DEFAULT_CACHE_TTL_MS = 0, DEFAULT_CACHE_SCOPE = "private", EXTENDED_RESULT_TYPE_METHODS, INPUT_REQUEST_METHODS_2026, maps, requestMethodKeys, notificationMethodKeys, rev2026RequestMethods, rev2026NotificationMethods, NOT_IN_ERA, REQUIRED_ENVELOPE_KEYS, rev2026Codec, wireResultSchemasMemo, MODERN_WIRE_REVISION = "2026-07-28", methodsOf = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived, ALL_CODECS, states, schemas_exports, isJSONRPCRequest = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", isInitializeRequest = (value) => InitializeRequestSchema.safeParse(value).success, isInitializedNotification = (value) => InitializedNotificationSchema.safeParse(value).success, MCP_PARAM_HEADER_PREFIX = "Mcp-Param-", X_MCP_HEADER_KEY = "x-mcp-header", RFC9110_TOKEN, PERMITTED_X_MCP_HEADER_TYPES, NON_REACHABLE_SUBSCHEMA_KEYWORDS, OBJECT_VALUED_SUBSCHEMA_KEYWORDS, BASE64_SENTINEL_PREFIX = "=?base64?", BASE64_SENTINEL_SUFFIX = "?=", HEADER_MISMATCH_ERROR_CODE = -32020, LADDER_ERROR_HTTP_STATUS, MCP_NAME_HEADER_SOURCE, DEFAULT_INPUT_REQUIRED_AUTO_FULFILL = true, DEFAULT_INPUT_REQUIRED_MAX_ROUNDS = 10, REQUEST_STATE_ONLY_LEG_PACING_MS = 250, SPEC_SCHEMA_KEYS, authSchemas, isSpecType, TRACE_CONTEXT_META_KEYS, DEFAULT_REQUEST_TIMEOUT_MSEC = 60000, RESERVED_ENVELOPE_META_KEYS, RETRY_PARAMS_KEYS, noHandlerErrors, noHandlerResponses, addExtensionMiddleware, NO_REQUEST_STATE, writeNegotiatedProtocolVersion, writeInstrumentation, Protocol, LOGGER, require_content_type, import_content_type, DURATION_BUCKETS, NOT_RECEIVER_ERRORS, INVALID_PARAMS2 = -32602, RESOURCE_URI_METHODS, SKIPPED_METHODS, KNOWN_PROTOCOL_VERSIONS, STANDARD_ERROR_NAMES, METRIC_ATTRIBUTES, metaGetter, STDIO_DEFAULT_MAX_BUFFER_SIZE, REDIRECT_STATUSES, MAX_REDIRECTS = 5, leftToFetch;
+var import_api10, BRANDS, OAuthErrorCode, OAuthError, SdkErrorCode, SdkError, SdkHttpError, FIRST_MODERN_PROTOCOL_VERSION = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS, MAX_ISSUES2 = 10, TOOL_RESULT_FOREIGN_FAMILY_KEYS, memo$1, MAX_LENGTH = 8192, REF_REWRITE_DATA_POSITION_KEYS, REF_REWRITE_NAME_MAP_KEYS, requestMethodKeys$1, notificationMethodKeys$1, resultMethodKeys, maps$1, rev2025RequestMethods, rev2025NotificationMethods, NOT_IN_ERA$1, rev2025Codec, memo2, CACHEABLE_RESULT_METHODS, RESULT_CACHE_HINT_FALLBACK, ProtocolErrorCode, ProtocolError, ResourceNotFoundError, UrlElicitationRequiredError, UnsupportedProtocolVersionError, MissingRequiredClientCapabilityError, DEFAULT_CACHE_TTL_MS = 0, DEFAULT_CACHE_SCOPE = "private", EXTENDED_RESULT_TYPE_METHODS, INPUT_REQUEST_METHODS_2026, maps, requestMethodKeys, notificationMethodKeys, rev2026RequestMethods, rev2026NotificationMethods, NOT_IN_ERA, REQUIRED_ENVELOPE_KEYS, rev2026Codec, wireResultSchemasMemo, MODERN_WIRE_REVISION = "2026-07-28", methodsOf = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived, ALL_CODECS, states, schemas_exports, isJSONRPCRequest = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", isInitializeRequest = (value) => InitializeRequestSchema.safeParse(value).success, isInitializedNotification = (value) => InitializedNotificationSchema.safeParse(value).success, MCP_PARAM_HEADER_PREFIX = "Mcp-Param-", X_MCP_HEADER_KEY = "x-mcp-header", RFC9110_TOKEN, PERMITTED_X_MCP_HEADER_TYPES, NON_REACHABLE_SUBSCHEMA_KEYWORDS, OBJECT_VALUED_SUBSCHEMA_KEYWORDS, BASE64_SENTINEL_PREFIX = "=?base64?", BASE64_SENTINEL_SUFFIX = "?=", HEADER_MISMATCH_ERROR_CODE = -32020, LADDER_ERROR_HTTP_STATUS, MCP_NAME_HEADER_SOURCE, DEFAULT_INPUT_REQUIRED_AUTO_FULFILL = true, DEFAULT_INPUT_REQUIRED_MAX_ROUNDS = 10, REQUEST_STATE_ONLY_LEG_PACING_MS = 250, SPEC_SCHEMA_KEYS, authSchemas, isSpecType, TRACE_CONTEXT_META_KEYS, DEFAULT_REQUEST_TIMEOUT_MSEC = 60000, RESERVED_ENVELOPE_META_KEYS, RETRY_PARAMS_KEYS, noHandlerErrors, noHandlerResponses, addExtensionMiddleware, NO_REQUEST_STATE, writeNegotiatedProtocolVersion, writeInstrumentation, Protocol, LOGGER, require_content_type, import_content_type, DURATION_BUCKETS, NOT_RECEIVER_ERRORS, INVALID_PARAMS2 = -32602, RESOURCE_URI_METHODS, SKIPPED_METHODS, KNOWN_PROTOCOL_VERSIONS, STANDARD_ERROR_NAMES, METRIC_ATTRIBUTES, metaGetter, STDIO_DEFAULT_MAX_BUFFER_SIZE, REDIRECT_STATUSES, MAX_REDIRECTS = 5, leftToFetch;
 var init_src_CwK0oHtt = __esm(() => {
   init_chunk_B737_N5l();
   init_dialects_DoMkEqmR();
   init_internal();
   init_v4();
-  import_api9 = __toESM(require_src(), 1);
+  import_api10 = __toESM(require_src(), 1);
   BRANDS = Symbol.for("mcp.sdk.errorBrands");
   OAuthErrorCode = /* @__PURE__ */ function(OAuthErrorCode$1) {
     OAuthErrorCode$1["InvalidRequest"] = "invalid_request";
@@ -58298,11 +58390,11 @@ function instanceLogger2(instance) {
   return instance[LOGGER2] ?? guardLogger2(undefined);
 }
 function openTelemetryInstrumentation2(scopeName) {
-  const tracer = () => import_api10.trace.getTracer(scopeName);
+  const tracer = () => import_api11.trace.getTracer(scopeName);
   let durations;
   let durationsProvider;
   const duration3 = (side) => {
-    const provider = import_api10.metrics.getMeterProvider();
+    const provider = import_api11.metrics.getMeterProvider();
     if (durations === undefined || durationsProvider !== provider) {
       durationsProvider = provider;
       const meter = provider.getMeter(scopeName);
@@ -58318,14 +58410,14 @@ function openTelemetryInstrumentation2(scopeName) {
     }
     return durations[side];
   };
-  const extract = (ctx, carrier) => import_api10.propagation.extract(ctx, carrier, metaGetter2);
+  const extract = (ctx, carrier) => import_api11.propagation.extract(ctx, carrier, metaGetter2);
   const finish2 = (span, side, method, target, metricAttributes, outcome, started) => {
     let errorType;
     switch (outcome.type) {
       case "result":
         if (method === "tools/call" && outcome.result.isError === true) {
           errorType = "tool_error";
-          span.setStatus({ code: import_api10.SpanStatusCode.ERROR });
+          span.setStatus({ code: import_api11.SpanStatusCode.ERROR });
         }
         break;
       case "error": {
@@ -58337,7 +58429,7 @@ function openTelemetryInstrumentation2(scopeName) {
           errorType = String(code2);
           metricAttributes["error.type"] = metricCode;
           span.setStatus({
-            code: import_api10.SpanStatusCode.ERROR,
+            code: import_api11.SpanStatusCode.ERROR,
             message
           });
           if (side === "server" && isUnexpectedException2(outcome.cause))
@@ -58348,16 +58440,16 @@ function openTelemetryInstrumentation2(scopeName) {
       case "timeout":
       case "cancelled":
         errorType = outcome.type;
-        span.setStatus({ code: import_api10.SpanStatusCode.ERROR });
+        span.setStatus({ code: import_api11.SpanStatusCode.ERROR });
         break;
       case "closed":
         errorType = "connection_closed";
-        span.setStatus({ code: import_api10.SpanStatusCode.ERROR });
+        span.setStatus({ code: import_api11.SpanStatusCode.ERROR });
         break;
       case "failed":
         errorType = errorTypeOf2(outcome.error);
         span.setStatus({
-          code: import_api10.SpanStatusCode.ERROR,
+          code: import_api11.SpanStatusCode.ERROR,
           ...outcome.error instanceof Error && { message: outcome.error.message }
         });
         break;
@@ -58382,19 +58474,19 @@ function openTelemetryInstrumentation2(scopeName) {
         return;
       const target = targetOf2(operation);
       const attributes = startAttributes2(operation, operation.method, target, "client");
-      const parent = extract(import_api10.context.active(), operation.carrier);
+      const parent = extract(import_api11.context.active(), operation.carrier);
       const span = tracer().startSpan(spanName2(operation.method, target), {
-        kind: import_api10.SpanKind.CLIENT,
+        kind: import_api11.SpanKind.CLIENT,
         attributes
       }, parent);
-      const spanContext = import_api10.trace.setSpan(parent, span);
+      const spanContext = import_api11.trace.setSpan(parent, span);
       const injected = {};
-      import_api10.context.with(spanContext, () => import_api10.propagation.inject(spanContext, injected, import_api10.defaultTextMapSetter));
+      import_api11.context.with(spanContext, () => import_api11.propagation.inject(spanContext, injected, import_api11.defaultTextMapSetter));
       Object.assign(operation.carrier, injected);
       const metricAttributes = pickMetricAttributes2(attributes);
       const started = performance.now();
       return {
-        run: (fn) => import_api10.context.with(spanContext, fn),
+        run: (fn) => import_api11.context.with(spanContext, fn),
         end: (outcome) => finish2(span, "client", operation.method, target, metricAttributes, outcome, started)
       };
     },
@@ -58408,21 +58500,21 @@ function openTelemetryInstrumentation2(scopeName) {
         attributes["network.protocol.name"] = "http";
         attributes["network.transport"] = "tcp";
       }
-      const active = import_api10.context.active();
+      const active = import_api11.context.active();
       const parent = operation.meta === undefined ? active : extract(active, operation.meta);
-      const ambient = import_api10.trace.getSpanContext(active);
-      const remote = import_api10.trace.getSpanContext(parent);
-      const links = remote !== undefined && remote !== ambient && import_api10.isSpanContextValid(remote) && ambient !== undefined && import_api10.isSpanContextValid(ambient) ? [{ context: ambient }] : [];
+      const ambient = import_api11.trace.getSpanContext(active);
+      const remote = import_api11.trace.getSpanContext(parent);
+      const links = remote !== undefined && remote !== ambient && import_api11.isSpanContextValid(remote) && ambient !== undefined && import_api11.isSpanContextValid(ambient) ? [{ context: ambient }] : [];
       const span = tracer().startSpan(spanName2(method, target), {
-        kind: import_api10.SpanKind.SERVER,
+        kind: import_api11.SpanKind.SERVER,
         attributes,
         links
       }, parent);
-      const spanContext = import_api10.trace.setSpan(parent, span);
+      const spanContext = import_api11.trace.setSpan(parent, span);
       const metricAttributes = pickMetricAttributes2(attributes);
       const started = performance.now();
       return {
-        run: (fn) => import_api10.context.with(spanContext, fn),
+        run: (fn) => import_api11.context.with(spanContext, fn),
         end: (outcome) => finish2(span, "server", method, target, metricAttributes, outcome, started)
       };
     }
@@ -58568,7 +58660,7 @@ function normalizeRawShapeSchema(schema) {
     throw new TypeError("inputSchema/outputSchema/argsSchema must be a Standard Schema (e.g. z.object({...})) or a raw Zod shape ({ field: z.string() }).");
   return schema;
 }
-var import_api10, BRANDS2, OAuthError3, SdkErrorCode2, SdkError2, SdkHttpError2, FIRST_MODERN_PROTOCOL_VERSION2 = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS2, MAX_ISSUES3 = 10, TOOL_RESULT_FOREIGN_FAMILY_KEYS2, memo$12, MAX_LENGTH2 = 8192, REF_REWRITE_DATA_POSITION_KEYS2, REF_REWRITE_NAME_MAP_KEYS2, requestMethodKeys$12, notificationMethodKeys$12, resultMethodKeys2, maps$12, rev2025RequestMethods2, rev2025NotificationMethods2, NOT_IN_ERA$12, rev2025Codec2, memo3, CACHEABLE_RESULT_METHODS2, RESULT_CACHE_HINT_FALLBACK2, ProtocolErrorCode2, ProtocolError3, ResourceNotFoundError2, UrlElicitationRequiredError2, UnsupportedProtocolVersionError2, MissingRequiredClientCapabilityError2, DEFAULT_CACHE_TTL_MS2 = 0, DEFAULT_CACHE_SCOPE2 = "private", EXTENDED_RESULT_TYPE_METHODS2, INPUT_REQUEST_METHODS_20262, maps2, requestMethodKeys2, notificationMethodKeys2, rev2026RequestMethods2, rev2026NotificationMethods2, NOT_IN_ERA2, REQUIRED_ENVELOPE_KEYS2, rev2026Codec2, wireResultSchemasMemo2, MODERN_WIRE_REVISION2 = "2026-07-28", methodsOf2 = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived2, ALL_CODECS2, states2, isJSONRPCRequest2 = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification2 = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse2 = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse2 = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult2 = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", X_MCP_HEADER_KEY2 = "x-mcp-header", RFC9110_TOKEN2, PERMITTED_X_MCP_HEADER_TYPES2, NON_REACHABLE_SUBSCHEMA_KEYWORDS2, OBJECT_VALUED_SUBSCHEMA_KEYWORDS2, HEADER_MISMATCH_ERROR_CODE2 = -32020, LADDER_ERROR_HTTP_STATUS2, warnedZodFallback = false, JSON_SCHEMA_CONVERSION_TARGET = "draft-2020-12", LOCAL_DEFINITION_REF, ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS, REQUEST_STATE_ONLY_LEG_PACING_MS2 = 250, TRACE_CONTEXT_META_KEYS2, DEFAULT_REQUEST_TIMEOUT_MSEC2 = 60000, RESERVED_ENVELOPE_META_KEYS2, RETRY_PARAMS_KEYS2, noHandlerErrors2, noHandlerResponses2, addExtensionMiddleware2, NO_REQUEST_STATE2, writeNegotiatedProtocolVersion2, writeInstrumentation2, Protocol2, LOGGER2, require_content_type2, import_content_type2, DURATION_BUCKETS2, NOT_RECEIVER_ERRORS2, INVALID_PARAMS3 = -32602, RESOURCE_URI_METHODS2, SKIPPED_METHODS2, KNOWN_PROTOCOL_VERSIONS2, STANDARD_ERROR_NAMES2, METRIC_ATTRIBUTES2, metaGetter2, STDIO_DEFAULT_MAX_BUFFER_SIZE2, ReadBuffer2 = class {
+var import_api11, BRANDS2, OAuthError3, SdkErrorCode2, SdkError2, SdkHttpError2, FIRST_MODERN_PROTOCOL_VERSION2 = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS2, MAX_ISSUES3 = 10, TOOL_RESULT_FOREIGN_FAMILY_KEYS2, memo$12, MAX_LENGTH2 = 8192, REF_REWRITE_DATA_POSITION_KEYS2, REF_REWRITE_NAME_MAP_KEYS2, requestMethodKeys$12, notificationMethodKeys$12, resultMethodKeys2, maps$12, rev2025RequestMethods2, rev2025NotificationMethods2, NOT_IN_ERA$12, rev2025Codec2, memo3, CACHEABLE_RESULT_METHODS2, RESULT_CACHE_HINT_FALLBACK2, ProtocolErrorCode2, ProtocolError3, ResourceNotFoundError2, UrlElicitationRequiredError2, UnsupportedProtocolVersionError2, MissingRequiredClientCapabilityError2, DEFAULT_CACHE_TTL_MS2 = 0, DEFAULT_CACHE_SCOPE2 = "private", EXTENDED_RESULT_TYPE_METHODS2, INPUT_REQUEST_METHODS_20262, maps2, requestMethodKeys2, notificationMethodKeys2, rev2026RequestMethods2, rev2026NotificationMethods2, NOT_IN_ERA2, REQUIRED_ENVELOPE_KEYS2, rev2026Codec2, wireResultSchemasMemo2, MODERN_WIRE_REVISION2 = "2026-07-28", methodsOf2 = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived2, ALL_CODECS2, states2, isJSONRPCRequest2 = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification2 = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse2 = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse2 = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult2 = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", X_MCP_HEADER_KEY2 = "x-mcp-header", RFC9110_TOKEN2, PERMITTED_X_MCP_HEADER_TYPES2, NON_REACHABLE_SUBSCHEMA_KEYWORDS2, OBJECT_VALUED_SUBSCHEMA_KEYWORDS2, HEADER_MISMATCH_ERROR_CODE2 = -32020, LADDER_ERROR_HTTP_STATUS2, warnedZodFallback = false, JSON_SCHEMA_CONVERSION_TARGET = "draft-2020-12", LOCAL_DEFINITION_REF, ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS, REQUEST_STATE_ONLY_LEG_PACING_MS2 = 250, TRACE_CONTEXT_META_KEYS2, DEFAULT_REQUEST_TIMEOUT_MSEC2 = 60000, RESERVED_ENVELOPE_META_KEYS2, RETRY_PARAMS_KEYS2, noHandlerErrors2, noHandlerResponses2, addExtensionMiddleware2, NO_REQUEST_STATE2, writeNegotiatedProtocolVersion2, writeInstrumentation2, Protocol2, LOGGER2, require_content_type2, import_content_type2, DURATION_BUCKETS2, NOT_RECEIVER_ERRORS2, INVALID_PARAMS3 = -32602, RESOURCE_URI_METHODS2, SKIPPED_METHODS2, KNOWN_PROTOCOL_VERSIONS2, STANDARD_ERROR_NAMES2, METRIC_ATTRIBUTES2, metaGetter2, STDIO_DEFAULT_MAX_BUFFER_SIZE2, ReadBuffer2 = class {
   _buffer;
   _length = 0;
   _scanned = 0;
@@ -58629,7 +58721,7 @@ var init_src_Bhyim4Xz = __esm(() => {
   init_dialects_DUu5i6nd();
   init_internal();
   init_v4();
-  import_api10 = __toESM(require_src2(), 1);
+  import_api11 = __toESM(require_src2(), 1);
   BRANDS2 = Symbol.for("mcp.sdk.errorBrands");
   OAuthError3 = class OAuthError4 extends Error {
     static {
@@ -99885,7 +99977,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.46";
+var VERSION = "0.3.47";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
