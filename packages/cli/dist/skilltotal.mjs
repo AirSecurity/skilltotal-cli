@@ -23424,6 +23424,331 @@ var init_quoted_text = __esm(() => {
   });
 });
 
+// packages/messages/src/en/common.json
+var common_default;
+var init_common = __esm(() => {
+  common_default = {
+    botCheck: {
+      cancel: "Cancel",
+      checking: "Checking you're not a bot…",
+      tick: "Tick the box to confirm you're human, and we'll carry on.",
+      title: "One quick check"
+    },
+    checked: {
+      addons: {
+        one: "{count} add-on",
+        other: "{count} add-ons"
+      },
+      bottomLine: "SkillTotal's own checks found no risk in what they read. They don't see what it does when it runs, so it isn't Safe.",
+      ciLine: "Checked: SkillTotal's own checks of its {groups} found no risk, but no scan read what it does when it runs. Neutral: never a pass or a fail.",
+      ciLineUnfinished: "Checked: SkillTotal's own checks of its {groups} found no risk, but its package lookups didn't finish and no scan read what it does when it runs. Neutral: never a pass or a fail.",
+      definition: "Read by SkillTotal's own checks with no risk found, but not scanned: these checks don't see what an MCP server or plugin does when it runs.",
+      group: {
+        code: "code",
+        config: "config entry",
+        lookups: "package lookups",
+        plugin: "plugin manifest and marketplace entry"
+      },
+      label: "Checked",
+      notPublic: "Its package wasn't looked up: SkillTotal only sends a private scan's package names it already knows are public.",
+      notPublicLocal: "Its package was matched against SkillTotal's own copy of OSV's advisories, so its name never left SkillTotal; it wasn't sent to npm or PyPI, since SkillTotal only sends a private scan's package names it already knows are public.",
+      notPublicSome: "Some packages weren't looked up: SkillTotal only sends a private scan's package names it already knows are public.",
+      notPublicSomeLocal: "Some packages were matched only against SkillTotal's own copy of OSV's advisories: SkillTotal only sends a private scan's package names it already knows are public.",
+      notPublicStale: "Its package wasn't looked up: SkillTotal's copy of OSV's advisories was out of date, and it only sends a private scan's package names it already knows are public. The next scan tries again.",
+      repoLine: "No add-on was scanned. SkillTotal's own checks read {addons} ({groups}) and found no risk. They don't see what an add-on does when it runs, so it isn't Safe.",
+      repoLineUnfinished: "No add-on was scanned. SkillTotal's own checks read {addons} ({groups}) and found no risk, but some package lookups didn't finish. They don't see what an add-on does when it runs, so it isn't Safe.",
+      reportLine: "Checked: SkillTotal's own checks of its {groups} found no risk. They don't see what it does when it runs, so it isn't Safe.",
+      reportLineUnfinished: "Checked: SkillTotal's own checks of its {groups} found no risk, but its package lookups didn't finish. They don't see what it does when it runs, so it isn't Safe."
+    },
+    limits: {
+      freeScans: "{limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}",
+      freeScansUnknown: "Free scans with an account",
+      left: "{left, number} of {limit, plural, one {# scan} other {# scans}} left {period, select, month {this month} other {today}}",
+      leftTodaySpent: "Today's {cap, number} used · {left, number} left {period, select, month {this month} other {today}}",
+      leftWithToday: "{left, number} of {limit, plural, one {# scan} other {# scans}} left {period, select, month {this month} other {today}} · {today, number} left today",
+      pill: "{left, number} left {period, select, month {this month} other {today}}",
+      pillTitle: "{left} · {resets}",
+      pillTodaySpent: "0 today · {left, number} this month",
+      resetsIn: "Resets in {countdown}",
+      resetsOn: "Resets {day}",
+      resetsSoon: "Resets in a few hours",
+      signInReason: "Reading reports never needs an account. {limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}, {workEmailLimit, number} with a work email.",
+      signInReasonUnknown: "Reading reports never needs an account. Free scans with an account, more with a work email.",
+      workEmailReason: "Sign in with a work email to get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}.",
+      workEmailReasonDay: "Sign in with a work email to get {day, plural, one {# scan} other {# scans}} a day and {limit, number} {period, select, month {a month} other {a day}}.",
+      workEmailReasonUnknown: "Sign in with a work email to get more scans.",
+      workEmailShort: "{limit, number} {period, select, month {a month} other {a day}}",
+      workEmailShortDay: "{day, number} a day and {limit, number} {period, select, month {a month} other {a day}}"
+    },
+    meter: {
+      noLimit: "{value} · no limit"
+    },
+    noRiskFound: "No Risk Found",
+    notLatest: {
+      latest: "See the latest report",
+      scannedAt: "Scanned at <mono>{sha}</mono>, not the latest commit"
+    },
+    ok: "OK",
+    share: {
+      action: "Share",
+      copied: "Link copied",
+      failed: "Couldn't copy the link",
+      privateOnly: "Only you can open it."
+    },
+    type: {
+      label: {
+        command: "Command",
+        hook: "Hook",
+        instructions: "Instructions file",
+        mcp: "MCP server",
+        plugin: "Plugin",
+        rule: "Rule",
+        skill: "Skill",
+        subagent: "Sub-agent"
+      },
+      mcpCustomCommand: "MCP servers started with a custom command",
+      notScanned: "Scanning {types} is available with AIR Enterprise.",
+      notScannedCi: "Not scanned: scanning {types} is available with AIR Enterprise. Listed only; no scan used.",
+      notScannedPublic: "Not scanned: public scans don't read this type of add-on.",
+      pluginNoPartScanned: "Not scanned: none of its parts was scanned.",
+      pluginNoParts: "Not scanned: SkillTotal found no parts in this plugin to scan.",
+      plural: {
+        command: "commands",
+        hook: "hooks",
+        instructions: "CLAUDE.md and AGENTS.md files",
+        mcp: "MCP servers",
+        plugin: "plugins",
+        rule: "rules",
+        skill: "skills",
+        subagent: "sub-agents"
+      }
+    },
+    verdict: {
+      cautious: {
+        malicious: {
+          bottomLine: "The scan found behaviour with no legitimate use, such as hidden instructions or a covert data channel. Don't install it.",
+          definition: "Behaviour with no legitimate use, like hidden instructions or covert data channels.",
+          label: "Dangerous"
+        },
+        potential_risk: {
+          bottomLine: "Uses capabilities that can be risky in the wrong context. Review the findings before installing.",
+          definition: "Capabilities that can be risky in specific contexts but aren't harmful on their own, like database access.",
+          label: "Potential risk"
+        },
+        safe: {
+          bottomLine: "No risks found in the checks we ran.",
+          definition: "No finding counted against this add-on.",
+          label: "Safe"
+        },
+        unsafe: {
+          bottomLine: "Shows risky patterns that put your agent at real risk. Don't install it as is.",
+          definition: "Patterns that expose your agent to actual risk.",
+          label: "Unsafe"
+        }
+      },
+      current: {
+        malicious: {
+          bottomLine: "Built to act as an attack vector. Do not install.",
+          definition: "Signatures of malicious intent, built to act as an attack vector.",
+          label: "Malicious"
+        },
+        potential_risk: {
+          bottomLine: "Uses capabilities that can be risky in the wrong context. Review the findings before installing.",
+          definition: "Capabilities that can be risky in specific contexts but aren't harmful on their own, like database access.",
+          label: "Potential risk"
+        },
+        safe: {
+          bottomLine: "No risks found in the checks we ran.",
+          definition: "No finding counted against this add-on.",
+          label: "Safe"
+        },
+        unsafe: {
+          bottomLine: "Shows dangerous patterns that put your agent at real risk. Don't install it as is.",
+          definition: "Dangerous patterns that expose your agent to actual risk.",
+          label: "Unsafe"
+        }
+      }
+    },
+    wording: {
+      owaspCaughtBy: "The {verdict} verdict",
+      owaspTooltip: {
+        cautious: "OWASP Agentic Skills Top 10, AST01: Malicious Skills.",
+        current: "OWASP Agentic Skills Top 10, AST01: skills built to act as an attack vector."
+      },
+      recentFlagged: "Recent reports"
+    }
+  };
+});
+
+// packages/messages/src/locales.ts
+var init_locales2 = () => {};
+
+// packages/messages/src/scan-types.ts
+var init_scan_types = __esm(() => {
+  init_common();
+  init_locales2();
+});
+
+// packages/messages/src/not-scanned-line.ts
+function notPublicTail(block) {
+  if (!block.notPublic)
+    return "";
+  const c = common_default.checked;
+  return ` ${block.osvMirror === "matched" ? c.notPublicLocal : block.osvMirror === "stale" ? c.notPublicStale : c.notPublic}`;
+}
+function checkedWords() {
+  const { label, bottomLine, definition } = common_default.checked;
+  return { label, bottomLine, definition };
+}
+function groupsRead(block) {
+  const order = ["config", "code", "plugin", "lookups"];
+  const ran = order.filter((g) => block.groups.includes(g));
+  const answered = block.lookups === "unfinished" ? ran.filter((g) => g !== "lookups") : ran;
+  const named = (answered.length ? answered : ran).map((g) => common_default.checked.group[g]);
+  return new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(named);
+}
+function checkedReportLine(block) {
+  const line = block.lookups === "unfinished" ? common_default.checked.reportLineUnfinished : common_default.checked.reportLine;
+  return line.replace("{groups}", groupsRead(block)) + notPublicTail(block);
+}
+var init_not_scanned_line = __esm(() => {
+  init_common();
+  init_scan_types();
+});
+
+// packages/contracts/src/quote.ts
+function revealHidden(s) {
+  let out = "";
+  for (const ch of s) {
+    const cp = ch.codePointAt(0) ?? 0;
+    out += isHidden(cp) ? `⟦U+${cp.toString(16).toUpperCase().padStart(4, "0")}⟧` : ch;
+  }
+  return out;
+}
+function defang(s) {
+  return s.replace(SCHEME, (_m, scheme, sep, host) => {
+    const fanged = scheme.toLowerCase().replace(/^http/, "hxxp").replace(/^ftp/, "fxp");
+    return `${fanged === scheme.toLowerCase() ? `${scheme}[:]//` : `${fanged}${sep}`}${host.replaceAll(".", "[.]")}`;
+  }).replace(INLINE_SCHEME, (_m, scheme) => `${scheme}[:]`);
+}
+function normalizeUntrusted(input2, max = QUOTE_MAX) {
+  const spaced = revealHidden(input2.normalize("NFC").replace(/[\t\n\r]/g, " "));
+  const text = defang(escapeMarkdown(spaced.replace(/\s+/g, " ").trim()));
+  const chars = Array.from(text);
+  if (chars.length <= max)
+    return { text, truncated: false };
+  let cut = chars.slice(0, Math.max(0, max - 1)).join("");
+  const open2 = cut.lastIndexOf("⟦");
+  if (open2 > cut.lastIndexOf("⟧"))
+    cut = cut.slice(0, open2);
+  cut = dropOddTrailingBackslash(cut);
+  return { text: `${cut}…`, truncated: true };
+}
+function dropOddTrailingBackslash(s) {
+  let end = s.length;
+  while (end > 0 && s.charAt(end - 1) === "\\")
+    end--;
+  return (s.length - end) % 2 === 1 ? s.slice(0, -1) : s;
+}
+function escapeMarkdown(s) {
+  return s.replace(MARKDOWN, (ch) => `\\${ch}`);
+}
+function inlineName(input2, max = 80) {
+  return normalizeUntrusted(input2, max).text.replaceAll("\\`", "'");
+}
+var QUOTE_MAX = 240, HIDDEN, isHidden = (cp) => HIDDEN.some(([lo, hi]) => cp >= lo && cp <= hi), SCHEME, INLINE_SCHEME, MARKDOWN;
+var init_quote = __esm(() => {
+  HIDDEN = [
+    [0, 8],
+    [11, 12],
+    [14, 31],
+    [127, 159],
+    [173, 173],
+    [1564, 1564],
+    [6158, 6158],
+    [8203, 8207],
+    [8234, 8238],
+    [8288, 8292],
+    [8294, 8303],
+    [65024, 65039],
+    [65279, 65279],
+    [917504, 917631],
+    [917760, 917999]
+  ];
+  SCHEME = /\b(https?|ftp|wss?|file)(:\/\/)([^\s/?#)\]]*)/gi;
+  INLINE_SCHEME = /\b(javascript|data|vbscript):/gi;
+  MARKDOWN = /[\\`[\]<>]/g;
+});
+
+// packages/contracts/src/verdict-words.ts
+function verdictWords(wording = DEFAULT_WORDING) {
+  return VERDICT_WORDS[wording];
+}
+function shownLabel(verdict, wording = DEFAULT_WORDING) {
+  return VERDICT_WORDS[wording][shownVerdict(verdict)].label;
+}
+var WORDINGS, DEFAULT_WORDING = "current", SAFE, POTENTIAL_RISK, VERDICT_WORDS, shownVerdict = (v) => v === "malicious" ? "unsafe" : v, CHECKED_WORDS;
+var init_verdict_words = __esm(() => {
+  init_not_scanned_line();
+  WORDINGS = ["current", "cautious"];
+  SAFE = {
+    label: "Safe",
+    bottomLine: "No risks found in the checks we ran.",
+    definition: "No finding counted against this add-on."
+  };
+  POTENTIAL_RISK = {
+    label: "Potential risk",
+    bottomLine: "Uses capabilities that can be risky in the wrong context. Review the findings before installing.",
+    definition: "Capabilities that can be risky in specific contexts but aren't harmful on their own, like database access."
+  };
+  VERDICT_WORDS = {
+    current: {
+      safe: SAFE,
+      potential_risk: POTENTIAL_RISK,
+      unsafe: {
+        label: "Unsafe",
+        bottomLine: "Shows dangerous patterns that put your agent at real risk. Don't install it as is.",
+        definition: "Dangerous patterns that expose your agent to actual risk."
+      },
+      malicious: {
+        label: "Malicious",
+        bottomLine: "Built to act as an attack vector. Do not install.",
+        definition: "Signatures of malicious intent, built to act as an attack vector."
+      }
+    },
+    cautious: {
+      safe: SAFE,
+      potential_risk: POTENTIAL_RISK,
+      unsafe: {
+        label: "Unsafe",
+        bottomLine: "Shows risky patterns that put your agent at real risk. Don't install it as is.",
+        definition: "Patterns that expose your agent to actual risk."
+      },
+      malicious: {
+        label: "Dangerous",
+        bottomLine: "The scan found behaviour with no legitimate use, such as hidden instructions or a covert data channel. Don't install it.",
+        definition: "Behaviour with no legitimate use, like hidden instructions or covert data channels."
+      }
+    }
+  };
+  CHECKED_WORDS = checkedWords();
+});
+
+// packages/contracts/src/report-math.ts
+var isTextHit = (h) => knownBadMatchOf(h) !== null, HITS_OF_LABEL;
+var init_report_math = __esm(() => {
+  init_not_scanned_line();
+  init_known_bad();
+  HITS_OF_LABEL = {
+    [KNOWN_MALWARE_FILE_LABEL]: (h) => h.rule === "file",
+    [DLL_SIDELOADING_LABEL]: (h) => h.rule === "sideload",
+    [KNOWN_MALICIOUS_INSTRUCTIONS_LABEL]: (h) => h.rule === "instructions" || h.rule === "lure",
+    [ATTACKER_LINK_LABEL]: (h) => h.rule === "attacker-link",
+    [SERVES_KNOWN_MALWARE_LABEL]: isTextHit,
+    [KNOWN_MALICIOUS_PACKAGE_LABEL]: (h) => h.rule === "package"
+  };
+});
+
 // packages/contracts/src/public-api.ts
 function guidanceOf(r) {
   if (r.status === "ambiguous")
@@ -23438,7 +23763,7 @@ function guidanceOf(r) {
   };
   return byDecision[r.decision];
 }
-var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too). SkillTotal doesn't read websites: a link to one answers only when the site is on its known-malicious list (`block`), and is a 400 otherwise.", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LOOKUP_SITE = "The website a skill is installed from, as its host alone (`docs.example.com`): never a path, query or credential. Matched against SkillTotal's known-malicious sites only; any other site is not checked, never safe.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, MissAllowance, MissSignIn, MissPrompt, LookupResult, LOOKUP_BATCH_MAX = 50, ANONYMOUS_LOOKUP_BATCH_MAX = 10, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, ScanSource, ScanUrlAlias, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, CONFIRM_UNUSED = "No longer used: the scan starts without it", ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
+var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too). SkillTotal doesn't read websites: a link to one answers only when the site is on its known-malicious list (`block`), and is a 400 otherwise.", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LOOKUP_SITE = "The website a skill is installed from, as its host alone (`docs.example.com`): never a path, query or credential. Matched against SkillTotal's known-malicious sites only; any other site is not checked, never safe.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, MissAllowance, MissSignIn, MissPrompt, LookupResult, LOOKUP_BATCH_MAX = 50, ANONYMOUS_LOOKUP_BATCH_MAX = 10, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", partlyDecision = (decision, partly) => partly && decision === "allow" ? "unknown" : decision, CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, ScanSource, ScanUrlAlias, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, CONFIRM_UNUSED = "No longer used: the scan starts without it", ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
 var init_public_api = __esm(() => {
   init_zod();
   init_api2();
@@ -25682,252 +26007,6 @@ var init_email_key = __esm(() => {
   ]);
 });
 
-// packages/messages/src/en/common.json
-var common_default;
-var init_common = __esm(() => {
-  common_default = {
-    botCheck: {
-      cancel: "Cancel",
-      checking: "Checking you're not a bot…",
-      tick: "Tick the box to confirm you're human, and we'll carry on.",
-      title: "One quick check"
-    },
-    checked: {
-      addons: {
-        one: "{count} add-on",
-        other: "{count} add-ons"
-      },
-      bottomLine: "SkillTotal's own checks found no risk in what they read. They don't see what it does when it runs, so it isn't Safe.",
-      ciLine: "Checked: SkillTotal's own checks of its {groups} found no risk, but no scan read what it does when it runs. Neutral: never a pass or a fail.",
-      ciLineUnfinished: "Checked: SkillTotal's own checks of its {groups} found no risk, but its package lookups didn't finish and no scan read what it does when it runs. Neutral: never a pass or a fail.",
-      definition: "Read by SkillTotal's own checks with no risk found, but not scanned: these checks don't see what an MCP server or plugin does when it runs.",
-      group: {
-        code: "code",
-        config: "config entry",
-        lookups: "package lookups",
-        plugin: "plugin manifest and marketplace entry"
-      },
-      label: "Checked",
-      notPublic: "Its package wasn't looked up: SkillTotal only sends a private scan's package names it already knows are public.",
-      notPublicLocal: "Its package was matched against SkillTotal's own copy of OSV's advisories, so its name never left SkillTotal; it wasn't sent to npm or PyPI, since SkillTotal only sends a private scan's package names it already knows are public.",
-      notPublicSome: "Some packages weren't looked up: SkillTotal only sends a private scan's package names it already knows are public.",
-      notPublicSomeLocal: "Some packages were matched only against SkillTotal's own copy of OSV's advisories: SkillTotal only sends a private scan's package names it already knows are public.",
-      notPublicStale: "Its package wasn't looked up: SkillTotal's copy of OSV's advisories was out of date, and it only sends a private scan's package names it already knows are public. The next scan tries again.",
-      repoLine: "No add-on was scanned. SkillTotal's own checks read {addons} ({groups}) and found no risk. They don't see what an add-on does when it runs, so it isn't Safe.",
-      repoLineUnfinished: "No add-on was scanned. SkillTotal's own checks read {addons} ({groups}) and found no risk, but some package lookups didn't finish. They don't see what an add-on does when it runs, so it isn't Safe.",
-      reportLine: "Checked: SkillTotal's own checks of its {groups} found no risk. They don't see what it does when it runs, so it isn't Safe.",
-      reportLineUnfinished: "Checked: SkillTotal's own checks of its {groups} found no risk, but its package lookups didn't finish. They don't see what it does when it runs, so it isn't Safe."
-    },
-    limits: {
-      freeScans: "{limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}",
-      freeScansUnknown: "Free scans with an account",
-      left: "{left, number} of {limit, plural, one {# scan} other {# scans}} left {period, select, month {this month} other {today}}",
-      leftTodaySpent: "Today's {cap, number} used · {left, number} left {period, select, month {this month} other {today}}",
-      leftWithToday: "{left, number} of {limit, plural, one {# scan} other {# scans}} left {period, select, month {this month} other {today}} · {today, number} left today",
-      pill: "{left, number} left {period, select, month {this month} other {today}}",
-      pillTitle: "{left} · {resets}",
-      pillTodaySpent: "0 today · {left, number} this month",
-      resetsIn: "Resets in {countdown}",
-      resetsOn: "Resets {day}",
-      resetsSoon: "Resets in a few hours",
-      signInReason: "Reading reports never needs an account. {limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}, {workEmailLimit, number} with a work email.",
-      signInReasonUnknown: "Reading reports never needs an account. Free scans with an account, more with a work email.",
-      workEmailReason: "Sign in with a work email to get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}.",
-      workEmailReasonDay: "Sign in with a work email to get {day, plural, one {# scan} other {# scans}} a day and {limit, number} {period, select, month {a month} other {a day}}.",
-      workEmailReasonUnknown: "Sign in with a work email to get more scans.",
-      workEmailShort: "{limit, number} {period, select, month {a month} other {a day}}",
-      workEmailShortDay: "{day, number} a day and {limit, number} {period, select, month {a month} other {a day}}"
-    },
-    meter: {
-      noLimit: "{value} · no limit"
-    },
-    noRiskFound: "No Risk Found",
-    notLatest: {
-      latest: "See the latest report",
-      scannedAt: "Scanned at <mono>{sha}</mono>, not the latest commit"
-    },
-    ok: "OK",
-    share: {
-      action: "Share",
-      copied: "Link copied",
-      failed: "Couldn't copy the link",
-      privateOnly: "Only you can open it."
-    },
-    type: {
-      label: {
-        command: "Command",
-        hook: "Hook",
-        instructions: "Instructions file",
-        mcp: "MCP server",
-        plugin: "Plugin",
-        rule: "Rule",
-        skill: "Skill",
-        subagent: "Sub-agent"
-      },
-      mcpCustomCommand: "MCP servers started with a custom command",
-      notScanned: "Scanning {types} is available with AIR Enterprise.",
-      notScannedCi: "Not scanned: scanning {types} is available with AIR Enterprise. Listed only; no scan used.",
-      notScannedPublic: "Not scanned: public scans don't read this type of add-on.",
-      pluginNoPartScanned: "Not scanned: none of its parts was scanned.",
-      pluginNoParts: "Not scanned: SkillTotal found no parts in this plugin to scan.",
-      plural: {
-        command: "commands",
-        hook: "hooks",
-        instructions: "CLAUDE.md and AGENTS.md files",
-        mcp: "MCP servers",
-        plugin: "plugins",
-        rule: "rules",
-        skill: "skills",
-        subagent: "sub-agents"
-      }
-    },
-    verdict: {
-      cautious: {
-        malicious: {
-          bottomLine: "The scan found behaviour with no legitimate use, such as hidden instructions or a covert data channel. Don't install it.",
-          definition: "Behaviour with no legitimate use, like hidden instructions or covert data channels.",
-          label: "Dangerous"
-        },
-        potential_risk: {
-          bottomLine: "Uses capabilities that can be risky in the wrong context. Review the findings before installing.",
-          definition: "Capabilities that can be risky in specific contexts but aren't harmful on their own, like database access.",
-          label: "Potential risk"
-        },
-        safe: {
-          bottomLine: "No risks found in the checks we ran.",
-          definition: "No finding counted against this add-on.",
-          label: "Safe"
-        },
-        unsafe: {
-          bottomLine: "Shows risky patterns that put your agent at real risk. Don't install it as is.",
-          definition: "Patterns that expose your agent to actual risk.",
-          label: "Unsafe"
-        }
-      },
-      current: {
-        malicious: {
-          bottomLine: "Built to act as an attack vector. Do not install.",
-          definition: "Signatures of malicious intent, built to act as an attack vector.",
-          label: "Malicious"
-        },
-        potential_risk: {
-          bottomLine: "Uses capabilities that can be risky in the wrong context. Review the findings before installing.",
-          definition: "Capabilities that can be risky in specific contexts but aren't harmful on their own, like database access.",
-          label: "Potential risk"
-        },
-        safe: {
-          bottomLine: "No risks found in the checks we ran.",
-          definition: "No finding counted against this add-on.",
-          label: "Safe"
-        },
-        unsafe: {
-          bottomLine: "Shows dangerous patterns that put your agent at real risk. Don't install it as is.",
-          definition: "Dangerous patterns that expose your agent to actual risk.",
-          label: "Unsafe"
-        }
-      }
-    },
-    wording: {
-      owaspCaughtBy: "The {verdict} verdict",
-      owaspTooltip: {
-        cautious: "OWASP Agentic Skills Top 10, AST01: Malicious Skills.",
-        current: "OWASP Agentic Skills Top 10, AST01: skills built to act as an attack vector."
-      },
-      recentFlagged: "Recent reports"
-    }
-  };
-});
-
-// packages/messages/src/locales.ts
-var init_locales2 = () => {};
-
-// packages/messages/src/scan-types.ts
-var init_scan_types = __esm(() => {
-  init_common();
-  init_locales2();
-});
-
-// packages/messages/src/not-scanned-line.ts
-function notPublicTail(block) {
-  if (!block.notPublic)
-    return "";
-  const c = common_default.checked;
-  return ` ${block.osvMirror === "matched" ? c.notPublicLocal : block.osvMirror === "stale" ? c.notPublicStale : c.notPublic}`;
-}
-function checkedWords() {
-  const { label, bottomLine, definition } = common_default.checked;
-  return { label, bottomLine, definition };
-}
-function groupsRead(block) {
-  const order = ["config", "code", "plugin", "lookups"];
-  const ran = order.filter((g) => block.groups.includes(g));
-  const answered = block.lookups === "unfinished" ? ran.filter((g) => g !== "lookups") : ran;
-  const named = (answered.length ? answered : ran).map((g) => common_default.checked.group[g]);
-  return new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(named);
-}
-function checkedReportLine(block) {
-  const line = block.lookups === "unfinished" ? common_default.checked.reportLineUnfinished : common_default.checked.reportLine;
-  return line.replace("{groups}", groupsRead(block)) + notPublicTail(block);
-}
-var init_not_scanned_line = __esm(() => {
-  init_common();
-  init_scan_types();
-});
-
-// packages/contracts/src/verdict-words.ts
-function verdictWords(wording = DEFAULT_WORDING) {
-  return VERDICT_WORDS[wording];
-}
-function shownLabel(verdict, wording = DEFAULT_WORDING) {
-  return VERDICT_WORDS[wording][shownVerdict(verdict)].label;
-}
-var WORDINGS, DEFAULT_WORDING = "current", SAFE, POTENTIAL_RISK, VERDICT_WORDS, shownVerdict = (v) => v === "malicious" ? "unsafe" : v, CHECKED_WORDS;
-var init_verdict_words = __esm(() => {
-  init_not_scanned_line();
-  WORDINGS = ["current", "cautious"];
-  SAFE = {
-    label: "Safe",
-    bottomLine: "No risks found in the checks we ran.",
-    definition: "No finding counted against this add-on."
-  };
-  POTENTIAL_RISK = {
-    label: "Potential risk",
-    bottomLine: "Uses capabilities that can be risky in the wrong context. Review the findings before installing.",
-    definition: "Capabilities that can be risky in specific contexts but aren't harmful on their own, like database access."
-  };
-  VERDICT_WORDS = {
-    current: {
-      safe: SAFE,
-      potential_risk: POTENTIAL_RISK,
-      unsafe: {
-        label: "Unsafe",
-        bottomLine: "Shows dangerous patterns that put your agent at real risk. Don't install it as is.",
-        definition: "Dangerous patterns that expose your agent to actual risk."
-      },
-      malicious: {
-        label: "Malicious",
-        bottomLine: "Built to act as an attack vector. Do not install.",
-        definition: "Signatures of malicious intent, built to act as an attack vector."
-      }
-    },
-    cautious: {
-      safe: SAFE,
-      potential_risk: POTENTIAL_RISK,
-      unsafe: {
-        label: "Unsafe",
-        bottomLine: "Shows risky patterns that put your agent at real risk. Don't install it as is.",
-        definition: "Patterns that expose your agent to actual risk."
-      },
-      malicious: {
-        label: "Dangerous",
-        bottomLine: "The scan found behaviour with no legitimate use, such as hidden instructions or a covert data channel. Don't install it.",
-        definition: "Behaviour with no legitimate use, like hidden instructions or covert data channels."
-      }
-    }
-  };
-  CHECKED_WORDS = checkedWords();
-});
-
 // packages/contracts/src/flags.ts
 var SITE_TEMPLATES, WebFlagValues, MeWebFlags, MeFlags;
 var init_flags = __esm(() => {
@@ -26785,70 +26864,6 @@ var init_preferences = __esm(() => {
   }).strict();
 });
 
-// packages/contracts/src/quote.ts
-function revealHidden(s) {
-  let out = "";
-  for (const ch of s) {
-    const cp = ch.codePointAt(0) ?? 0;
-    out += isHidden(cp) ? `⟦U+${cp.toString(16).toUpperCase().padStart(4, "0")}⟧` : ch;
-  }
-  return out;
-}
-function defang(s) {
-  return s.replace(SCHEME, (_m, scheme, sep, host) => {
-    const fanged = scheme.toLowerCase().replace(/^http/, "hxxp").replace(/^ftp/, "fxp");
-    return `${fanged === scheme.toLowerCase() ? `${scheme}[:]//` : `${fanged}${sep}`}${host.replaceAll(".", "[.]")}`;
-  }).replace(INLINE_SCHEME, (_m, scheme) => `${scheme}[:]`);
-}
-function normalizeUntrusted(input2, max = QUOTE_MAX) {
-  const spaced = revealHidden(input2.normalize("NFC").replace(/[\t\n\r]/g, " "));
-  const text = defang(escapeMarkdown(spaced.replace(/\s+/g, " ").trim()));
-  const chars = Array.from(text);
-  if (chars.length <= max)
-    return { text, truncated: false };
-  let cut2 = chars.slice(0, Math.max(0, max - 1)).join("");
-  const open2 = cut2.lastIndexOf("⟦");
-  if (open2 > cut2.lastIndexOf("⟧"))
-    cut2 = cut2.slice(0, open2);
-  cut2 = dropOddTrailingBackslash(cut2);
-  return { text: `${cut2}…`, truncated: true };
-}
-function dropOddTrailingBackslash(s) {
-  let end = s.length;
-  while (end > 0 && s.charAt(end - 1) === "\\")
-    end--;
-  return (s.length - end) % 2 === 1 ? s.slice(0, -1) : s;
-}
-function escapeMarkdown(s) {
-  return s.replace(MARKDOWN, (ch) => `\\${ch}`);
-}
-function inlineName(input2, max = 80) {
-  return normalizeUntrusted(input2, max).text.replaceAll("\\`", "'");
-}
-var QUOTE_MAX = 240, HIDDEN, isHidden = (cp) => HIDDEN.some(([lo, hi]) => cp >= lo && cp <= hi), SCHEME, INLINE_SCHEME, MARKDOWN;
-var init_quote = __esm(() => {
-  HIDDEN = [
-    [0, 8],
-    [11, 12],
-    [14, 31],
-    [127, 159],
-    [173, 173],
-    [1564, 1564],
-    [6158, 6158],
-    [8203, 8207],
-    [8234, 8238],
-    [8288, 8292],
-    [8294, 8303],
-    [65024, 65039],
-    [65279, 65279],
-    [917504, 917631],
-    [917760, 917999]
-  ];
-  SCHEME = /\b(https?|ftp|wss?|file)(:\/\/)([^\s/?#)\]]*)/gi;
-  INLINE_SCHEME = /\b(javascript|data|vbscript):/gi;
-  MARKDOWN = /[\\`[\]<>]/g;
-});
-
 // packages/contracts/src/repo-addons.ts
 var orgField = (key) => {
   const f = ORG_ADDONS_SPEC.fields.find((x) => x.key === key);
@@ -26918,21 +26933,6 @@ var init_repo_addons = __esm(() => {
     notScanned: Count4,
     notChecked: Count4
   });
-});
-
-// packages/contracts/src/report-math.ts
-var isTextHit = (h) => knownBadMatchOf(h) !== null, HITS_OF_LABEL;
-var init_report_math = __esm(() => {
-  init_not_scanned_line();
-  init_known_bad();
-  HITS_OF_LABEL = {
-    [KNOWN_MALWARE_FILE_LABEL]: (h) => h.rule === "file",
-    [DLL_SIDELOADING_LABEL]: (h) => h.rule === "sideload",
-    [KNOWN_MALICIOUS_INSTRUCTIONS_LABEL]: (h) => h.rule === "instructions" || h.rule === "lure",
-    [ATTACKER_LINK_LABEL]: (h) => h.rule === "attacker-link",
-    [SERVES_KNOWN_MALWARE_LABEL]: isTextHit,
-    [KNOWN_MALICIOUS_PACKAGE_LABEL]: (h) => h.rule === "package"
-  };
 });
 
 // packages/contracts/src/strings.ts
@@ -98419,15 +98419,23 @@ async function lookupOne(io, o, query) {
   return got.data;
 }
 async function fullReport(io, o, found) {
-  if (found.addon) {
+  const unknown2 = found.decision === "unknown";
+  if (found.addon && !found.repo?.counts.leftOut) {
     const got = await getJson(io, o, `/addons/${encodeURIComponent(found.addon.id)}`, PublicAddonReport);
-    return "missing" in got ? { gone: got.detail } : { kind: "addon", report: got.data };
+    if ("missing" in got)
+      return { gone: got.detail };
+    return {
+      kind: "addon",
+      report: { ...got.data, decision: partlyDecision(got.data.decision, unknown2) }
+    };
   }
   if (found.repo) {
     const got = await getJson(io, o, `/repos/${encodeURIComponent(found.repo.id)}`, PublicRepoReport);
     if ("missing" in got)
       return { gone: got.detail };
-    return { kind: "repo", report: { ...got.data, decision: decisionOf(got.data.verdict) } };
+    const partly = unknown2 || Boolean(got.data.counts.leftOut);
+    const decision = partlyDecision(decisionOf(got.data.verdict), partly);
+    return { kind: "repo", report: { ...got.data, decision } };
   }
   return null;
 }
@@ -98473,8 +98481,19 @@ function rowLines(list) {
   const w = Math.max(4, ...names2.map((n) => n.length));
   return list.map((a, i2) => `  ${word(a.verdict, a.label, a.checked).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${names2[i2].padEnd(w)}  ${link(a.reportUrl)}`);
 }
+var repoWord = (r, label) => r.counts.leftOut && r.verdict === "safe" ? "Partly scanned" : word(r.verdict, label, r.checked);
+function leftOutLines(r) {
+  const n = r.counts.leftOut;
+  if (!n)
+    return [];
+  return [
+    `  ${plural3(n, "add-on")} here ${n === 1 ? "isn't" : "aren't"} scanned yet, so the repository isn't known to be safe.`,
+    `  Scan the rest: ${link(r.reportUrl)}`
+  ];
+}
+var NOT_ALL_SCANNED = "  Not every add-on at this link has a verdict, so this isn't a pass.";
 function repoLine(r) {
-  return `  Repository ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}: ${word(r.verdict, r.label, r.checked)}${r.review === "pending" ? " (review pending: it may change)" : ""}`;
+  return `  Repository ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}: ${repoWord(r, r.label)}${r.review === "pending" ? " (review pending: it may change)" : ""}`;
 }
 function checkText(r) {
   switch (r.status) {
@@ -98512,13 +98531,13 @@ function checkText(r) {
 `);
     }
     case "found": {
-      if (r.addon)
+      if (r.addon && !r.repo?.counts.leftOut && r.decision === r.addon.decision)
         return `SkillTotal: ${addonLines(r.addon).join(`
 `)}`;
       const listed = r.checks?.knownBad[0];
-      if (listed && !r.addons)
+      if (listed && !r.addons && !r.addon)
         return `SkillTotal: known malicious: ${listed.what}${listed.family ? ` (${listed.family})` : ""}. Don't install anything from it.`;
-      const list = r.addons ?? [];
+      const list = r.addons ?? (r.addon ? [r.addon] : []);
       const lines = [
         `SkillTotal: ${plural3(list.length, "add-on")} at this link, worst first. Decision: ${DECISION_WORDS[r.decision]}`
       ];
@@ -98527,6 +98546,10 @@ function checkText(r) {
       lines.push(...rowLines(list));
       if (list.some((a) => a.review === "pending"))
         lines.push(`  ${REVIEW_PENDING}`);
+      if (r.repo?.counts.leftOut)
+        lines.push(...leftOutLines(r.repo));
+      else if (r.decision === "unknown" && list.some((a) => a.decision === "allow"))
+        lines.push(NOT_ALL_SCANNED);
       if (r.repo)
         lines.push(`  Report: ${link(r.repo.reportUrl)}`);
       return lines.join(`
@@ -98549,6 +98572,8 @@ function addonReportText(r, label) {
     lines.push(`  Scanned: ${r.scannedAt.slice(0, 10)}${r.engineVersion ? ` (engine ${inlineName(r.engineVersion, 40)})` : ""}`);
   if (r.review?.status === "pending")
     lines.push(`  ${REVIEW_PENDING}`);
+  if (r.decision === "unknown" && r.verdict === "safe")
+    lines.push(NOT_ALL_SCANNED);
   const findings = [...r.findings].sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);
   lines.push(findings.length ? `  Findings (${findings.length}):` : "  Findings: none.");
   for (const f of findings) {
@@ -98572,11 +98597,14 @@ function repoReportText(r, label) {
   const by = [...counted].map(([w, n]) => `${n} ${w}`);
   const lines = [
     `SkillTotal report: ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}${r.branch ? ` (${inlineName(r.branch, 100)})` : ""}`,
-    `  Verdict: ${word(r.verdict, label, r.checked)}. Decision: ${DECISION_WORDS[r.decision]}`,
+    `  Verdict: ${repoWord(r, label)}. Decision: ${DECISION_WORDS[r.decision]}`,
     `  Add-ons: ${r.counts.scanned} scanned${by.length ? ` (${by.join(", ")})` : ""}, ${r.counts.checked ? `${r.counts.checked} Checked, ` : ""}${r.counts.notScanned} not scanned, ${r.counts.failed} failed`
   ];
   if (r.review === "pending")
     lines.push(`  ${REVIEW_PENDING}`);
+  lines.push(...leftOutLines(r));
+  if (!r.counts.leftOut && r.decision === "unknown" && r.verdict === "safe")
+    lines.push(NOT_ALL_SCANNED);
   const own2 = r.repoFindings ?? [];
   if (own2.length) {
     lines.push(`  The repository's own findings (${own2.length}):`);
@@ -98602,7 +98630,7 @@ function reportText(full, label) {
 function reportGuidance(full) {
   const verdict = full.report.verdict;
   const status = verdict ? "found" : full.report.checked ? "checked" : "not_scanned";
-  return guidanceOf({ status, decision: decisionOf(verdict) });
+  return guidanceOf({ status, decision: full.report.decision });
 }
 
 // packages/cli/src/init.ts
@@ -99552,7 +99580,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.41";
+var VERSION = "0.3.42";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
@@ -99897,7 +99925,7 @@ async function runLookup(args, io) {
   if (args.json)
     io.out(JSON.stringify({ kind: full.kind, ...full.report, guidance: own2 }, null, 2));
   else
-    io.out(reportText(full, found.addon?.label ?? found.repo?.label));
+    io.out(reportText(full, full.kind === "addon" ? found.addon?.label : found.repo?.label));
   return fails(own2, args.strict) ? CLI_EXIT.policy : CLI_EXIT.pass;
 }
 async function runCli(argv, io) {

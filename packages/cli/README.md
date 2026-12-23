@@ -26,6 +26,9 @@ a file, and they need no key (a small per-IP limit applies). With `SKILLTOTAL_AP
 - **Checked is never a pass either.** An MCP server or plugin SkillTotal's own checks read with no risk
   found, but that no scan read, prints `Checked` with what was checked and that those checks don't see
   what it does when it runs. Its decision is unknown.
+- **Partly scanned is never a pass.** A repository or folder with add-ons no scan has read yet answers
+  unknown, even where everything scanned is Safe, says how many are left and links the report that scans
+  them. A risk found still blocks.
 - **`--json`** prints the API's answer with `guidance`, the same as SkillTotal's MCP server gives:
   `proceed`, `ask_user`, `do_not_install`, `not_checked` or `checked_only`.
 - **Exit codes**: 1 when the decision is block, else 0. With `--strict`, anything but a plain allow
