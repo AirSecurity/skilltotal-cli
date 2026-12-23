@@ -23115,6 +23115,27 @@ var init_billing = __esm(() => {
   AdminNoteRequest = exports_external.object({ note: exports_external.string().trim().max(2000).optional() });
 });
 
+// packages/contracts/src/decision.ts
+function repoSpeaks(r) {
+  const repo = r.repo;
+  if (!repo)
+    return null;
+  if (repo.own?.decision === "block")
+    return repo;
+  const gave = repo.own?.decision === r.decision || repo.verdict !== null && decisionOf(repo.verdict) === r.decision;
+  const addons = r.addons ?? (r.addon ? [r.addon] : []);
+  return gave && addons.every((a) => a.decision !== r.decision) ? repo : null;
+}
+var DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", repoMention = (r) => r.repo?.own && !repoSpeaks(r) ? r.repo : null;
+var init_decision = __esm(() => {
+  DECISION = {
+    safe: "allow",
+    potential_risk: "review",
+    unsafe: "block",
+    malicious: "block"
+  };
+});
+
 // packages/contracts/src/install-clients.ts
 function isPairCode(v) {
   return PAIR_CODE_PATTERN.test(v);
@@ -23763,11 +23784,12 @@ function guidanceOf(r) {
   };
   return byDecision[r.decision];
 }
-var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too). SkillTotal doesn't read websites: a link to one answers only when the site is on its known-malicious list (`block`), and is a 400 otherwise.", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LOOKUP_SITE = "The website a skill is installed from, as its host alone (`docs.example.com`): never a path, query or credential. Matched against SkillTotal's known-malicious sites only; any other site is not checked, never safe.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, MissAllowance, MissSignIn, MissPrompt, LookupResult, LOOKUP_BATCH_MAX = 50, ANONYMOUS_LOOKUP_BATCH_MAX = 10, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", partlyDecision = (decision, partly) => partly && decision === "allow" ? "unknown" : decision, CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, ScanSource, ScanUrlAlias, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, CONFIRM_UNUSED = "No longer used: the scan starts without it", ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
+var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoOwnFindings, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too). SkillTotal doesn't read websites: a link to one answers only when the site is on its known-malicious list (`block`), and is a 400 otherwise.", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LOOKUP_SITE = "The website a skill is installed from, as its host alone (`docs.example.com`): never a path, query or credential. Matched against SkillTotal's known-malicious sites only; any other site is not checked, never safe.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, MissAllowance, MissSignIn, MissPrompt, LookupResult, LOOKUP_BATCH_MAX = 50, ANONYMOUS_LOOKUP_BATCH_MAX = 10, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, partlyDecision = (decision, partly) => partly && decision === "allow" ? "unknown" : decision, CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, ScanSource, ScanUrlAlias, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, CONFIRM_UNUSED = "No longer used: the scan starts without it", ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
 var init_public_api = __esm(() => {
   init_zod();
   init_api2();
   init_billing();
+  init_decision();
   init_devices();
   init_domain();
   init_known_bad();
@@ -23808,12 +23830,18 @@ var init_public_api = __esm(() => {
     label: exports_external.string().optional(),
     decision: Decision,
     source: AddonSource,
+    flaggedRepo: exports_external.literal(true).optional(),
     scannedAt: exports_external.string().nullable(),
     counts: exports_external.object({ risks: exports_external.number().int(), bySeverity: exports_external.record(Severity, exports_external.number().int()) }),
     topFindings: exports_external.array(exports_external.object({ label: exports_external.string(), category: exports_external.string(), severity: Severity })).max(3),
     engineVersion: exports_external.string().nullable(),
     review: ReviewStatus.optional(),
     reportUrl: exports_external.string()
+  });
+  RepoOwnFindings = exports_external.object({
+    verdict: Verdict,
+    decision: Decision,
+    kinds: exports_external.array(exports_external.string())
   });
   RepoSummary = exports_external.object({
     id: exports_external.string(),
@@ -23823,6 +23851,7 @@ var init_public_api = __esm(() => {
     verdict: Verdict.nullable(),
     checked: exports_external.literal(true).optional(),
     label: exports_external.string().optional(),
+    own: RepoOwnFindings.optional(),
     counts: RepoCounts,
     review: exports_external.literal("pending").optional(),
     reportUrl: exports_external.string()
@@ -23915,6 +23944,7 @@ var init_public_api = __esm(() => {
   });
   PublicAddonReport = AddonReport.omit({ publishedByYou: true }).extend({
     decision: Decision,
+    flaggedRepo: exports_external.literal(true).optional(),
     reportUrl: exports_external.string()
   });
   PublicRepoReport = RepoReportView.extend({
@@ -23935,12 +23965,6 @@ var init_public_api = __esm(() => {
     rateLimit: exports_external.object({ perMinute: exports_external.number().int() })
   });
   Guidance = exports_external.enum(["proceed", "ask_user", "do_not_install", "not_checked", "checked_only"]);
-  DECISION = {
-    safe: "allow",
-    potential_risk: "review",
-    unsafe: "block",
-    malicious: "block"
-  };
   CheckAddonInput = exports_external.object({
     source: exports_external.string().min(1).max(2048).describe("A GitHub link (repo, folder or file), owner/repo/path, add-on name or 64-hex content hash, e.g. 'https://github.com/anthropics/skills/tree/main/skills/pdf' or 'anthropics/skills/pdf'."),
     type: AddonType.optional().describe("Narrows a name lookup to one type, e.g. 'skill', 'mcp' or 'plugin'.")
@@ -27085,6 +27109,7 @@ var init_src = __esm(() => {
   init_consent();
   init_content_stats();
   init_customer_lists();
+  init_decision();
   init_devices();
   init_docs_mcp();
   init_domain();
@@ -98420,7 +98445,7 @@ async function lookupOne(io, o, query) {
 }
 async function fullReport(io, o, found) {
   const unknown2 = found.decision === "unknown";
-  if (found.addon && !found.repo?.counts.leftOut) {
+  if (found.addon && !found.repo?.counts.leftOut && !repoSpeaks(found)) {
     const got = await getJson(io, o, `/addons/${encodeURIComponent(found.addon.id)}`, PublicAddonReport);
     if ("missing" in got)
       return { gone: got.detail };
@@ -98434,8 +98459,8 @@ async function fullReport(io, o, found) {
     if ("missing" in got)
       return { gone: got.detail };
     const partly = unknown2 || Boolean(got.data.counts.leftOut);
-    const decision = partlyDecision(decisionOf(got.data.verdict), partly);
-    return { kind: "repo", report: { ...got.data, decision } };
+    const decision2 = partlyDecision(decisionOf(got.data.verdict), partly);
+    return { kind: "repo", report: { ...got.data, decision: decision2 } };
   }
   return null;
 }
@@ -98491,6 +98516,22 @@ function leftOutLines(r) {
     `  Scan the rest: ${link(r.reportUrl)}`
   ];
 }
+function ownLines(r) {
+  if (!r.own)
+    return [];
+  const kinds = r.own.kinds.map((k) => inlineName(k, 80)).join(", ");
+  return [`  Found in the repository's own files, whatever its add-ons read: ${kinds}`];
+}
+function mentionLines(r) {
+  const repo = repoMention(r);
+  if (!repo?.own)
+    return [];
+  const kinds = repo.own.kinds.map((k) => inlineName(k, 80)).join(", ");
+  return [
+    `  Its repository, ${inlineName(`${repo.owner}/${repo.repo}`, 140)}, was flagged for its own files: ${kinds}`,
+    `  See: ${link(repo.reportUrl)}`
+  ];
+}
 var NOT_ALL_SCANNED = "  Not every add-on at this link has a verdict, so this isn't a pass.";
 function repoLine(r) {
   return `  Repository ${inlineName(`${r.owner}/${r.repo}`, 140)} at ${inlineName(r.commit.slice(0, 7), 7)}: ${repoWord(r, r.label)}${r.review === "pending" ? " (review pending: it may change)" : ""}`;
@@ -98531,18 +98572,19 @@ function checkText(r) {
 `);
     }
     case "found": {
-      if (r.addon && !r.repo?.counts.leftOut && r.decision === r.addon.decision)
-        return `SkillTotal: ${addonLines(r.addon).join(`
-`)}`;
+      if (r.addon && !r.repo?.counts.leftOut && !repoSpeaks(r) && r.decision === r.addon.decision)
+        return [`SkillTotal: ${addonLines(r.addon).join(`
+`)}`, ...mentionLines(r)].join(`
+`);
       const listed = r.checks?.knownBad[0];
       if (listed && !r.addons && !r.addon)
         return `SkillTotal: known malicious: ${listed.what}${listed.family ? ` (${listed.family})` : ""}. Don't install anything from it.`;
       const list = r.addons ?? (r.addon ? [r.addon] : []);
       const lines = [
-        `SkillTotal: ${plural3(list.length, "add-on")} at this link, worst first. Decision: ${DECISION_WORDS[r.decision]}`
+        `SkillTotal: ${list.length ? `${plural3(list.length, "add-on")} at this link, worst first` : "no add-ons at this link"}. Decision: ${DECISION_WORDS[r.decision]}`
       ];
       if (r.repo)
-        lines.push(repoLine(r.repo));
+        lines.push(repoLine(r.repo), ...ownLines(r.repo));
       lines.push(...rowLines(list));
       if (list.some((a) => a.review === "pending"))
         lines.push(`  ${REVIEW_PENDING}`);
@@ -98566,6 +98608,8 @@ function addonReportText(r, label) {
     `  Verdict: ${word(r.verdict, label, checked !== null)}. Decision: ${DECISION_WORDS[r.decision]}`,
     `  From: ${inlineName(where, 300)}`
   ];
+  if (r.flaggedRepo)
+    lines.push("  Its repository is Unsafe through its own files: don't install anything from it.");
   if (checked)
     lines.push(`  ${checkedReportLine(checked)}`);
   if (r.scannedAt)
@@ -99291,14 +99335,14 @@ function withOwnHits(items, hits) {
     const verdict = worstVerdict(i2.verdict ? [i2.verdict, hit.verdict] : [hit.verdict]);
     if (verdict === i2.verdict)
       return { ...i2, ownFindings: hit.checks };
-    const decision = decisionOf(verdict);
+    const decision2 = decisionOf(verdict);
     return {
       ...i2,
       ownFindings: hit.checks,
       verdict,
       label: null,
-      decision,
-      guidance: guidanceOf({ status: "found", decision })
+      decision: decision2,
+      guidance: guidanceOf({ status: "found", decision: decision2 })
     };
   });
 }
@@ -99317,11 +99361,11 @@ var link2 = (url2) => url2 && /^https?:\/\/[^\s\p{Cc}]+$/u.test(url2) && url2.le
 function localText(dir, items, found) {
   if (!items.length)
     return `SkillTotal: no agent add-on found in ${inlineName(dir, 200)}.`;
-  const decision = worst(items, found);
+  const decision2 = worst(items, found);
   const names2 = items.map((i2) => inlineName(i2.path || i2.name, 80));
   const w = Math.max(4, ...names2.map((n) => n.length));
   const lines = [
-    `SkillTotal: ${items.length} add-on${items.length === 1 ? "" : "s"} in ${inlineName(dir, 200)}, each checked by its content (this exact version). Decision: ${decision}`,
+    `SkillTotal: ${items.length} add-on${items.length === 1 ? "" : "s"} in ${inlineName(dir, 200)}, each checked by its content (this exact version). Decision: ${decision2}`,
     ...items.map((i2, n) => {
       const word2 = i2.verdict ? inlineName(i2.label ?? shownLabel(i2.verdict), 20).toUpperCase() : STATUS_WORDS[i2.status];
       return `  ${word2.padEnd(14)}  ${i2.type.padEnd(12)}  ${names2[n].padEnd(w)}  ${link2(i2.reportUrl)}`.trimEnd();
@@ -99433,10 +99477,10 @@ async function runLocalCheck(args, io, o) {
   }
 }
 function finish(args, io, items, upload) {
-  const decision = worst(items, upload?.ownFindings);
-  const guidance = guidanceOf({ status: "found", decision });
+  const decision2 = worst(items, upload?.ownFindings);
+  const guidance = guidanceOf({ status: "found", decision: decision2 });
   if (args.json)
-    io.out(JSON.stringify({ dir: args.dir, items, decision, guidance, ...upload ? { upload } : {} }, null, 2));
+    io.out(JSON.stringify({ dir: args.dir, items, decision: decision2, guidance, ...upload ? { upload } : {} }, null, 2));
   else
     io.out(localText(args.dir, items, upload?.ownFindings));
   if (guidance === "do_not_install" || args.strict && guidance !== "proceed")
@@ -99475,13 +99519,13 @@ function withScan(items, view) {
     const v = by.get(i2.contentHash);
     if (!v || i2.status !== "scanning")
       return i2;
-    const decision = decisionOf(v.verdict);
+    const decision2 = decisionOf(v.verdict);
     return {
       ...i2,
       status: v.verdict ? "known" : v.checked ? "checked" : "not_checked",
       verdict: v.verdict,
-      decision,
-      guidance: guidanceOf({ status: v.checked && !v.verdict ? "checked" : "found", decision }),
+      decision: decision2,
+      guidance: guidanceOf({ status: v.checked && !v.verdict ? "checked" : "found", decision: decision2 }),
       reportUrl: (v.verdict || v.checked) && origin ? `${origin}/addon/${i2.contentHash}` : i2.reportUrl
     };
   });
@@ -99580,7 +99624,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.42";
+var VERSION = "0.3.43";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
@@ -99924,8 +99968,12 @@ async function runLookup(args, io) {
   const own2 = reportGuidance(full);
   if (args.json)
     io.out(JSON.stringify({ kind: full.kind, ...full.report, guidance: own2 }, null, 2));
-  else
+  else {
     io.out(reportText(full, full.kind === "addon" ? found.addon?.label : found.repo?.label));
+    if (full.kind === "addon")
+      for (const l of mentionLines(found))
+        io.out(l);
+  }
   return fails(own2, args.strict) ? CLI_EXIT.policy : CLI_EXIT.pass;
 }
 async function runCli(argv, io) {
