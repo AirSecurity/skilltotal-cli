@@ -20058,7 +20058,8 @@ var init_known_bad = __esm(() => {
     "lure",
     "attacker-link",
     "mention",
-    "package"
+    "package",
+    "bundled-program"
   ]);
   KnownBadPackage = exports_external.object({
     ecosystem: exports_external.enum(["npm", "pypi"]),
@@ -20319,6 +20320,7 @@ function repoFindingFromHit(hit) {
       return as("L", ATTACKER_LINK_LABEL);
     case "mention":
     case "package":
+    case "bundled-program":
       return null;
   }
 }
@@ -24054,7 +24056,7 @@ var init_ci = __esm(() => {
   CiRunKind = exports_external.enum(["pr", "push", "nightly"]);
   CiRunStatus = exports_external.enum(["queued", "in_progress", "completed"]);
   CiOwnFinding = exports_external.object({
-    rule: exports_external.union([KnownBadRule.exclude(["mention"]), RepoRule.extract(["K"])]),
+    rule: exports_external.union([KnownBadRule.exclude(["mention", "bundled-program"]), RepoRule.extract(["K"])]),
     family: exports_external.string().max(200),
     familyName: exports_external.string().max(500).optional()
   });
@@ -74794,6 +74796,24 @@ var known_bad_files_default = {
     },
     {
       role: "payload",
+      blob: "c8ce1b92940daa953894fe8eb8594bc62a09791c",
+      family: "cloned-skill-sideload",
+      what: "a libcurl.dll that a renamed Notepad++ updater loads (not opened; judged by context: added to copies of humanizer-cli)"
+    },
+    {
+      role: "payload",
+      blob: "321be5869c01157ebf847cb87b61c8177d006c19",
+      family: "cloned-skill-sideload",
+      what: "a libcurl.dll that a renamed Notepad++ updater loads (not opened; judged by context: added to copies of ratchet)"
+    },
+    {
+      role: "payload",
+      blob: "cee9a833b3b91edb5ee56d83011941c1f8ade242",
+      family: "cloned-skill-sideload",
+      what: "a libcurl.dll that a renamed Notepad++ updater loads (not opened; judged by context: added to copies of ratchet)"
+    },
+    {
+      role: "payload",
       blob: "440c06cd0b2e0d6aebc1ea30fb946c14de476d41",
       family: "cloned-skill-sideload",
       what: "a lure installer that runs the stealer hidden in its config file"
@@ -99525,7 +99545,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.39";
+var VERSION = "0.3.40";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
