@@ -21073,6 +21073,7 @@ var init_api2 = __esm(() => {
     "empty",
     "invalid_url",
     "unsupported_host",
+    "known_bad_site",
     "coming_soon_host",
     "not_found",
     "no_addons",
@@ -23435,7 +23436,7 @@ function guidanceOf(r) {
   };
   return byDecision[r.decision];
 }
-var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too).", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, MissAllowance, MissSignIn, MissPrompt, LookupResult, LOOKUP_BATCH_MAX = 50, ANONYMOUS_LOOKUP_BATCH_MAX = 10, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, ScanSource, ScanUrlAlias, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
+var ApiKeyScope, ApiKeyView, KEY_EXPIRY_DAYS, ApiKeyExpiryDays, ApiKeysResponse, CreateApiKeyRequest, CreateApiKeyResponse, Decision, AddonSummary, RepoSummary, LookupStatus, LOOKUP_URL = "A GitHub link: a repository, folder or file, in any form (owner/repo works too). SkillTotal doesn't read websites: a link to one answers only when the site is on its known-malicious list (`block`), and is a 400 otherwise.", LOOKUP_HASH = "An add-on version's content hash: 64 lower-case hex characters.", LOOKUP_NAME = "An add-on's name. Several add-ons can share one: the answer is then `ambiguous`.", LOOKUP_TYPE = "Narrows a name lookup to one add-on type.", LOOKUP_MISS = "`false` (or `0`): never start SkillTotal's own scan of a public GitHub link it has no report for. The answer is then not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: a miss may start one. For callers that look links up without anyone asking (a browser extension tagging a page).", LOOKUP_BATCH_MISS = "`false`: never start SkillTotal's own scan for any item of this call; a public GitHub link with no report answers not checked with no `missScan`, and none of the scan-on-miss allowance is used. Leave it out for the default: each miss may start one.", LOOKUP_MCP = "An MCP server's canonical connection, as ingest's `mcpConfigJson` writes it: `transport` with `url` (http, sse) or `command` and `args` (stdio). Never its name, config file, `env` or `headers`: secret-looking arguments are `<redacted>` and the URL has no credentials, query or fragment. `credentials` lists what was typed into the entry, by kind and place only (ingest's `credentialsIn`), found on the device.", LOOKUP_HOOK = "A hook's command line from a Claude Code settings file, secret-looking words already `<redacted>`. Checked against SkillTotal's own rule K only: hooks are Not scanned.", LOOKUP_SITE = "The website a skill is installed from, as its host alone (`docs.example.com`): never a path, query or credential. Matched against SkillTotal's known-malicious sites only; any other site is not checked, never safe.", LookupMcp, LookupQuery, LookupQueryString, LookupChecks, MissScanStatus, MissScan, MissAllowance, MissSignIn, MissPrompt, LookupResult, LOOKUP_BATCH_MAX = 50, ANONYMOUS_LOOKUP_BATCH_MAX = 10, LookupBatchRequest, LookupBatchResponse, PublicAddonReport, PublicRepoReport, PublicUsage, Guidance, DECISION, decisionOf = (verdict) => verdict ? DECISION[verdict] : "unknown", CheckAddonInput, CheckAddonOutput, GetReportInput, ReportFinding, GetReportOutput, SearchReportsInput, SearchReportsOutput, ScanSource, ScanUrlAlias, PublicScanRequest, PublicScanResponse, PublicScanView, ApiPlaygroundRequest, ApiPlaygroundResponse, CheckAddonsInput, CheckAddonsOutput, GetRepoReportInput, GetRepoReportOutput, ScanAddonInput, ScanAddonStatus, ScanAddonOutput, GetScanInput, GetScanOutput, GetUsageInput, GetUsageOutput;
 var init_public_api = __esm(() => {
   init_zod();
   init_api2();
@@ -23519,6 +23520,9 @@ var init_public_api = __esm(() => {
     exports_external.object({ mcp: LookupMcp.describe(LOOKUP_MCP) }).strict(),
     exports_external.object({
       hook: exports_external.object({ command: exports_external.string().min(1).max(8192) }).strict().describe(LOOKUP_HOOK)
+    }).strict(),
+    exports_external.object({
+      site: exports_external.object({ host: exports_external.string().min(1).max(253) }).strict().describe(LOOKUP_SITE)
     }).strict()
   ]);
   LookupQueryString = exports_external.object({
@@ -97112,6 +97116,8 @@ function contentsApi(parts, url2) {
   return at(owner, repo, [ref2 || "HEAD", ...path], "blob");
 }
 function skillsSh([owner, repo, skill, ...rest]) {
+  if (owner === "site" || owner === "p")
+    return unsupported();
   if (rest.length)
     return null;
   const target = repoTarget(owner, repo);
@@ -98273,6 +98279,9 @@ function checkText(r) {
       if (r.addon)
         return `SkillTotal: ${addonLines(r.addon).join(`
 `)}`;
+      const listed = r.checks?.knownBad[0];
+      if (listed && !r.addons)
+        return `SkillTotal: known malicious: ${listed.what}${listed.family ? ` (${listed.family})` : ""}. Don't install anything from it.`;
       const list = r.addons ?? [];
       const lines = [
         `SkillTotal: ${plural3(list.length, "add-on")} at this link, worst first. Decision: ${DECISION_WORDS[r.decision]}`
@@ -99315,7 +99324,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.36";
+var VERSION = "0.3.37";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
