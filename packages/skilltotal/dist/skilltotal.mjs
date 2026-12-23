@@ -21138,6 +21138,7 @@ var init_api2 = __esm(() => {
     scansLeft: exports_external.number().int(),
     max: exports_external.number().int(),
     ownCheckScans: exports_external.number().int().positive().optional(),
+    welcome: exports_external.literal(true).optional(),
     repoFindings: exports_external.array(RepoFinding).optional()
   });
   LimitReachedOutcome = exports_external.object({
@@ -21351,6 +21352,7 @@ var init_api2 = __esm(() => {
     skippedByLimit: exports_external.number().int(),
     notPicked: exports_external.number().int().default(0),
     leftOut: exports_external.array(LeftOutAddon).optional(),
+    welcome: exports_external.object({ addons: exports_external.number().int().nonnegative(), counted: exports_external.number().int().nonnegative() }).optional(),
     items: exports_external.array(ScanViewItem),
     tool: ScanViewTool.optional(),
     files: exports_external.number().int().nonnegative().nullable().default(null),
@@ -21378,13 +21380,15 @@ var init_api2 = __esm(() => {
     planName: exports_external.string().optional(),
     dailyCap: exports_external.number().int().nullable().default(null),
     leftToday: exports_external.number().int().nullable().default(null),
-    todayResetsAt: exports_external.string().nullable().default(null)
+    todayResetsAt: exports_external.string().nullable().default(null),
+    welcomeScan: exports_external.object({ over: exports_external.number().int(), upTo: exports_external.number().int() }).optional()
   });
   FreeScans = exports_external.object({
     limit: exports_external.number().int(),
     workEmailLimit: exports_external.number().int(),
     period: exports_external.enum(["day", "month"]),
-    dailyCap: exports_external.number().int().nullable()
+    dailyCap: exports_external.number().int().nullable(),
+    workEmailDailyCap: exports_external.number().int().optional()
   });
   MyScanRow = exports_external.object({
     id: exports_external.string(),
@@ -24675,6 +24679,22 @@ var init_admin_own_checks = __esm(() => {
   });
 });
 
+// packages/contracts/src/admin-welcome.ts
+var Counts, AdminWelcomeMetricsResponse;
+var init_admin_welcome = __esm(() => {
+  init_zod();
+  Counts = exports_external.object({
+    scans: exports_external.number().int().nonnegative(),
+    addons: exports_external.number().int().nonnegative()
+  });
+  AdminWelcomeMetricsResponse = exports_external.object({
+    total: Counts,
+    days: exports_external.array(Counts.extend({ day: exports_external.iso.date() })),
+    budget: exports_external.object({ daily: exports_external.number().int().nonnegative(), usedToday: exports_external.number().int().nonnegative() }),
+    generatedAt: exports_external.iso.datetime()
+  });
+});
+
 // packages/contracts/src/agent-addons.ts
 var LOCAL_PATH, hasControl = (v) => [...v].some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127), AddonName, GithubName, RepoPath, AgentAddonSyncItem, AgentAddonsSync, AgentAddonsSyncResult, AgentAddonStatus, AgentAddonRow, AgentAddonsPage;
 var init_agent_addons = __esm(() => {
@@ -25697,8 +25717,10 @@ var init_common = __esm(() => {
       signInReason: "Reading reports never needs an account. {limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}, {workEmailLimit, number} with a work email.",
       signInReasonUnknown: "Reading reports never needs an account. Free scans with an account, more with a work email.",
       workEmailReason: "Sign in with a work email to get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}.",
+      workEmailReasonDay: "Sign in with a work email to get {day, plural, one {# scan} other {# scans}} a day and {limit, number} {period, select, month {a month} other {a day}}.",
       workEmailReasonUnknown: "Sign in with a work email to get more scans.",
-      workEmailShort: "{limit, number} {period, select, month {a month} other {a day}}"
+      workEmailShort: "{limit, number} {period, select, month {a month} other {a day}}",
+      workEmailShortDay: "{day, number} a day and {limit, number} {period, select, month {a month} other {a day}}"
     },
     meter: {
       noLimit: "{value} · no limit"
@@ -25933,6 +25955,7 @@ var init_flags = __esm(() => {
     "content-scan-top": exports_external.boolean(),
     "guest-first-scan": exports_external.boolean(),
     "hide-signed-out-quota": exports_external.boolean(),
+    "install-hero": exports_external.enum(["control", "offer"]),
     "local-uploads": exports_external.boolean()
   });
   MeWebFlags = WebFlagValues.partial();
@@ -27020,6 +27043,7 @@ var init_src = __esm(() => {
   init_admin_overview();
   init_admin_own_checks();
   init_admin_roles();
+  init_admin_welcome();
   init_agent_addons();
   init_agent_discovery();
   init_alerts();
@@ -99274,7 +99298,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.34";
+var VERSION = "0.3.35";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
