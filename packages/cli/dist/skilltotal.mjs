@@ -23334,7 +23334,11 @@ var init_install_clients = __esm(() => {
       kind: "agent",
       installs: "plugin",
       init: initCommand("claude-code"),
-      command: () => `${CLAUDE_PLUGIN_COMMANDS.addMarketplace} && ${CLAUDE_PLUGIN_COMMANDS.install}`,
+      command: (o) => {
+        const { addMarketplace, install } = CLAUDE_PLUGIN_COMMANDS;
+        const pair = o?.pluginCode ? pairOf(o) : null;
+        return pair ? `${addMarketplace} && ${install} --config pair=${pair} || ${install}` : `${addMarketplace} && ${install}`;
+      },
       mcpCommand: (o) => `claude mcp add --transport http skilltotal ${shellUrl(o)}`,
       config: (o) => ({
         path: ".mcp.json",
@@ -26245,6 +26249,7 @@ var init_flags = __esm(() => {
     "install-hero": exports_external.enum(["control", "offer"]),
     "local-uploads": exports_external.boolean(),
     "signin-work-email": exports_external.boolean(),
+    "plugin-install-code": exports_external.boolean(),
     "picker-polish": exports_external.boolean(),
     "scan-first": exports_external.boolean(),
     "named-locked-rows": exports_external.boolean(),
@@ -100101,7 +100106,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.51";
+var VERSION = "0.3.52";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
