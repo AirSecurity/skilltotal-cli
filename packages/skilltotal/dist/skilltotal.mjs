@@ -22595,6 +22595,32 @@ var init_admin_flags = __esm(() => {
   });
 });
 
+// packages/contracts/src/admin-installs.ts
+var count, InstallCounts, AdminInstallRow, AdminInstallCodes, AdminInstallMetricsResponse;
+var init_admin_installs = __esm(() => {
+  init_zod();
+  count = exports_external.number().int().nonnegative();
+  InstallCounts = exports_external.object({
+    installs: count,
+    due7: count,
+    active7: count,
+    due28: count,
+    active28: count
+  });
+  AdminInstallRow = InstallCounts.extend({
+    surface: exports_external.string(),
+    client: exports_external.string().nullable(),
+    version: exports_external.string().nullable()
+  });
+  AdminInstallCodes = exports_external.object({ surface: exports_external.string(), asked: count, notKept: count });
+  AdminInstallMetricsResponse = exports_external.object({
+    total: InstallCounts.extend({ codesAsked: count, codesNotKept: count }),
+    codes: exports_external.array(AdminInstallCodes),
+    rows: exports_external.array(AdminInstallRow),
+    generatedAt: exports_external.iso.datetime()
+  });
+});
+
 // packages/contracts/src/admin-metrics.ts
 var ADMIN_METRICS_DASHBOARDS, AdminMetricsDashboard, ADMIN_METRICS_INTERVALS, AdminMetricsInterval, AdminMetricsQuery, ADMIN_METRICS_TILES, AdminMetricKpiKey, AdminMetricSeriesKey, AdminMetricTableKey, AdminMetricUnit, Num, AdminMetricKpi, AdminMetricPoint, AdminMetricSeries, Count, AdminMetricTable, AdminMetricsResponse, PosthogEndpointRunResponse, SEARCH_METRIC_ENGINES, SearchEngine, SearchMetricsWeek, AdminSearchMetricsResponse;
 var init_admin_metrics = __esm(() => {
@@ -26720,17 +26746,17 @@ var init_mcp_client = () => {};
 var init_mcp_discovery = () => {};
 
 // packages/contracts/src/open-data.ts
-var OPEN_DATA_SOURCES, count, OpenDataVerdictCounts, MONTH, OpenDataMonth, OpenDataStats, OpenDataMonthsResponse;
+var OPEN_DATA_SOURCES, count2, OpenDataVerdictCounts, MONTH, OpenDataMonth, OpenDataStats, OpenDataMonthsResponse;
 var init_open_data = __esm(() => {
   init_zod();
   init_domain();
   OPEN_DATA_SOURCES = ["github", "archive", "upload"];
-  count = exports_external.number().int().nonnegative();
+  count2 = exports_external.number().int().nonnegative();
   OpenDataVerdictCounts = exports_external.strictObject({
-    safe: count,
-    potential_risk: count,
-    unsafe: count,
-    malicious: count
+    safe: count2,
+    potential_risk: count2,
+    unsafe: count2,
+    malicious: count2
   });
   MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
   OpenDataMonth = exports_external.string().regex(MONTH, "a month, YYYY-MM");
@@ -26743,19 +26769,19 @@ var init_open_data = __esm(() => {
     methodVersion: exports_external.number().int().positive(),
     scanTypes: exports_external.array(AddonType),
     totals: exports_external.strictObject({
-      reports: count,
-      repos: count
+      reports: count2,
+      repos: count2
     }),
     byVerdict: OpenDataVerdictCounts,
-    byType: exports_external.array(exports_external.strictObject({ type: AddonType, reports: count, verdicts: OpenDataVerdictCounts })),
-    bySource: exports_external.array(exports_external.strictObject({ source: exports_external.enum(OPEN_DATA_SOURCES), reports: count, verdicts: OpenDataVerdictCounts })),
-    byCategory: exports_external.array(exports_external.strictObject({ category: Category, reports: count })),
-    topLabels: exports_external.array(exports_external.strictObject({ label: exports_external.string().regex(/^[a-z0-9-]{1,128}$/), reports: count })),
-    unpinnedInstructions: exports_external.strictObject({ reports: count }),
+    byType: exports_external.array(exports_external.strictObject({ type: AddonType, reports: count2, verdicts: OpenDataVerdictCounts })),
+    bySource: exports_external.array(exports_external.strictObject({ source: exports_external.enum(OPEN_DATA_SOURCES), reports: count2, verdicts: OpenDataVerdictCounts })),
+    byCategory: exports_external.array(exports_external.strictObject({ category: Category, reports: count2 })),
+    topLabels: exports_external.array(exports_external.strictObject({ label: exports_external.string().regex(/^[a-z0-9-]{1,128}$/), reports: count2 })),
+    unpinnedInstructions: exports_external.strictObject({ reports: count2 }),
     inMonth: exports_external.strictObject({
-      reports: count,
+      reports: count2,
       verdicts: OpenDataVerdictCounts,
-      malicious: exports_external.strictObject({ ownChecks: count, archive: count })
+      malicious: exports_external.strictObject({ ownChecks: count2, archive: count2 })
     })
   });
   OpenDataMonthsResponse = exports_external.object({
@@ -27232,6 +27258,7 @@ var init_src = __esm(() => {
   init_access_codes();
   init_admin_detail_lists();
   init_admin_flags();
+  init_admin_installs();
   init_admin_list();
   init_admin_lists();
   init_admin_metrics();
@@ -27999,8 +28026,8 @@ var require_Node = __commonJS((exports) => {
       };
       const res = toJS.toJS(this, "", ctx);
       if (typeof onAnchor === "function")
-        for (const { count: count2, res: res2 } of ctx.anchors.values())
-          onAnchor(res2, count2);
+        for (const { count: count3, res: res2 } of ctx.anchors.values())
+          onAnchor(res2, count3);
       return typeof reviver === "function" ? applyReviver.applyReviver(reviver, { "": res }, "", res) : res;
     }
   }
@@ -28102,13 +28129,13 @@ var require_Alias = __commonJS((exports) => {
       const anchor2 = anchors2 && source && anchors2.get(source);
       return anchor2 ? anchor2.count * anchor2.aliasCount : 0;
     } else if (identity.isCollection(node2)) {
-      let count2 = 0;
+      let count3 = 0;
       for (const item of node2.items) {
         const c = getAliasCount(doc2, item, anchors2);
-        if (c > count2)
-          count2 = c;
+        if (c > count3)
+          count3 = c;
       }
-      return count2;
+      return count3;
     } else if (identity.isPair(node2)) {
       const kc = getAliasCount(doc2, node2.key, anchors2);
       const vc = getAliasCount(doc2, node2.value, anchors2);
@@ -30848,8 +30875,8 @@ var require_Document = __commonJS((exports) => {
       };
       const res = toJS.toJS(this.contents, jsonArg ?? "", ctx);
       if (typeof onAnchor === "function")
-        for (const { count: count2, res: res2 } of ctx.anchors.values())
-          onAnchor(res2, count2);
+        for (const { count: count3, res: res2 } of ctx.anchors.values())
+          onAnchor(res2, count3);
       return typeof reviver === "function" ? applyReviver.applyReviver(reviver, { "": res }, "", res) : res;
     }
     toJSON(jsonArg, onAnchor) {
@@ -30919,12 +30946,12 @@ var require_errors = __commonJS((exports) => {
       lineStr = prev + lineStr;
     }
     if (/[^ ]/.test(lineStr)) {
-      let count2 = 1;
+      let count3 = 1;
       const end = error62.linePos[1];
       if (end?.line === line && end.col > col) {
-        count2 = Math.max(1, Math.min(end.col - col, 80 - ci2));
+        count3 = Math.max(1, Math.min(end.col - col, 80 - ci2));
       }
-      const pointer = " ".repeat(ci2) + "^".repeat(count2);
+      const pointer = " ".repeat(ci2) + "^".repeat(count3);
       error62.message += `:
 
 ${lineStr}
@@ -34490,17 +34517,17 @@ var init_v4 = __esm(() => {
 
 // node_modules/@modelcontextprotocol/core/dist/schemas-BYQFHtSy.mjs
 function limitIssues(schema) {
-  let count2 = 0;
+  let count3 = 0;
   let limited;
   function build() {
     const def = schema._zod.def;
     const item = def.type === "array" ? def.element : def.valueType;
     const counted = clone(item);
     counted._zod.run = (payload, ctx) => {
-      if (count2 >= MAX_ISSUES)
+      if (count3 >= MAX_ISSUES)
         return payload;
       const result = item._zod.run(payload, ctx);
-      count2 += result.issues.length;
+      count3 += result.issues.length;
       return result;
     };
     return clone(schema, {
@@ -34509,11 +34536,11 @@ function limitIssues(schema) {
     });
   }
   schema._zod.run = (payload, ctx) => {
-    const outer = count2;
-    count2 = 0;
+    const outer = count3;
+    count3 = 0;
     try {
       const result = (limited ??= build())._zod.run(payload, ctx);
-      if (count2 >= MAX_ISSUES) {
+      if (count3 >= MAX_ISSUES) {
         if (result.issues.length === 0)
           result.issues.push({
             code: "custom",
@@ -34524,7 +34551,7 @@ function limitIssues(schema) {
       }
       return result;
     } finally {
-      count2 = outer;
+      count3 = outer;
     }
   };
   return schema;
@@ -37030,17 +37057,17 @@ function modernProtocolVersions(versions2) {
   return versions2.filter((version2) => isModernProtocolVersion(version2));
 }
 function limitIssues2(schema) {
-  let count2 = 0;
+  let count3 = 0;
   let limited;
   function build$2() {
     const def = schema._zod.def;
     const item = def.type === "array" ? def.element : def.valueType;
     const counted = clone(item);
     counted._zod.run = (payload, ctx) => {
-      if (count2 >= MAX_ISSUES2)
+      if (count3 >= MAX_ISSUES2)
         return payload;
       const result = item._zod.run(payload, ctx);
-      count2 += result.issues.length;
+      count3 += result.issues.length;
       return result;
     };
     return clone(schema, {
@@ -37049,11 +37076,11 @@ function limitIssues2(schema) {
     });
   }
   schema._zod.run = (payload, ctx) => {
-    const outer = count2;
-    count2 = 0;
+    const outer = count3;
+    count3 = 0;
     try {
       const result = (limited ??= build$2())._zod.run(payload, ctx);
-      if (count2 >= MAX_ISSUES2) {
+      if (count3 >= MAX_ISSUES2) {
         if (result.issues.length === 0)
           result.issues.push({
             code: "custom",
@@ -37064,7 +37091,7 @@ function limitIssues2(schema) {
       }
       return result;
     } finally {
-      count2 = outer;
+      count3 = outer;
     }
   };
   return schema;
@@ -44320,19 +44347,19 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       return false;
     }
     function countKeys(schema) {
-      let count2 = 0;
+      let count3 = 0;
       for (const key in schema) {
         if (key === "$ref")
           return Infinity;
-        count2++;
+        count3++;
         if (SIMPLE_INLINED.has(key))
           continue;
         if (typeof schema[key] == "object")
-          (0, util_1.eachItem)(schema[key], (sch) => count2 += countKeys(sch));
-        if (count2 === Infinity)
+          (0, util_1.eachItem)(schema[key], (sch) => count3 += countKeys(sch));
+        if (count3 === Infinity)
           return Infinity;
       }
-      return count2;
+      return count3;
     }
     function getFullPath(resolver, id = "", normalize2) {
       if (normalize2 !== false)
@@ -47666,8 +47693,8 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         cxt.result(valid, () => cxt.reset());
         function validateItemsWithCount() {
           const schValid = gen.name("_valid");
-          const count2 = gen.let("count", 0);
-          validateItems(schValid, () => gen.if(schValid, () => checkLimits(count2)));
+          const count3 = gen.let("count", 0);
+          validateItems(schValid, () => gen.if(schValid, () => checkLimits(count3)));
         }
         function validateItems(_valid, block) {
           gen.forRange("i", 0, len, (i2) => {
@@ -47680,16 +47707,16 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
             block();
           });
         }
-        function checkLimits(count2) {
-          gen.code((0, codegen_1._)`${count2}++`);
+        function checkLimits(count3) {
+          gen.code((0, codegen_1._)`${count3}++`);
           if (max2 === undefined)
-            gen.if((0, codegen_1._)`${count2} >= ${min}`, () => gen.assign(valid, true).break());
+            gen.if((0, codegen_1._)`${count3} >= ${min}`, () => gen.assign(valid, true).break());
           else {
-            gen.if((0, codegen_1._)`${count2} > ${max2}`, () => gen.assign(valid, false).break());
+            gen.if((0, codegen_1._)`${count3} > ${max2}`, () => gen.assign(valid, false).break());
             if (min === 1)
               gen.assign(valid, true);
             else
-              gen.if((0, codegen_1._)`${count2} >= ${min}`, () => gen.assign(valid, true));
+              gen.if((0, codegen_1._)`${count3} >= ${min}`, () => gen.assign(valid, true));
           }
         }
       }
@@ -55571,17 +55598,17 @@ function modernProtocolVersions2(versions2) {
   return versions2.filter((version2) => isModernProtocolVersion2(version2));
 }
 function limitIssues3(schema) {
-  let count2 = 0;
+  let count3 = 0;
   let limited;
   function build$2() {
     const def = schema._zod.def;
     const item = def.type === "array" ? def.element : def.valueType;
     const counted = clone(item);
     counted._zod.run = (payload, ctx) => {
-      if (count2 >= MAX_ISSUES3)
+      if (count3 >= MAX_ISSUES3)
         return payload;
       const result = item._zod.run(payload, ctx);
-      count2 += result.issues.length;
+      count3 += result.issues.length;
       return result;
     };
     return clone(schema, {
@@ -55590,11 +55617,11 @@ function limitIssues3(schema) {
     });
   }
   schema._zod.run = (payload, ctx) => {
-    const outer = count2;
-    count2 = 0;
+    const outer = count3;
+    count3 = 0;
     try {
       const result = (limited ??= build$2())._zod.run(payload, ctx);
-      if (count2 >= MAX_ISSUES3) {
+      if (count3 >= MAX_ISSUES3) {
         if (result.issues.length === 0)
           result.issues.push({
             code: "custom",
@@ -55605,7 +55632,7 @@ function limitIssues3(schema) {
       }
       return result;
     } finally {
-      count2 = outer;
+      count3 = outer;
     }
   };
   return schema;
@@ -62760,19 +62787,19 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       return false;
     }
     function countKeys(schema) {
-      let count2 = 0;
+      let count3 = 0;
       for (const key in schema) {
         if (key === "$ref")
           return Infinity;
-        count2++;
+        count3++;
         if (SIMPLE_INLINED.has(key))
           continue;
         if (typeof schema[key] == "object")
-          (0, util_1.eachItem)(schema[key], (sch) => count2 += countKeys(sch));
-        if (count2 === Infinity)
+          (0, util_1.eachItem)(schema[key], (sch) => count3 += countKeys(sch));
+        if (count3 === Infinity)
           return Infinity;
       }
-      return count2;
+      return count3;
     }
     function getFullPath(resolver, id = "", normalize2) {
       if (normalize2 !== false)
@@ -66106,8 +66133,8 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         cxt.result(valid, () => cxt.reset());
         function validateItemsWithCount() {
           const schValid = gen.name("_valid");
-          const count2 = gen.let("count", 0);
-          validateItems(schValid, () => gen.if(schValid, () => checkLimits(count2)));
+          const count3 = gen.let("count", 0);
+          validateItems(schValid, () => gen.if(schValid, () => checkLimits(count3)));
         }
         function validateItems(_valid, block) {
           gen.forRange("i", 0, len, (i2) => {
@@ -66120,16 +66147,16 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
             block();
           });
         }
-        function checkLimits(count2) {
-          gen.code((0, codegen_1._)`${count2}++`);
+        function checkLimits(count3) {
+          gen.code((0, codegen_1._)`${count3}++`);
           if (max2 === undefined)
-            gen.if((0, codegen_1._)`${count2} >= ${min}`, () => gen.assign(valid, true).break());
+            gen.if((0, codegen_1._)`${count3} >= ${min}`, () => gen.assign(valid, true).break());
           else {
-            gen.if((0, codegen_1._)`${count2} > ${max2}`, () => gen.assign(valid, false).break());
+            gen.if((0, codegen_1._)`${count3} > ${max2}`, () => gen.assign(valid, false).break());
             if (min === 1)
               gen.assign(valid, true);
             else
-              gen.if((0, codegen_1._)`${count2} >= ${min}`, () => gen.assign(valid, true));
+              gen.if((0, codegen_1._)`${count3} >= ${min}`, () => gen.assign(valid, true));
           }
         }
       }
@@ -68722,7 +68749,7 @@ function discoverAdvertisedCapabilities(capabilities) {
   return { ...capabilities };
 }
 function toolInputElementCount(value, max2) {
-  let count2 = 0;
+  let count3 = 0;
   const stack = [value];
   while (stack.length > 0) {
     const node2 = stack.pop();
@@ -68730,8 +68757,8 @@ function toolInputElementCount(value, max2) {
       continue;
     if (Array.isArray(node2))
       for (const child of node2) {
-        if (++count2 > max2)
-          return count2;
+        if (++count3 > max2)
+          return count3;
         if (child !== null && typeof child === "object")
           stack.push(child);
       }
@@ -68739,14 +68766,14 @@ function toolInputElementCount(value, max2) {
       for (const key in node2) {
         if (!Object.prototype.hasOwnProperty.call(node2, key))
           continue;
-        if (++count2 > max2)
-          return count2;
+        if (++count3 > max2)
+          return count3;
         const child = node2[key];
         if (child !== null && typeof child === "object")
           stack.push(child);
       }
   }
-  return count2;
+  return count3;
 }
 function resolveMaxToolInputElements(value) {
   if (value === undefined || value === Infinity)
@@ -100029,7 +100056,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.48";
+var VERSION = "0.3.49";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
