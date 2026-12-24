@@ -21087,7 +21087,7 @@ function isFreemailDomain(domain2) {
 function isFreemail(email3) {
   return isFreemailDomain(email3.split("@")[1] ?? "");
 }
-var ApiProblem, ErrorRef, ClientErrorReport, OkResponse, InputErrorCode, UnscannableRef, PICKED_PATHS_MAX = 500, SUBMIT_INPUT_MAX_BYTES, SubmitLinkRequest, DiscoveredItem, SearchOutcome, ExistingOutcome, SignInRequiredOutcome, PickOutcome, LimitReachedOutcome, StartedOutcome, NoAddonsNearby, SubmitResponse, ToolStartedOutcome, ResubmitAfterSignInOutcome, ScanBoxResponse, AuthProvider, AuthOptions, SignInErrorCode, EmailSignInStartRequest, EmailSignInStartResponse, EmailSignInVerifyRequest, EmailVerificationPending, EmailVerificationRequest, EmailSignInErrorCode, GithubAccount, GithubAccountSwitch, GithubCiAccount, GithubStatus, GithubRepo, GithubReposResponse, GithubReturnCode, GithubChoicesResponse, UploadErrorCode, UploadFields, UploadResponse, UploadStartRequest, ScanStep, RunStatus, ScanItemStatus, ScanItemErrorCode, ConfigEntryRef, ScanViewItem, ScanViewTool, LockedAddon, LeftOutAddon, ScanViewLocked, ScanRestRequest, ScanRestState, ScanRestReason, ScanContinuesItem, ScanContinues, StopContinuationResponse, ScanViewQuery, ScanView, RetryItemRequest, RetryItemResponse, RetryItemErrorCode, QuotaView, FreeScans, MyScanRow, MyScansResponse, ExploreVerdictFilter, EXPLORE_LIST_FILTERS, EXPLORE_HASH_MAX = 25, ExploreQuery, ExploreFacetsResponse, ExploreOrgsQuery, ExploreOrgsResponse, PAGE_SIZE = 25, ExploreRow, ExploreResponse, EXPLORE_GROUP_TOP = 5, ExploreGroup, ExploreGroupsResponse, ExploreStats, RepoAddonSummary, RepoCounts, RepoReportView, RepoSearchQuery, RepoSearchRow, RepoSearchResponse, CLIENT_LEAD_SOURCE_IDS, SERVER_LEAD_SOURCE_IDS, LEAD_SOURCE_IDS, LeadSource, ClientLeadSource, FREEMAIL_DOMAINS, PERSONAL_EMAIL_LEAD_SOURCES, LeadRequest, ProblemReason, ProblemTarget, ProblemReportRequest, SitemapKind, SitemapIndex, SitemapPage, SitemapStatic, ReadableTarget, TakedownReason, TakedownNotice, TakenDownProblem, ReportState, ModerationTarget, AdminProblem, AdminReviewRow, AdminReviewsResponse, ReviewDecisionRequest, ReviewDecisionResponse, RegradeReportsRequest, RegradeReportsResponse, RepoRegradeRequest, RepoRegradeResponse, IsoDay, ArchiveImportEntry, ArchiveImportRequest, ArchiveImportOutcome, ArchiveImportResponse, TakedownRequest, RestoreRequest, ModerationResponse, ModerationAction, ReportReviewFindingDecision, ModerationDetail, ModerationLogRow, AdminTakedownRow, AdminTakedownsTab, AdminTakedownsResponse, ReportReviewFinding, ReportReviewRequest, ReportRevertRequest, AdminFindingReview, AdminScannerFinding, AdminReportPlace, AdminReportReview, AdminReportReviewRow, AdminReportReviewsResponse, ResolveReportLinkQuery, ResolvedReportLink, PublishRefusalCode, UnpublishRefusalCode, SecretField, SecretLocation, PublishBlocker, PublicSource, PublishPreview, PublishedState, PublishPreflight, PublishRequest, PublishResult, PublishProblem, UnpublishProblem, UnpublishResult, DeleteScanRefusalCode, DeleteScanProblem, DeleteScanResult;
+var ApiProblem, ErrorRef, ClientErrorReport, OkResponse, InputErrorCode, UnscannableRef, PICKED_PATHS_MAX = 500, SUBMIT_INPUT_MAX_BYTES, SubmitLinkRequest, DiscoveredItem, SearchOutcome, ExistingOutcome, SignInRequiredOutcome, PickOutcome, LimitReachedOutcome, StartedOutcome, NoAddonsNearby, SubmitResponse, ToolStartedOutcome, ResubmitAfterSignInOutcome, ScanBoxResponse, AuthProvider, AuthOptions, SignInErrorCode, EmailSignInStartRequest, EmailSignInStartResponse, EmailSignInVerifyRequest, EmailVerificationPending, EmailVerificationRequest, EmailSignInErrorCode, GithubAccount, GithubAccountSwitch, GithubCiAccount, GithubStatus, GithubRepo, GithubReposResponse, GithubReturnCode, GithubChoicesResponse, UploadErrorCode, UploadFields, UploadResponse, UploadBoxResponse, GuestUploadStanding, UploadStartRequest, ScanStep, RunStatus, ScanItemStatus, ScanItemErrorCode, ConfigEntryRef, ScanViewItem, ScanViewTool, LockedAddon, LeftOutAddon, ScanViewLocked, ScanRestRequest, ScanRestState, ScanRestReason, ScanContinuesItem, ScanContinues, StopContinuationResponse, ScanViewQuery, ScanView, RetryItemRequest, RetryItemResponse, RetryItemErrorCode, QuotaView, FreeScans, MyScanRow, MyScansResponse, ExploreVerdictFilter, EXPLORE_LIST_FILTERS, EXPLORE_HASH_MAX = 25, ExploreQuery, ExploreFacetsResponse, ExploreOrgsQuery, ExploreOrgsResponse, PAGE_SIZE = 25, ExploreRow, ExploreResponse, EXPLORE_GROUP_TOP = 5, ExploreGroup, ExploreGroupsResponse, ExploreStats, RepoAddonSummary, RepoCounts, RepoReportView, RepoSearchQuery, RepoSearchRow, RepoSearchResponse, CLIENT_LEAD_SOURCE_IDS, SERVER_LEAD_SOURCE_IDS, LEAD_SOURCE_IDS, LeadSource, ClientLeadSource, FREEMAIL_DOMAINS, PERSONAL_EMAIL_LEAD_SOURCES, LeadRequest, ProblemReason, ProblemTarget, ProblemReportRequest, SitemapKind, SitemapIndex, SitemapPage, SitemapStatic, ReadableTarget, TakedownReason, TakedownNotice, TakenDownProblem, ReportState, ModerationTarget, AdminProblem, AdminReviewRow, AdminReviewsResponse, ReviewDecisionRequest, ReviewDecisionResponse, RegradeReportsRequest, RegradeReportsResponse, RepoRegradeRequest, RepoRegradeResponse, IsoDay, ArchiveImportEntry, ArchiveImportRequest, ArchiveImportOutcome, ArchiveImportResponse, TakedownRequest, RestoreRequest, ModerationResponse, ModerationAction, ReportReviewFindingDecision, ModerationDetail, ModerationLogRow, AdminTakedownRow, AdminTakedownsTab, AdminTakedownsResponse, ReportReviewFinding, ReportReviewRequest, ReportRevertRequest, AdminFindingReview, AdminScannerFinding, AdminReportPlace, AdminReportReview, AdminReportReviewRow, AdminReportReviewsResponse, ResolveReportLinkQuery, ResolvedReportLink, PublishRefusalCode, UnpublishRefusalCode, SecretField, SecretLocation, PublishBlocker, PublicSource, PublishPreview, PublishedState, PublishPreflight, PublishRequest, PublishResult, PublishProblem, UnpublishProblem, UnpublishResult, DeleteScanRefusalCode, DeleteScanProblem, DeleteScanResult;
 var init_api2 = __esm(() => {
   init_zod();
   init_admin_list();
@@ -21218,7 +21218,8 @@ var init_api2 = __esm(() => {
   ToolStartedOutcome = exports_external.object({ kind: exports_external.literal("started"), toolScanId: exports_external.string() });
   ResubmitAfterSignInOutcome = exports_external.object({
     kind: exports_external.literal("sign_in_required"),
-    resubmit: exports_external.literal(true)
+    resubmit: exports_external.literal(true),
+    reason: exports_external.literal("guest_used").optional()
   });
   ScanBoxResponse = exports_external.union([SubmitResponse, ToolStartedOutcome, ResubmitAfterSignInOutcome]);
   AuthProvider = exports_external.enum(["google", "microsoft", "github", "email"]);
@@ -21323,6 +21324,11 @@ var init_api2 = __esm(() => {
     LimitReachedOutcome,
     StartedOutcome.extend({ found: exports_external.array(DiscoveredItem) })
   ]);
+  UploadBoxResponse = exports_external.union([UploadResponse, ResubmitAfterSignInOutcome]);
+  GuestUploadStanding = exports_external.object({
+    allowed: exports_external.boolean(),
+    reason: exports_external.literal("guest_used").optional()
+  });
   UploadStartRequest = exports_external.object({
     paths: exports_external.array(exports_external.string()).max(PICKED_PATHS_MAX)
   });
@@ -26233,6 +26239,7 @@ var init_flags = __esm(() => {
     "scan-error-next-step": exports_external.boolean(),
     "content-scan-top": exports_external.boolean(),
     "guest-first-scan": exports_external.boolean(),
+    "guest-upload": exports_external.boolean(),
     "hide-signed-out-quota": exports_external.boolean(),
     "install-attribution": exports_external.boolean(),
     "install-hero": exports_external.enum(["control", "offer"]),
@@ -26251,6 +26258,12 @@ var init_flags = __esm(() => {
     flags: MeWebFlags.optional(),
     scanTypes: exports_external.array(AddonType).optional()
   });
+});
+
+// packages/contracts/src/guest.ts
+var GUEST_UPLOAD_TTL_DAYS = 7, GUEST_UPLOAD_TTL_MS;
+var init_guest = __esm(() => {
+  GUEST_UPLOAD_TTL_MS = GUEST_UPLOAD_TTL_DAYS * 86400000;
 });
 
 // packages/contracts/src/help.ts
@@ -27324,6 +27337,7 @@ var init_src = __esm(() => {
   init_finding_reviews();
   init_flag_grants();
   init_flags();
+  init_guest();
   init_help();
   init_home();
   init_hubs();
@@ -100087,7 +100101,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.50";
+var VERSION = "0.3.51";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
