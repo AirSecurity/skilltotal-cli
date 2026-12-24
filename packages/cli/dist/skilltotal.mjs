@@ -21087,7 +21087,7 @@ function isFreemailDomain(domain2) {
 function isFreemail(email3) {
   return isFreemailDomain(email3.split("@")[1] ?? "");
 }
-var ApiProblem, ErrorRef, ClientErrorReport, OkResponse, InputErrorCode, UnscannableRef, PICKED_PATHS_MAX = 500, SUBMIT_INPUT_MAX_BYTES, SubmitLinkRequest, DiscoveredItem, SearchOutcome, ExistingOutcome, SignInRequiredOutcome, PickOutcome, LimitReachedOutcome, StartedOutcome, NoAddonsNearby, SubmitResponse, ToolStartedOutcome, ResubmitAfterSignInOutcome, ScanBoxResponse, AuthProvider, AuthOptions, SignInErrorCode, EmailSignInStartRequest, EmailSignInStartResponse, EmailSignInVerifyRequest, EmailVerificationPending, EmailVerificationRequest, EmailSignInErrorCode, GithubAccount, GithubAccountSwitch, GithubCiAccount, GithubStatus, GithubRepo, GithubReposResponse, GithubReturnCode, GithubChoicesResponse, UploadErrorCode, UploadFields, UploadResponse, UploadBoxResponse, GuestUploadStanding, UploadStartRequest, ScanStep, RunStatus, ScanItemStatus, ScanItemErrorCode, ConfigEntryRef, ScanViewItem, ScanViewTool, LockedAddon, LeftOutAddon, ScanViewLocked, ScanRestRequest, ScanRestState, ScanRestReason, ScanContinuesItem, ScanContinues, StopContinuationResponse, ScanViewQuery, ScanView, RetryItemRequest, RetryItemResponse, RetryItemErrorCode, QuotaView, FreeScans, MyScanRow, MyScansResponse, ExploreVerdictFilter, EXPLORE_LIST_FILTERS, EXPLORE_HASH_MAX = 25, ExploreQuery, ExploreFacetsResponse, ExploreOrgsQuery, ExploreOrgsResponse, PAGE_SIZE = 25, ExploreRow, ExploreResponse, EXPLORE_GROUP_TOP = 5, ExploreGroup, ExploreGroupsResponse, ExploreStats, RepoAddonSummary, RepoCounts, RepoReportView, RepoSearchQuery, RepoSearchRow, RepoSearchResponse, CLIENT_LEAD_SOURCE_IDS, SERVER_LEAD_SOURCE_IDS, LEAD_SOURCE_IDS, LeadSource, ClientLeadSource, FREEMAIL_DOMAINS, PERSONAL_EMAIL_LEAD_SOURCES, LeadRequest, ProblemReason, ProblemTarget, ProblemReportRequest, SitemapKind, SitemapIndex, SitemapPage, SitemapStatic, ReadableTarget, TakedownReason, TakedownNotice, TakenDownProblem, ReportState, ModerationTarget, AdminProblem, AdminReviewRow, AdminReviewsResponse, ReviewDecisionRequest, ReviewDecisionResponse, RegradeReportsRequest, RegradeReportsResponse, RepoRegradeRequest, RepoRegradeResponse, IsoDay, ArchiveImportEntry, ArchiveImportRequest, ArchiveImportOutcome, ArchiveImportResponse, TakedownRequest, RestoreRequest, ModerationResponse, ModerationAction, ReportReviewFindingDecision, ModerationDetail, ModerationLogRow, AdminTakedownRow, AdminTakedownsTab, AdminTakedownsResponse, ReportReviewFinding, ReportReviewRequest, ReportRevertRequest, AdminFindingReview, AdminScannerFinding, AdminReportPlace, AdminReportReview, AdminReportReviewRow, AdminReportReviewsResponse, ResolveReportLinkQuery, ResolvedReportLink, PublishRefusalCode, UnpublishRefusalCode, SecretField, SecretLocation, PublishBlocker, PublicSource, PublishPreview, PublishedState, PublishPreflight, PublishRequest, PublishResult, PublishProblem, UnpublishProblem, UnpublishResult, DeleteScanRefusalCode, DeleteScanProblem, DeleteScanResult;
+var ApiProblem, ErrorRef, ClientErrorReport, OkResponse, InputErrorCode, UnscannableRef, PICKED_PATHS_MAX = 500, SUBMIT_INPUT_MAX_BYTES, SubmitLinkRequest, DiscoveredItem, SearchOutcome, KnownMalicious, ExistingOutcome, SignInRequiredOutcome, PickOutcome, LimitReachedOutcome, StartedOutcome, NoAddonsNearby, SubmitResponse, ToolStartedOutcome, ResubmitAfterSignInOutcome, ScanBoxResponse, AuthProvider, AuthOptions, SignInErrorCode, EmailSignInStartRequest, EmailSignInStartResponse, EmailSignInVerifyRequest, EmailVerificationPending, EmailVerificationRequest, EmailSignInErrorCode, GithubAccount, GithubAccountSwitch, GithubCiAccount, GithubStatus, GithubRepo, GithubReposResponse, GithubReturnCode, GithubChoicesResponse, UploadErrorCode, UploadFields, UploadResponse, UploadBoxResponse, GuestUploadStanding, UploadStartRequest, ScanStep, RunStatus, ScanItemStatus, ScanItemErrorCode, ConfigEntryRef, ScanViewItem, ScanViewTool, LockedAddon, LeftOutAddon, ScanViewLocked, ScanRestRequest, ScanRestState, ScanRestReason, ScanContinuesItem, ScanContinues, StopContinuationResponse, ScanViewQuery, ScanView, RetryItemRequest, RetryItemResponse, RetryItemErrorCode, QuotaView, FreeScans, MyScanRow, MyScansResponse, ExploreVerdictFilter, EXPLORE_LIST_FILTERS, EXPLORE_HASH_MAX = 25, ExploreQuery, ExploreFacetsResponse, ExploreOrgsQuery, ExploreOrgsResponse, PAGE_SIZE = 25, ExploreRow, ExploreResponse, EXPLORE_GROUP_TOP = 5, ExploreGroup, ExploreGroupsResponse, ExploreStats, RepoAddonSummary, RepoCounts, RepoReportView, RepoSearchQuery, RepoSearchRow, RepoSearchResponse, CLIENT_LEAD_SOURCE_IDS, SERVER_LEAD_SOURCE_IDS, LEAD_SOURCE_IDS, LeadSource, ClientLeadSource, FREEMAIL_DOMAINS, PERSONAL_EMAIL_LEAD_SOURCES, LeadRequest, ProblemReason, ProblemTarget, ProblemReportRequest, SitemapKind, SitemapIndex, SitemapPage, SitemapStatic, ReadableTarget, TakedownReason, TakedownNotice, TakenDownProblem, ReportState, ModerationTarget, AdminProblem, AdminReviewRow, AdminReviewsResponse, ReviewDecisionRequest, ReviewDecisionResponse, RegradeReportsRequest, RegradeReportsResponse, RepoRegradeRequest, RepoRegradeResponse, IsoDay, ArchiveImportEntry, ArchiveImportRequest, ArchiveImportOutcome, ArchiveImportResponse, TakedownRequest, RestoreRequest, ModerationResponse, ModerationAction, ReportReviewFindingDecision, ModerationDetail, ModerationLogRow, AdminTakedownRow, AdminTakedownsTab, AdminTakedownsResponse, ReportReviewFinding, ReportReviewRequest, ReportRevertRequest, AdminFindingReview, AdminScannerFinding, AdminReportPlace, AdminReportReview, AdminReportReviewRow, AdminReportReviewsResponse, ResolveReportLinkQuery, ResolvedReportLink, PublishRefusalCode, UnpublishRefusalCode, SecretField, SecretLocation, PublishBlocker, PublicSource, PublishPreview, PublishedState, PublishPreflight, PublishRequest, PublishResult, PublishProblem, UnpublishProblem, UnpublishResult, DeleteScanRefusalCode, DeleteScanProblem, DeleteScanResult;
 var init_api2 = __esm(() => {
   init_zod();
   init_admin_list();
@@ -21162,9 +21162,16 @@ var init_api2 = __esm(() => {
     existingContentHash: exports_external.string().nullable(),
     byTool: exports_external.string().max(214).optional(),
     contentKey: exports_external.string().optional(),
-    notOffered: exports_external.enum(["tried", "content_too_large", "unsupported_content"]).optional()
+    notOffered: exports_external.enum(["tried", "content_too_large", "unsupported_content"]).optional(),
+    malicious: exports_external.literal(true).optional()
   });
   SearchOutcome = exports_external.object({ kind: exports_external.literal("search"), q: exports_external.string() });
+  KnownMalicious = exports_external.object({
+    path: exports_external.string(),
+    name: exports_external.string(),
+    type: AddonType,
+    contentHash: exports_external.string()
+  });
   ExistingOutcome = exports_external.object({
     kind: exports_external.literal("existing"),
     repoId: exports_external.string().optional(),
@@ -21172,7 +21179,8 @@ var init_api2 = __esm(() => {
     label: exports_external.string(),
     commit: exports_external.string().optional(),
     scannedAt: exports_external.string(),
-    leftOut: exports_external.number().int().positive().optional()
+    leftOut: exports_external.number().int().positive().optional(),
+    malicious: exports_external.array(KnownMalicious).min(1).optional()
   });
   SignInRequiredOutcome = exports_external.object({
     kind: exports_external.literal("sign_in_required"),
@@ -23634,6 +23642,7 @@ var init_common = __esm(() => {
         subagent: "Sub-agent"
       },
       mcpCustomCommand: "MCP servers started with a custom command",
+      notPicked: "Not scanned: the scan that found it left it out.",
       notScanned: "Scanning {types} is available with AIR Enterprise.",
       notScannedCi: "Not scanned: scanning {types} is available with AIR Enterprise. Listed only; no scan used.",
       notScannedPublic: "Not scanned: public scans don't read this type of add-on.",
@@ -24186,7 +24195,8 @@ var init_public_api = __esm(() => {
       contentHash: exports_external.string().optional(),
       reportUrl: exports_external.string(),
       commit: exports_external.string().optional(),
-      scannedAt: exports_external.string()
+      scannedAt: exports_external.string(),
+      malicious: exports_external.array(KnownMalicious).optional().describe("The link's add-ons SkillTotal's own check knows are malicious. Nothing was scanned now, and with no scans left its other add-ons may be unread.")
     })
   ]);
   PublicScanView = ScanView.extend({
@@ -26252,6 +26262,7 @@ var init_flags = __esm(() => {
     "plugin-install-code": exports_external.boolean(),
     "picker-polish": exports_external.boolean(),
     "scan-first": exports_external.boolean(),
+    "check-at-limit": exports_external.boolean(),
     "named-locked-rows": exports_external.boolean(),
     "air-credibility": exports_external.boolean(),
     "add-work-email": exports_external.boolean(),
@@ -99192,7 +99203,7 @@ function checkText(r, asked) {
 `);
     case "not_scanned":
       return [
-        "SkillTotal: public scans don't read this type of add-on (AIR Enterprise does), so it isn't checked. That isn't a pass.",
+        `SkillTotal: ${r.addon?.type === "skill" ? "the scan that found this skill left it out" : "public scans don't read this type of add-on (AIR Enterprise does)"}, so it isn't checked. That isn't a pass.`,
         ...r.addon ? [`  Page: ${link(r.addon.reportUrl)}`] : []
       ].join(`
 `);
@@ -100269,7 +100280,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.53";
+var VERSION = "0.3.54";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
