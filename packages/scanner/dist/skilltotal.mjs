@@ -51174,7 +51174,7 @@ function contextFor(client, id, installed) {
   };
 }
 function defaultInstrumentation() {
-  return shared ??= openTelemetryInstrumentation("@modelcontextprotocol/client");
+  return shared2 ??= openTelemetryInstrumentation("@modelcontextprotocol/client");
 }
 function keyOf(key) {
   return `${key.method}\x00${JSON.stringify([key.partition ?? "", key.params ?? ""])}`;
@@ -51630,7 +51630,7 @@ function validatePrior(prior) {
   }
   throw new SdkError(SdkErrorCode.EraNegotiationFailed, "connect({ prior }): unrecognized prior — expected { kind: 'modern', discover } or { kind: 'legacy' }");
 }
-var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, InsecureTokenEndpointError, AuthorizationServerMismatchError, InsufficientScopeError, UnauthorizedError, AUTHORIZATION_CODE_RESPONSE_TYPE = "code", AUTHORIZATION_CODE_CHALLENGE_METHOD = "S256", RECOGNIZED_CHALLENGE_SCHEMES, TOKEN_TRACKER, shared, CAP_EXEMPT_METHODS, InMemoryResponseCacheStore = class {
+var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, InsecureTokenEndpointError, AuthorizationServerMismatchError, InsufficientScopeError, UnauthorizedError, AUTHORIZATION_CODE_RESPONSE_TYPE = "code", AUTHORIZATION_CODE_CHALLENGE_METHOD = "S256", RECOGNIZED_CHALLENGE_SCHEMES, TOKEN_TRACKER, shared2, CAP_EXEMPT_METHODS, InMemoryResponseCacheStore = class {
   _entries = /* @__PURE__ */ new Map;
   _maxEntries;
   _stamp = 0;
@@ -68787,7 +68787,7 @@ function legacyShimFailure(method, message) {
   throw new ProtocolError3(ProtocolErrorCode2.InternalError, message);
 }
 function defaultInstrumentation2() {
-  return shared2 ??= openTelemetryInstrumentation2("@modelcontextprotocol/server");
+  return shared3 ??= openTelemetryInstrumentation2("@modelcontextprotocol/server");
 }
 function installModernOnlyHandlers(server, servedModernVersions) {
   installDiscoverHandler(server, servedModernVersions);
@@ -68997,7 +68997,7 @@ var COMPLETABLE_SYMBOL, DEFAULT_LEGACY_SHIM_MAX_ROUNDS = 8, DEFAULT_LEGACY_SHIM_
         return await this._host.listRoots(embedded.params, options);
     }
   }
-}, shared2, INPUT_REQUIRED_CAPABLE_METHODS, writeClientIdentity, installDiscoverHandler, readServerIdentity, Server, McpServer = class {
+}, shared3, INPUT_REQUIRED_CAPABLE_METHODS, writeClientIdentity, installDiscoverHandler, readServerIdentity, Server, McpServer = class {
   server;
   _maxToolInputElements;
   _registeredResources = {};
@@ -95922,6 +95922,9 @@ function ownChecksInHand(files, found, served, knownBad2) {
     private: { npmrcOf: (addonPath) => npmrcNear(files, addonPath) }
   });
 }
+// packages/ingest/src/package-files.ts
+import { createHash as createHash4 } from "node:crypto";
+
 // node_modules/fflate/esm/index.mjs
 import { createRequire as createRequire2 } from "module";
 var require2 = createRequire2("/");
@@ -96379,6 +96382,53 @@ class StreamGunzip {
       this.tail.set(chunk, 4 - chunk.length);
     }
   }
+}
+var NORMALIZED_MAX_BYTES = 8 * 1024 * 1024;
+
+class PackageBlobs {
+  caps;
+  files = new Map;
+  entries = 0;
+  open = null;
+  constructor(caps = PACKAGE_CAPS) {
+    this.caps = caps;
+  }
+  begin(path, size) {
+    if (++this.entries > this.caps.entries)
+      throw new PackageCapError("entries");
+    this.open = {
+      path,
+      size,
+      seen: 0,
+      raw: createHash4("sha1").update(`blob ${size}\x00`),
+      held: size <= NORMALIZED_MAX_BYTES ? [] : null
+    };
+  }
+  data(chunk) {
+    const e = this.open;
+    if (!e)
+      return;
+    e.seen += chunk.length;
+    e.raw.update(chunk);
+    e.held?.push(chunk.slice());
+  }
+  end() {
+    const e = this.open;
+    this.open = null;
+    if (!e || e.seen !== e.size)
+      return;
+    const ids = [e.raw.digest("hex")];
+    const text = e.held ? Buffer.concat(e.held) : null;
+    if (text?.includes(`\r
+`)) {
+      const lf = Buffer.from(text.toString("latin1").replaceAll(`\r
+`, `
+`), "latin1");
+      ids.push(createHash4("sha1").update(`blob ${lf.length}\x00`).update(lf).digest("hex"));
+    }
+    this.files.set(e.path, ids);
+  }
+  skip() {}
 }
 var BLOCK = 512;
 var MAX_META_BYTES = 64 * 1024;
@@ -97474,6 +97524,119 @@ class TarReader {
 }
 var EMPTY = new Uint8Array(0);
 var noop = () => {};
+// packages/ingest/src/unread-code.ts
+import { builtinModules } from "node:module";
+var UNREAD_CODE_CAPS = {
+  textBytes: 512 * 1024,
+  textWork: 2000000,
+  uses: 3000,
+  skillTexts: 200,
+  texts: 400,
+  textsBytes: 8 * 1024 * 1024,
+  packages: 150,
+  packageJsonBytes: 256 * 1024,
+  packageFiles: 2000,
+  skillFiles: 5000,
+  scripts: 50
+};
+var BUILTIN = new Set(builtinModules);
+var shared = new WeakMap;
+var RUNNERS2 = new Set([
+  "node",
+  "nodejs",
+  "tsx",
+  "ts-node",
+  "bun",
+  "deno",
+  "python",
+  "python2",
+  "python3",
+  "py",
+  "pypy",
+  "pypy3",
+  "uv",
+  "uvx",
+  "pipx",
+  "poetry",
+  "sh",
+  "bash",
+  "zsh",
+  "dash",
+  "ksh",
+  "source",
+  ".",
+  "pwsh",
+  "powershell",
+  "cmd",
+  "npx",
+  "bunx",
+  "pnpm",
+  "yarn",
+  "npm",
+  "ruby",
+  "perl",
+  "php",
+  "electron",
+  "env",
+  "exec",
+  "nohup",
+  "time",
+  "start"
+]);
+var SUBCOMMANDS = new Set(["run", "exec", "x", "dlx", "tool", "watch", "script"]);
+var PACKAGE_MANAGERS = new Set(["npm", "pnpm", "yarn", "bun"]);
+var JS_RUNS = new Set([
+  "require",
+  "import",
+  "fork",
+  "Worker",
+  "spawn",
+  "spawnSync",
+  "exec",
+  "execSync",
+  "execFile",
+  "execFileSync",
+  "execa",
+  "execaSync",
+  "execaNode",
+  "runInThisContext",
+  "runInNewContext",
+  "runInContext",
+  "eval",
+  "Function",
+  "register",
+  "_load",
+  "dlopen"
+]);
+var PY_RUNS = new Set([
+  "run_path",
+  "run_module",
+  "import_module",
+  "__import__",
+  "spec_from_file_location",
+  "SourceFileLoader",
+  "exec",
+  "eval",
+  "compile",
+  "execfile",
+  "run",
+  "call",
+  "Popen",
+  "check_output",
+  "check_call",
+  "getoutput",
+  "getstatusoutput",
+  "create_subprocess_exec",
+  "create_subprocess_shell",
+  "system",
+  "popen",
+  "execv",
+  "execvp",
+  "execl",
+  "execlp",
+  "spawnv",
+  "CDLL"
+]);
 // packages/ingest/src/file-names.ts
 var BARE_DOTFILES = new Set([".cursorrules", ".windsurfrules", ".clinerules"]);
 
@@ -97894,7 +98057,7 @@ function isRepoLink(raw) {
 }
 // actions/scan/src/sarif.ts
 init_src();
-import { createHash as createHash4 } from "node:crypto";
+import { createHash as createHash5 } from "node:crypto";
 // packages/messages/src/repo-finding-words.json
 var repo_finding_words_default = {
   labels: {
@@ -97985,8 +98148,8 @@ function addonFile(row) {
     return `${dir}.claude-plugin/plugin.json`;
   return row.path;
 }
-var fingerprintOf = (row) => createHash4("sha256").update(`${row.path}\x00${row.versionIdentity}`).digest("hex");
-var repoFingerprintOf = (f) => createHash4("sha256").update(`${f.rule}\x00${f.label}\x00${f.path}\x00${f.blob}`).digest("hex");
+var fingerprintOf = (row) => createHash5("sha256").update(`${row.path}\x00${row.versionIdentity}`).digest("hex");
+var repoFingerprintOf = (f) => createHash5("sha256").update(`${f.rule}\x00${f.label}\x00${f.path}\x00${f.blob}`).digest("hex");
 function repoRule(mode) {
   return {
     id: "skilltotal/repository",
@@ -98316,7 +98479,7 @@ init_src();
 // packages/cli/src/scan.ts
 init_src();
 import { execFileSync } from "node:child_process";
-import { createHash as createHash5 } from "node:crypto";
+import { createHash as createHash6 } from "node:crypto";
 import { existsSync as existsSync2, lstatSync, readdirSync as readdirSync2, readFileSync as readFileSync3 } from "node:fs";
 import path from "node:path";
 class ConfigError extends Error {
@@ -98516,7 +98679,7 @@ function catBlobs(run, ids) {
   }
   return out;
 }
-var sha1Blob = (bytes) => createHash5("sha1").update(`blob ${bytes.byteLength}\x00`).update(bytes).digest("hex");
+var sha1Blob = (bytes) => createHash6("sha1").update(`blob ${bytes.byteLength}\x00`).update(bytes).digest("hex");
 function gitListing(dir, run = gitIn(dir)) {
   let inside;
   try {
@@ -100106,7 +100269,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.52";
+var VERSION = "0.3.53";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
