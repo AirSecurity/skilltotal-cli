@@ -20798,6 +20798,25 @@ var init_finding_reviews = __esm(() => {
   FindingFingerprint = exports_external.string().regex(/^[0-9a-f]{64}$/);
 });
 
+// packages/contracts/src/partly-scanned.ts
+var PartlyScanned, isPartlyScannedRepo = (r) => r.verdict === null && r.partlyScanned === true, PartlyScannedCounts, PARTLY_SCANNED_WORDS;
+var init_partly_scanned = __esm(() => {
+  init_zod();
+  PartlyScanned = exports_external.literal(true).optional();
+  PartlyScannedCounts = exports_external.object({
+    scanned: exports_external.number().int().nonnegative(),
+    left: exports_external.number().int().nonnegative(),
+    failed: exports_external.number().int().nonnegative(),
+    tooLarge: exports_external.number().int().nonnegative(),
+    unreadable: exports_external.number().int().nonnegative()
+  });
+  PARTLY_SCANNED_WORDS = {
+    label: "Partly scanned",
+    bottomLine: "No risks found in the add-ons that were scanned. The others weren't scanned, so don't take it as safe.",
+    definition: "Some of the repository's add-ons were scanned with no risk found, and others weren't scanned."
+  };
+});
+
 // packages/contracts/src/scan-api.ts
 var AddonKind, ScanApiVerdict, GithubAddon, GithubAddonsResponse, GITHUB_SCAN_MAX_PATHS = 10, GithubScanRequest, ScanStatus, ScanCreatedResponse, GithubScansCreatedResponse, ScanEvidence, ScanFinding, UrlReference, PackageReference, McpServerReference, Capability, Footprint, ScanReference, ScanReferences, ContentSignatures, ScanResultResponse, ScanFact, JudgedFinding, ScanFactsResponse, ProseSpanFact, ScanErrorCode, ScanApiErrorBody, ToolScanRequest, ToolScanCreatedResponse, ToolCardRoute, ToolCardSource, ToolCapabilityEvidence, ToolCapability, ToolProvenance, ToolFinding, ToolUnreviewedItem, ToolChild, ToolDriftSource, ToolDrift, ToolCard, ToolScanResultResponse;
 var init_scan_api = __esm(() => {
@@ -21075,6 +21094,7 @@ var init_api2 = __esm(() => {
   init_domain();
   init_finding_reviews();
   init_known_bad();
+  init_partly_scanned();
   init_repo_findings();
   init_scan_api();
   ApiProblem = exports_external.object({
@@ -21111,6 +21131,7 @@ var init_api2 = __esm(() => {
     "github_not_shared",
     "input_too_long",
     "ref_not_scannable",
+    "retry_limited",
     "unsupported_input",
     "private_repository",
     "unsupported_ecosystem"
@@ -21140,7 +21161,8 @@ var init_api2 = __esm(() => {
     scannable: exports_external.boolean(),
     existingContentHash: exports_external.string().nullable(),
     byTool: exports_external.string().max(214).optional(),
-    contentKey: exports_external.string().optional()
+    contentKey: exports_external.string().optional(),
+    notOffered: exports_external.enum(["tried", "content_too_large", "unsupported_content"]).optional()
   });
   SearchOutcome = exports_external.object({ kind: exports_external.literal("search"), q: exports_external.string() });
   ExistingOutcome = exports_external.object({
@@ -21379,6 +21401,9 @@ var init_api2 = __esm(() => {
     skippedByLimit: exports_external.number().int(),
     notPicked: exports_external.number().int().default(0),
     leftOut: exports_external.array(LeftOutAddon).optional(),
+    partlyScanned: PartlyScanned,
+    partly: PartlyScannedCounts.optional(),
+    restLink: exports_external.string().optional(),
     welcome: exports_external.object({ addons: exports_external.number().int().nonnegative(), counted: exports_external.number().int().nonnegative() }).optional(),
     items: exports_external.array(ScanViewItem),
     tool: ScanViewTool.optional(),
@@ -21425,6 +21450,10 @@ var init_api2 = __esm(() => {
     status: RunStatus,
     verdict: Verdict.nullable(),
     checked: exports_external.literal(true).optional(),
+    partlyScanned: PartlyScanned,
+    leftOut: exports_external.number().int().positive().optional(),
+    restLink: exports_external.string().optional(),
+    restCount: exports_external.number().int().positive().optional(),
     repoId: exports_external.string().nullable(),
     contentHash: exports_external.string().nullable().default(null),
     type: AddonType.nullable().default(null),
@@ -21504,6 +21533,11 @@ var init_api2 = __esm(() => {
     matched: exports_external.number().int().nonnegative(),
     verdict: Verdict.nullable(),
     checked: exports_external.literal(true).optional(),
+    partlyScanned: PartlyScanned,
+    leftOut: exports_external.number().int().positive().optional(),
+    restLink: exports_external.string().optional(),
+    restCount: exports_external.number().int().positive().optional(),
+    review: exports_external.literal("pending").optional(),
     reported: exports_external.boolean().optional(),
     byVerdict: exports_external.partialRecord(Verdict, exports_external.number().int().nonnegative()),
     checkedCount: exports_external.number().int().positive().optional(),
@@ -21568,6 +21602,9 @@ var init_api2 = __esm(() => {
     visibility: Visibility,
     verdict: Verdict.nullable(),
     checked: exports_external.literal(true).optional(),
+    partlyScanned: PartlyScanned,
+    leftUnknown: exports_external.literal(true).optional(),
+    restLink: exports_external.string().optional(),
     scannedAt: exports_external.string(),
     counts: RepoCounts,
     addons: exports_external.array(RepoAddonSummary),
@@ -21598,6 +21635,10 @@ var init_api2 = __esm(() => {
     commit: exports_external.string(),
     verdict: Verdict.nullable(),
     checked: exports_external.literal(true).optional(),
+    partlyScanned: PartlyScanned,
+    leftOut: exports_external.number().int().positive().optional(),
+    restLink: exports_external.string().optional(),
+    restCount: exports_external.number().int().positive().optional(),
     scannedAt: exports_external.string(),
     addonCount: exports_external.number().int().nonnegative(),
     counts: RepoCounts,
@@ -21753,6 +21794,7 @@ var init_api2 = __esm(() => {
   ReportState = exports_external.object({
     verdict: Verdict.nullable(),
     checked: exports_external.literal(true).optional(),
+    partlyScanned: PartlyScanned,
     review: ReviewStatus.nullable(),
     takenDown: TakedownNotice.nullable(),
     readablePath: exports_external.string().optional()
@@ -23841,6 +23883,7 @@ var init_public_api = __esm(() => {
   init_devices();
   init_domain();
   init_known_bad();
+  init_partly_scanned();
   init_quoted_text();
   ApiKeyScope = exports_external.enum(["reports:read", "usage:read", "scans:read", "scans:write"]);
   ApiKeyView = exports_external.object({
@@ -23898,6 +23941,7 @@ var init_public_api = __esm(() => {
     commit: exports_external.string(),
     verdict: Verdict.nullable(),
     checked: exports_external.literal(true).optional(),
+    partlyScanned: PartlyScanned,
     label: exports_external.string().optional(),
     own: RepoOwnFindings.optional(),
     counts: RepoCounts,
@@ -25458,6 +25502,7 @@ var init_watches = __esm(() => {
   init_zod();
   init_domain();
   init_list_query();
+  init_partly_scanned();
   GithubName2 = exports_external.string().min(1).max(100).regex(/^[A-Za-z0-9._-]+$/);
   RepoPath2 = exports_external.string().max(1024).refine((p) => !/^(\/|~|[A-Za-z]:[\\/]|\\\\)/.test(p) && !p.split("/").includes(".."), {
     message: "a path inside the repository"
@@ -25504,6 +25549,10 @@ var init_watches = __esm(() => {
     target: WatchTarget,
     name: exports_external.string(),
     verdict: Verdict.nullable(),
+    partlyScanned: PartlyScanned,
+    leftOut: exports_external.number().int().positive().optional(),
+    restLink: exports_external.string().optional(),
+    restCount: exports_external.number().int().positive().optional(),
     reportPath: exports_external.string().nullable(),
     state: WatchState,
     createdAt: exports_external.string()
@@ -25645,7 +25694,8 @@ var init_badge = __esm(() => {
     exports_external.object({ state: exports_external.literal("verdict"), verdict: Verdict }),
     exports_external.object({ state: exports_external.literal("pending") }),
     exports_external.object({ state: exports_external.literal("not_scanned") }),
-    exports_external.object({ state: exports_external.literal("checked") })
+    exports_external.object({ state: exports_external.literal("checked") }),
+    exports_external.object({ state: exports_external.literal("partly_scanned") })
   ]);
   MaintainsAnswer = exports_external.object({ maintains: exports_external.boolean() });
 });
@@ -26137,7 +26187,8 @@ var init_flags = __esm(() => {
     "named-locked-rows": exports_external.boolean(),
     "air-credibility": exports_external.boolean(),
     "add-work-email": exports_external.boolean(),
-    "scan-rest": exports_external.boolean()
+    "scan-rest": exports_external.boolean(),
+    "partly-scanned": exports_external.boolean()
   });
   MeWebFlags = WebFlagValues.partial();
   MeFlags = exports_external.object({
@@ -27233,6 +27284,7 @@ var init_src = __esm(() => {
   init_org_lists_inventory();
   init_own_checks();
   init_own_checks_found();
+  init_partly_scanned();
   init_preferences();
   init_public_api();
   init_public_uploads();
@@ -98801,7 +98853,7 @@ function fails(guidance, strict) {
   return guidance === "do_not_install" || strict && guidance !== "proceed";
 }
 var SEVERITIES = ["critical", "high", "medium", "low"];
-var word = (verdict, label, checked) => verdict ? inlineName(label ?? shownLabel(verdict), 40) : checked ? CHECKED_WORDS.label : "Not scanned";
+var word = (verdict, label, checked) => verdict ? inlineName(label ?? shownLabel(verdict), 40) : checked ? CHECKED_WORDS.label : inlineName(label ?? "Not scanned", 40);
 var addonWord = (a, label) => partlySafe(a) ? "Partly scanned" : word(a.verdict, label, Boolean(a.checked));
 var DECISION_WORDS = {
   allow: "allow",
@@ -98840,7 +98892,7 @@ function rowLines(list) {
   const w = Math.max(4, ...names2.map((n) => n.length));
   return list.map((a, i2) => `  ${addonWord(a, a.label).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${names2[i2].padEnd(w)}  ${link(a.reportUrl)}`);
 }
-var repoWord = (r, partlyAddon, label) => r.verdict === "safe" && (r.counts.leftOut || partlyAddon) ? "Partly scanned" : word(r.verdict, label, r.checked);
+var repoWord = (r, partlyAddon, label) => isPartlyScannedRepo(r) || r.verdict === "safe" && (r.counts.leftOut || partlyAddon) ? PARTLY_SCANNED_WORDS.label : word(r.verdict, label, r.checked);
 var holdsPartlySafe = (r) => [...r.addons ?? [], ...r.addon ? [r.addon] : []].some(partlySafe);
 function leftOutLines(r) {
   const n = r.counts.leftOut;
@@ -99977,7 +100029,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.47";
+var VERSION = "0.3.48";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
