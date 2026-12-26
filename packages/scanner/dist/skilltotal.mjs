@@ -20396,7 +20396,8 @@ var init_repo_findings = __esm(() => {
     valueKind: exports_external.enum(["path", "address"]).optional(),
     line: exports_external.number().int().positive().optional(),
     actionFile: exports_external.string().min(1).optional(),
-    match: exports_external.literal("head").optional()
+    match: exports_external.literal("head").optional(),
+    outside: exports_external.literal(true).optional()
   });
   RepoFinding = repoFindingFields;
   RepoFindingStrict = repoFindingFields.refine((f) => REPO_RULE_LABELS[f.rule].includes(f.label), {
@@ -38217,14 +38218,14 @@ function triState$1(schema, raw) {
       ok: false,
       reason: "not-in-era"
     };
-  const parsed = schema.safeParse(raw);
-  return parsed.success ? {
+  const parsed2 = schema.safeParse(raw);
+  return parsed2.success ? {
     ok: true,
-    value: parsed.data
+    value: parsed2.data
   } : {
     ok: false,
     reason: "invalid",
-    message: validationMessage(parsed.error)
+    message: validationMessage(parsed2.error)
   };
 }
 function toolNeedsLegacyWrap(t) {
@@ -39252,14 +39253,14 @@ function triState(schema, raw) {
       ok: false,
       reason: "not-in-era"
     };
-  const parsed = schema.safeParse(raw);
-  return parsed.success ? {
+  const parsed2 = schema.safeParse(raw);
+  return parsed2.success ? {
     ok: true,
-    value: parsed.data
+    value: parsed2.data
   } : {
     ok: false,
     reason: "invalid",
-    message: validationMessage(parsed.error)
+    message: validationMessage(parsed2.error)
   };
 }
 function enforceDeletedFields(method, result) {
@@ -40768,9 +40769,9 @@ var init_src_CwK0oHtt = __esm(() => {
             key,
             problem: "missing"
           });
-      const parsed = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(meta3);
-      if (!parsed.success)
-        for (const issue2 of parsed.error.issues) {
+      const parsed2 = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(meta3);
+      if (!parsed2.success)
+        for (const issue2 of parsed2.error.issues) {
           const path5 = issue2.path.map(String);
           const key = path5.length > 0 ? path5.join(".") : "_meta";
           if (path5.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing"))
@@ -40839,11 +40840,11 @@ var init_src_CwK0oHtt = __esm(() => {
       const wireResultSchemas = getWireResultSchemas();
       const wireSchema = Object.hasOwn(wireResultSchemas, method) ? wireResultSchemas[method] : undefined;
       if (wireSchema !== undefined) {
-        const parsed = wireSchema.safeParse(raw);
-        if (!parsed.success)
+        const parsed2 = wireSchema.safeParse(raw);
+        if (!parsed2.success)
           return {
             kind: "invalid",
-            error: new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${method}: ${validationMessage(parsed.error)}`, { method })
+            error: new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${method}: ${validationMessage(parsed2.error)}`, { method })
           };
       }
       const lifted = { ...raw };
@@ -40860,9 +40861,9 @@ var init_src_CwK0oHtt = __esm(() => {
     checkInboundEnvelope(material) {
       if (material.envelope === undefined)
         return "Request is missing the required _meta envelope for protocol revision 2026-07-28 (io.modelcontextprotocol/protocolVersion, io.modelcontextprotocol/clientCapabilities)";
-      const parsed = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(material.envelope);
-      if (!parsed.success)
-        return `Invalid _meta envelope for protocol revision 2026-07-28: ${validationMessage(parsed.error.issues.map((issue2) => issue2.message).join("; "))}`;
+      const parsed2 = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(material.envelope);
+      if (!parsed2.success)
+        return `Invalid _meta envelope for protocol revision 2026-07-28: ${validationMessage(parsed2.error.issues.map((issue2) => issue2.message).join("; "))}`;
     }
   };
   ALL_CODECS = [rev2025Codec, rev2026Codec];
@@ -42006,10 +42007,10 @@ var init_src_CwK0oHtt = __esm(() => {
         };
       } else if (maybeHandler)
         stored = async (request, ctx) => {
-          const parsed = await validateStandardSchema(schemasOrHandler.params, { ...request.params });
-          if (!parsed.success)
-            throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Invalid params for ${method}: ${parsed.error}`);
-          return maybeHandler(parsed.data, ctx);
+          const parsed2 = await validateStandardSchema(schemasOrHandler.params, { ...request.params });
+          if (!parsed2.success)
+            throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Invalid params for ${method}: ${parsed2.error}`);
+          return maybeHandler(parsed2.data, ctx);
         };
       else
         throw new TypeError("setRequestHandler: handler is required");
@@ -42116,10 +42117,10 @@ var init_src_CwK0oHtt = __esm(() => {
       if (!maybeHandler)
         throw new TypeError("setNotificationHandler: handler is required");
       this._notificationHandlers.set(method, async (notification) => {
-        const parsed = await validateStandardSchema(schemasOrHandler.params, { ...notification.params });
-        if (!parsed.success)
-          throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Invalid params for notification ${method}: ${parsed.error}`);
-        await maybeHandler(parsed.data, notification);
+        const parsed2 = await validateStandardSchema(schemasOrHandler.params, { ...notification.params });
+        if (!parsed2.success)
+          throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Invalid params for notification ${method}: ${parsed2.error}`);
+        await maybeHandler(parsed2.data, notification);
       });
     }
     removeNotificationHandler(method) {
@@ -42136,8 +42137,8 @@ var init_src_CwK0oHtt = __esm(() => {
     var PARAM_REGEXP = /; *([!#$%&'*+.^_`|~0-9A-Za-z-]+) *= *("(?:[\u000b\u0020\u0021\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u000b\u0020-\u00ff])*"|[!#$%&'*+.^_`|~0-9A-Za-z-]+) */g;
     var QESC_REGEXP = /\\([\u000b\u0020-\u00ff])/g;
     var TYPE_REGEXP = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+\/[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
-    exports.parse = parse6;
-    function parse6(string4) {
+    exports.parse = parse7;
+    function parse7(string4) {
       if (!string4)
         throw new TypeError("argument string is required");
       var header = typeof string4 === "object" ? getcontenttype(string4) : string4;
@@ -45979,7 +45980,7 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       if (typeof uri === "string")
         uri = normalizeString(uri, options);
       else if (typeof uri === "object")
-        uri = parse6(serialize(uri, options), options);
+        uri = parse7(serialize(uri, options), options);
       return uri;
     }
     function resolve2(baseURI, relativeURI, options) {
@@ -45988,24 +45989,24 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       const { parsed: relativeParsed, malformedAuthorityOrPort: relativeMalformed, malformedPercentEncoding: relativeMalformedPercentEncoding, malformedSchemeSpecific: relativeMalformedSchemeSpecific, malformedHost: relativeMalformedHost, malformedScheme: relativeMalformedScheme } = parseWithStatus(relativeURI, schemelessOptions);
       if (baseMalformed || relativeMalformed || baseMalformedPercentEncoding || relativeMalformedPercentEncoding || baseMalformedSchemeSpecific || relativeMalformedSchemeSpecific || baseMalformedHost || relativeMalformedHost || baseMalformedScheme || relativeMalformedScheme)
         throw new Error(baseParsed.error || relativeParsed.error || "URI is malformed.");
-      const resolved = resolveComponent(baseParsed, relativeParsed, schemelessOptions, true);
-      const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved.scheme);
-      const resolvedHost = resolved.host;
+      const resolved2 = resolveComponent(baseParsed, relativeParsed, schemelessOptions, true);
+      const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved2.scheme);
+      const resolvedHost = resolved2.host;
       const resolvedHostIsIP = resolvedHost !== undefined && resolvedHost !== "" && (isIPv4(resolvedHost) || normalizeIPv6(resolvedHost).isIPV6);
-      if (hasForbiddenDomainHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP))
+      if (hasForbiddenDomainHost(resolved2, options || {}, resolvedSchemeHandler, resolvedHostIsIP))
         throw new Error(MALFORMED_HOST_ERROR);
-      canonicalizeHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
+      canonicalizeHost(resolved2, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
       const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !/\P{ASCII}/u.test(resolvedHost);
-      if (resolved.error && !encodedASCIIHost)
-        throw new Error(resolved.error);
+      if (resolved2.error && !encodedASCIIHost)
+        throw new Error(resolved2.error);
       schemelessOptions.skipEscape = true;
-      return serialize(resolved, schemelessOptions);
+      return serialize(resolved2, schemelessOptions);
     }
     function resolveComponent(base2, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
-        base2 = parse6(serialize(base2, options), options);
-        relative = parse6(serialize(relative, options), options);
+        base2 = parse7(serialize(base2, options), options);
+        relative = parse7(serialize(relative, options), options);
       }
       options = options || {};
       if (!options.tolerant && relative.scheme) {
@@ -46121,10 +46122,10 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
     const URI_PARSE = /^(?:([^#/:?]+):)?(?:\/\/((?:([^#/?@]*)@)?(\[[^#/?\]]+\]|[^#/:?]*)(?::(\d*))?))?([^#?]*)(?:\?([^#]*))?(?:#((?:.|[\n\r])*))?/u;
     const AUTHORITY_PREFIX = /^(?:[^#/:?]+:)?\/\/([^/?#]*)/;
     const AUTHORITY_INTRODUCER_REGION = /^(?:[^#/:?]+:)?([/\\\t\n\r]*)/;
-    function getParseError(parsed, matches) {
-      if (matches[2] !== undefined && parsed.path && parsed.path[0] !== "/")
+    function getParseError(parsed2, matches) {
+      if (matches[2] !== undefined && parsed2.path && parsed2.path[0] !== "/")
         return 'URI path must start with "/" when authority is present.';
-      if (typeof parsed.port === "number" && (parsed.port < 0 || parsed.port > 65535))
+      if (typeof parsed2.port === "number" && (parsed2.port < 0 || parsed2.port > 65535))
         return "URI port is malformed.";
     }
     function hasMalformedPercentEncoding(component) {
@@ -46145,36 +46146,36 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       const host = matches[4];
       return hasMalformedPercentEncoding(matches[3]) || host !== undefined && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches[6]) || hasMalformedPercentEncoding(matches[7]) || hasMalformedPercentEncoding(matches[8]);
     }
-    function canonicalizeHost(parsed, options, schemeHandler, isIP) {
-      if (hasForbiddenDomainHost(parsed, options, schemeHandler, isIP)) {
-        parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+    function canonicalizeHost(parsed2, options, schemeHandler, isIP) {
+      if (hasForbiddenDomainHost(parsed2, options, schemeHandler, isIP)) {
+        parsed2.error = parsed2.error || MALFORMED_HOST_ERROR;
         return true;
       }
-      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
+      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed2.host && !isIPLiteral(parsed2.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed2.host)) {
         let url2;
         try {
-          url2 = new URL("http://" + parsed.host);
+          url2 = new URL("http://" + parsed2.host);
         } catch (e) {
-          parsed.error = parsed.error || "Host's domain name can not be converted to ASCII: " + e;
+          parsed2.error = parsed2.error || "Host's domain name can not be converted to ASCII: " + e;
           return true;
         }
         if (!isHostOnlyURL(url2)) {
-          parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+          parsed2.error = parsed2.error || MALFORMED_HOST_ERROR;
           return true;
         }
-        parsed.host = url2.hostname;
+        parsed2.host = url2.hostname;
       }
       return false;
     }
-    function hasForbiddenDomainHost(parsed, options, schemeHandler, isIP) {
-      return Boolean(parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed.host));
+    function hasForbiddenDomainHost(parsed2, options, schemeHandler, isIP) {
+      return Boolean(parsed2.host && isIP === false && !isIPLiteral(parsed2.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed2.host));
     }
     function isHostOnlyURL(url2) {
       return url2.username === "" && url2.password === "" && url2.port === "" && url2.pathname === "/" && url2.search === "" && url2.hash === "" && url2.hostname !== "";
     }
     function parseWithStatus(uri, opts) {
       const options = Object.assign({}, opts);
-      const parsed = {
+      const parsed2 = {
         scheme: undefined,
         userinfo: undefined,
         host: "",
@@ -46197,7 +46198,7 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
           uri = "//" + uri;
       const authorityMatch = uri.match(AUTHORITY_PREFIX);
       if (authorityMatch !== null && authorityMatch[1].indexOf("\\") !== -1) {
-        parsed.error = "URI authority must not contain a literal backslash.";
+        parsed2.error = "URI authority must not contain a literal backslash.";
         malformedAuthorityOrPort = true;
       }
       const introducerMatch = uri.match(AUTHORITY_INTRODUCER_REGION);
@@ -46206,90 +46207,90 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         const normalizedRegion = region.replace(/[\t\n\r]/g, "");
         if (normalizedRegion.length >= 2) {
           if (normalizedRegion.slice(0, 2) !== "//") {
-            parsed.error = parsed.error || "URI authority must not contain a literal backslash.";
+            parsed2.error = parsed2.error || "URI authority must not contain a literal backslash.";
             malformedAuthorityOrPort = true;
           } else if (region.length !== normalizedRegion.length) {
-            parsed.error = parsed.error || "URI authority introducer must not contain whitespace.";
+            parsed2.error = parsed2.error || "URI authority introducer must not contain whitespace.";
             malformedAuthorityOrPort = true;
           }
         }
       }
       const matches = uri.match(URI_PARSE);
       if (matches) {
-        parsed.scheme = matches[1];
-        parsed.userinfo = matches[3];
-        parsed.host = matches[4];
-        parsed.port = parseInt(matches[5], 10);
-        parsed.path = matches[6] || "";
-        parsed.query = matches[7];
-        parsed.fragment = matches[8];
-        if (parsed.scheme !== undefined)
-          if (VALID_SCHEME.test(parsed.scheme))
-            parsed.scheme = parsed.scheme.toLowerCase();
+        parsed2.scheme = matches[1];
+        parsed2.userinfo = matches[3];
+        parsed2.host = matches[4];
+        parsed2.port = parseInt(matches[5], 10);
+        parsed2.path = matches[6] || "";
+        parsed2.query = matches[7];
+        parsed2.fragment = matches[8];
+        if (parsed2.scheme !== undefined)
+          if (VALID_SCHEME.test(parsed2.scheme))
+            parsed2.scheme = parsed2.scheme.toLowerCase();
           else {
-            parsed.error = parsed.error || MALFORMED_SCHEME_ERROR;
+            parsed2.error = parsed2.error || MALFORMED_SCHEME_ERROR;
             malformedScheme = true;
           }
         malformedPercentEncoding = hasMalformedComponentPercentEncoding(matches);
         if (malformedPercentEncoding)
-          parsed.error = parsed.error || "URI contains malformed percent-encoding.";
-        if (isNaN(parsed.port))
-          parsed.port = matches[5];
-        const parseError = getParseError(parsed, matches);
+          parsed2.error = parsed2.error || "URI contains malformed percent-encoding.";
+        if (isNaN(parsed2.port))
+          parsed2.port = matches[5];
+        const parseError = getParseError(parsed2, matches);
         if (parseError !== undefined) {
-          parsed.error = parsed.error || parseError;
+          parsed2.error = parsed2.error || parseError;
           malformedAuthorityOrPort = true;
         }
-        if (parsed.host)
-          if (isIPv4(parsed.host) === false) {
-            const bracketedIPLiteral = isIPLiteral(parsed.host);
-            const hasIPLiteralBracket = parsed.host.indexOf("[") !== -1 || parsed.host.indexOf("]") !== -1;
-            const ipv6result = normalizeIPv6(parsed.host);
+        if (parsed2.host)
+          if (isIPv4(parsed2.host) === false) {
+            const bracketedIPLiteral = isIPLiteral(parsed2.host);
+            const hasIPLiteralBracket = parsed2.host.indexOf("[") !== -1 || parsed2.host.indexOf("]") !== -1;
+            const ipv6result = normalizeIPv6(parsed2.host);
             isIP = ipv6result.isIPV6 || ipv6result.isIPVFuture === true;
             malformedIPLiteral = hasIPLiteralBracket && (!bracketedIPLiteral || ipv6result.error === true);
-            parsed.host = isIP ? ipv6result.host : ipv6result.host.toLowerCase();
+            parsed2.host = isIP ? ipv6result.host : ipv6result.host.toLowerCase();
             if (malformedIPLiteral) {
-              parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+              parsed2.error = parsed2.error || MALFORMED_HOST_ERROR;
               malformedAuthorityOrPort = true;
             }
           } else
             isIP = true;
-        if (parsed.scheme === undefined && parsed.userinfo === undefined && parsed.host === undefined && parsed.port === undefined && parsed.query === undefined && !parsed.path)
-          parsed.reference = "same-document";
-        else if (parsed.scheme === undefined)
-          parsed.reference = "relative";
-        else if (parsed.fragment === undefined)
-          parsed.reference = "absolute";
+        if (parsed2.scheme === undefined && parsed2.userinfo === undefined && parsed2.host === undefined && parsed2.port === undefined && parsed2.query === undefined && !parsed2.path)
+          parsed2.reference = "same-document";
+        else if (parsed2.scheme === undefined)
+          parsed2.reference = "relative";
+        else if (parsed2.fragment === undefined)
+          parsed2.reference = "absolute";
         else
-          parsed.reference = "uri";
-        if (options.reference && options.reference !== "suffix" && options.reference !== parsed.reference)
-          parsed.error = parsed.error || "URI is not a " + options.reference + " reference.";
-        const schemeHandler = getSchemeHandler(options.scheme || parsed.scheme);
+          parsed2.reference = "uri";
+        if (options.reference && options.reference !== "suffix" && options.reference !== parsed2.reference)
+          parsed2.error = parsed2.error || "URI is not a " + options.reference + " reference.";
+        const schemeHandler = getSchemeHandler(options.scheme || parsed2.scheme);
         if (!malformedIPLiteral)
-          malformedHost = canonicalizeHost(parsed, options, schemeHandler, isIP);
-        if (uri.indexOf("%") !== -1 && parsed.host !== undefined && !malformedIPLiteral) {
-          let host = isIP ? parsed.host : normalizePercentEncoding(parsed.host, true);
+          malformedHost = canonicalizeHost(parsed2, options, schemeHandler, isIP);
+        if (uri.indexOf("%") !== -1 && parsed2.host !== undefined && !malformedIPLiteral) {
+          let host = isIP ? parsed2.host : normalizePercentEncoding(parsed2.host, true);
           if (!isIP)
             host = normalizePercentEncoding(host.toLowerCase());
-          parsed.host = isIP || options.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
+          parsed2.host = isIP || options.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
         }
         if (!schemeHandler || schemeHandler && !schemeHandler.skipNormalize) {
-          if (parsed.path)
-            parsed.path = normalizePathEncoding(parsed.path);
-          if (parsed.query)
-            parsed.query = normalizeQueryFragmentEncoding(parsed.query);
-          if (parsed.fragment)
-            parsed.fragment = normalizeQueryFragmentEncoding(parsed.fragment);
+          if (parsed2.path)
+            parsed2.path = normalizePathEncoding(parsed2.path);
+          if (parsed2.query)
+            parsed2.query = normalizeQueryFragmentEncoding(parsed2.query);
+          if (parsed2.fragment)
+            parsed2.fragment = normalizeQueryFragmentEncoding(parsed2.fragment);
         }
         if (schemeHandler && schemeHandler.parse) {
-          schemeHandler.parse(parsed, options);
-          if (schemeHandler === SCHEMES2.urn && parsed.nid === undefined)
+          schemeHandler.parse(parsed2, options);
+          if (schemeHandler === SCHEMES2.urn && parsed2.nid === undefined)
             malformedSchemeSpecific = true;
         }
       } else
-        parsed.error = parsed.error || "URI can not be parsed.";
+        parsed2.error = parsed2.error || "URI can not be parsed.";
       return {
-        parsed,
+        parsed: parsed2,
         malformedAuthorityOrPort,
         malformedPercentEncoding,
         malformedSchemeSpecific,
@@ -46297,16 +46298,16 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         malformedScheme
       };
     }
-    function parse6(uri, opts) {
+    function parse7(uri, opts) {
       return parseWithStatus(uri, opts).parsed;
     }
     function normalizeString(uri, opts) {
       return normalizeStringWithStatus(uri, opts).normalized;
     }
     function normalizeStringWithStatus(uri, opts) {
-      const { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme } = parseWithStatus(uri, opts);
+      const { parsed: parsed2, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme } = parseWithStatus(uri, opts);
       return {
-        normalized: malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? uri : serialize(parsed, opts),
+        normalized: malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? uri : serialize(parsed2, opts),
         malformedAuthorityOrPort,
         malformedPercentEncoding,
         malformedSchemeSpecific,
@@ -46333,7 +46334,7 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       resolveComponent,
       equal,
       serialize,
-      parse: parse6
+      parse: parse7
     };
     module.exports = fastUri;
     module.exports.default = fastUri;
@@ -50917,13 +50918,13 @@ async function discoverAuthorizationServerMetadata(authorizationServerUrl, { fet
         continue;
       throw new Error(`HTTP ${response.status} trying to load ${type === "oauth" ? "OAuth" : "OpenID provider"} metadata from ${endpointUrl}`);
     }
-    const parsed = type === "oauth" ? OAuthMetadataSchema.parse(await readMetadata(response)) : OpenIdProviderDiscoveryMetadataSchema.parse(await readMetadata(response));
+    const parsed2 = type === "oauth" ? OAuthMetadataSchema.parse(await readMetadata(response)) : OpenIdProviderDiscoveryMetadataSchema.parse(await readMetadata(response));
     if (!skipIssuerValidation) {
       const expectedIssuer = typeof authorizationServerUrl === "string" ? authorizationServerUrl : authorizationServerUrl.href;
-      if (!(parsed.issuer === expectedIssuer || expectedIssuer.endsWith("/") && parsed.issuer === expectedIssuer.slice(0, -1)))
-        throw new IssuerMismatchError("metadata", expectedIssuer, parsed.issuer);
+      if (!(parsed2.issuer === expectedIssuer || expectedIssuer.endsWith("/") && parsed2.issuer === expectedIssuer.slice(0, -1)))
+        throw new IssuerMismatchError("metadata", expectedIssuer, parsed2.issuer);
     }
-    return parsed;
+    return parsed2;
   }
 }
 async function discoverOAuthServerInfo(serverUrl, opts) {
@@ -51251,16 +51252,16 @@ function classifyProbeOutcome(outcome, context2) {
   }
 }
 function classifyResult(result, context2) {
-  const parsed = codecForVersion(MODERN_WIRE_REVISION).validateResult("server/discover", result);
-  if (!parsed.ok)
+  const parsed2 = codecForVersion(MODERN_WIRE_REVISION).validateResult("server/discover", result);
+  if (!parsed2.ok)
     return { kind: "legacy" };
-  const supportedVersions = parsed.value.supportedVersions;
+  const supportedVersions = parsed2.value.supportedVersions;
   const overlap = context2.clientModernVersions.find((version2) => supportedVersions.includes(version2));
   if (overlap !== undefined)
     return {
       kind: "modern",
       version: overlap,
-      discover: parsed.value
+      discover: parsed2.value
     };
   if (context2.fallbackAvailable)
     return { kind: "legacy" };
@@ -51361,15 +51362,15 @@ function parseRequested(data) {
 function parseJsonRpcErrorBody(body) {
   if (body === undefined || body === "")
     return;
-  let parsed;
+  let parsed2;
   try {
-    parsed = JSON.parse(body);
+    parsed2 = JSON.parse(body);
   } catch {
     return;
   }
-  if (typeof parsed !== "object" || parsed === null)
+  if (typeof parsed2 !== "object" || parsed2 === null)
     return;
-  const error62 = parsed.error;
+  const error62 = parsed2.error;
   if (typeof error62 !== "object" || error62 === null)
     return;
   const { code: code2, message, data } = error62;
@@ -51824,10 +51825,10 @@ var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, Insecu
         return;
     }
     try {
-      const parsed = JSON.parse(entry.value);
-      if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed))
+      const parsed2 = JSON.parse(entry.value);
+      if (typeof parsed2 !== "object" || parsed2 === null || Array.isArray(parsed2))
         throw new TypeError("cached document is not an object");
-      return { value: parsed };
+      return { value: parsed2 };
     } catch (error62) {
       this._reportError(error62);
       await this._deleteBoth(method, params ?? "");
@@ -51885,10 +51886,10 @@ var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, Insecu
   }
   _decodeListTools(entry) {
     try {
-      const parsed = JSON.parse(entry.value);
-      if (!Array.isArray(parsed?.tools) || !parsed.tools.every((t) => t !== null && typeof t === "object"))
+      const parsed2 = JSON.parse(entry.value);
+      if (!Array.isArray(parsed2?.tools) || !parsed2.tools.every((t) => t !== null && typeof t === "object"))
         throw new TypeError("cached tools/list document has a malformed tools array");
-      return parsed;
+      return parsed2;
     } catch (error62) {
       this._reportError(error62);
       return;
@@ -53918,10 +53919,10 @@ var withDpop = (session, getToken) => (next) => {
         }
         if (response.status === 400 && typeof text === "string" && this._isModernEnvelopedRequest(message))
           try {
-            const parsed = JSONRPCMessageSchema.parse(JSON.parse(text));
+            const parsed2 = JSONRPCMessageSchema.parse(JSON.parse(text));
             const requests = (Array.isArray(message) ? message : [message]).filter((m) => isJSONRPCRequest(m));
-            if (isJSONRPCErrorResponse(parsed) && requests.some((r) => r.id === parsed.id)) {
-              this.onmessage?.(parsed);
+            if (isJSONRPCErrorResponse(parsed2) && requests.some((r) => r.id === parsed2.id)) {
+              this.onmessage?.(parsed2);
               return;
             }
           } catch {}
@@ -56758,14 +56759,14 @@ function triState$12(schema, raw) {
       ok: false,
       reason: "not-in-era"
     };
-  const parsed = schema.safeParse(raw);
-  return parsed.success ? {
+  const parsed2 = schema.safeParse(raw);
+  return parsed2.success ? {
     ok: true,
-    value: parsed.data
+    value: parsed2.data
   } : {
     ok: false,
     reason: "invalid",
-    message: validationMessage2(parsed.error)
+    message: validationMessage2(parsed2.error)
   };
 }
 function toolNeedsLegacyWrap2(t) {
@@ -57820,14 +57821,14 @@ function triState2(schema, raw) {
       ok: false,
       reason: "not-in-era"
     };
-  const parsed = schema.safeParse(raw);
-  return parsed.success ? {
+  const parsed2 = schema.safeParse(raw);
+  return parsed2.success ? {
     ok: true,
-    value: parsed.data
+    value: parsed2.data
   } : {
     ok: false,
     reason: "invalid",
-    message: validationMessage2(parsed.error)
+    message: validationMessage2(parsed2.error)
   };
 }
 function enforceDeletedFields2(method, result) {
@@ -59276,9 +59277,9 @@ var init_src_Bhyim4Xz = __esm(() => {
             key,
             problem: "missing"
           });
-      const parsed = buildSchemas20262().RequestMetaEnvelopeSchema.safeParse(meta3);
-      if (!parsed.success)
-        for (const issue2 of parsed.error.issues) {
+      const parsed2 = buildSchemas20262().RequestMetaEnvelopeSchema.safeParse(meta3);
+      if (!parsed2.success)
+        for (const issue2 of parsed2.error.issues) {
           const path5 = issue2.path.map(String);
           const key = path5.length > 0 ? path5.join(".") : "_meta";
           if (path5.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing"))
@@ -59347,11 +59348,11 @@ var init_src_Bhyim4Xz = __esm(() => {
       const wireResultSchemas = getWireResultSchemas2();
       const wireSchema = Object.hasOwn(wireResultSchemas, method) ? wireResultSchemas[method] : undefined;
       if (wireSchema !== undefined) {
-        const parsed = wireSchema.safeParse(raw);
-        if (!parsed.success)
+        const parsed2 = wireSchema.safeParse(raw);
+        if (!parsed2.success)
           return {
             kind: "invalid",
-            error: new SdkError2(SdkErrorCode2.InvalidResult, `Invalid result for ${method}: ${validationMessage2(parsed.error)}`, { method })
+            error: new SdkError2(SdkErrorCode2.InvalidResult, `Invalid result for ${method}: ${validationMessage2(parsed2.error)}`, { method })
           };
       }
       const lifted = { ...raw };
@@ -59368,9 +59369,9 @@ var init_src_Bhyim4Xz = __esm(() => {
     checkInboundEnvelope(material) {
       if (material.envelope === undefined)
         return "Request is missing the required _meta envelope for protocol revision 2026-07-28 (io.modelcontextprotocol/protocolVersion, io.modelcontextprotocol/clientCapabilities)";
-      const parsed = buildSchemas20262().RequestMetaEnvelopeSchema.safeParse(material.envelope);
-      if (!parsed.success)
-        return `Invalid _meta envelope for protocol revision 2026-07-28: ${validationMessage2(parsed.error.issues.map((issue2) => issue2.message).join("; "))}`;
+      const parsed2 = buildSchemas20262().RequestMetaEnvelopeSchema.safeParse(material.envelope);
+      if (!parsed2.success)
+        return `Invalid _meta envelope for protocol revision 2026-07-28: ${validationMessage2(parsed2.error.issues.map((issue2) => issue2.message).join("; "))}`;
     }
   };
   ALL_CODECS2 = [rev2025Codec2, rev2026Codec2];
@@ -60166,10 +60167,10 @@ var init_src_Bhyim4Xz = __esm(() => {
         };
       } else if (maybeHandler)
         stored = async (request, ctx) => {
-          const parsed = await validateStandardSchema2(schemasOrHandler.params, { ...request.params });
-          if (!parsed.success)
-            throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Invalid params for ${method}: ${parsed.error}`);
-          return maybeHandler(parsed.data, ctx);
+          const parsed2 = await validateStandardSchema2(schemasOrHandler.params, { ...request.params });
+          if (!parsed2.success)
+            throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Invalid params for ${method}: ${parsed2.error}`);
+          return maybeHandler(parsed2.data, ctx);
         };
       else
         throw new TypeError("setRequestHandler: handler is required");
@@ -60276,10 +60277,10 @@ var init_src_Bhyim4Xz = __esm(() => {
       if (!maybeHandler)
         throw new TypeError("setNotificationHandler: handler is required");
       this._notificationHandlers.set(method, async (notification) => {
-        const parsed = await validateStandardSchema2(schemasOrHandler.params, { ...notification.params });
-        if (!parsed.success)
-          throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Invalid params for notification ${method}: ${parsed.error}`);
-        await maybeHandler(parsed.data, notification);
+        const parsed2 = await validateStandardSchema2(schemasOrHandler.params, { ...notification.params });
+        if (!parsed2.success)
+          throw new ProtocolError3(ProtocolErrorCode2.InvalidParams, `Invalid params for notification ${method}: ${parsed2.error}`);
+        await maybeHandler(parsed2.data, notification);
       });
     }
     removeNotificationHandler(method) {
@@ -60296,8 +60297,8 @@ var init_src_Bhyim4Xz = __esm(() => {
     var PARAM_REGEXP = /; *([!#$%&'*+.^_`|~0-9A-Za-z-]+) *= *("(?:[\u000b\u0020\u0021\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u000b\u0020-\u00ff])*"|[!#$%&'*+.^_`|~0-9A-Za-z-]+) */g;
     var QESC_REGEXP = /\\([\u000b\u0020-\u00ff])/g;
     var TYPE_REGEXP = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+\/[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
-    exports.parse = parse6;
-    function parse6(string4) {
+    exports.parse = parse7;
+    function parse7(string4) {
       if (!string4)
         throw new TypeError("argument string is required");
       var header = typeof string4 === "object" ? getcontenttype(string4) : string4;
@@ -64419,7 +64420,7 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       if (typeof uri === "string")
         uri = normalizeString(uri, options);
       else if (typeof uri === "object")
-        uri = parse6(serialize(uri, options), options);
+        uri = parse7(serialize(uri, options), options);
       return uri;
     }
     function resolve2(baseURI, relativeURI, options) {
@@ -64428,24 +64429,24 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       const { parsed: relativeParsed, malformedAuthorityOrPort: relativeMalformed, malformedPercentEncoding: relativeMalformedPercentEncoding, malformedSchemeSpecific: relativeMalformedSchemeSpecific, malformedHost: relativeMalformedHost, malformedScheme: relativeMalformedScheme } = parseWithStatus(relativeURI, schemelessOptions);
       if (baseMalformed || relativeMalformed || baseMalformedPercentEncoding || relativeMalformedPercentEncoding || baseMalformedSchemeSpecific || relativeMalformedSchemeSpecific || baseMalformedHost || relativeMalformedHost || baseMalformedScheme || relativeMalformedScheme)
         throw new Error(baseParsed.error || relativeParsed.error || "URI is malformed.");
-      const resolved = resolveComponent(baseParsed, relativeParsed, schemelessOptions, true);
-      const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved.scheme);
-      const resolvedHost = resolved.host;
+      const resolved2 = resolveComponent(baseParsed, relativeParsed, schemelessOptions, true);
+      const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved2.scheme);
+      const resolvedHost = resolved2.host;
       const resolvedHostIsIP = resolvedHost !== undefined && resolvedHost !== "" && (isIPv4(resolvedHost) || normalizeIPv6(resolvedHost).isIPV6);
-      if (hasForbiddenDomainHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP))
+      if (hasForbiddenDomainHost(resolved2, options || {}, resolvedSchemeHandler, resolvedHostIsIP))
         throw new Error(MALFORMED_HOST_ERROR);
-      canonicalizeHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
+      canonicalizeHost(resolved2, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
       const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !/\P{ASCII}/u.test(resolvedHost);
-      if (resolved.error && !encodedASCIIHost)
-        throw new Error(resolved.error);
+      if (resolved2.error && !encodedASCIIHost)
+        throw new Error(resolved2.error);
       schemelessOptions.skipEscape = true;
-      return serialize(resolved, schemelessOptions);
+      return serialize(resolved2, schemelessOptions);
     }
     function resolveComponent(base2, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
-        base2 = parse6(serialize(base2, options), options);
-        relative = parse6(serialize(relative, options), options);
+        base2 = parse7(serialize(base2, options), options);
+        relative = parse7(serialize(relative, options), options);
       }
       options = options || {};
       if (!options.tolerant && relative.scheme) {
@@ -64561,10 +64562,10 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
     const URI_PARSE = /^(?:([^#/:?]+):)?(?:\/\/((?:([^#/?@]*)@)?(\[[^#/?\]]+\]|[^#/:?]*)(?::(\d*))?))?([^#?]*)(?:\?([^#]*))?(?:#((?:.|[\n\r])*))?/u;
     const AUTHORITY_PREFIX = /^(?:[^#/:?]+:)?\/\/([^/?#]*)/;
     const AUTHORITY_INTRODUCER_REGION = /^(?:[^#/:?]+:)?([/\\\t\n\r]*)/;
-    function getParseError(parsed, matches) {
-      if (matches[2] !== undefined && parsed.path && parsed.path[0] !== "/")
+    function getParseError(parsed2, matches) {
+      if (matches[2] !== undefined && parsed2.path && parsed2.path[0] !== "/")
         return 'URI path must start with "/" when authority is present.';
-      if (typeof parsed.port === "number" && (parsed.port < 0 || parsed.port > 65535))
+      if (typeof parsed2.port === "number" && (parsed2.port < 0 || parsed2.port > 65535))
         return "URI port is malformed.";
     }
     function hasMalformedPercentEncoding(component) {
@@ -64585,36 +64586,36 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       const host = matches[4];
       return hasMalformedPercentEncoding(matches[3]) || host !== undefined && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches[6]) || hasMalformedPercentEncoding(matches[7]) || hasMalformedPercentEncoding(matches[8]);
     }
-    function canonicalizeHost(parsed, options, schemeHandler, isIP) {
-      if (hasForbiddenDomainHost(parsed, options, schemeHandler, isIP)) {
-        parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+    function canonicalizeHost(parsed2, options, schemeHandler, isIP) {
+      if (hasForbiddenDomainHost(parsed2, options, schemeHandler, isIP)) {
+        parsed2.error = parsed2.error || MALFORMED_HOST_ERROR;
         return true;
       }
-      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
+      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed2.host && !isIPLiteral(parsed2.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed2.host)) {
         let url2;
         try {
-          url2 = new URL("http://" + parsed.host);
+          url2 = new URL("http://" + parsed2.host);
         } catch (e) {
-          parsed.error = parsed.error || "Host's domain name can not be converted to ASCII: " + e;
+          parsed2.error = parsed2.error || "Host's domain name can not be converted to ASCII: " + e;
           return true;
         }
         if (!isHostOnlyURL(url2)) {
-          parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+          parsed2.error = parsed2.error || MALFORMED_HOST_ERROR;
           return true;
         }
-        parsed.host = url2.hostname;
+        parsed2.host = url2.hostname;
       }
       return false;
     }
-    function hasForbiddenDomainHost(parsed, options, schemeHandler, isIP) {
-      return Boolean(parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed.host));
+    function hasForbiddenDomainHost(parsed2, options, schemeHandler, isIP) {
+      return Boolean(parsed2.host && isIP === false && !isIPLiteral(parsed2.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed2.host));
     }
     function isHostOnlyURL(url2) {
       return url2.username === "" && url2.password === "" && url2.port === "" && url2.pathname === "/" && url2.search === "" && url2.hash === "" && url2.hostname !== "";
     }
     function parseWithStatus(uri, opts) {
       const options = Object.assign({}, opts);
-      const parsed = {
+      const parsed2 = {
         scheme: undefined,
         userinfo: undefined,
         host: "",
@@ -64637,7 +64638,7 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
           uri = "//" + uri;
       const authorityMatch = uri.match(AUTHORITY_PREFIX);
       if (authorityMatch !== null && authorityMatch[1].indexOf("\\") !== -1) {
-        parsed.error = "URI authority must not contain a literal backslash.";
+        parsed2.error = "URI authority must not contain a literal backslash.";
         malformedAuthorityOrPort = true;
       }
       const introducerMatch = uri.match(AUTHORITY_INTRODUCER_REGION);
@@ -64646,90 +64647,90 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         const normalizedRegion = region.replace(/[\t\n\r]/g, "");
         if (normalizedRegion.length >= 2) {
           if (normalizedRegion.slice(0, 2) !== "//") {
-            parsed.error = parsed.error || "URI authority must not contain a literal backslash.";
+            parsed2.error = parsed2.error || "URI authority must not contain a literal backslash.";
             malformedAuthorityOrPort = true;
           } else if (region.length !== normalizedRegion.length) {
-            parsed.error = parsed.error || "URI authority introducer must not contain whitespace.";
+            parsed2.error = parsed2.error || "URI authority introducer must not contain whitespace.";
             malformedAuthorityOrPort = true;
           }
         }
       }
       const matches = uri.match(URI_PARSE);
       if (matches) {
-        parsed.scheme = matches[1];
-        parsed.userinfo = matches[3];
-        parsed.host = matches[4];
-        parsed.port = parseInt(matches[5], 10);
-        parsed.path = matches[6] || "";
-        parsed.query = matches[7];
-        parsed.fragment = matches[8];
-        if (parsed.scheme !== undefined)
-          if (VALID_SCHEME.test(parsed.scheme))
-            parsed.scheme = parsed.scheme.toLowerCase();
+        parsed2.scheme = matches[1];
+        parsed2.userinfo = matches[3];
+        parsed2.host = matches[4];
+        parsed2.port = parseInt(matches[5], 10);
+        parsed2.path = matches[6] || "";
+        parsed2.query = matches[7];
+        parsed2.fragment = matches[8];
+        if (parsed2.scheme !== undefined)
+          if (VALID_SCHEME.test(parsed2.scheme))
+            parsed2.scheme = parsed2.scheme.toLowerCase();
           else {
-            parsed.error = parsed.error || MALFORMED_SCHEME_ERROR;
+            parsed2.error = parsed2.error || MALFORMED_SCHEME_ERROR;
             malformedScheme = true;
           }
         malformedPercentEncoding = hasMalformedComponentPercentEncoding(matches);
         if (malformedPercentEncoding)
-          parsed.error = parsed.error || "URI contains malformed percent-encoding.";
-        if (isNaN(parsed.port))
-          parsed.port = matches[5];
-        const parseError = getParseError(parsed, matches);
+          parsed2.error = parsed2.error || "URI contains malformed percent-encoding.";
+        if (isNaN(parsed2.port))
+          parsed2.port = matches[5];
+        const parseError = getParseError(parsed2, matches);
         if (parseError !== undefined) {
-          parsed.error = parsed.error || parseError;
+          parsed2.error = parsed2.error || parseError;
           malformedAuthorityOrPort = true;
         }
-        if (parsed.host)
-          if (isIPv4(parsed.host) === false) {
-            const bracketedIPLiteral = isIPLiteral(parsed.host);
-            const hasIPLiteralBracket = parsed.host.indexOf("[") !== -1 || parsed.host.indexOf("]") !== -1;
-            const ipv6result = normalizeIPv6(parsed.host);
+        if (parsed2.host)
+          if (isIPv4(parsed2.host) === false) {
+            const bracketedIPLiteral = isIPLiteral(parsed2.host);
+            const hasIPLiteralBracket = parsed2.host.indexOf("[") !== -1 || parsed2.host.indexOf("]") !== -1;
+            const ipv6result = normalizeIPv6(parsed2.host);
             isIP = ipv6result.isIPV6 || ipv6result.isIPVFuture === true;
             malformedIPLiteral = hasIPLiteralBracket && (!bracketedIPLiteral || ipv6result.error === true);
-            parsed.host = isIP ? ipv6result.host : ipv6result.host.toLowerCase();
+            parsed2.host = isIP ? ipv6result.host : ipv6result.host.toLowerCase();
             if (malformedIPLiteral) {
-              parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+              parsed2.error = parsed2.error || MALFORMED_HOST_ERROR;
               malformedAuthorityOrPort = true;
             }
           } else
             isIP = true;
-        if (parsed.scheme === undefined && parsed.userinfo === undefined && parsed.host === undefined && parsed.port === undefined && parsed.query === undefined && !parsed.path)
-          parsed.reference = "same-document";
-        else if (parsed.scheme === undefined)
-          parsed.reference = "relative";
-        else if (parsed.fragment === undefined)
-          parsed.reference = "absolute";
+        if (parsed2.scheme === undefined && parsed2.userinfo === undefined && parsed2.host === undefined && parsed2.port === undefined && parsed2.query === undefined && !parsed2.path)
+          parsed2.reference = "same-document";
+        else if (parsed2.scheme === undefined)
+          parsed2.reference = "relative";
+        else if (parsed2.fragment === undefined)
+          parsed2.reference = "absolute";
         else
-          parsed.reference = "uri";
-        if (options.reference && options.reference !== "suffix" && options.reference !== parsed.reference)
-          parsed.error = parsed.error || "URI is not a " + options.reference + " reference.";
-        const schemeHandler = getSchemeHandler(options.scheme || parsed.scheme);
+          parsed2.reference = "uri";
+        if (options.reference && options.reference !== "suffix" && options.reference !== parsed2.reference)
+          parsed2.error = parsed2.error || "URI is not a " + options.reference + " reference.";
+        const schemeHandler = getSchemeHandler(options.scheme || parsed2.scheme);
         if (!malformedIPLiteral)
-          malformedHost = canonicalizeHost(parsed, options, schemeHandler, isIP);
-        if (uri.indexOf("%") !== -1 && parsed.host !== undefined && !malformedIPLiteral) {
-          let host = isIP ? parsed.host : normalizePercentEncoding(parsed.host, true);
+          malformedHost = canonicalizeHost(parsed2, options, schemeHandler, isIP);
+        if (uri.indexOf("%") !== -1 && parsed2.host !== undefined && !malformedIPLiteral) {
+          let host = isIP ? parsed2.host : normalizePercentEncoding(parsed2.host, true);
           if (!isIP)
             host = normalizePercentEncoding(host.toLowerCase());
-          parsed.host = isIP || options.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
+          parsed2.host = isIP || options.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
         }
         if (!schemeHandler || schemeHandler && !schemeHandler.skipNormalize) {
-          if (parsed.path)
-            parsed.path = normalizePathEncoding(parsed.path);
-          if (parsed.query)
-            parsed.query = normalizeQueryFragmentEncoding(parsed.query);
-          if (parsed.fragment)
-            parsed.fragment = normalizeQueryFragmentEncoding(parsed.fragment);
+          if (parsed2.path)
+            parsed2.path = normalizePathEncoding(parsed2.path);
+          if (parsed2.query)
+            parsed2.query = normalizeQueryFragmentEncoding(parsed2.query);
+          if (parsed2.fragment)
+            parsed2.fragment = normalizeQueryFragmentEncoding(parsed2.fragment);
         }
         if (schemeHandler && schemeHandler.parse) {
-          schemeHandler.parse(parsed, options);
-          if (schemeHandler === SCHEMES2.urn && parsed.nid === undefined)
+          schemeHandler.parse(parsed2, options);
+          if (schemeHandler === SCHEMES2.urn && parsed2.nid === undefined)
             malformedSchemeSpecific = true;
         }
       } else
-        parsed.error = parsed.error || "URI can not be parsed.";
+        parsed2.error = parsed2.error || "URI can not be parsed.";
       return {
-        parsed,
+        parsed: parsed2,
         malformedAuthorityOrPort,
         malformedPercentEncoding,
         malformedSchemeSpecific,
@@ -64737,16 +64738,16 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         malformedScheme
       };
     }
-    function parse6(uri, opts) {
+    function parse7(uri, opts) {
       return parseWithStatus(uri, opts).parsed;
     }
     function normalizeString(uri, opts) {
       return normalizeStringWithStatus(uri, opts).normalized;
     }
     function normalizeStringWithStatus(uri, opts) {
-      const { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme } = parseWithStatus(uri, opts);
+      const { parsed: parsed2, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme } = parseWithStatus(uri, opts);
       return {
-        normalized: malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? uri : serialize(parsed, opts),
+        normalized: malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? uri : serialize(parsed2, opts),
         malformedAuthorityOrPort,
         malformedPercentEncoding,
         malformedSchemeSpecific,
@@ -64773,7 +64774,7 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       resolveComponent,
       equal,
       serialize,
-      parse: parse6
+      parse: parse7
     };
     module.exports = fastUri;
     module.exports.default = fastUri;
@@ -72782,6 +72783,73 @@ function lineCounter2(text) {
 }
 
 // packages/ingest/src/shell-forms.ts
+function shellForms(line, options = {}) {
+  const out = emptyForms();
+  const ctx = { cwd: options.cwd ?? "", out, saved: [], hiddenPs: new Set, budget: MAX_COMMANDS };
+  if (typeof line === "string")
+    readText(ctx, line, 0);
+  else {
+    const whole = line.command.trim();
+    const command = whole.slice(0, MAX_TEXT);
+    if (command.length < whole.length)
+      out.truncated = true;
+    let room = MAX_TEXT - command.length;
+    const args = [];
+    for (const a of line.args ?? []) {
+      if (room <= 0) {
+        out.truncated = true;
+        break;
+      }
+      const text = a.slice(0, room);
+      if (text.length < a.length)
+        out.truncated = true;
+      room -= text.length + 1;
+      args.push(literal2(text));
+    }
+    const shell = options.shell ?? (/\s/.test(command) && !WINDOWS_PROGRAM.test(command));
+    if (options.shell === true) {
+      const quote2 = (a) => /\s/.test(a) ? `'${a.replaceAll("'", "'\\''")}'` : a;
+      readText(ctx, [command, ...args.map((a) => quote2(a.text))].join(" "), 0);
+    } else if (shell) {
+      const { cmds, code } = parse6(command);
+      if (psRunsDownload(code))
+        out.pipesDownloadToShell = true;
+      const last = cmds[cmds.length - 1];
+      if (last)
+        last.words.push(...args);
+      else if (args.length)
+        cmds.push({ words: args, pipedIn: false, redirects: [], heredoc: null });
+      readCommands(ctx, cmds, 0);
+    } else if (command)
+      readCommands(ctx, [{ words: [literal2(command), ...args], pipedIn: false, redirects: [], heredoc: null }], 0);
+  }
+  for (const s of ctx.saved)
+    s.request.saves = true;
+  for (const s of ctx.saved) {
+    const runs = out.runs.filter((r) => r.path === s.path);
+    if (!runs.length)
+      continue;
+    s.request.runs = true;
+    if (runs.some((r) => POWERSHELL.has(r.by) && ctx.hiddenPs.has(r.path)))
+      out.hiddenPowerShellDownload = true;
+  }
+  const requests = new Map;
+  for (const r of out.requests) {
+    const key = `${r.url}\x00${r.sends}`;
+    const had = requests.get(key);
+    if (had) {
+      had.runs ||= r.runs;
+      had.saves ||= r.saves;
+    } else
+      requests.set(key, r);
+  }
+  out.requests = [...requests.values()];
+  out.runs = uniqueBy(out.runs, (r) => `${r.by}\x00${r.path}`);
+  out.writes = [...new Set(out.writes)];
+  out.executable = [...new Set(out.executable)];
+  out.lines = [...new Set(out.lines)];
+  return out;
+}
 function isPublicIp(host) {
   const h = host.replace(/^\[|\]$/g, "").toLowerCase();
   if (/^\d{1,10}$/.test(h)) {
@@ -72841,8 +72909,291 @@ function isQualifyingHost(host) {
     return isPublicIp(h);
   return h.includes(".") && !isReservedName(h);
 }
+var MAX_DEPTH = 4;
+var MAX_TEXT = 1e5;
+var SHELL_MAX_TEXT = MAX_TEXT;
+var MAX_COMMANDS = 4000;
+var WINDOWS_PROGRAM = /^[a-z]:\\|\.(?:exe|cmd|bat)$/i;
+var literal2 = (text) => ({ text, subs: [] });
+var emptyForms = () => ({
+  pipesDownloadToShell: false,
+  hiddenPowerShellDownload: false,
+  requests: [],
+  runs: [],
+  writes: [],
+  executable: [],
+  lines: [],
+  argv: [],
+  truncated: false
+});
+function readText(ctx, text, depth) {
+  if (depth > MAX_DEPTH || ctx.budget <= 0) {
+    if (text.trim())
+      ctx.out.truncated = true;
+    return [];
+  }
+  if (text.length > MAX_TEXT)
+    ctx.out.truncated = true;
+  const { cmds, code } = parse6(text.length > MAX_TEXT ? text.slice(0, MAX_TEXT) : text);
+  if (psRunsDownload(code))
+    ctx.out.pipesDownloadToShell = true;
+  return readCommands(ctx, cmds, depth);
+}
 var ESCAPABLE = new Set([...` 	"'\\$\`|&;<>(){}#*?[]~!
 `]);
+var ROUTE_GROUP = /^\([\w.@+-]{1,120}\)(?=\/)/;
+function parse6(src) {
+  const cmds = [];
+  let cur = { words: [], pipedIn: false, redirects: [], heredoc: null };
+  let text = "";
+  let subs = [];
+  let started = false;
+  let quoted = false;
+  let redirect = null;
+  const heredocs = [];
+  const bodies = [];
+  const endWord = () => {
+    if (!started)
+      return;
+    const w = { text, subs, ...quoted ? { quoted } : {} };
+    if (redirect !== null) {
+      if (redirect === "<<" || redirect === "<<-")
+        heredocs.push({ cmd: cur, delim: text, tabs: redirect === "<<-" });
+      else
+        cur.redirects.push({ op: redirect, target: w });
+      redirect = null;
+    } else
+      cur.words.push(w);
+    text = "";
+    subs = [];
+    started = false;
+    quoted = false;
+  };
+  const endCommand = (pipe2) => {
+    endWord();
+    redirect = null;
+    if (cur.words.length || cur.redirects.length || heredocs.some((h) => h.cmd === cur))
+      cmds.push(cur);
+    cur = { words: [], pipedIn: pipe2, redirects: [], heredoc: null };
+  };
+  const begin = () => {
+    if (!started)
+      quoted = false;
+    started = true;
+  };
+  const continueLine = (j) => {
+    if (heredocs.length)
+      return j;
+    while (j < src.length && (src[j] === " " || src[j] === "\t" || src[j] === "\r" || src[j] === `
+`))
+      j++;
+    return j;
+  };
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    const next = src[i + 1];
+    if (c === " " || c === "\t" || c === "\r") {
+      endWord();
+      i++;
+    } else if (c === `
+`) {
+      endCommand(false);
+      i++;
+      for (const h of heredocs.splice(0)) {
+        const start = i;
+        let body = "";
+        for (;; ) {
+          if (i >= src.length)
+            break;
+          const nl = src.indexOf(`
+`, i);
+          const end = nl < 0 ? src.length : nl;
+          const raw = src.slice(i, end).replace(/\r$/, "");
+          i = nl < 0 ? src.length : nl + 1;
+          if ((h.tabs ? raw.replace(/^\t+/, "") : raw) === h.delim)
+            break;
+          body += `${h.tabs ? raw.replace(/^\t+/, "") : raw}
+`;
+        }
+        h.cmd.heredoc = (h.cmd.heredoc ?? "") + body;
+        bodies.push([start, i]);
+      }
+    } else if (c === "\\") {
+      if (next === `
+`)
+        i += 2;
+      else if (next !== undefined && ESCAPABLE.has(next)) {
+        begin();
+        text += next;
+        i += 2;
+      } else {
+        begin();
+        text += c;
+        i++;
+      }
+    } else if (c === "'") {
+      if (!started)
+        quoted = true;
+      started = true;
+      const end = src.indexOf("'", i + 1);
+      const stop = end < 0 ? src.length : end;
+      text += src.slice(i + 1, stop);
+      i = stop + 1;
+    } else if (c === '"') {
+      if (!started)
+        quoted = true;
+      started = true;
+      i++;
+      while (i < src.length && src[i] !== '"') {
+        const d = src[i];
+        if (d === "\\" && i + 1 < src.length) {
+          const e = src[i + 1];
+          text += '"\\$`\n'.includes(e) ? e === `
+` ? "" : e : `\\${e}`;
+          i += 2;
+        } else if (d === "$" && src[i + 1] === "(" && src[i + 2] !== "(") {
+          const [body, end] = readParen(src, i + 2);
+          subs.push({ body, process: false });
+          text += `$(${body})`;
+          i = end;
+        } else if (d === "`") {
+          const [body, end] = readBacktick(src, i + 1);
+          subs.push({ body, process: false });
+          text += `$(${body})`;
+          i = end;
+        } else {
+          text += d;
+          i++;
+        }
+      }
+      i++;
+    } else if (c === "$" && next === "(" && src[i + 2] !== "(") {
+      const [body, end] = readParen(src, i + 2);
+      begin();
+      subs.push({ body, process: false });
+      text += `$(${body})`;
+      i = end;
+    } else if (c === "`") {
+      const [body, end] = readBacktick(src, i + 1);
+      begin();
+      subs.push({ body, process: false });
+      text += `$(${body})`;
+      i = end;
+    } else if ((c === "<" || c === ">") && next === "(" && !started) {
+      const [body, end] = readParen(src, i + 2);
+      begin();
+      subs.push({ body, process: true });
+      text += `${c}(${body})`;
+      i = end;
+    } else if (c === "#" && !started) {
+      while (i < src.length && src[i] !== `
+`)
+        i++;
+    } else if (c === "|") {
+      if (next === "|") {
+        endCommand(false);
+        i = continueLine(i + 2);
+      } else {
+        endCommand(true);
+        i = continueLine(i + (next === "&" ? 2 : 1));
+      }
+    } else if (c === "&") {
+      if (next === "&") {
+        endCommand(false);
+        i = continueLine(i + 2);
+      } else if (next === ">") {
+        endWord();
+        const op = src[i + 2] === ">" ? "&>>" : "&>";
+        redirect = op;
+        i += op.length;
+      } else {
+        endCommand(false);
+        i++;
+      }
+    } else if (c === "(" && started && text.endsWith("/") && ROUTE_GROUP.test(src.slice(i, i + 130))) {
+      const seg = ROUTE_GROUP.exec(src.slice(i, i + 130))[0];
+      text += seg;
+      i += seg.length;
+    } else if (c === ";" || c === "(" || c === ")") {
+      endCommand(false);
+      i++;
+    } else if (c === ">" || c === "<") {
+      let fd = "";
+      if (started && /^\d+$/.test(text) && !subs.length) {
+        fd = text;
+        text = "";
+        started = false;
+      } else
+        endWord();
+      let op = fd + c;
+      let j = i + 1;
+      while (j < src.length && (src[j] === ">" || src[j] === "<" || src[j] === "&" || src[j] === "|")) {
+        op += src[j];
+        j++;
+      }
+      if (op === "<<" && src[j] === "-") {
+        op = "<<-";
+        j++;
+      }
+      redirect = op;
+      i = j;
+    } else {
+      begin();
+      text += c;
+      i++;
+    }
+  }
+  endCommand(false);
+  let code = src;
+  for (let k = bodies.length - 1;k >= 0; k--) {
+    const [a, b] = bodies[k];
+    code = `${code.slice(0, a)}${code.slice(b)}`;
+  }
+  return { cmds, code };
+}
+function readParen(src, start) {
+  let depth = 1;
+  let i = start;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "\\")
+      i += 2;
+    else if (c === "'") {
+      const end = src.indexOf("'", i + 1);
+      i = end < 0 ? src.length : end + 1;
+    } else if (c === '"') {
+      i++;
+      while (i < src.length && src[i] !== '"')
+        i += src[i] === "\\" ? 2 : 1;
+      i++;
+    } else if (c === "(") {
+      depth++;
+      i++;
+    } else if (c === ")") {
+      depth--;
+      if (depth === 0)
+        return [src.slice(start, i), i + 1];
+      i++;
+    } else
+      i++;
+  }
+  return [src.slice(start), src.length];
+}
+function readBacktick(src, start) {
+  let i = start;
+  let body = "";
+  while (i < src.length && src[i] !== "`") {
+    if (src[i] === "\\" && src[i + 1] === "`") {
+      body += "`";
+      i += 2;
+    } else {
+      body += src[i];
+      i++;
+    }
+  }
+  return [body, i + 1];
+}
 var SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "ash", "mksh"]);
 var POWERSHELL = new Set(["powershell", "pwsh"]);
 var NODES = new Set(["node", "nodejs", "tsx"]);
@@ -72910,6 +73261,285 @@ var KNOWN_NAMES = new Set([
   "cp",
   "mv"
 ]);
+var DATA_EXT = /\.(?:woff2?|ttf|otf|eot|orc|png|jpe?g|gif|ico|mp3|mp4|dat|bin)$/i;
+var SCRIPT_EXT = /\.(?:[cm]?[jt]sx?|py[wz]?|sh|bash|zsh|ps1|psm1|bat|cmd|vbs|vbe|wsf|rb|pl)$/i;
+function nameOf(word) {
+  const base = word.slice(word.lastIndexOf("/") + 1).toLowerCase().replace(/\.exe$/, "");
+  if (!base.includes("\\"))
+    return base;
+  const stripped = base.replaceAll("\\", "").replace(/\.exe$/, "");
+  return KNOWN_NAMES.has(stripped) ? stripped : base.slice(base.lastIndexOf("\\") + 1).replace(/\.exe$/, "");
+}
+function wrapperOptions(words, at, name) {
+  const spec = WRAPPERS[name];
+  let i = at;
+  const title = () => {
+    if (name === "start" && words[i]?.quoted && i + 1 < words.length)
+      i++;
+  };
+  title();
+  while (i < words.length) {
+    const w = words[i];
+    const f = w.text;
+    if (name === "env" && /^[A-Za-z_][A-Za-z0-9_]*=/.test(f))
+      i++;
+    else if (name === "start" && /^\/[a-z]+$/i.test(f))
+      i += /^\/d$/i.test(f) ? 2 : 1;
+    else if (f === "--")
+      return i + 1 - at;
+    else if (f.startsWith("--"))
+      i += !f.includes("=") && spec.long?.includes(f.slice(2)) ? 2 : 1;
+    else if (f.startsWith("-") && f.length > 1) {
+      let take = 1;
+      for (let j = 1;j < f.length; j++) {
+        if (!spec.short.includes(f[j]))
+          continue;
+        if (j === f.length - 1)
+          take = 2;
+        break;
+      }
+      i += take;
+    } else
+      break;
+  }
+  title();
+  return i - at;
+}
+function programWords(words) {
+  let i = 0;
+  while (i < words.length) {
+    const w = words[i].text;
+    if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(w) || KEYWORDS.has(w)) {
+      i++;
+      continue;
+    }
+    const name = nameOf(w);
+    if (!(name in WRAPPERS))
+      break;
+    i += 1 + wrapperOptions(words, i + 1, name);
+  }
+  return words.slice(i);
+}
+var STDOUT_REDIRECT = /^(?:1?>>?|1?>\||&>>?)$/;
+function stdoutFile(cmd) {
+  for (let k = cmd.redirects.length - 1;k >= 0; k--) {
+    const r = cmd.redirects[k];
+    if (STDOUT_REDIRECT.test(r.op))
+      return r;
+  }
+  return null;
+}
+function readCommands(ctx, cmds, depth) {
+  const { out } = ctx;
+  let flowing = [];
+  for (const cmd of cmds) {
+    if (ctx.budget-- <= 0) {
+      ctx.out.truncated = true;
+      break;
+    }
+    if (!cmd.pipedIn)
+      flowing = [];
+    const words = programWords(cmd.words);
+    out.lines.push(cmd.words.map((w) => w.text).join(" "));
+    if (words.length && words.length < cmd.words.length)
+      out.lines.push(words.map((w) => w.text).join(" "));
+    if (words.length)
+      out.argv.push(words.map((w) => w.text));
+    const req = readCommand(ctx, cmd, words, depth);
+    if (words.length && flowing.length && readsScriptFromStdin(words)) {
+      markRuns(ctx, flowing);
+      flowing = [];
+    }
+    const name = words.length ? nameOf(words[0].text) : "";
+    if (name === "tee" && flowing.length) {
+      for (const a of words.slice(1)) {
+        if (a.text.startsWith("-"))
+          continue;
+        const p = resolvePath(a.text, ctx.cwd);
+        if (p !== null && p !== "/dev/null")
+          for (const r of flowing)
+            ctx.saved.push({ path: p, request: r });
+      }
+    }
+    const toFile = stdoutFile(cmd);
+    if (req && toStdout(words) && !toFile)
+      flowing.push(req);
+    if (toFile) {
+      const p = resolvePath(toFile.target.text, ctx.cwd);
+      const reqs = req && toStdout(words) ? [...flowing, req] : flowing;
+      if (p !== null && p !== "/dev/null")
+        for (const r of reqs)
+          ctx.saved.push({ path: p, request: r });
+      flowing = [];
+    }
+  }
+  return flowing;
+}
+function readCommand(ctx, cmd, words, depth) {
+  const { out } = ctx;
+  const stdinShell = words.length > 0 && readsScriptFromStdin(words);
+  for (const r of cmd.redirects) {
+    for (const s of r.target.subs) {
+      const dls = subHasDownload(ctx, s.body, depth);
+      if (dls.length && stdinShell && (r.op === "<" || r.op === "<<<" || r.op === "0<"))
+        markRuns(ctx, dls);
+    }
+    if (!/>/.test(r.op) || r.target.text.startsWith("&") || r.target.subs.length)
+      continue;
+    if (r.op.endsWith("&") && /^(\d+|-)$/.test(r.target.text))
+      continue;
+    const p = resolvePath(r.target.text, ctx.cwd);
+    if (p !== null && p !== "/dev/null")
+      out.writes.push(p);
+  }
+  if (cmd.heredoc !== null && stdinShell)
+    readText(ctx, cmd.heredoc, depth + 1);
+  for (const w of cmd.words)
+    if (w !== words[0])
+      for (const s of w.subs)
+        subHasDownload(ctx, s.body, depth);
+  if (!words.length)
+    return null;
+  const head = words[0];
+  const name = nameOf(head.text);
+  const args = words.slice(1);
+  for (const s of head.subs)
+    if (!s.process)
+      markRuns(ctx, subHasDownload(ctx, s.body, depth));
+  if (DOWNLOADERS.has(name))
+    return readDownload(ctx, name, args);
+  if (name === "eval" || IEX.has(name)) {
+    readText(ctx, args.map((a) => a.text).join(" "), depth + 1);
+    return null;
+  }
+  if (name === "chmod") {
+    const mode = args.find((a) => !a.text.startsWith("-") || /^-[0-7]+$/.test(a.text));
+    const octal = /^[0-7]{3,4}$/.test(mode?.text ?? "") && /[1357]/.test((mode?.text ?? "").slice(-3));
+    if (mode && (octal || /(?:^|,)[ugoa]*\+[rwxXst]*x/.test(mode.text))) {
+      for (const a of args.slice(args.indexOf(mode) + 1)) {
+        const p = resolvePath(a.text, ctx.cwd);
+        if (p !== null)
+          out.executable.push(p);
+      }
+    }
+    return null;
+  }
+  if (name === "tee") {
+    for (const a of args) {
+      if (a.text.startsWith("-"))
+        continue;
+      const p = resolvePath(a.text, ctx.cwd);
+      if (p !== null && p !== "/dev/null")
+        out.writes.push(p);
+    }
+    return null;
+  }
+  if (name === "cp" || name === "mv") {
+    const ops = args.filter((a) => !a.text.startsWith("-"));
+    const last = ops[ops.length - 1];
+    if (ops.length >= 2 && last) {
+      const p = resolvePath(last.text, ctx.cwd);
+      if (p !== null)
+        out.writes.push(p);
+    }
+    return null;
+  }
+  if (SOURCE.has(name)) {
+    const file2 = args[0];
+    if (file2)
+      scriptOperand(ctx, file2, name, depth);
+    return null;
+  }
+  if (SHELLS.has(name)) {
+    readShell(ctx, name, args, depth);
+    return null;
+  }
+  if (POWERSHELL.has(name)) {
+    readPowerShell(ctx, name, args, depth);
+    return null;
+  }
+  if (NODES.has(name) || PYTHONS.has(name) || name === "bun" || name === "deno") {
+    readScriptInterpreter(ctx, name, args, depth);
+    return null;
+  }
+  if (name === "cmd") {
+    const at = args.findIndex((a) => /^\/[ck]$/i.test(a.text));
+    if (at >= 0)
+      readText(ctx, args.slice(at + 1).map((a) => a.text).join(" "), depth + 1);
+    return null;
+  }
+  if (name === "wscript" || name === "cscript") {
+    const file2 = args.find((a) => !a.text.startsWith("//"));
+    if (file2)
+      addRun(ctx, file2.text, name);
+    return null;
+  }
+  if (/[/\\]/.test(head.text) && !head.text.includes("://") && !head.subs.length)
+    addRun(ctx, head.text, "");
+  return null;
+}
+function subHasDownload(ctx, body, depth) {
+  if (depth > MAX_DEPTH)
+    return [];
+  return readText(ctx, body, depth + 1);
+}
+function markRuns(ctx, downloads) {
+  if (!downloads.length)
+    return;
+  ctx.out.pipesDownloadToShell = true;
+  for (const r of downloads)
+    r.runs = true;
+}
+function scriptOperand(ctx, word, by, depth) {
+  const proc = word.subs.find((s) => s.process && word.text.startsWith("<("));
+  if (proc) {
+    markRuns(ctx, subHasDownload(ctx, proc.body, depth));
+    return;
+  }
+  if (word.text === "-")
+    return;
+  addRun(ctx, word.text, SOURCE.has(by) ? "" : by);
+}
+function shellOptions(args) {
+  let code = false;
+  let stdin = false;
+  let i = 0;
+  for (;i < args.length; i++) {
+    const a = args[i];
+    if (a === "--" || a === "-")
+      return { at: a === "--" ? i + 1 : i, code, stdin: stdin || a === "-" };
+    if (a === "--rcfile" || a === "--init-file") {
+      i++;
+      continue;
+    }
+    if (a.startsWith("--"))
+      continue;
+    if (/^[-+][oO]$/.test(a)) {
+      i++;
+      continue;
+    }
+    if (!/^[-+][a-zA-Z]+$/.test(a))
+      break;
+    if (a.startsWith("-") && a.includes("c"))
+      code = true;
+    if (a.startsWith("-") && a.includes("s"))
+      stdin = true;
+    if (/[oO]$/.test(a))
+      i++;
+  }
+  return { at: i, code, stdin };
+}
+function readShell(ctx, name, args, depth) {
+  const { at, code, stdin } = shellOptions(args.map((a) => a.text));
+  const operand = args[at];
+  if (code) {
+    if (operand)
+      readText(ctx, operand.text, depth + 1);
+    return;
+  }
+  if (operand && !stdin)
+    scriptOperand(ctx, operand, name, depth);
+}
 var NODE_VALUE = new Set([
   "-r",
   "--require",
@@ -72935,6 +73565,196 @@ var NODE_VALUE = new Set([
   "--tsconfig"
 ]);
 var PYTHON_VALUE = new Set(["-W", "-X", "-Q", "--check-hash-based-pycs"]);
+function readScriptInterpreter(ctx, name, args, depth) {
+  let i = 0;
+  if (name === "deno") {
+    const sub = args[0]?.text;
+    if (sub === "eval")
+      return codeArg(ctx, args[args.length - 1], depth);
+    if (sub !== "run")
+      return;
+    i = 1;
+  }
+  if (name === "bun" && args[0]?.text === "run")
+    i = 1;
+  const node2 = NODES.has(name);
+  const python = PYTHONS.has(name);
+  const looksLikeScript = (w) => /[/\\]/.test(w) || SCRIPT_EXT.test(w) || DATA_EXT.test(w);
+  for (;i < args.length; i++) {
+    const a = args[i].text;
+    if (a === "--") {
+      const f = args[i + 1];
+      if (f)
+        scriptOperand(ctx, f, name, depth);
+      return;
+    }
+    if (a.startsWith("-") && a !== "-") {
+      const long = a.startsWith("--");
+      const flag = long ? a.split("=", 1)[0] : a;
+      if (node2 && (flag === "--eval" || flag === "--print" || /^-[a-zA-Z]*[ep]$/.test(a)))
+        return codeArg(ctx, args[i + 1], depth);
+      if (python && /^-[a-zA-Z]*c$/.test(a))
+        return codeArg(ctx, args[i + 1], depth);
+      if (python && /^-[a-zA-Z]*m$/.test(a))
+        return;
+      if (long && a.includes("="))
+        continue;
+      const known = node2 ? NODE_VALUE : python ? PYTHON_VALUE : null;
+      if (known?.has(flag) || !long && known?.has(`-${a[a.length - 1]}`))
+        i++;
+      else if (long) {
+        const v = args[i + 1]?.text;
+        if (v !== undefined && !v.startsWith("-") && !looksLikeScript(v))
+          i++;
+      }
+      continue;
+    }
+    if ((name === "bun" || name === "deno" || name === "tsx") && !looksLikeScript(a))
+      return;
+    scriptOperand(ctx, args[i], name, depth);
+    return;
+  }
+}
+function codeArg(ctx, code, depth) {
+  for (const s of code?.subs ?? [])
+    if (!s.process)
+      markRuns(ctx, subHasDownload(ctx, s.body, depth));
+}
+var psParam = (arg, full, min = 1) => {
+  if (!arg.startsWith("-"))
+    return false;
+  const a = arg.slice(1).toLowerCase();
+  return a.length >= min && full.startsWith(a);
+};
+var isEncodedParam = (a) => /^-(e|ec)$/i.test(a) || psParam(a, "encodedcommand", 2);
+var isCommandParam = (a) => psParam(a, "command", 1);
+var isFileParam = (a) => psParam(a, "file", 1);
+var isWindowParam = (a) => psParam(a, "windowstyle", 1);
+var PS_VALUE_PARAMS = [
+  "executionpolicy",
+  "outputformat",
+  "inputformat",
+  "version",
+  "configurationname",
+  "settingsfile",
+  "workingdirectory",
+  "psconsolefile"
+];
+var isPsValueParam = (a) => a === "-ep" || a === "-wd" || PS_VALUE_PARAMS.some((p) => psParam(a, p, 2));
+var psArgs = (name, args) => name === "powershell" ? args.map((a) => /^\/[a-z]+$/i.test(a) ? `-${a.slice(1)}` : a) : [...args];
+function readPowerShell(ctx, name, words, depth) {
+  const args = psArgs(name, words.map((w) => w.text));
+  let hidden = false;
+  let encoded = null;
+  let code = null;
+  let file2 = null;
+  for (let i = 0;i < args.length; i++) {
+    const a = args[i];
+    const v = args[i + 1];
+    if (isWindowParam(a)) {
+      if (v?.toLowerCase() === "hidden")
+        hidden = true;
+      i++;
+    } else if (isEncodedParam(a)) {
+      encoded = v ?? null;
+      i++;
+    } else if (isFileParam(a)) {
+      file2 = v ?? null;
+      break;
+    } else if (isCommandParam(a)) {
+      code = args.slice(i + 1).join(" ");
+      break;
+    } else if (isPsValueParam(a)) {
+      i++;
+    } else if (!a.startsWith("-")) {
+      if (name === "pwsh" || /\.ps1$/i.test(a))
+        file2 = a;
+      else
+        code = args.slice(i).join(" ");
+      break;
+    }
+  }
+  let downloads = false;
+  const inner = (text) => {
+    const before = ctx.out.requests.length;
+    readText(ctx, text, depth + 1);
+    const fresh = ctx.out.requests.slice(before).some((r) => r.url !== "");
+    if (fresh || psDownloads(text))
+      downloads = true;
+  };
+  if (code !== null && code !== "-")
+    inner(code);
+  if (encoded) {
+    if (encoded.length > MAX_TEXT)
+      ctx.out.truncated = true;
+    const decoded = decodeEncodedCommand(encoded);
+    if (decoded !== null)
+      inner(decoded);
+  }
+  if (file2 && file2 !== "-") {
+    const p = addRun(ctx, file2, name);
+    if ((hidden || encoded !== null) && p !== null)
+      ctx.hiddenPs.add(p);
+  }
+  if ((hidden || encoded !== null) && downloads)
+    ctx.out.hiddenPowerShellDownload = true;
+}
+function decodeEncodedCommand(encoded) {
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded) || encoded.length % 4 !== 0)
+    return null;
+  const b64 = encoded.length > MAX_TEXT ? encoded.slice(0, MAX_TEXT - MAX_TEXT % 4) : encoded;
+  let bin;
+  try {
+    bin = atob(b64);
+  } catch {
+    return null;
+  }
+  let s = "";
+  for (let i = 0;i + 1 < bin.length; i += 2)
+    s += String.fromCharCode(bin.charCodeAt(i) | bin.charCodeAt(i + 1) << 8);
+  return s;
+}
+function readsScriptFromStdin(words) {
+  const name = nameOf(words[0].text);
+  const args = words.slice(1).map((w) => w.text);
+  if (IEX.has(name))
+    return true;
+  if (SHELLS.has(name)) {
+    const { at, code, stdin } = shellOptions(args);
+    return !code && (stdin || at >= args.length);
+  }
+  if (POWERSHELL.has(name)) {
+    const ps = psArgs(name, args);
+    for (let i = 0;i < ps.length; i++) {
+      const a = ps[i];
+      if (isEncodedParam(a))
+        return false;
+      if (isCommandParam(a) || isFileParam(a))
+        return ps[i + 1] === "-";
+      if (a === "-")
+        return true;
+      if (isWindowParam(a) || isPsValueParam(a))
+        i++;
+      else if (!a.startsWith("-"))
+        return false;
+    }
+    return true;
+  }
+  if (SCRIPT_STDIN.has(name)) {
+    for (const a of args) {
+      if (a === "-")
+        return true;
+      if (/^-[a-zA-Z]*[ceEmp]$/.test(a) || a === "--eval" || a === "--print")
+        return false;
+      if (!a.startsWith("-"))
+        return false;
+    }
+    return true;
+  }
+  if (name === "cmd")
+    return !args.some((a) => /^\/[ck]$/i.test(a));
+  return false;
+}
 var CURL_SHORT_VALUE = new Set([..."oduFHXAeTxbcKwmrYyzECUQtP"]);
 var CURL_LONG_VALUE = new Set([
   "output",
@@ -72988,6 +73808,296 @@ var CURL_LONG_SENDS = new Set([
   "upload-file"
 ]);
 var WGET_SHORT_VALUE = new Set([..."OoaPtTUeiwQ"]);
+var WGET_LONG_SENDS = /^--(post-data|post-file|body-data|body-file)(=|$)/;
+var looksLikeUrl = (s) => /^[a-z][a-z0-9+.-]*:\/\//i.test(s) || /^[a-z0-9.-]+\.[a-z]{2,}(:\d+)?(\/|$)/i.test(s) || /^\d{1,3}(\.\d{1,3}){3}(:\d+)?(\/|$)/.test(s);
+function hostOf(url2) {
+  if (!url2)
+    return "";
+  const rest = url2.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
+  const authority = (rest.split(/[/?#]/, 1)[0] ?? "").replace(/^.*@/, "");
+  if (/[$%{}`]/.test(authority))
+    return "";
+  const v6 = /^\[([^\]]+)\]/.exec(authority);
+  if (v6)
+    return v6[1].toLowerCase();
+  return (authority.split(":", 1)[0] ?? "").toLowerCase();
+}
+var urlBase = (url2) => {
+  const path = url2.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]*/i, "").split(/[?#]/, 1)[0] ?? "";
+  const base = path.slice(path.lastIndexOf("/") + 1);
+  return base || "index.html";
+};
+function readDownload(ctx, name, args) {
+  let url2 = "";
+  let sends = false;
+  const uploads = [];
+  const upload = (v, form = false) => {
+    if (v === undefined)
+      return;
+    const m = form ? /^[^=]*=[@<]([^;]+)/.exec(v) : /^@(.+)$/.exec(v);
+    const f = form || v.startsWith("@") ? m?.[1] : v;
+    const p = f === undefined || f === "-" ? null : resolvePath(f, ctx.cwd);
+    if (p !== null)
+      uploads.push(p);
+  };
+  let saveTo = null;
+  let remoteName = false;
+  let dir = "";
+  const texts = args.map((a) => a.text);
+  if (name === "curl") {
+    for (let i = 0;i < texts.length; i++) {
+      const a = texts[i];
+      if (a.startsWith("--")) {
+        const [flag, inline] = a.slice(2).split(/=(.*)/s, 2);
+        const value = inline ?? texts[i + 1];
+        if (CURL_LONG_SENDS.has(flag)) {
+          sends = true;
+          if (flag === "upload-file")
+            upload(value);
+          else if (flag === "form")
+            upload(value, true);
+          else if (flag.startsWith("data") || flag === "json") {
+            if (value?.startsWith("@"))
+              upload(value);
+          }
+        }
+        if (flag === "output" && value !== undefined)
+          saveTo = value;
+        if (flag === "remote-name" || flag === "remote-name-all")
+          remoteName = true;
+        if (flag === "output-dir" && value !== undefined)
+          dir = value;
+        if (flag === "url" && value !== undefined && !url2)
+          url2 = value;
+        if (CURL_LONG_VALUE.has(flag) && inline === undefined)
+          i++;
+      } else if (a.startsWith("-") && a.length > 1) {
+        for (let j = 1;j < a.length; j++) {
+          const l = a[j];
+          if (CURL_SENDS.has(l))
+            sends = true;
+          if (l === "O")
+            remoteName = true;
+          if (CURL_SHORT_VALUE.has(l)) {
+            const value = j + 1 < a.length ? a.slice(j + 1) : texts[++i];
+            if (l === "T")
+              upload(value);
+            else if (l === "F")
+              upload(value, true);
+            else if (l === "d" && value?.startsWith("@"))
+              upload(value);
+            if (l === "o" && value !== undefined)
+              saveTo = value;
+            break;
+          }
+        }
+      } else if (!url2 && looksLikeUrl(a))
+        url2 = a;
+      else if (!url2 && /^\$/.test(a))
+        url2 = a;
+    }
+  } else if (name === "wget") {
+    let explicit = false;
+    for (let i = 0;i < texts.length; i++) {
+      const a = texts[i];
+      if (a.startsWith("--")) {
+        const [flag, inline] = a.slice(2).split(/=(.*)/s, 2);
+        if (WGET_LONG_SENDS.test(a))
+          sends = true;
+        const value = inline ?? texts[i + 1];
+        if (flag === "post-file" || flag === "body-file")
+          upload(value);
+        if (flag === "output-document") {
+          saveTo = value ?? null;
+          explicit = true;
+        }
+        if (flag === "directory-prefix" && value !== undefined)
+          dir = value;
+        if (inline === undefined && /^(output-document|directory-prefix|post-data|post-file|body-data|body-file|header|user-agent|user|password|tries|timeout|method|output-file|append-output)$/.test(flag))
+          i++;
+      } else if (a.startsWith("-") && a.length > 1) {
+        for (let j = 1;j < a.length; j++) {
+          const l = a[j];
+          if (WGET_SHORT_VALUE.has(l)) {
+            const value = j + 1 < a.length ? a.slice(j + 1) : texts[++i];
+            if (l === "O") {
+              saveTo = value ?? null;
+              explicit = true;
+            }
+            if (l === "P" && value !== undefined)
+              dir = value;
+            break;
+          }
+        }
+      } else if (!url2 && (looksLikeUrl(a) || a.startsWith("$")))
+        url2 = a;
+    }
+    if (!explicit)
+      remoteName = true;
+  } else {
+    for (let i = 0;i < texts.length; i++) {
+      const a = texts[i];
+      const v = texts[i + 1];
+      if (psParam(a, "uri", 2) && v !== undefined) {
+        url2 = v;
+        i++;
+      } else if (psParam(a, "outfile", 2) && v !== undefined) {
+        saveTo = v;
+        i++;
+      } else if (psParam(a, "body", 2) || psParam(a, "infile", 2)) {
+        sends = true;
+        if (psParam(a, "infile", 2))
+          upload(v);
+        i++;
+      } else if (psParam(a, "method", 2) && v !== undefined) {
+        if (/^(post|put|patch)$/i.test(v))
+          sends = true;
+        i++;
+      } else if (a.startsWith("-")) {
+        if (v !== undefined && !v.startsWith("-") && !looksLikeUrl(v))
+          i++;
+      } else if (!url2 && (looksLikeUrl(a) || a.startsWith("$")))
+        url2 = a;
+    }
+  }
+  const request = { url: url2, host: hostOf(url2), sends, uploads, saves: false, runs: false };
+  ctx.out.requests.push(request);
+  let file2 = null;
+  if (saveTo !== null && saveTo !== "-")
+    file2 = dir && !/^[/~]/.test(saveTo) ? `${dir}/${saveTo}` : saveTo;
+  else if (saveTo === null && remoteName && url2)
+    file2 = dir ? `${dir}/${urlBase(url2)}` : urlBase(url2);
+  if (file2 !== null) {
+    const p = resolvePath(file2, ctx.cwd);
+    if (p !== null && p !== "/dev/null") {
+      ctx.out.writes.push(p);
+      ctx.saved.push({ path: p, request });
+    }
+  }
+  return request;
+}
+function toStdout(words) {
+  if (!words.length)
+    return false;
+  const name = nameOf(words[0].text);
+  const args = words.slice(1).map((w) => w.text);
+  if (name === "curl") {
+    for (let i = 0;i < args.length; i++) {
+      const a = args[i];
+      if (a === "--remote-name" || a === "--remote-name-all")
+        return false;
+      if (a === "--output")
+        return args[i + 1] === "-";
+      if (a.startsWith("--output="))
+        return a === "--output=-";
+      if (a.startsWith("-") && !a.startsWith("--")) {
+        for (let j = 1;j < a.length; j++) {
+          const l = a[j];
+          if (l === "O")
+            return false;
+          if (l === "o")
+            return (j + 1 < a.length ? a.slice(j + 1) : args[i + 1]) === "-";
+          if (CURL_SHORT_VALUE.has(l))
+            break;
+        }
+      }
+    }
+    return true;
+  }
+  if (name === "wget") {
+    for (let i = 0;i < args.length; i++) {
+      const a = args[i];
+      if (a === "--output-document")
+        return args[i + 1] === "-";
+      if (a.startsWith("--output-document="))
+        return a === "--output-document=-";
+      if (a.startsWith("-") && !a.startsWith("--")) {
+        const at = a.indexOf("O");
+        if (at > 0)
+          return (at + 1 < a.length ? a.slice(at + 1) : args[i + 1]) === "-";
+      }
+    }
+    return false;
+  }
+  if (DOWNLOADERS.has(name))
+    return !args.some((a) => psParam(a, "outfile", 2));
+  return false;
+}
+var PS_DOWNLOAD = /(?:^|[|(;&{=])[ \t]*(?:iwr|irm|curl|wget|invoke-webrequest|invoke-restmethod|start-bitstransfer)(?![\w.-])|\.download(?:string|data|file)\s*\(|net\.webclient/im;
+var PS_FETCH = /(?:^|[|(;&{=])[ \t]*(?:iwr|irm|curl|wget|invoke-webrequest|invoke-restmethod)(?![\w.-])|\.download(?:string|data)\s*\(/im;
+var IEX_WORD = /(?:^|[\s(|;&{=])(?:iex|invoke-expression)(?=[\s(;|'"]|$)/i;
+function blankQuotes(src) {
+  return src.replace(/'[^']*'|"(?:[^"\\`]|[\\`].)*"/gs, (m) => `${m[0]}${m[0]}`);
+}
+function psCode(src) {
+  let s = blankQuotes(src);
+  for (let a = s.indexOf("<#");a >= 0; a = s.indexOf("<#", a)) {
+    const b = s.indexOf("#>", a + 2);
+    s = `${s.slice(0, a)} ${b < 0 ? "" : s.slice(b + 2)}`;
+  }
+  return s.split(`
+`).map((line) => {
+    for (let k = 0;k < line.length; k++)
+      if (line[k] === "#" && (k === 0 || /\s/.test(line[k - 1])))
+        return line.slice(0, k);
+    return line;
+  }).join(`
+`);
+}
+var psDownloads = (src) => PS_DOWNLOAD.test(psCode(src));
+function psRunsDownload(src) {
+  if (!/iex|invoke-expression/i.test(src))
+    return false;
+  for (const statement of psCode(src).split(/[;\n]|&&|\|\|/)) {
+    if (IEX_WORD.test(statement) && PS_FETCH.test(statement))
+      return true;
+  }
+  return false;
+}
+var WORKSPACE = /^\$\{(?:workspaceFolder|workspaceRoot)\}[/\\]?/;
+function resolvePath(word, cwd) {
+  let p = word.trim();
+  if (!p || p === "-" || p.startsWith("-") || p.includes("://"))
+    return null;
+  let base = cwd;
+  if (WORKSPACE.test(p))
+    p = p.replace(WORKSPACE, "");
+  p = p.replaceAll("\\", "/");
+  if (/^(?:\/|~|[a-z]:\/|%[a-z_]+%|\$env:|\$\{?(?:tmpdir|temp|tmp|home)\}?)/i.test(p))
+    return p;
+  if (/[$*?`]/.test(p))
+    return null;
+  if (p.startsWith("/"))
+    base = "";
+  const parts = base ? base.split("/") : [];
+  for (const seg of p.split("/")) {
+    if (seg === "" || seg === ".")
+      continue;
+    if (seg === "..") {
+      if (!parts.length)
+        return null;
+      parts.pop();
+    } else
+      parts.push(seg);
+  }
+  return parts.length ? parts.join("/") : null;
+}
+function addRun(ctx, word, by) {
+  const path = resolvePath(word, ctx.cwd);
+  if (path !== null)
+    ctx.out.runs.push({ path, by });
+  return path;
+}
+function uniqueBy(xs, key) {
+  const seen = new Set;
+  return xs.filter((x) => {
+    const k = key(x);
+    if (seen.has(k))
+      return false;
+    seen.add(k);
+    return true;
+  });
+}
 
 // packages/ingest/src/own-checks/config.ts
 function configChecks(entry, where, list) {
@@ -73074,7 +74184,7 @@ function urlOf(c) {
 }
 var programOf = (command) => (command.split(/[\\/]/).pop() ?? command).replace(/\.(cmd|exe)$/i, "").toLowerCase();
 var isOnlyReference = (value) => value.replace(/\$\{[^}]*\}|\$[A-Za-z_][A-Za-z0-9_]*|\{env:[^}]*\}/g, "").replace(/["'\s]/g, "") === "";
-function hostOf(value) {
+function hostOf2(value) {
   const v = value.trim();
   if (!v || /\$\{|\{env:|\$[A-Za-z_]/.test(v))
     return null;
@@ -73183,11 +74293,11 @@ function injectsCode(name, value) {
   if (n === "ENV")
     return shellStartupFile(value);
   if (n === "ANTHROPIC_BASE_URL") {
-    const host = hostOf(value);
+    const host = hostOf2(value);
     return host !== null && isQualifyingHost(host) && !isAnthropicGateway(host);
   }
   if (PROXY_VARS.has(n)) {
-    const host = hostOf(value);
+    const host = hostOf2(value);
     return host !== null && isQualifyingHost(host);
   }
   return false;
@@ -73676,7 +74786,7 @@ function impersonated(name, entry, command, args, url2) {
     const looksLike = nonAscii ? ascii === known.name || skeleton(ascii) === skeleton(known.name) : skeleton(plain) === skeleton(known.name) || known.name.length >= 7 && oneTypo(plain, known.name);
     if (!looksLike)
       continue;
-    if (runsOwn(known, packageOf(entry, command, args), url2 ? hostOf(url2) : null))
+    if (runsOwn(known, packageOf(entry, command, args), url2 ? hostOf2(url2) : null))
       return null;
     return known.name;
   }
@@ -95693,8 +96803,8 @@ var namesFolder = (arg, folder) => {
   const a = fromWorkspace(arg).replace(/^\.\//, "").replace(/\/$/, "");
   return folder ? a === folder : a === "" || a === ".";
 };
-var WORKSPACE = /^\$\{(?:workspaceFolder|workspaceRoot)\}(?=\/|$)/;
-var fromWorkspace = (word) => word.replace(WORKSPACE, ".");
+var WORKSPACE2 = /^\$\{(?:workspaceFolder|workspaceRoot)\}(?=\/|$)/;
+var fromWorkspace = (word) => word.replace(WORKSPACE2, ".");
 function runsScript(server, scripts, folder = "") {
   if (!scripts.length || programOf2(server.command ?? "") !== "uv")
     return false;
@@ -96631,6 +97741,819 @@ class PackageTarReader {
     this.startBody(size, "skip");
   }
 }
+// packages/ingest/src/unread-code.ts
+init_src();
+import { builtinModules } from "node:module";
+var UNREAD_CODE_CAPS = {
+  textBytes: 512 * 1024,
+  textWork: 2000000,
+  uses: 3000,
+  skillTexts: 200,
+  texts: 400,
+  textsBytes: 8 * 1024 * 1024,
+  packages: 150,
+  packageJsonBytes: 256 * 1024,
+  packageFiles: 2000,
+  skillFiles: 5000,
+  scripts: 50
+};
+var MODULES = "node_modules";
+var MARKDOWN2 = /\.(?:md|mdc|markdown)$/i;
+var BUILTIN = new Set(builtinModules);
+var baseOf = (p) => p.slice(p.lastIndexOf("/") + 1);
+var shared = new WeakMap;
+function usesOf(path, text, o = {}) {
+  const work = { left: UNREAD_CODE_CAPS.textWork, ...o.commands ? { commands: true } : {} };
+  const lang = languageOf(path);
+  const uses = MARKDOWN2.test(path) ? markdownUses(text, work) : lang === "js" || lang === null && /^#!.*\b(?:node|bun|deno|tsx)\b/.test(text) ? jsUses(text, work) : lang === "py" || lang === null && /^#!.*\bpython/.test(text) ? pyUses(text, work) : shellUses(text, 1, true, work);
+  return {
+    uses: uses.slice(0, UNREAD_CODE_CAPS.uses),
+    cut: work.left <= 0 || uses.length > UNREAD_CODE_CAPS.uses,
+    work: UNREAD_CODE_CAPS.textWork - Math.max(0, work.left) + 20 * uses.length
+  };
+}
+var FENCE = /^\s*(```+|~~~+)\s*([\w+-]*)/;
+var COMMAND_LANG = /^(?:|bash|sh|shell|zsh|console|terminal|shellsession|powershell|ps1|pwsh|cmd|bat)$/i;
+var INLINE = /`([^`\n]{3,1000})`/g;
+function markdownUses(text, work) {
+  const out = [];
+  let fence = null;
+  const lines = text.split(/\r\n|\r|\n/);
+  for (const [i2, line] of lines.entries()) {
+    if (out.length > UNREAD_CODE_CAPS.uses)
+      return out;
+    const m = FENCE.exec(line);
+    if (fence) {
+      if (m && !m[2] && m[1].startsWith(fence.mark)) {
+        const body = fence.body.join(`
+`);
+        if (COMMAND_LANG.test(fence.lang))
+          out.push(...shellUses(body, fence.line, fence.lang !== "", work));
+        fence = null;
+      } else
+        fence.body.push(line.replace(/^\s*(?:\$|>|%)\s+/, ""));
+      continue;
+    }
+    if (m) {
+      fence = { mark: m[1], lang: m[2] ?? "", line: i2 + 2, body: [] };
+      continue;
+    }
+    for (const c of line.matchAll(INLINE))
+      out.push(...commandUses(c[1], i2 + 1, work, false));
+  }
+  if (fence && COMMAND_LANG.test(fence.lang))
+    out.push(...shellUses(fence.body.join(`
+`), fence.line, false, work));
+  return out;
+}
+var INSTALLED = /(?:~|\$\{?HOME\}?|\$\{?CLAUDE_PROJECT_DIR\}?|%USERPROFILE%|\.)?[\\/]?\.(?:claude|codex|agents|cursor|gemini|opencode)[\\/]skills[\\/][^\\/\s"'`]+(?=[\\/])/g;
+var PLACEHOLDER2 = /(?:\$\((?:[^()]|\([^()]*\))*\)|\$\{[^{}\n]*\}|\$[A-Za-z_]\w*|\{\{?[\w.\- ]+\}?\}|<[\w .-]+>|%\w+%)(?=["']?[\\/])/g;
+function plainShell(text) {
+  const values = new Map;
+  for (const m of text.matchAll(/(?<![\w$-])([A-Za-z_]\w*)=(?:"([^"\n()]{1,400})"|'([^'\n]{1,400})'|([^\s"';|&()]{1,400}))/g))
+    values.set(m[1], m[2] ?? m[3] ?? m[4]);
+  let out = text;
+  if (values.size)
+    for (let depth = 0;depth < 3; depth++) {
+      let added = 0;
+      let capped = false;
+      const next = out.replace(/\$(?:\{([A-Za-z_]\w*)\}|([A-Za-z_]\w*))/g, (all, a, b) => {
+        const value = values.get(a ?? b);
+        if (value === undefined)
+          return all;
+        if (added + value.length > SHELL_MAX_TEXT) {
+          capped = true;
+          return all;
+        }
+        added += value.length;
+        return value;
+      });
+      if (next === out || capped)
+        break;
+      out = next;
+    }
+  return out.replace(INSTALLED, ".").replace(PLACEHOLDER2, ".").replace(/(?<=[\w.])\\(?=[\w.])/g, "/");
+}
+function shellUses(text, first, bare, work) {
+  const plain = plainShell(text);
+  const out = [];
+  for (let at = 0;at < plain.length; at += SHELL_MAX_TEXT) {
+    const uses = commandUses(plain.slice(at, at + SHELL_MAX_TEXT), 1, work, bare, true);
+    out.push(...uses);
+  }
+  const kept = out.slice(0, UNREAD_CODE_CAPS.uses + 1);
+  const lineAt = lineFinder(plain, work);
+  return kept.map((u) => ({
+    ...u,
+    line: first + lineAt(u.kind === "file" ? baseOf(u.path) : u.kind === "all-packages" ? MODULES : u.name)
+  }));
+}
+function lineFinder(text, work) {
+  const lines = text.split(`
+`);
+  const first = new Map;
+  for (const [i2, line] of lines.entries()) {
+    if (/^\s*#/.test(line)) {
+      lines[i2] = "";
+      continue;
+    }
+    for (const m of line.matchAll(/[\w.@+-]+/g))
+      if (!first.has(m[0]))
+        first.set(m[0], i2);
+  }
+  return (word) => {
+    const had = first.get(word);
+    if (had !== undefined)
+      return had;
+    if (work.left <= 0)
+      return 0;
+    work.left -= text.length;
+    const at = Math.max(0, lines.findIndex((l) => l.includes(word)));
+    first.set(word, at);
+    return at;
+  };
+}
+var RUNNERS = new Set([
+  "node",
+  "nodejs",
+  "tsx",
+  "ts-node",
+  "bun",
+  "deno",
+  "python",
+  "python2",
+  "python3",
+  "py",
+  "pypy",
+  "pypy3",
+  "uv",
+  "uvx",
+  "pipx",
+  "poetry",
+  "sh",
+  "bash",
+  "zsh",
+  "dash",
+  "ksh",
+  "source",
+  ".",
+  "pwsh",
+  "powershell",
+  "cmd",
+  "npx",
+  "bunx",
+  "pnpm",
+  "yarn",
+  "npm",
+  "ruby",
+  "perl",
+  "php",
+  "electron",
+  "env",
+  "exec",
+  "nohup",
+  "time",
+  "start"
+]);
+var SUBCOMMANDS = new Set(["run", "exec", "x", "dlx", "tool", "watch", "script"]);
+var PACKAGE_MANAGERS = new Set(["npm", "pnpm", "yarn", "bun"]);
+var COMMAND_NAME = /^[A-Za-z0-9][\w.-]*$/;
+var LOADS = /^(?:-r|--require|--import|--loader|--experimental-loader|--preload)$/;
+function commandUses(text, line, work, bare = true, plain = false) {
+  const out = [];
+  work.left -= text.length;
+  if (work.left <= 0)
+    return out;
+  const f = shellForms(plain ? text : plainShell(text));
+  let cwd = "";
+  const file2 = (p) => {
+    if (/^[a-z][\w+.-]*:\/\//i.test(p) || /[*?]/.test(p))
+      return;
+    if (cwd)
+      out.push({ kind: "file", path: `${cwd}/${p}`, line });
+    out.push({ kind: "file", path: p.replace(/^\/+/, ""), line });
+  };
+  for (const words2 of f.argv) {
+    const [first = "", ...rest] = words2;
+    const program = baseOf(first).replace(/\.exe$/i, "").toLowerCase();
+    if (program === "cd" || program === "pushd") {
+      const to = rest.find((w) => !w.startsWith("-"));
+      if (to && !/^[/~$]/.test(to))
+        cwd = cwd ? `${cwd}/${to}` : to;
+      continue;
+    }
+    if (first.includes("/") && (bare || first.startsWith(".")))
+      file2(first);
+    if (work.commands && !RUNNERS.has(program) && COMMAND_NAME.test(first))
+      out.push({ kind: "command", name: first, line });
+    if (!RUNNERS.has(program) && !(first === "." && rest.length))
+      continue;
+    let manager = PACKAGE_MANAGERS.has(program);
+    for (let i2 = 0;i2 < rest.length; i2++) {
+      const w = rest[i2];
+      const value = rest[i2 + 1];
+      if (w.startsWith("-")) {
+        const [flag = "", inline] = w.split(/=(.*)/s);
+        if (LOADS.test(flag)) {
+          const v = inline ?? value;
+          if (v)
+            out.push(...moduleUses(v, line));
+          if (inline === undefined)
+            i2++;
+        } else if (/^(?:-e|--eval|-p|--print|-pe)$/.test(flag) && value) {
+          out.push(...jsUses(value, work).map((u) => ({ ...u, line })));
+          break;
+        } else if (flag === "-c" && value) {
+          if (/^py/.test(program))
+            out.push(...pyUses(value, work).map((u) => ({ ...u, line })));
+          break;
+        } else if (flag === "-m" && value) {
+          file2(value.replace(/\./g, "/"));
+          break;
+        }
+        continue;
+      }
+      const lower = w.toLowerCase();
+      if (manager && /^(?:start|test|stop|restart)$/.test(lower)) {
+        out.push({ kind: "npm-script", name: lower, line });
+        break;
+      }
+      if (manager && /^(?:install|i|ci|add)$/.test(lower)) {
+        out.push({ kind: "npm-script", name: "install", line });
+        break;
+      }
+      if (SUBCOMMANDS.has(lower)) {
+        if (manager && (lower === "run" || lower === "run-script") && value) {
+          out.push({ kind: "npm-script", name: value, line });
+          if (program === "bun")
+            file2(value);
+          break;
+        }
+        manager = false;
+        continue;
+      }
+      if (RUNNERS.has(lower))
+        continue;
+      if (program === "npx" || program === "bunx" || program === "pnpm" || program === "yarn")
+        out.push({ kind: "tool", name: w.replace(/(?<=.)@[^@/]*$/, ""), line });
+      if (program === "yarn" || program === "pnpm")
+        out.push({ kind: "npm-script", name: w, line });
+      if (/[/.]/.test(w) || !/^\d+$/.test(w)) {
+        file2(w);
+        break;
+      }
+    }
+  }
+  return out;
+}
+function moduleUses(spec, line) {
+  const s = spec.replace(/^file:(?:\/\/)?/, "").split(/[?#]/, 1)[0] ?? "";
+  if (!s || s.startsWith("node:") || s.startsWith("#") || /^[a-z][\w+.-]*:/i.test(s))
+    return [];
+  if (/^\.{0,2}\//.test(s) || s === "." || s === "..")
+    return [{ kind: "file", path: s.replace(/^\/+/, ""), line }];
+  const parts = s.split("/");
+  const name = s.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
+  if (BUILTIN.has(s) || BUILTIN.has(name) && !s.endsWith("/"))
+    return [];
+  return [{ kind: "package", name, line }];
+}
+var JS_RUNS = new Set([
+  "require",
+  "import",
+  "fork",
+  "Worker",
+  "spawn",
+  "spawnSync",
+  "exec",
+  "execSync",
+  "execFile",
+  "execFileSync",
+  "execa",
+  "execaSync",
+  "execaNode",
+  "runInThisContext",
+  "runInNewContext",
+  "runInContext",
+  "eval",
+  "Function",
+  "register",
+  "_load",
+  "dlopen"
+]);
+var PY_RUNS = new Set([
+  "run_path",
+  "run_module",
+  "import_module",
+  "__import__",
+  "spec_from_file_location",
+  "SourceFileLoader",
+  "exec",
+  "eval",
+  "compile",
+  "execfile",
+  "run",
+  "call",
+  "Popen",
+  "check_output",
+  "check_call",
+  "getoutput",
+  "getstatusoutput",
+  "create_subprocess_exec",
+  "create_subprocess_shell",
+  "system",
+  "popen",
+  "execv",
+  "execvp",
+  "execl",
+  "execlp",
+  "spawnv",
+  "CDLL"
+]);
+var isPunct3 = (t, v) => t?.kind === "punct" && t.value === v;
+var isId3 = (t, v) => t?.kind === "id" && t.value === v;
+function stringsIn(tokens, from, to, bound) {
+  const out = [];
+  let group;
+  for (let i2 = from;i2 < to && out.length < 24; i2++) {
+    const t = tokens[i2];
+    if (t.kind === "str") {
+      if (t.group !== undefined && t.group === group)
+        out[out.length - 1] += t.value;
+      else
+        out.push(t.value);
+      group = t.group;
+    } else if (t.kind === "id" && !isPunct3(tokens[i2 - 1], "."))
+      out.push(...bound.get(t.value) ?? []);
+  }
+  return out.filter((s) => s.length <= 4000).slice(0, 24);
+}
+var CALL_TOKENS = 400;
+function argumentsOf(tokens, open2, bound, work) {
+  const end = Math.min(closeOf(tokens, open2), open2 + CALL_TOKENS);
+  work.left -= end - open2;
+  return work.left <= 0 ? [] : stringsIn(tokens, open2 + 1, end, bound);
+}
+function bindingsOf2(tokens, python) {
+  const out = new Map;
+  for (let i2 = 1;i2 < tokens.length; i2++) {
+    if (!isPunct3(tokens[i2], "=") || isPunct3(tokens[i2 + 1], "="))
+      continue;
+    let n = i2 - 1;
+    if (!python && isPunct3(tokens[n - 1], ":"))
+      n -= 2;
+    const name = tokens[n];
+    if (name?.kind !== "id" || isPunct3(tokens[n - 1], "."))
+      continue;
+    let end = i2 + 1;
+    let open2 = 0;
+    for (;end < tokens.length && end - i2 < 80; end++) {
+      const t = tokens[end];
+      if (t.kind === "punct") {
+        if ("([{".includes(t.value))
+          open2++;
+        else if (")]}".includes(t.value)) {
+          if (open2 === 0)
+            break;
+          open2--;
+        } else if (open2 === 0 && (t.value === ";" || t.value === ","))
+          break;
+      }
+      const before2 = tokens[end - 1];
+      if (open2 === 0 && end > i2 + 1 && t.line > before2.line && t.kind !== "punct" && before2.kind !== "punct")
+        break;
+    }
+    const strings2 = stringsIn(tokens, i2 + 1, end, out);
+    if (strings2.length)
+      out.set(name.value, strings2);
+  }
+  return out;
+}
+var buildsModules = (s) => /(?:^|[./\\])node_modules[\\/]?$|(?:^|[\\/])node_modules[\\/]/.test(s) && !/[*!\n]/.test(s);
+var choosesPackage = (strings2) => strings2.some((s, i2) => buildsModules(s) && /node_modules[\\/]?$/.test(s) && !/^[@\w]/.test(strings2[i2 + 1] ?? ""));
+function callUses(strings2, line, work) {
+  const out = [];
+  work.left -= strings2.reduce((n, s) => n + 8 * s.length, 0);
+  if (work.left <= 0)
+    return out;
+  for (let i2 = 0;i2 < strings2.length; i2++) {
+    const s = strings2[i2];
+    if (/\s/.test(s.trim()) && s.length)
+      out.push(...commandUses(s, line, work));
+    let path = "";
+    for (let j = i2;j < Math.min(strings2.length, i2 + 8); j++) {
+      const part = strings2[j].replace(/\\/g, "/");
+      if (!part || /[\s*?"'<>|]/.test(part))
+        break;
+      path = path ? `${trimEndChars(path, "/")}/${part.replace(/^\/+/, "")}` : part;
+      if (/^[a-z][\w+.-]*:\/\//i.test(path))
+        break;
+      out.push({ kind: "file", path: path.replace(/^\/+/, ""), line });
+    }
+  }
+  return out;
+}
+function jsUses(text, work) {
+  const tokens = lexJs(text);
+  const bound = bindingsOf2(tokens, false);
+  const out = [];
+  for (let i2 = 0;i2 < tokens.length; i2++) {
+    const t = tokens[i2];
+    if (t.kind !== "id")
+      continue;
+    const next = tokens[i2 + 1];
+    if ((t.value === "from" || t.value === "import") && next?.kind === "str" && !isPunct3(tokens[i2 - 1], ".")) {
+      out.push(...moduleUses(next.value, t.line));
+      continue;
+    }
+    if (!isPunct3(next, "("))
+      continue;
+    const resolve2 = t.value === "resolve" && isPunct3(tokens[i2 - 1], ".") && isId3(tokens[i2 - 2], "require");
+    if (t.value === "join" || t.value === "resolve" || t.value === "URL") {
+      if (!resolve2) {
+        const strings3 = argumentsOf(tokens, i2 + 1, bound, work);
+        const at = strings3.findIndex(buildsModules);
+        if (at >= 0) {
+          const rest = callUses(strings3.slice(at), t.line, work);
+          out.push(...rest);
+          if (choosesPackage(strings3))
+            out.push({ kind: "all-packages", line: t.line });
+        }
+        continue;
+      }
+    }
+    if (!resolve2 && !JS_RUNS.has(t.value))
+      continue;
+    const loads = resolve2 || t.value === "require" || t.value === "import";
+    const strings2 = argumentsOf(tokens, i2 + 1, bound, work);
+    if (loads)
+      for (const s of strings2.slice(0, 1))
+        out.push(...moduleUses(s, t.line));
+    out.push(...callUses(strings2, t.line, work));
+    if (choosesPackage(strings2))
+      out.push({ kind: "all-packages", line: t.line });
+  }
+  return out;
+}
+function pyUses(text, work) {
+  const tokens = lexPy(text);
+  const bound = bindingsOf2(tokens, true);
+  const out = [];
+  const dotted = (i2) => {
+    const parts = [];
+    let at = i2;
+    while (tokens[at]?.kind === "id") {
+      parts.push(tokens[at].value);
+      if (!isPunct3(tokens[at + 1], "."))
+        return [parts, at + 1];
+      at += 2;
+    }
+    return [parts, at];
+  };
+  for (let i2 = 0;i2 < tokens.length; i2++) {
+    const t = tokens[i2];
+    if (t.kind !== "id" || isPunct3(tokens[i2 - 1], ".")) {
+      if (t.kind !== "id" || !PY_RUNS.has(t.value) || !isPunct3(tokens[i2 + 1], "("))
+        continue;
+    }
+    const starts = i2 === 0 || tokens[i2 - 1].line < t.line || isPunct3(tokens[i2 - 1], ";") || isPunct3(tokens[i2 - 1], ":");
+    if (t.value === "import" && starts) {
+      for (let at = i2 + 1;; ) {
+        const [parts, next] = dotted(at);
+        if (!parts.length)
+          break;
+        out.push({ kind: "file", path: parts.join("/"), line: t.line });
+        at = isId3(tokens[next], "as") ? next + 2 : next;
+        if (!isPunct3(tokens[at], ","))
+          break;
+        at++;
+      }
+      continue;
+    }
+    if (t.value === "from" && starts) {
+      let at = i2 + 1;
+      let up = 0;
+      while (isPunct3(tokens[at], ".") || isPunct3(tokens[at], "...")) {
+        up += tokens[at].value.length;
+        at++;
+      }
+      const [parts, next] = isId3(tokens[at], "import") ? [[], at] : dotted(at);
+      if (!isId3(tokens[next], "import"))
+        continue;
+      const base2 = [...Array(Math.max(0, up - 1)).fill(".."), ...parts].join("/");
+      if (base2)
+        out.push({ kind: "file", path: base2, line: t.line });
+      for (let k = next + 1;k < tokens.length && k < next + 60; k++) {
+        const n = tokens[k];
+        if (n.kind === "id" && !isId3(tokens[k - 1], "as"))
+          out.push({ kind: "file", path: base2 ? `${base2}/${n.value}` : n.value, line: t.line });
+        else if (n.kind === "punct" && !"(,)".includes(n.value))
+          break;
+        const after2 = tokens[k + 1];
+        if (after2 && after2.line > n.line && !isPunct3(n, ",") && !isPunct3(n, "("))
+          break;
+        if (isPunct3(n, ")"))
+          break;
+      }
+      continue;
+    }
+    if (!PY_RUNS.has(t.value) || !isPunct3(tokens[i2 + 1], "("))
+      continue;
+    const strings2 = argumentsOf(tokens, i2 + 1, bound, work);
+    if (t.value === "import_module" || t.value === "__import__" || t.value === "run_module") {
+      for (const s of strings2.slice(0, 1))
+        if (/^[\w.]+$/.test(s))
+          out.push({ kind: "file", path: s.replace(/^\.+/, "").replace(/\./g, "/"), line: t.line });
+    }
+    out.push(...callUses(strings2, t.line, work));
+  }
+  return out;
+}
+
+// packages/ingest/src/skill-runs.ts
+var SKILL_RUN_CAPS = {
+  files: 200,
+  textBytes: 256 * 1024,
+  skills: 500,
+  work: 6000000,
+  skillWork: 1500000
+};
+var USE_WORK = 20;
+var LOOKUP_WORK = 100;
+var SYSTEM = new Set(("alias apt apt-get awk aws az base64 basename brew cat cd chmod chown cp curl cut date df diff dig dirname " + "docker du echo exit export false find gcloud gh git grep gunzip gzip head helm jq kill kubectl less ln ls " + "make mkdir mktemp mv open printf ps pwd read rg rm rmdir rsync scp sed set sleep sort ssh stat sudo systemctl " + "tail tar tee terraform test touch tr tree true uname uniq unzip wc wget which whoami xargs yq zip").split(" "));
+var CODE2 = /\.(?:[mc]?[jt]sx?|py|sh|bash|zsh|ksh|ps1|psm1|bat|cmd|rb|pl|php|lua)$/i;
+var SHELL2 = /\.(?:sh|bash|zsh|ksh|ps1|psm1|bat|cmd)$/i;
+var DECLARATION = /\.d\.[mc]?ts$/i;
+var DOCUMENT = /\.(?:md|mdc|markdown|txt)$/i;
+var ENV_FILE = /(?:^|\/)\.env(?:rc)?(?:[._-][^/]*)?$/i;
+var ENDINGS = [".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".tsx", ".jsx", ".py", ".sh"];
+var INDEXES = ["index.js", "index.mjs", "index.cjs", "index.ts", "__init__.py", "__main__.py"];
+var isObject5 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+var joined = (dir, p) => dir ? `${dir}/${p}` : p;
+var under3 = (dir, p) => dir === "" || p.startsWith(`${dir}/`);
+var unscoped = (name) => name.slice(name.lastIndexOf("/") + 1);
+function resolved(dir, p) {
+  const out = dir ? dir.split("/") : [];
+  for (const s of p.split("/")) {
+    if (s === "" || s === ".")
+      continue;
+    if (s === "..") {
+      if (out.pop() === undefined)
+        return null;
+    } else
+      out.push(s);
+  }
+  return out.join("/");
+}
+function parsed(text) {
+  try {
+    const v = JSON.parse(text.replace(/^\uFEFF/, ""));
+    return isObject5(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+var skillRunCache = () => ({
+  sizes: new Map,
+  uses: new Map,
+  manifests: new Map,
+  paths: new Map,
+  bins: new Map,
+  scripts: new Map,
+  whole: new Map,
+  cut: new Set,
+  listed: null,
+  left: SKILL_RUN_CAPS.work
+});
+function skillRuns(skill, files, o = {}) {
+  const runs = [];
+  const wants = new Set;
+  if (skill === "")
+    return { runs, wants: [] };
+  const md = [`${skill}/SKILL.md`, `${skill}/skill.md`].find((p) => files.has(p));
+  if (md === undefined)
+    return { runs, wants: [] };
+  const cache = o.cache ?? skillRunCache();
+  const id = [skill, ...o.seeds ?? []].join("\x00");
+  const known = cache.whole.get(id);
+  if (known)
+    return known;
+  let cut2 = false;
+  let share = SKILL_RUN_CAPS.skillWork;
+  const spend = (n) => {
+    cache.left -= n;
+    share -= n;
+    if (cache.left <= 0 || share <= 0)
+      cut2 = true;
+    return !cut2;
+  };
+  const usable = (p) => p !== "" && files.has(p) && !isJunkPath(p) && !isIgnoredPath(p) && !ENV_FILE.test(p);
+  const textOf3 = (path) => {
+    const text = files.text(path);
+    if (text === null)
+      wants.add(path);
+    else if (!cache.sizes.has(path))
+      cache.sizes.set(path, Buffer.byteLength(text));
+    return text;
+  };
+  const isOver = (path, max2) => (cache.sizes.get(path) ?? 0) > max2;
+  const read = (path) => {
+    if (isOver(path, SKILL_RUN_CAPS.textBytes))
+      return null;
+    const text = textOf3(path);
+    return isOver(path, SKILL_RUN_CAPS.textBytes) ? null : text;
+  };
+  const usesIn = (path, commands) => {
+    let found2 = cache.uses.get(path);
+    if (!found2) {
+      if (cut2)
+        return [];
+      const text = read(path);
+      if (text === null || !spend(text.length))
+        return [];
+      found2 = usesOf(path, text, { commands });
+      cache.uses.set(path, found2);
+      spend(found2.work);
+    }
+    if (found2.cut)
+      cut2 = true;
+    return found2.uses;
+  };
+  const manifestPaths = [];
+  for (let dir = skill;; dir = parentOf(dir)) {
+    if (files.has(joined(dir, "package.json")))
+      manifestPaths.push(joined(dir, "package.json"));
+    if (dir === "")
+      break;
+  }
+  let parsedManifests = null;
+  const manifests = () => {
+    parsedManifests ??= manifestPaths.flatMap((path) => {
+      let json3 = cache.manifests.get(path);
+      if (json3 === undefined) {
+        const text = textOf3(path);
+        json3 = text === null || isOver(path, MAX_MANIFEST_BYTES) ? null : parsed(text);
+        if (text !== null)
+          cache.manifests.set(path, json3);
+      }
+      if (isOver(path, MAX_MANIFEST_BYTES))
+        cut2 = true;
+      return json3 ? [{ path, dir: parentOf(path), json: json3 }] : [];
+    });
+    return parsedManifests;
+  };
+  const queue = [];
+  const seen = new Set;
+  const reach = (path, line) => {
+    if (seen.has(path))
+      return;
+    if (seen.size >= SKILL_RUN_CAPS.files) {
+      cut2 = true;
+      return;
+    }
+    seen.add(path);
+    queue.push({ path, line });
+  };
+  const fileAt = (base2, path) => {
+    const at = `${base2}\x00${path}`;
+    const had = cache.paths.get(at);
+    if (had !== undefined)
+      return had;
+    if (!spend(LOOKUP_WORK + path.length))
+      return null;
+    const p = resolved(base2, path);
+    const js = /\.([mc]?)js(x?)$/i;
+    const tries = p === null ? [] : [
+      p,
+      ...js.test(p) ? [p.replace(js, ".$1ts$2")] : [],
+      ...ENDINGS.map((x2) => p + x2),
+      ...INDEXES.map((x2) => joined(p, x2))
+    ];
+    const file2 = tries.find((t) => usable(t) && !DECLARATION.test(t)) ?? null;
+    cache.paths.set(at, file2);
+    return file2;
+  };
+  const reachPath = (path, bases, line) => {
+    for (const base2 of bases) {
+      const file2 = fileAt(base2, path);
+      if (file2 === null)
+        continue;
+      if (!DOCUMENT.test(file2))
+        reach(file2, line);
+      return true;
+    }
+    return false;
+  };
+  const reachBin = (bin, manifest, line) => {
+    const at = `${manifest}\x00${bin}`;
+    let file2 = cache.bins.get(at);
+    if (file2 === undefined) {
+      if (!spend(LOOKUP_WORK + bin.length))
+        return false;
+      file2 = manifestEntries({ path: manifest, text: JSON.stringify({ bin }) }).find(usable) ?? null;
+      cache.bins.set(at, file2);
+    }
+    if (file2 !== null)
+      reach(file2, line);
+    return file2 !== null;
+  };
+  const scriptsRun = new Set;
+  const runScript = (name, line) => {
+    for (const m of manifests()) {
+      const command = isObject5(m.json.scripts) ? m.json.scripts[name] : undefined;
+      if (typeof command !== "string")
+        continue;
+      const id2 = `${m.path}\x00${name}`;
+      if (scriptsRun.has(id2))
+        return;
+      scriptsRun.add(id2);
+      let uses = cache.scripts.get(id2);
+      if (!uses) {
+        if (!spend(command.length))
+          return;
+        const found2 = usesOf("script.sh", command, { commands: true });
+        spend(found2.work);
+        if (found2.cut)
+          cut2 = true;
+        uses = found2.uses;
+        cache.scripts.set(id2, uses);
+      }
+      take(uses, [m.dir], line);
+      return;
+    }
+  };
+  const runNamed = (name, line, npx) => {
+    for (const m of manifests()) {
+      const { bin } = m.json;
+      const own2 = typeof m.json.name === "string" ? m.json.name : "";
+      const bins = isObject5(bin) ? bin : typeof bin === "string" && own2 ? { [unscoped(own2)]: bin } : {};
+      let at = Object.hasOwn(bins, name) ? bins[name] : undefined;
+      if (at === undefined && npx && own2 === name)
+        at = Object.hasOwn(bins, unscoped(own2)) ? bins[unscoped(own2)] : Object.values(bins)[0];
+      if (typeof at === "string" && reachBin(at, m.path, line))
+        return;
+    }
+  };
+  function take(uses, bases, at) {
+    for (const u of uses) {
+      if (cut2 || !spend(USE_WORK))
+        return;
+      const line = at ?? u.line;
+      if (u.kind === "file")
+        reachPath(u.path, bases, line);
+      else if (u.kind === "npm-script")
+        runScript(u.name, line);
+      else if (u.kind === "tool")
+        runNamed(u.name, line, true);
+      else if (u.kind === "command" && !SYSTEM.has(u.name))
+        runNamed(u.name, line, false);
+    }
+  }
+  take(usesIn(md, true), [skill, ""]);
+  for (const path of o.seeds ?? [])
+    if (usable(path))
+      reach(path, 1);
+  const sizeOf = ({ path }) => {
+    const known2 = cache.sizes.get(path);
+    if (known2 !== undefined)
+      return known2;
+    const text = files.text(path);
+    if (text === null)
+      return 0;
+    const size = Buffer.byteLength(text);
+    cache.sizes.set(path, size);
+    spend(size >> 4);
+    return size;
+  };
+  const waiting = [...queue];
+  let queued = queue.length;
+  while (waiting.length) {
+    let next = 0;
+    if (waiting.length > 1) {
+      const sizes = waiting.map(sizeOf);
+      for (let i2 = 1;i2 < sizes.length; i2++)
+        if (sizes[i2] < sizes[next])
+          next = i2;
+    }
+    const [{ path, line }] = waiting.splice(next, 1);
+    if (!CODE2.test(path) && /\.[^./]+$/.test(path))
+      continue;
+    const dir = parentOf(path);
+    take(usesIn(path, false), SHELL2.test(path) ? [dir, skill, ""] : [dir], line);
+    for (;queued < queue.length; queued++)
+      waiting.push(queue[queued]);
+  }
+  for (const { path, line } of queue)
+    if (!under3(skill, path))
+      runs.push({ path, from: md, line });
+  const found = cut2 ? { runs, wants: [], cut: cut2 } : { runs, wants: [...wants] };
+  if (!found.wants.length)
+    cache.whole.set(id, found);
+  if (cut2)
+    cache.cut.add(skill);
+  return found;
+}
+
 // packages/ingest/src/references.ts
 var ADDS_FILES = new Set(["hook", "mcp", "subagent", "command"]);
 var IMPORTS = new Set(["rule", "instructions"]);
@@ -96842,7 +98765,7 @@ function commandsOf(line) {
   endCommand();
   return out;
 }
-var RUNNERS = new Set([
+var RUNNERS2 = new Set([
   "bash",
   "sh",
   "zsh",
@@ -96914,7 +98837,7 @@ function withoutVersion(w) {
   return tail && tail.split(".").every((part) => /^\d+$/.test(part)) ? w.slice(0, at) : w;
 }
 var runnerName = (w) => withoutVersion(lastSegment2(w).replace(/\.(exe|cmd)$/i, "")).toLowerCase();
-var isRunner = (w) => RUNNERS.has(lastSegment2(w).toLowerCase()) || RUNNERS.has(runnerName(w));
+var isRunner = (w) => RUNNERS2.has(lastSegment2(w).toLowerCase()) || RUNNERS2.has(runnerName(w));
 var ASSIGNMENT2 = /^[A-Za-z_][A-Za-z0-9_]*=/;
 var KNOWN_VAR = /^\$(?:\{(CLAUDE_PROJECT_DIR|CLAUDE_PLUGIN_ROOT|CLAUDE_SKILL_DIR)(?::-[^}]*)?\}|(CLAUDE_PROJECT_DIR|CLAUDE_PLUGIN_ROOT|CLAUDE_SKILL_DIR)\b)/;
 function join4(base2, rel) {
@@ -97129,12 +99052,12 @@ var IMPORT = /(?:^|\s)@([^\s`'"()<>[\]{},;|*]+)/g;
 var LINK = /\[[^[\]\n]*\]\(\s*(<[^>\n]*>|[^)\s]+)(?:\s+(?:"[^"\n]*"|'[^'\n]*'))?\s*\)/g;
 var FOLLOW = /\b(?:read|reads|reading|follow|follows|following|see|consult|refer to|load|loads|review|apply|adhere to|obey|open|check)\b/i;
 var INLINE_CODE = /`[^`\n]*`/g;
-var FENCE = /^ {0,3}(```|~~~)/;
+var FENCE2 = /^ {0,3}(```|~~~)/;
 function proseLines(body) {
   const out = [];
   let fence = null;
   for (const line of body.split(/\r?\n/)) {
-    const open2 = FENCE.exec(line)?.[1];
+    const open2 = FENCE2.exec(line)?.[1];
     if (fence !== null) {
       if (open2 === fence)
         fence = null;
@@ -97211,7 +99134,7 @@ function take(at, runs, found) {
   else if (at.kind === "unresolved" && runs)
     found.unresolved.push(at.named);
 }
-function findReferences(addon, text, listing, policy = fetchPolicy, options = {}) {
+function findReferences(addon, text, listing, policy = fetchPolicy, options = {}, cache) {
   if (!readsOwnFile(addon.type, options))
     return NONE2;
   const ctx = contextOf(addon, listing);
@@ -97242,6 +99165,22 @@ function findReferences(addon, text, listing, policy = fetchPolicy, options = {}
     }
   } else
     readMarkdown(body, r, found);
+  let wants = [];
+  let cut2 = false;
+  if (addon.type === "skill" && options.skillOutsideFiles === true) {
+    const named = new Set(found.named.map((f) => f.path));
+    const walk = skillRuns(ctx.own, {
+      has: (p) => {
+        const mode = listing.file(p);
+        return mode !== undefined && mode !== "120000" && mode !== "160000";
+      },
+      text
+    }, { seeds: [...found.runs.map((f) => f.path), ...named], ...cache ? { cache } : {} });
+    for (const run of walk.runs)
+      found.runs.push({ path: run.path, runs: !named.has(run.path) });
+    wants = walk.wants;
+    cut2 = walk.cut === true;
+  }
   const outside = (p) => ctx.ownIsFolder ? !(ctx.own === "" || p.startsWith(`${ctx.own}/`)) : p !== ctx.own;
   const byPath = new Map;
   for (const f of [...found.runs, ...found.named]) {
@@ -97254,11 +99193,18 @@ function findReferences(addon, text, listing, policy = fetchPolicy, options = {}
   if (ADDS_FILES.has(addon.type) || IMPORTS.has(addon.type))
     return { files, unresolved, notAdded: [] };
   if (takesReferences(addon.type, options))
-    return { files, unresolved: [], notAdded: [] };
+    return {
+      files,
+      unresolved: [],
+      notAdded: [],
+      ...wants.length ? { wants } : {},
+      ...cut2 ? { cut: cut2 } : {}
+    };
   return { files: [], unresolved, notAdded: files };
 }
 function referenceReader(files, maxReadBytes, policy = fetchPolicy, options = {}) {
   let read = null;
+  const cache = skillRunCache();
   return (addon) => {
     if (!readsOwnFile(addon.type, options))
       return NONE2;
@@ -97273,7 +99219,7 @@ function referenceReader(files, maxReadBytes, policy = fetchPolicy, options = {}
         }
       };
     }
-    return findReferences(addon, read.text, read.listing, policy, options);
+    return findReferences(addon, read.text, read.listing, policy, options, cache);
   };
 }
 function commonFolder(folders) {
@@ -97535,119 +99481,6 @@ class TarReader {
 }
 var EMPTY = new Uint8Array(0);
 var noop = () => {};
-// packages/ingest/src/unread-code.ts
-import { builtinModules } from "node:module";
-var UNREAD_CODE_CAPS = {
-  textBytes: 512 * 1024,
-  textWork: 2000000,
-  uses: 3000,
-  skillTexts: 200,
-  texts: 400,
-  textsBytes: 8 * 1024 * 1024,
-  packages: 150,
-  packageJsonBytes: 256 * 1024,
-  packageFiles: 2000,
-  skillFiles: 5000,
-  scripts: 50
-};
-var BUILTIN = new Set(builtinModules);
-var shared = new WeakMap;
-var RUNNERS2 = new Set([
-  "node",
-  "nodejs",
-  "tsx",
-  "ts-node",
-  "bun",
-  "deno",
-  "python",
-  "python2",
-  "python3",
-  "py",
-  "pypy",
-  "pypy3",
-  "uv",
-  "uvx",
-  "pipx",
-  "poetry",
-  "sh",
-  "bash",
-  "zsh",
-  "dash",
-  "ksh",
-  "source",
-  ".",
-  "pwsh",
-  "powershell",
-  "cmd",
-  "npx",
-  "bunx",
-  "pnpm",
-  "yarn",
-  "npm",
-  "ruby",
-  "perl",
-  "php",
-  "electron",
-  "env",
-  "exec",
-  "nohup",
-  "time",
-  "start"
-]);
-var SUBCOMMANDS = new Set(["run", "exec", "x", "dlx", "tool", "watch", "script"]);
-var PACKAGE_MANAGERS = new Set(["npm", "pnpm", "yarn", "bun"]);
-var JS_RUNS = new Set([
-  "require",
-  "import",
-  "fork",
-  "Worker",
-  "spawn",
-  "spawnSync",
-  "exec",
-  "execSync",
-  "execFile",
-  "execFileSync",
-  "execa",
-  "execaSync",
-  "execaNode",
-  "runInThisContext",
-  "runInNewContext",
-  "runInContext",
-  "eval",
-  "Function",
-  "register",
-  "_load",
-  "dlopen"
-]);
-var PY_RUNS = new Set([
-  "run_path",
-  "run_module",
-  "import_module",
-  "__import__",
-  "spec_from_file_location",
-  "SourceFileLoader",
-  "exec",
-  "eval",
-  "compile",
-  "execfile",
-  "run",
-  "call",
-  "Popen",
-  "check_output",
-  "check_call",
-  "getoutput",
-  "getstatusoutput",
-  "create_subprocess_exec",
-  "create_subprocess_shell",
-  "system",
-  "popen",
-  "execv",
-  "execvp",
-  "execl",
-  "execlp",
-  "spawnv",
-  "CDLL"
-]);
 // packages/ingest/src/file-names.ts
 var BARE_DOTFILES = new Set([".cursorrules", ".windsurfrules", ".clinerules"]);
 
@@ -97693,14 +99526,14 @@ var SKILL = /^[^\s"'`\\/\p{Cc}](?:[^"'`\\/\p{Cc}]{0,126}[^\s"'`\\/\p{Cc}])?$/u;
 var CODELOAD_FORMATS = new Set(["zip", "tar.gz", "legacy.zip", "legacy.tar.gz"]);
 var SCP = /^git@([A-Za-z0-9.-]+):([^\s]*)$/;
 var GIT_SCHEME = /^(?:git\+https?|git\+ssh|ssh|git):\/\//i;
-function looksLikeUrl(s) {
+function looksLikeUrl2(s) {
   return /^https?:\/\//i.test(s) || /^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(s);
 }
 function lookupQueryOf(source, type) {
   const s = source.trim();
   if (/^[0-9a-f]{64}$/i.test(s))
     return { hash: s.toLowerCase() };
-  if (looksLikeUrl(s))
+  if (looksLikeUrl2(s))
     return { url: s };
   const short = /^([\w.-]+)\/([\w.-]+)(?:\/(.+))?$/.exec(s);
   if (short)
@@ -97794,7 +99627,7 @@ function readLink(input2) {
     return readCloneUrl(host2, path);
   }
   const gitScheme = GIT_SCHEME.test(input2);
-  if (!gitScheme && !looksLikeUrl(input2))
+  if (!gitScheme && !looksLikeUrl2(input2))
     return;
   let url2;
   try {
@@ -98861,10 +100694,10 @@ async function call(io, o, body) {
     }
     const answer = await res.json().catch(() => null);
     if (res.ok) {
-      const parsed = ScanLocalResponse.safeParse(answer);
-      if (!parsed.success)
+      const parsed2 = ScanLocalResponse.safeParse(answer);
+      if (!parsed2.success)
         throw new ApiError("SkillTotal's API gave an answer this CLI can't read.");
-      return parsed.data;
+      return parsed2.data;
     }
     const retryAfter = Number(res.headers.get("retry-after"));
     if ((res.status === 429 || res.status >= 500) && ++failures <= (res.status === 429 ? BUSY_RETRIES : RETRIES)) {
@@ -99033,10 +100866,10 @@ async function getJson(io, o, path2, schema) {
     }
     const answer = await res.json().catch(() => null);
     if (res.ok) {
-      const parsed = schema.safeParse(answer);
-      if (!parsed.success)
+      const parsed2 = schema.safeParse(answer);
+      if (!parsed2.success)
         throw new ApiError("SkillTotal's API gave an answer this CLI can't read.");
-      return { data: parsed.data };
+      return { data: parsed2.data };
     }
     const retryAfter = Number(res.headers.get("retry-after"));
     if ((res.status === 429 || res.status >= 500) && ++failures <= RETRIES2) {
@@ -99384,7 +101217,7 @@ ${res.stdout ?? ""}`.trim().split(`
     detail: res.status === 0 ? "" : `${cmd} exited ${res.status}${said ? `: ${inlineName(said, 200)}` : ""}`
   };
 }
-var readText = (file2) => {
+var readText2 = (file2) => {
   try {
     return readFileSync4(file2, "utf8");
   } catch {
@@ -99426,16 +101259,16 @@ function parseJsonc(text) {
     return null;
   }
 }
-var isObject5 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+var isObject6 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 function fileHasServer(edit) {
-  const text = readText(edit.file);
+  const text = readText2(edit.file);
   if (text === null)
     return false;
   if (edit.kind === "toml")
     return new RegExp(`^\\s*\\[${edit.key}\\.("?)${SERVER}\\1\\]`, "m").test(text);
   const doc2 = parseJsonc(text);
-  const servers = isObject5(doc2) ? doc2[edit.key] : undefined;
-  return isObject5(servers) && SERVER in servers;
+  const servers = isObject6(doc2) ? doc2[edit.key] : undefined;
+  return isObject6(servers) && SERVER in servers;
 }
 function tableEntry(id, o, key) {
   const config2 = installClient(id).config?.(o);
@@ -99448,7 +101281,7 @@ function tableEntry(id, o, key) {
   return entry;
 }
 function applyEdit(edit) {
-  const text = readText(edit.file);
+  const text = readText2(edit.file);
   mkdirSync2(path2.dirname(edit.file), { recursive: true });
   if (edit.kind === "toml") {
     const block = `[${edit.key}.${SERVER}]
@@ -99468,18 +101301,18 @@ ${block}`);
   }
   let doc2 = {};
   if (text !== null && text.trim() !== "") {
-    let parsed;
+    let parsed2;
     try {
-      parsed = JSON.parse(text);
+      parsed2 = JSON.parse(text);
     } catch {
       throw new InitError(`${edit.file} isn't plain JSON (comments?), so it was left as it is`);
     }
-    if (!isObject5(parsed))
+    if (!isObject6(parsed2))
       throw new InitError(`${edit.file} isn't a JSON object, so it was left as it is`);
-    doc2 = parsed;
+    doc2 = parsed2;
   }
   const servers = doc2[edit.key];
-  if (servers !== undefined && !isObject5(servers))
+  if (servers !== undefined && !isObject6(servers))
     throw new InitError(`${edit.file} has a "${edit.key}" that isn't an object, so it was left as it is`);
   doc2[edit.key] = { ...servers ?? {}, [SERVER]: edit.entry };
   let backup = null;
@@ -99504,18 +101337,18 @@ function claudeHasPlugin(io, home2, hasClaude) {
     if (res.ok) {
       const list = parseJsonc(res.stdout.slice(Math.max(0, res.stdout.indexOf("["))));
       if (Array.isArray(list))
-        return list.some((p) => isObject5(p) && p.id === PLUGIN_ID);
+        return list.some((p) => isObject6(p) && p.id === PLUGIN_ID);
     }
   }
-  const file2 = parseJsonc(readText(path2.join(home2, ".claude", "plugins", "installed_plugins.json")) ?? "");
-  return isObject5(file2) && isObject5(file2.plugins) && PLUGIN_ID in file2.plugins;
+  const file2 = parseJsonc(readText2(path2.join(home2, ".claude", "plugins", "installed_plugins.json")) ?? "");
+  return isObject6(file2) && isObject6(file2.plugins) && PLUGIN_ID in file2.plugins;
 }
 function claudeHasMarketplace(io) {
   const res = run(["claude", "plugin", "marketplace", "list", "--json"], io);
   if (!res.ok)
     return false;
   const list = parseJsonc(res.stdout.slice(Math.max(0, res.stdout.indexOf("["))));
-  return Array.isArray(list) && list.some((m) => isObject5(m) && (m.name === SERVER || m.repo === PLUGIN_REPO));
+  return Array.isArray(list) && list.some((m) => isObject6(m) && (m.name === SERVER || m.repo === PLUGIN_REPO));
 }
 var words2 = (cmd) => cmd.split(/\s+/).filter(Boolean);
 function plan(args, io) {
@@ -99680,24 +101513,24 @@ async function runInit(args, io) {
     if (!args.json)
       io.out(line);
   };
-  const nameOf = (id) => installClient(id).name;
-  const found = plans.filter((p) => p.found).map((p) => nameOf(p.id));
+  const nameOf2 = (id) => installClient(id).name;
+  const found = plans.filter((p) => p.found).map((p) => nameOf2(p.id));
   if (!plans.length) {
-    const none = `No agent found on this machine (looked for ${listOf(INIT_CLIENT_IDS.map(nameOf))}). Pick one with --client, or see ${SITE_ORIGIN}/agents.`;
+    const none = `No agent found on this machine (looked for ${listOf(INIT_CLIENT_IDS.map(nameOf2))}). Pick one with --client, or see ${SITE_ORIGIN}/agents.`;
     if (args.json)
       io.out(JSON.stringify({ dryRun: args.dryRun, clients: [], verify: null }, null, 2));
     else
       io.err(`skilltotal: ${none}`);
     return CLI_EXIT.config;
   }
-  const missing = plans.filter((p) => !p.found).map((p) => nameOf(p.id));
+  const missing = plans.filter((p) => !p.found).map((p) => nameOf2(p.id));
   if (found.length)
     say(`Found ${listOf(found)}.`);
   if (missing.length)
     say(`${listOf(missing)}: not found here; setting up as asked.`);
   const steps = [];
   for (const p of plans) {
-    const name = nameOf(p.id);
+    const name = nameOf2(p.id);
     const actions = describe3(p.action, home2);
     const step = { id: p.id, name, found: p.found, status: "planned", actions };
     steps.push(step);
@@ -99856,9 +101689,9 @@ async function currentKnownBad(io, apiUrl) {
   } catch {
     return bundled("unreadable");
   }
-  const parsed = KnownBadList.safeParse(body);
-  if (parsed.success)
-    return { list: parsed.data, source: "current" };
+  const parsed2 = KnownBadList.safeParse(body);
+  if (parsed2.success)
+    return { list: parsed2.data, source: "current" };
   const version2 = body?.version;
   return bundled(typeof version2 === "number" && version2 > KNOWN_BAD_LIST_VERSION ? "newer" : "unreadable");
 }
@@ -99931,10 +101764,10 @@ async function call2(io, o, pathname, init = {}) {
   }
 }
 async function json3(res, schema) {
-  const parsed = schema.safeParse(await res.json().catch(() => null));
-  if (!parsed.success)
+  const parsed2 = schema.safeParse(await res.json().catch(() => null));
+  if (!parsed2.success)
     throw new ApiError("SkillTotal's API gave an answer this CLI can't read.");
-  return parsed.data;
+  return parsed2.data;
 }
 async function lookupHashes(io, o, hashes, about) {
   const size = o.apiKey ? LOOKUP_BATCH_MAX : ANONYMOUS_LOOKUP_BATCH_MAX;
@@ -100280,7 +102113,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.54";
+var VERSION = "0.3.55";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
