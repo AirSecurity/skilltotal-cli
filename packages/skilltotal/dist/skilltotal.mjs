@@ -101012,6 +101012,10 @@ function restLines(r, asked) {
   const beyond = r.decision === "unknown" && found.every((a) => a.decision === "allow");
   if (!r.leftToScan && !beyond)
     return [];
+  if (r.missScan?.status === "queued" || r.missScan?.status === "running")
+    return [
+      `  SkillTotal is scanning it now (free, not one of your scans). Run check again in ${r.missScan.pollAfterSec} s.`
+    ];
   return [
     `  Scan the rest: ${link(`${new URL(first.reportUrl).origin}/?scan=${encodeURIComponent(asked)}`)}`
   ];
@@ -102113,7 +102117,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.55";
+var VERSION = "0.3.56";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
