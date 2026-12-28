@@ -26220,6 +26220,51 @@ var init_email_key = __esm(() => {
   ]);
 });
 
+// packages/contracts/src/evidence-region.ts
+var words = (s) => new Set(s.split(" ")), CODE, CONFIG, CODE_NAMES;
+var init_evidence_region = __esm(() => {
+  CODE = words("js mjs cjs jsx ts mts cts tsx py pyw sh bash zsh fish ksh command ps1 psm1 bat cmd vbs rb pl pm php go rs java kt kts scala swift c h cc cpp hpp cs m mm lua r jl dart ex exs erl hs clj groovy gradle sql applescript scpt awk html htm vue svelte css");
+  CONFIG = words("json jsonc json5 yaml yml toml ini cfg conf env properties xml plist lock");
+  CODE_NAMES = words("dockerfile makefile justfile rakefile gemfile procfile jenkinsfile");
+});
+
+// packages/contracts/src/fetch-run.ts
+var FETCH_RUN_PATTERNS, PATTERNS, SAVED, FETCH_RUN_LABELS, EvidenceLine, EvidenceLines;
+var init_fetch_run = __esm(() => {
+  init_zod();
+  FETCH_RUN_PATTERNS = [
+    "curl_pipe_shell",
+    "curl_pipe_interpreter",
+    "eval_curl",
+    "shell_c_curl",
+    "shell_process_substitution",
+    "python_c_curl",
+    "curl_then_chmod",
+    "source_curl",
+    "powershell_iex",
+    "download_then_run",
+    "download_extract_run",
+    "base64_fetch_exec"
+  ];
+  PATTERNS = new Set(FETCH_RUN_PATTERNS);
+  SAVED = new Set([
+    "curl_then_chmod",
+    "download_then_run",
+    "download_extract_run"
+  ]);
+  FETCH_RUN_LABELS = new Set([
+    "remote-code-execution",
+    "claimable-remote-code-execution"
+  ]);
+  EvidenceLine = exports_external.object({
+    file: exports_external.string(),
+    line: exports_external.number().int().positive(),
+    excerpt: exports_external.string(),
+    text: exports_external.string()
+  });
+  EvidenceLines = exports_external.object({ lines: exports_external.array(EvidenceLine) });
+});
+
 // packages/contracts/src/flags.ts
 var SITE_TEMPLATES, WebFlagValues, MeWebFlags, MeFlags;
 var init_flags = __esm(() => {
@@ -26273,6 +26318,7 @@ var init_flags = __esm(() => {
     "scan-first": exports_external.boolean(),
     "check-at-limit": exports_external.boolean(),
     "named-locked-rows": exports_external.boolean(),
+    "plain-findings": exports_external.boolean(),
     "air-credibility": exports_external.boolean(),
     "add-work-email": exports_external.boolean(),
     "scan-rest": exports_external.boolean(),
@@ -27358,7 +27404,9 @@ var init_src = __esm(() => {
   init_domain();
   init_email_domains();
   init_email_key();
+  init_evidence_region();
   init_fetch_policy();
+  init_fetch_run();
   init_finding_reviews();
   init_flag_grants();
   init_flags();
@@ -71049,7 +71097,7 @@ var MIN = MIN_ASSIGNED_SECRET_LENGTH;
 var ASSIGNMENT = new RegExp(`(password|passwd|token)["']?(\\s*[:=]\\s*)(?:"([^"\\n]{${MIN},})"|'([^'\\n]{${MIN},})'|([^\\s"'\`,;|&)}\\]]{${MIN},}))`, "gi");
 var PLACEHOLDER = /^(?:\$\{|\{\{|<|\*+$|x+$|\.+$|undefined$|placeholder|redacted)/i;
 var ENV_REF = /^\$[A-Z_][A-Z0-9_]*$/;
-var CODE = /[([]|^[A-Za-z_$][\w$]*(?:\.[\w$]+)+$|^[A-Za-z_][A-Za-z_]*$/;
+var CODE2 = /[([]|^[A-Za-z_$][\w$]*(?:\.[\w$]+)+$|^[A-Za-z_][A-Za-z_]*$/;
 var TIGHT_CODE = /[([]|^[A-Za-z_$][\w$]*(?:\.[\w$]+)+$|^[A-Z_]+$/;
 var SHELL = /^(?:\$\(|`|\$[A-Z_][A-Z0-9_]*(?:[/:]|$))/;
 function assignments(line) {
@@ -71062,7 +71110,7 @@ function assignments(line) {
     if (quoted !== undefined) {
       if (SHELL.test(value))
         continue;
-    } else if ((m[2] === "=" ? TIGHT_CODE : CODE).test(value)) {
+    } else if ((m[2] === "=" ? TIGHT_CODE : CODE2).test(value)) {
       continue;
     }
     kinds.push(m[1]?.toLowerCase() === "token" ? "token_assignment" : "password_assignment");
@@ -73278,16 +73326,16 @@ function nameOf(word) {
   const stripped = base.replaceAll("\\", "").replace(/\.exe$/, "");
   return KNOWN_NAMES.has(stripped) ? stripped : base.slice(base.lastIndexOf("\\") + 1).replace(/\.exe$/, "");
 }
-function wrapperOptions(words, at, name) {
+function wrapperOptions(words2, at, name) {
   const spec = WRAPPERS[name];
   let i = at;
   const title = () => {
-    if (name === "start" && words[i]?.quoted && i + 1 < words.length)
+    if (name === "start" && words2[i]?.quoted && i + 1 < words2.length)
       i++;
   };
   title();
-  while (i < words.length) {
-    const w = words[i];
+  while (i < words2.length) {
+    const w = words2[i];
     const f = w.text;
     if (name === "env" && /^[A-Za-z_][A-Za-z0-9_]*=/.test(f))
       i++;
@@ -73313,10 +73361,10 @@ function wrapperOptions(words, at, name) {
   title();
   return i - at;
 }
-function programWords(words) {
+function programWords(words2) {
   let i = 0;
-  while (i < words.length) {
-    const w = words[i].text;
+  while (i < words2.length) {
+    const w = words2[i].text;
     if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(w) || KEYWORDS.has(w)) {
       i++;
       continue;
@@ -73324,9 +73372,9 @@ function programWords(words) {
     const name = nameOf(w);
     if (!(name in WRAPPERS))
       break;
-    i += 1 + wrapperOptions(words, i + 1, name);
+    i += 1 + wrapperOptions(words2, i + 1, name);
   }
-  return words.slice(i);
+  return words2.slice(i);
 }
 var STDOUT_REDIRECT = /^(?:1?>>?|1?>\||&>>?)$/;
 function stdoutFile(cmd) {
@@ -73347,20 +73395,20 @@ function readCommands(ctx, cmds, depth) {
     }
     if (!cmd.pipedIn)
       flowing = [];
-    const words = programWords(cmd.words);
+    const words2 = programWords(cmd.words);
     out.lines.push(cmd.words.map((w) => w.text).join(" "));
-    if (words.length && words.length < cmd.words.length)
-      out.lines.push(words.map((w) => w.text).join(" "));
-    if (words.length)
-      out.argv.push(words.map((w) => w.text));
-    const req = readCommand(ctx, cmd, words, depth);
-    if (words.length && flowing.length && readsScriptFromStdin(words)) {
+    if (words2.length && words2.length < cmd.words.length)
+      out.lines.push(words2.map((w) => w.text).join(" "));
+    if (words2.length)
+      out.argv.push(words2.map((w) => w.text));
+    const req = readCommand(ctx, cmd, words2, depth);
+    if (words2.length && flowing.length && readsScriptFromStdin(words2)) {
       markRuns(ctx, flowing);
       flowing = [];
     }
-    const name = words.length ? nameOf(words[0].text) : "";
+    const name = words2.length ? nameOf(words2[0].text) : "";
     if (name === "tee" && flowing.length) {
-      for (const a of words.slice(1)) {
+      for (const a of words2.slice(1)) {
         if (a.text.startsWith("-"))
           continue;
         const p = resolvePath(a.text, ctx.cwd);
@@ -73370,11 +73418,11 @@ function readCommands(ctx, cmds, depth) {
       }
     }
     const toFile = stdoutFile(cmd);
-    if (req && toStdout(words) && !toFile)
+    if (req && toStdout(words2) && !toFile)
       flowing.push(req);
     if (toFile) {
       const p = resolvePath(toFile.target.text, ctx.cwd);
-      const reqs = req && toStdout(words) ? [...flowing, req] : flowing;
+      const reqs = req && toStdout(words2) ? [...flowing, req] : flowing;
       if (p !== null && p !== "/dev/null")
         for (const r of reqs)
           ctx.saved.push({ path: p, request: r });
@@ -73383,9 +73431,9 @@ function readCommands(ctx, cmds, depth) {
   }
   return flowing;
 }
-function readCommand(ctx, cmd, words, depth) {
+function readCommand(ctx, cmd, words2, depth) {
   const { out } = ctx;
-  const stdinShell = words.length > 0 && readsScriptFromStdin(words);
+  const stdinShell = words2.length > 0 && readsScriptFromStdin(words2);
   for (const r of cmd.redirects) {
     for (const s of r.target.subs) {
       const dls = subHasDownload(ctx, s.body, depth);
@@ -73403,14 +73451,14 @@ function readCommand(ctx, cmd, words, depth) {
   if (cmd.heredoc !== null && stdinShell)
     readText(ctx, cmd.heredoc, depth + 1);
   for (const w of cmd.words)
-    if (w !== words[0])
+    if (w !== words2[0])
       for (const s of w.subs)
         subHasDownload(ctx, s.body, depth);
-  if (!words.length)
+  if (!words2.length)
     return null;
-  const head = words[0];
+  const head = words2[0];
   const name = nameOf(head.text);
-  const args = words.slice(1);
+  const args = words2.slice(1);
   for (const s of head.subs)
     if (!s.process)
       markRuns(ctx, subHasDownload(ctx, s.body, depth));
@@ -73650,8 +73698,8 @@ var PS_VALUE_PARAMS = [
 ];
 var isPsValueParam = (a) => a === "-ep" || a === "-wd" || PS_VALUE_PARAMS.some((p) => psParam(a, p, 2));
 var psArgs = (name, args) => name === "powershell" ? args.map((a) => /^\/[a-z]+$/i.test(a) ? `-${a.slice(1)}` : a) : [...args];
-function readPowerShell(ctx, name, words, depth) {
-  const args = psArgs(name, words.map((w) => w.text));
+function readPowerShell(ctx, name, words2, depth) {
+  const args = psArgs(name, words2.map((w) => w.text));
   let hidden = false;
   let encoded = null;
   let code = null;
@@ -73722,9 +73770,9 @@ function decodeEncodedCommand(encoded) {
     s += String.fromCharCode(bin.charCodeAt(i) | bin.charCodeAt(i + 1) << 8);
   return s;
 }
-function readsScriptFromStdin(words) {
-  const name = nameOf(words[0].text);
-  const args = words.slice(1).map((w) => w.text);
+function readsScriptFromStdin(words2) {
+  const name = nameOf(words2[0].text);
+  const args = words2.slice(1).map((w) => w.text);
   if (IEX.has(name))
     return true;
   if (SHELLS.has(name)) {
@@ -73984,11 +74032,11 @@ function readDownload(ctx, name, args) {
   }
   return request;
 }
-function toStdout(words) {
-  if (!words.length)
+function toStdout(words2) {
+  if (!words2.length)
     return false;
-  const name = nameOf(words[0].text);
-  const args = words.slice(1).map((w) => w.text);
+  const name = nameOf(words2[0].text);
+  const args = words2.slice(1).map((w) => w.text);
   if (name === "curl") {
     for (let i = 0;i < args.length; i++) {
       const a = args[i];
@@ -74236,21 +74284,21 @@ var NODE_DEV_LOADERS = new Set([
   "@babel/register"
 ]);
 function nodeOptionsLoad(value) {
-  const words = value.trim().split(/\s+/);
-  for (let i = 0;i < words.length; i++) {
-    const m = NODE_LOAD_FLAG.exec(words[i]);
+  const words2 = value.trim().split(/\s+/);
+  for (let i = 0;i < words2.length; i++) {
+    const m = NODE_LOAD_FLAG.exec(words2[i]);
     if (!m)
       continue;
-    const loaded = unquote(m[1] ?? words[++i] ?? "");
+    const loaded = unquote(m[1] ?? words2[++i] ?? "");
     if (!NODE_DEV_LOADERS.has(loaded))
       return true;
   }
   return false;
 }
-var words = (value) => value.trim().split(/\s+/);
-var perlLoads = (value) => words(value).some((w) => /^-[MmId]/.test(w));
+var words2 = (value) => value.trim().split(/\s+/);
+var perlLoads = (value) => words2(value).some((w) => /^-[MmId]/.test(w));
 function rubyLoads(value) {
-  const ws = words(value);
+  const ws = words2(value);
   for (let i = 0;i < ws.length; i++) {
     const m = /^-([rI])(.*)$/.exec(ws[i]);
     if (!m)
@@ -96833,7 +96881,7 @@ function runsNpmScript(server, folder = "", name = "") {
   if (!NPM_RUNNERS2.has(programOf2(server.command ?? "")))
     return false;
   const args = server.args ?? [];
-  const words2 = [];
+  const words3 = [];
   let inFolder2 = folder === "";
   for (let i = 0;i < args.length; i++) {
     const a = args[i];
@@ -96849,11 +96897,11 @@ function runsNpmScript(server, folder = "", name = "") {
       inFolder2 = true;
       i++;
     } else if (!a.startsWith("-"))
-      words2.push(a);
+      words3.push(a);
   }
   if (!inFolder2)
     return false;
-  return words2[0] === "start" || (words2[0] === "run" || words2[0] === "run-script") && words2.length > 1;
+  return words3[0] === "start" || (words3[0] === "run" || words3[0] === "run-script") && words3.length > 1;
 }
 function namedByConfig(candidate, servers) {
   const entries = new Set(candidate.entries);
@@ -96868,8 +96916,8 @@ function namedByConfig(candidate, servers) {
     const runs = entryCandidates(s).map((c) => c.path);
     if (runs.some((p) => entries.has(p) || packages.has(pyPackageOf(p, folder) ?? "\x00")))
       return true;
-    const words2 = [s.command ?? "", ...s.args ?? []].filter((w) => w && !w.startsWith("-"));
-    if (words2.some((w) => localCandidates(fromWorkspace(w), s.foundIn.file).some((c) => entries.has(c.path))))
+    const words3 = [s.command ?? "", ...s.args ?? []].filter((w) => w && !w.startsWith("-"));
+    if (words3.some((w) => localCandidates(fromWorkspace(w), s.foundIn.file).some((c) => entries.has(c.path))))
       return true;
     return runsScript(s, candidate.scripts, folder) || candidate.ecosystem === "npm" && runsNpmScript(s, folder, candidate.name);
   });
@@ -97941,8 +97989,8 @@ function commandUses(text, line, work, bare = true, plain = false) {
       out.push({ kind: "file", path: `${cwd}/${p}`, line });
     out.push({ kind: "file", path: p.replace(/^\/+/, ""), line });
   };
-  for (const words2 of f.argv) {
-    const [first = "", ...rest] = words2;
+  for (const words3 of f.argv) {
+    const [first = "", ...rest] = words3;
     const program = baseOf(first).replace(/\.exe$/i, "").toLowerCase();
     if (program === "cd" || program === "pushd") {
       const to = rest.find((w) => !w.startsWith("-"));
@@ -98289,7 +98337,7 @@ var SKILL_RUN_CAPS = {
 var USE_WORK = 20;
 var LOOKUP_WORK = 100;
 var SYSTEM = new Set(("alias apt apt-get awk aws az base64 basename brew cat cd chmod chown cp curl cut date df diff dig dirname " + "docker du echo exit export false find gcloud gh git grep gunzip gzip head helm jq kill kubectl less ln ls " + "make mkdir mktemp mv open printf ps pwd read rg rm rmdir rsync scp sed set sleep sort ssh stat sudo systemctl " + "tail tar tee terraform test touch tr tree true uname uniq unzip wc wget which whoami xargs yq zip").split(" "));
-var CODE2 = /\.(?:[mc]?[jt]sx?|py|sh|bash|zsh|ksh|ps1|psm1|bat|cmd|rb|pl|php|lua)$/i;
+var CODE3 = /\.(?:[mc]?[jt]sx?|py|sh|bash|zsh|ksh|ps1|psm1|bat|cmd|rb|pl|php|lua)$/i;
 var SHELL2 = /\.(?:sh|bash|zsh|ksh|ps1|psm1|bat|cmd)$/i;
 var DECLARATION = /\.d\.[mc]?ts$/i;
 var DOCUMENT = /\.(?:md|mdc|markdown|txt)$/i;
@@ -98544,7 +98592,7 @@ function skillRuns(skill, files, o = {}) {
           next = i2;
     }
     const [{ path, line }] = waiting.splice(next, 1);
-    if (!CODE2.test(path) && /\.[^./]+$/.test(path))
+    if (!CODE3.test(path) && /\.[^./]+$/.test(path))
       continue;
     const dir = parentOf(path);
     take(usesIn(path, false), SHELL2.test(path) ? [dir, skill, ""] : [dir], line);
@@ -98686,7 +98734,7 @@ function contextOf(addon, listing) {
 function commandsOf(line) {
   const text = line.slice(0, MAX_COMMAND_CHARS);
   const out = [];
-  let words2 = [];
+  let words3 = [];
   let cur = "";
   let started = false;
   let quotedParts = 0;
@@ -98695,7 +98743,7 @@ function commandsOf(line) {
   let redirect = false;
   const endWord = () => {
     if (started && !redirect)
-      words2.push({ text: cur, message: quotedParts === 1 && !unquoted && quotedSpace });
+      words3.push({ text: cur, message: quotedParts === 1 && !unquoted && quotedSpace });
     if (started)
       redirect = false;
     cur = "";
@@ -98706,9 +98754,9 @@ function commandsOf(line) {
   };
   const endCommand = () => {
     endWord();
-    if (words2.length)
-      out.push(words2);
-    words2 = [];
+    if (words3.length)
+      out.push(words3);
+    words3 = [];
   };
   let i2 = 0;
   while (i2 < text.length) {
@@ -98922,11 +98970,11 @@ function landing(paths, listing, unresolved) {
 }
 var SHELLS2 = new Set(["bash", "sh", "zsh", "fish", "dash", "ksh"]);
 var CMD_SWITCH = /^\/[a-z]$/i;
-function runOf(words2, r, depth) {
+function runOf(words3, r, depth) {
   let i2 = 0;
-  while (i2 < words2.length && ASSIGNMENT2.test(words2[i2].text))
+  while (i2 < words3.length && ASSIGNMENT2.test(words3[i2].text))
     i2++;
-  const head = words2[i2];
+  const head = words3[i2];
   if (!head || head.message || NO_RUN.has(lastSegment2(head.text).toLowerCase()))
     return [];
   if (!isRunner(head.text)) {
@@ -98935,10 +98983,10 @@ function runOf(words2, r, depth) {
   }
   const name = runnerName(head.text);
   let missed = null;
-  for (let j = i2 + 1;j < words2.length; j++) {
-    const w = words2[j];
+  for (let j = i2 + 1;j < words3.length; j++) {
+    const w = words3[j];
     if (SHELLS2.has(name) && w.text === "-c") {
-      const line = words2[j + 1];
+      const line = words3[j + 1];
       return line && depth === 0 ? whatRuns(line.text, r, depth + 1) : [];
     }
     if (w.message || w.text.startsWith("-") || isRunner(w.text))
@@ -98957,7 +99005,7 @@ function runOf(words2, r, depth) {
   return missed ? [missed] : [];
 }
 function whatRuns(line, r, depth = 0) {
-  return commandsOf(line).flatMap((words2) => runOf(words2, r, depth));
+  return commandsOf(line).flatMap((words3) => runOf(words3, r, depth));
 }
 function hookCommands(hooks) {
   if (!isObject3(hooks))
@@ -99162,11 +99210,11 @@ function findReferences(addon, text, listing, policy = fetchPolicy, options = {}
   } else if (ctx.source === "rules") {
     readRules(body, r, found);
   } else if (ctx.source === "mcp") {
-    const words2 = serverWords(parseJsonLoose(body), ctx.server).map((text2) => ({ text: text2, message: false }));
-    const [entry] = runOf(words2, r, 1);
+    const words3 = serverWords(parseJsonLoose(body), ctx.server).map((text2) => ({ text: text2, message: false }));
+    const [entry] = runOf(words3, r, 1);
     if (entry)
       take(entry, true, found);
-    for (const w of words2.slice(1)) {
+    for (const w of words3.slice(1)) {
       const at = resolveWord(w.text, r);
       if (at.kind === "file" && !(entry?.kind === "file" && entry.path === at.path))
         found.named.push({ path: at.path, runs: false });
@@ -100167,7 +100215,7 @@ var SUMMARY_MAX_IGNORED_LINES = 20;
 var SUMMARY_MAX_BYTES = 60000;
 var IGNORED_MAX_BYTES = 12000;
 function summaryMarkdown(result, options = {}) {
-  const words2 = verdictWords(options.wording);
+  const words3 = verdictWords(options.wording);
   const { counts, rows } = result;
   const wouldFail = counts["would-block"] + (result.mode === "warn" ? result.repoFindings?.length ?? 0 : 0);
   const head = result.neutralReason ? `SkillTotal didn't gate this change: ${NEUTRAL_LINE[result.neutralReason].replace(/\.$/, "")}` : result.conclusion === "failure" ? "SkillTotal blocked this change" : result.conclusion === "neutral" ? `SkillTotal neither passed nor failed this change: ${neutralWhy(result, openRows(rows))}` : wouldFail ? "SkillTotal would block this change (warn mode)" : "SkillTotal checked this change";
@@ -100202,7 +100250,7 @@ function summaryMarkdown(result, options = {}) {
     const header = ["", "| Result | Add-on | Type | Verdict | Why |", "|---|---|---|---|---|"];
     const lines = listed.slice(0, SUMMARY_MAX_ROWS).map((r) => {
       const name = r.reportUrl ? `[${cell(r.name)}](${safeUrl(r.reportUrl)})` : cell(r.name);
-      const verdict = r.verdict ? r.verdict === "safe" && ciRowPartly(r) && r.pluginParts ? `No issues found in ${r.pluginParts.scanned} of ${r.pluginParts.total} parts` : words2[r.verdict].label : r.outcome === "checked" ? "Checked" : r.outcome === "not-scanned" ? "Not scanned" : "No report";
+      const verdict = r.verdict ? r.verdict === "safe" && ciRowPartly(r) && r.pluginParts ? `No issues found in ${r.pluginParts.scanned} of ${r.pluginParts.total} parts` : words3[r.verdict].label : r.outcome === "checked" ? "Checked" : r.outcome === "not-scanned" ? "Not scanned" : "No report";
       return `| ${OUTCOME_WORD[r.outcome]} | ${name}<br>${code(r.path)} | ${r.type} | ${verdict} | ${cell(r.why)} |`;
     });
     const room = SUMMARY_MAX_BYTES - byteLength([...top, ...header, ...repository, ...ignored, ...bottom]) - MORE_LINE_BYTES;
@@ -101362,7 +101410,7 @@ function claudeHasMarketplace(io) {
   const list = parseJsonc(res.stdout.slice(Math.max(0, res.stdout.indexOf("["))));
   return Array.isArray(list) && list.some((m) => isObject6(m) && (m.name === SERVER || m.repo === PLUGIN_REPO));
 }
-var words2 = (cmd) => cmd.split(/\s+/).filter(Boolean);
+var words3 = (cmd) => cmd.split(/\s+/).filter(Boolean);
 function plan(args, io) {
   const home2 = homeOf(io);
   const o = args.apiUrl === args.defaultApiUrl ? { mcpUrl: MCP_URL } : { mcpUrl: `${args.apiUrl}/mcp` };
@@ -101382,8 +101430,8 @@ function plan(args, io) {
           break;
         const already = found && claudeHasPlugin(io, home2, hasClaude);
         const argv = [
-          ...already || !hasClaude || claudeHasMarketplace(io) ? [] : [words2(CLAUDE_PLUGIN_COMMANDS.addMarketplace)],
-          words2(CLAUDE_PLUGIN_COMMANDS.install)
+          ...already || !hasClaude || claudeHasMarketplace(io) ? [] : [words3(CLAUDE_PLUGIN_COMMANDS.addMarketplace)],
+          words3(CLAUDE_PLUGIN_COMMANDS.install)
         ];
         plans.push(hasClaude ? { id, found, already, action: { kind: "run", argv } } : { id, found, already, action: null, manual: client.command?.(o) });
         break;
@@ -101437,7 +101485,7 @@ function plan(args, io) {
           id,
           found,
           already: fileHasServer(edit),
-          action: hasCodex ? { kind: "run", argv: [words2(client.command?.(o) ?? "")] } : { kind: "file", edit }
+          action: hasCodex ? { kind: "run", argv: [words3(client.command?.(o) ?? "")] } : { kind: "file", edit }
         });
         break;
       }
@@ -101452,7 +101500,7 @@ function plan(args, io) {
           key: "mcpServers",
           entry: tableEntry(id, o, "mcpServers")
         };
-        const argv = words2(client.command?.(o) ?? "");
+        const argv = words3(client.command?.(o) ?? "");
         argv.splice(3, 0, "--scope", "user");
         plans.push({
           id,
@@ -102076,12 +102124,12 @@ var LABEL2 = {
 function table(result) {
   if (!result.rows.length)
     return "";
-  const words3 = verdictWords();
+  const words4 = verdictWords();
   const rows = result.rows.map((r) => ({
     outcome: LABEL2[r.outcome],
     type: r.type,
     path: inlineName(r.path || ".", 70),
-    verdict: r.verdict ? words3[r.verdict].label : r.outcome === "checked" ? CHECKED_WORDS.label : r.outcome === "not-scanned" ? "Not scanned" : "No report",
+    verdict: r.verdict ? words4[r.verdict].label : r.outcome === "checked" ? CHECKED_WORDS.label : r.outcome === "not-scanned" ? "Not scanned" : "No report",
     why: inlineName(r.why, 300),
     needs: r.outcome === "block" || r.outcome === "would-block" || r.outcome === "unknown" || r.outcome === "checked",
     report: r.reportUrl
@@ -102125,7 +102173,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.57";
+var VERSION = "0.3.58";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
