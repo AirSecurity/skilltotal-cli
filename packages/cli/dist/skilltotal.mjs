@@ -23247,6 +23247,29 @@ var init_billing = __esm(() => {
   AdminNoteRequest = exports_external.object({ note: exports_external.string().trim().max(2000).optional() });
 });
 
+// packages/contracts/src/analytics.ts
+var CLIENT_HEADER = "x-skilltotal-client", PLUGIN_CLIENT = "claude-plugin", CLI_CLIENT = "cli", CHECK_CLIENTS, CLIENT_HEADER_VALUES;
+var init_analytics = __esm(() => {
+  CHECK_CLIENTS = [
+    "claude-plugin",
+    "cli",
+    "claude-code",
+    "cursor",
+    "vscode",
+    "codex",
+    "gemini",
+    "claude-ai",
+    "ci-action",
+    "extension",
+    "other",
+    "unknown"
+  ];
+  CLIENT_HEADER_VALUES = {
+    [PLUGIN_CLIENT]: "claude-plugin",
+    [CLI_CLIENT]: "cli"
+  };
+});
+
 // packages/contracts/src/install-clients.ts
 function isPairCode(v) {
   return PAIR_CODE_PATTERN.test(v);
@@ -23499,9 +23522,10 @@ url = "${mcpUrlFor(o)}"`
 });
 
 // packages/contracts/src/devices.ts
-var LinkCode, SignInNudge, DEVICE_CLAIM_TTL_MS, DeviceClaimRequest, DeviceClaimResult, DeviceState, DeviceLinkCode, DeviceLinkState, DeviceLinkRequest, DeviceLinkResult;
+var LinkCode, SignInNudge, DEVICE_CLAIM_TTL_MS, DeviceClaimRequest, DeviceClaimResult, DeviceState, DeviceLinkCode, DeviceLinkState, DeviceLinkRequest, DeviceUnlinkRequest, DeviceLinkResult;
 var init_devices = __esm(() => {
   init_zod();
+  init_analytics();
   init_install_clients();
   LinkCode = exports_external.string().refine((v) => normalizeDeviceLinkCode(v) !== null, "Not a device-link code");
   SignInNudge = exports_external.object({
@@ -23525,14 +23549,17 @@ var init_devices = __esm(() => {
     code: LinkCode,
     url: exports_external.string(),
     expiresAt: exports_external.string(),
-    claim: exports_external.string().optional()
+    claim: exports_external.string().optional(),
+    confirm: exports_external.string().optional()
   });
   DeviceLinkState = exports_external.discriminatedUnion("status", [
     exports_external.object({
       status: exports_external.literal("waiting"),
       expiresAt: exports_external.string(),
       missPerDay: exports_external.number().int().nonnegative().optional(),
-      scansOnLink: exports_external.boolean().optional()
+      scansOnLink: exports_external.boolean().optional(),
+      agent: exports_external.enum(CHECK_CLIENTS).optional(),
+      askedMinutesAgo: exports_external.number().int().nonnegative().optional()
     }),
     exports_external.object({
       status: exports_external.literal("linked"),
@@ -23541,7 +23568,11 @@ var init_devices = __esm(() => {
     }),
     exports_external.object({ status: exports_external.literal("expired") })
   ]);
-  DeviceLinkRequest = exports_external.object({ code: LinkCode }).strict();
+  DeviceLinkRequest = exports_external.object({
+    code: LinkCode,
+    confirm: exports_external.string().max(32).optional()
+  }).strict();
+  DeviceUnlinkRequest = exports_external.object({ code: LinkCode }).strict();
   DeviceLinkResult = exports_external.object({
     linked: exports_external.literal(true),
     missPerDay: exports_external.number().int().nonnegative().optional(),
@@ -25452,7 +25483,7 @@ var init_mcp_tools = __esm(() => {
     "- checked_only: no scan read it, and SkillTotal's own checks of its config, code or package found no risk, but they don't see what it does when it runs. Never call it safe; tell the user and let them decide.",
     "",
     "When a result says SkillTotal is scanning it (missScan), call check_addon again after pollAfterSec, at most 3 times, before you install; until then treat it as not checked. That scan is SkillTotal's own: it never uses the user's scans.",
-    "When a result carries missPrompt (the user's free scans: the last one, or a limit), show its line to the user as it is, link included, once. Don't retry a scan it refused; treat the add-on as not checked.",
+    "When a result carries missPrompt (the user's free scans: the last one, or a limit), show its line to the user as it is, link and code included, once. Don't retry a scan it refused; treat the add-on as not checked.",
     "",
     LOCAL_ADDONS,
     "",
@@ -25690,29 +25721,6 @@ var init_alerts = __esm(() => {
     digest: exports_external.boolean(),
     installedNewVersion: exports_external.boolean()
   });
-});
-
-// packages/contracts/src/analytics.ts
-var CLIENT_HEADER = "x-skilltotal-client", PLUGIN_CLIENT = "claude-plugin", CLI_CLIENT = "cli", CHECK_CLIENTS, CLIENT_HEADER_VALUES;
-var init_analytics = __esm(() => {
-  CHECK_CLIENTS = [
-    "claude-plugin",
-    "cli",
-    "claude-code",
-    "cursor",
-    "vscode",
-    "codex",
-    "gemini",
-    "claude-ai",
-    "ci-action",
-    "extension",
-    "other",
-    "unknown"
-  ];
-  CLIENT_HEADER_VALUES = {
-    [PLUGIN_CLIENT]: "claude-plugin",
-    [CLI_CLIENT]: "cli"
-  };
 });
 
 // packages/contracts/src/analytics-ga.ts
@@ -102117,7 +102125,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.56";
+var VERSION = "0.3.57";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
