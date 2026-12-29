@@ -21175,6 +21175,7 @@ var init_api2 = __esm(() => {
     "github_not_shared",
     "input_too_long",
     "ref_not_scannable",
+    "private_repo_limit",
     "retry_limited",
     "unsupported_input",
     "private_repository",
@@ -21258,6 +21259,11 @@ var init_api2 = __esm(() => {
       kind: exports_external.literal("error"),
       code: InputErrorCode,
       unscannableRef: UnscannableRef.optional(),
+      privateRepos: exports_external.object({
+        limit: exports_external.number().int(),
+        workEmail: exports_external.number().int().optional(),
+        kept: exports_external.number().int().optional()
+      }).optional(),
       repoNotChecked: exports_external.array(RepoNotChecked).optional(),
       nearby: NoAddonsNearby.optional()
     }),
@@ -21518,14 +21524,17 @@ var init_api2 = __esm(() => {
     dailyCap: exports_external.number().int().nullable().default(null),
     leftToday: exports_external.number().int().nullable().default(null),
     todayResetsAt: exports_external.string().nullable().default(null),
-    welcomeScan: exports_external.object({ over: exports_external.number().int(), upTo: exports_external.number().int() }).optional()
+    welcomeScan: exports_external.object({ over: exports_external.number().int(), upTo: exports_external.number().int() }).optional(),
+    privateRepos: exports_external.object({ free: exports_external.number().int(), workEmail: exports_external.number().int() }).optional()
   });
   FreeScans = exports_external.object({
     limit: exports_external.number().int(),
     workEmailLimit: exports_external.number().int(),
     period: exports_external.enum(["day", "month"]),
     dailyCap: exports_external.number().int().nullable(),
-    workEmailDailyCap: exports_external.number().int().optional()
+    workEmailDailyCap: exports_external.number().int().optional(),
+    privateRepos: exports_external.number().int().optional(),
+    workEmailPrivateRepos: exports_external.number().int().optional()
   });
   MyScanRow = exports_external.object({
     id: exports_external.string(),
@@ -23295,7 +23304,7 @@ var init_billing = __esm(() => {
 });
 
 // packages/contracts/src/analytics.ts
-var CLIENT_HEADER = "x-skilltotal-client", PLUGIN_CLIENT = "claude-plugin", CLI_CLIENT = "cli", CHECK_CLIENTS, CLIENT_HEADER_VALUES;
+var CLIENT_HEADER = "x-skilltotal-client", PLUGIN_CLIENT = "claude-plugin", CLI_CLIENT = "cli", EXTENSION_CLIENT = "extension", CHECK_CLIENTS, CLIENT_HEADER_VALUES;
 var init_analytics = __esm(() => {
   CHECK_CLIENTS = [
     "claude-plugin",
@@ -23569,12 +23578,13 @@ url = "${mcpUrlFor(o)}"`
 });
 
 // packages/contracts/src/devices.ts
-var LinkCode, SignInNudge, DEVICE_CLAIM_TTL_MS, DeviceClaimRequest, DeviceClaimResult, DeviceState, DeviceLinkCode, DeviceLinkState, DeviceLinkRequest, DeviceUnlinkRequest, DeviceLinkResult;
+var LinkCode, LinkClient, SignInNudge, DEVICE_CLAIM_TTL_MS, DeviceClaimRequest, DeviceClaimResult, DeviceSignOutRequest, DeviceSignOutResult, DeviceState, DeviceLinkCode, DeviceLinkState, DeviceLinkRequest, DeviceUnlinkRequest, DeviceLinkResult;
 var init_devices = __esm(() => {
   init_zod();
   init_analytics();
   init_install_clients();
   LinkCode = exports_external.string().refine((v) => normalizeDeviceLinkCode(v) !== null, "Not a device-link code");
+  LinkClient = exports_external.literal(EXTENSION_CLIENT).optional();
   SignInNudge = exports_external.object({
     line: exports_external.string(),
     url: exports_external.string(),
@@ -23585,9 +23595,15 @@ var init_devices = __esm(() => {
   DeviceClaimRequest = exports_external.object({ claim: exports_external.string().min(20).max(64) }).strict();
   DeviceClaimResult = exports_external.discriminatedUnion("status", [
     exports_external.object({ status: exports_external.literal("waiting"), expiresAt: exports_external.string() }),
-    exports_external.object({ status: exports_external.literal("linked"), apiKey: exports_external.string() }),
+    exports_external.object({
+      status: exports_external.literal("linked"),
+      apiKey: exports_external.string(),
+      account: exports_external.string().optional()
+    }),
     exports_external.object({ status: exports_external.literal("expired") })
   ]);
+  DeviceSignOutRequest = exports_external.object({ claim: exports_external.string().min(20).max(64).optional() }).strict();
+  DeviceSignOutResult = exports_external.object({ revoked: exports_external.boolean() });
   DeviceState = exports_external.object({
     linked: exports_external.boolean(),
     signIn: SignInNudge.optional()
@@ -23602,6 +23618,7 @@ var init_devices = __esm(() => {
   DeviceLinkState = exports_external.discriminatedUnion("status", [
     exports_external.object({
       status: exports_external.literal("waiting"),
+      client: LinkClient,
       expiresAt: exports_external.string(),
       missPerDay: exports_external.number().int().nonnegative().optional(),
       scansOnLink: exports_external.boolean().optional(),
@@ -23610,6 +23627,7 @@ var init_devices = __esm(() => {
     }),
     exports_external.object({
       status: exports_external.literal("linked"),
+      client: LinkClient,
       missPerDay: exports_external.number().int().nonnegative().optional(),
       scanQueued: exports_external.boolean().optional()
     }),
@@ -23617,7 +23635,8 @@ var init_devices = __esm(() => {
   ]);
   DeviceLinkRequest = exports_external.object({
     code: LinkCode,
-    confirm: exports_external.string().max(32).optional()
+    confirm: exports_external.string().max(32).optional(),
+    client: LinkClient
   }).strict();
   DeviceUnlinkRequest = exports_external.object({ code: LinkCode }).strict();
   DeviceLinkResult = exports_external.object({
@@ -23686,13 +23705,13 @@ var init_common = __esm(() => {
       resetsIn: "Resets in {countdown}",
       resetsOn: "Resets {day}",
       resetsSoon: "Resets in a few hours",
-      signInReason: "Reading reports never needs an account. {limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}, {workEmailLimit, number} with a work email.",
+      signInReason: "Reading reports never needs an account. {limit, plural, one {# free scan} other {# free scans}} {period, select, month {a month} other {a day}}, {workEmailLimit, number} with a work email{repos, plural, =0 {} one {, and room for # private repository} other {, and room for # private repositories}}.",
       signInReasonUnknown: "Reading reports never needs an account. Free scans with an account, more with a work email.",
-      workEmailReason: "Sign in with a work email to get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}.",
-      workEmailReasonDay: "Sign in with a work email to get {day, plural, one {# scan} other {# scans}} a day and {limit, number} {period, select, month {a month} other {a day}}.",
+      workEmailReason: "Sign in with a work email to get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}{repos, plural, =0 {} one {, and room for # private repository} other {, and room for # private repositories}}.",
+      workEmailReasonDay: "Sign in with a work email to get {day, plural, one {# scan} other {# scans}} a day and {limit, number} {period, select, month {a month} other {a day}}{repos, plural, =0 {} one {, and room for # private repository} other {, and room for # private repositories}}.",
       workEmailReasonUnknown: "Sign in with a work email to get more scans.",
-      workEmailShort: "{limit, number} {period, select, month {a month} other {a day}}",
-      workEmailShortDay: "{day, number} a day and {limit, number} {period, select, month {a month} other {a day}}"
+      workEmailShort: "{limit, number} {period, select, month {a month} other {a day}}{repos, plural, =0 {} one {, and room for # private repository} other {, and room for # private repositories}}",
+      workEmailShortDay: "{day, number} a day and {limit, number} {period, select, month {a month} other {a day}}{repos, plural, =0 {} one {, and room for # private repository} other {, and room for # private repositories}}"
     },
     meter: {
       noLimit: "{value} · no limit"
@@ -23799,7 +23818,7 @@ var init_common = __esm(() => {
       codePlaceholder: "6-digit code",
       codeSent: "We sent a code to <b>{email}</b>. It works for 10 minutes.",
       confirm: "Confirm",
-      done: "<b>{email}</b> is added. You now get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}{capped, select, yes {{period, select, month {, up to {day, number} a day} other {}}} other {}}.",
+      done: "<b>{email}</b> is added. You now get {limit, plural, one {# scan} other {# scans}} {period, select, month {a month} other {a day}}{capped, select, yes {{period, select, month {, up to {day, number} a day} other {}}} other {}}.{repos, plural, =0 {} one { You also have room for # private repository.} other { You also have room for # private repositories.}}",
       error: {
         alreadyAdded: "Your account already has a work email. Remove it in Account settings to add another.",
         alreadyWork: "Your account already has the work-email limits.",
@@ -24139,7 +24158,8 @@ var init_public_api = __esm(() => {
   MissScan = exports_external.object({
     status: MissScanStatus,
     pollAfterSec: exports_external.number().int().nonnegative(),
-    scanUrl: exports_external.string()
+    scanUrl: exports_external.string(),
+    reason: exports_external.enum(["cant_scan", "over_budget"]).optional()
   });
   MissAllowance = exports_external.object({
     scope: exports_external.enum(["device", "ip", "account"]),
@@ -25298,6 +25318,7 @@ var init_admin_welcome = __esm(() => {
 var LOCAL_PATH, hasControl = (v) => [...v].some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127), AddonName, GithubName, RepoPath, AgentAddonSyncItem, AgentAddonsSync, AgentAddonsSyncResult, AgentAddonStatus, AgentAddonRow, AgentAddonsPage;
 var init_agent_addons = __esm(() => {
   init_zod();
+  init_analytics();
   init_domain();
   init_install_clients();
   init_list_query();
@@ -25316,7 +25337,7 @@ var init_agent_addons = __esm(() => {
     place: exports_external.object({ owner: GithubName, repo: GithubName, path: RepoPath.optional() }).strict().optional()
   }).strict();
   AgentAddonsSync = exports_external.object({
-    client: exports_external.string().regex(/^[a-z0-9][a-z0-9._-]{0,39}$/),
+    client: exports_external.string().regex(/^[a-z0-9][a-z0-9._-]{0,39}$/).refine((v) => v !== EXTENSION_CLIENT, "Not an agent"),
     deviceLabel: exports_external.string().min(1).max(60).refine((v) => !hasControl(v), { message: "one line" }).optional(),
     addons: exports_external.array(AgentAddonSyncItem).max(AGENT_ADDONS_SYNC_MAX)
   }).strict();
@@ -25776,12 +25797,14 @@ var init_alerts = __esm(() => {
 var init_analytics_ga = () => {};
 
 // packages/contracts/src/arrival.ts
-var ArrivalSource, MAX_TAG = 200, MAX_PATH = 300, MAX_HOST = 253, HOST2, CONTROL, tag, Arrival, HEARD_FROM, HeardFrom, HeardFromRequest, HeardFromAsk, HeardFromSaved;
+var ArrivalSource, MAX_TAG = 200, MAX_PATH = 300, MAX_HOST = 253, HOST2, CONTROL, OFFER_MOMENTS, EXTENSION_REF, tag, Arrival, HEARD_FROM, HeardFrom, HeardFromRequest, HeardFromAsk, HeardFromSaved;
 var init_arrival = __esm(() => {
   init_zod();
   ArrivalSource = exports_external.enum(["external", "direct", "internal"]);
   HOST2 = /^[a-z0-9.-]{1,253}$/;
   CONTROL = /[\u0000-\u001f\u007f]/;
+  OFFER_MOMENTS = ["private", "change", "week", "day", "repos", "scans"];
+  EXTENSION_REF = /^extension-(?:tag|panel|warning|notification|menu|welcome|connect|offer(?:-(?:private|change|week|day|repos|scans))?)$/;
   tag = exports_external.string().min(1).max(MAX_TAG).refine((s) => !CONTROL.test(s)).optional();
   Arrival = exports_external.object({
     source: ArrivalSource,
@@ -25791,6 +25814,7 @@ var init_arrival = __esm(() => {
     utm_campaign: tag,
     utm_term: tag,
     utm_content: tag,
+    ref: exports_external.string().regex(EXTENSION_REF).optional(),
     landing: exports_external.string().min(1).max(MAX_PATH).regex(/^\/[^\s?#]*$/)
   });
   HEARD_FROM = [
@@ -26275,6 +26299,78 @@ var init_evidence_region = __esm(() => {
   CODE = words("js mjs cjs jsx ts mts cts tsx py pyw sh bash zsh fish ksh command ps1 psm1 bat cmd vbs rb pl pm php go rs java kt kts scala swift c h cc cpp hpp cs m mm lua r jl dart ex exs erl hs clj groovy gradle sql applescript scpt awk html htm vue svelte css");
   CONFIG = words("json jsonc json5 yaml yml toml ini cfg conf env properties xml plist lock");
   CODE_NAMES = words("dockerfile makefile justfile rakefile gemfile procfile jenkinsfile");
+});
+
+// packages/contracts/src/extension-count.ts
+var ExtensionCountRequest;
+var init_extension_count = __esm(() => {
+  init_zod();
+  init_arrival();
+  ExtensionCountRequest = exports_external.discriminatedUnion("event", [
+    exports_external.strictObject({ event: exports_external.literal("turned_on"), auto_scan: exports_external.boolean() }),
+    exports_external.strictObject({ event: exports_external.literal("first_verdict") }),
+    exports_external.strictObject({ event: exports_external.literal("offer_shown"), moment: exports_external.enum(OFFER_MOMENTS) })
+  ]);
+});
+
+// packages/contracts/src/extension-offers.ts
+var Raised, ExtensionPlan, ExtensionWatchRequest, ExtensionWatchResult;
+var init_extension_offers = __esm(() => {
+  init_zod();
+  init_watches();
+  Raised = exports_external.object({ free: exports_external.number().int(), workEmail: exports_external.number().int() });
+  ExtensionPlan = exports_external.object({
+    checksPerDay: Raised.optional(),
+    scans: exports_external.object({
+      workEmail: exports_external.number().int(),
+      period: exports_external.enum(["day", "month"]),
+      times: exports_external.number().int().min(2).optional()
+    }).optional(),
+    privateRepos: Raised.optional(),
+    account: exports_external.object({ workEmail: exports_external.boolean(), mayAdd: exports_external.boolean() }).nullable()
+  });
+  ExtensionWatchRequest = exports_external.strictObject({ report: exports_external.string().min(1).max(1024) });
+  ExtensionWatchResult = exports_external.object({ state: WatchState });
+});
+
+// packages/contracts/src/extension-list.js
+var LIST_VERSION = 2, LIST_PATH, HASH_BYTES = 12, ENTRY_BYTES, STATES, PLACE_HASH;
+var init_extension_list = __esm(() => {
+  LIST_PATH = `/v1/public/extension/verdicts/${LIST_VERSION}`;
+  ENTRY_BYTES = HASH_BYTES + 1;
+  STATES = [
+    "safe",
+    "potential_risk",
+    "unsafe",
+    "malicious",
+    "checked",
+    "partly_scanned",
+    "not_scanned"
+  ];
+  PLACE_HASH = new RegExp(`^[0-9a-f]{${HASH_BYTES * 2}}$`);
+});
+
+// packages/contracts/src/extension-private.ts
+var ExtensionPrivateVerdict, ExtensionPrivateVerdicts;
+var init_extension_private = __esm(() => {
+  init_zod();
+  init_extension_list();
+  ExtensionPrivateVerdict = exports_external.object({
+    state: exports_external.enum(STATES),
+    report: exports_external.string().startsWith("/").nullable(),
+    day: exports_external.iso.date(),
+    inside: exports_external.literal(true).optional(),
+    addon: exports_external.literal(true).optional()
+  });
+  ExtensionPrivateVerdicts = exports_external.object({
+    places: exports_external.record(exports_external.string().regex(PLACE_HASH), ExtensionPrivateVerdict)
+  });
+});
+
+// packages/contracts/src/extension-visit.ts
+var EXTENSION_VISIT_MAX_AGE_SEC;
+var init_extension_visit = __esm(() => {
+  EXTENSION_VISIT_MAX_AGE_SEC = 30 * 60;
 });
 
 // packages/contracts/src/fetch-run.ts
@@ -26884,6 +26980,9 @@ var init_hubs = __esm(() => {
 // packages/contracts/src/leads.ts
 var init_leads = () => {};
 
+// packages/contracts/src/lookup-answer.ts
+var init_lookup_answer = () => {};
+
 // packages/contracts/src/marketing-attribution.ts
 var ATTRIBUTION_MAX_AGE_SEC, SIGNED_UP_MAX_AGE_SEC, MAX_VALUE = 200, HUTK, tag2, LeadMarketing;
 var init_marketing_attribution = __esm(() => {
@@ -27381,7 +27480,15 @@ var init_work_email = __esm(() => {
   init_api2();
   WORK_EMAIL_CODE_TTL_MS = 10 * 60000;
   ADDED_EMAIL_TTL_MS = 10 * 60000;
-  WorkEmailSurface = exports_external.enum(["settings", "limit_dialog", "scan_first", "rest_row"]);
+  WorkEmailSurface = exports_external.enum([
+    "settings",
+    "limit_dialog",
+    "scan_first",
+    "rest_row",
+    "extension_day",
+    "extension_repos",
+    "extension_scans"
+  ]);
   AddedWorkEmail = exports_external.object({ email: exports_external.string(), verifiedAt: exports_external.iso.datetime() });
   WorkEmailStartRequest = exports_external.object({
     email: exports_external.email().max(320),
@@ -27455,6 +27562,10 @@ var init_src = __esm(() => {
   init_email_domains();
   init_email_key();
   init_evidence_region();
+  init_extension_count();
+  init_extension_offers();
+  init_extension_private();
+  init_extension_visit();
   init_fetch_policy();
   init_fetch_run();
   init_finding_reviews();
@@ -27468,6 +27579,7 @@ var init_src = __esm(() => {
   init_known_bad();
   init_leads();
   init_list_query();
+  init_lookup_answer();
   init_marketing_attribution();
   init_mcp_client();
   init_mcp_discovery();
@@ -103631,7 +103743,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.62";
+var VERSION = "0.3.63";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
