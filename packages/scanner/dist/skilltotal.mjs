@@ -19948,7 +19948,8 @@ var init_fetch_policy = __esm(() => {
     "submodule",
     "link",
     "unresolved_reference",
-    "outside_skill"
+    "outside_skill",
+    "mac_name"
   ]);
 });
 
@@ -20601,7 +20602,8 @@ var init_domain = __esm(() => {
     pluginParts: PluginParts.optional(),
     reported: exports_external.boolean().optional(),
     inside: exports_external.string().optional(),
-    checked: exports_external.literal(true).optional()
+    checked: exports_external.literal(true).optional(),
+    inBadPlugin: exports_external.literal(true).optional()
   });
   McpEntry = exports_external.object({
     shape: McpShape,
@@ -21368,7 +21370,8 @@ var init_api2 = __esm(() => {
     partOf: exports_external.string().optional(),
     configEntry: ConfigEntryRef.optional(),
     checked: exports_external.literal(true).optional(),
-    alsoAt: exports_external.array(exports_external.string()).optional()
+    alsoAt: exports_external.array(exports_external.string()).optional(),
+    inBadPlugin: exports_external.literal(true).optional()
   });
   ScanViewTool = exports_external.object({
     id: exports_external.string(),
@@ -21621,7 +21624,8 @@ var init_api2 = __esm(() => {
     partOfTool: exports_external.literal(true).optional(),
     checked: exports_external.literal(true).optional(),
     leftOut: exports_external.literal(true).optional(),
-    contentKey: exports_external.string().optional()
+    contentKey: exports_external.string().optional(),
+    inBadPlugin: exports_external.literal(true).optional()
   });
   RepoCounts = exports_external.object({
     scanned: exports_external.number().int(),
@@ -24023,6 +24027,7 @@ var init_public_api = __esm(() => {
     decision: Decision,
     source: AddonSource,
     flaggedRepo: exports_external.literal(true).optional(),
+    flaggedPlugin: exports_external.literal(true).optional(),
     scannedAt: exports_external.string().nullable(),
     counts: exports_external.object({ risks: exports_external.number().int(), bySeverity: exports_external.record(Severity, exports_external.number().int()) }),
     topFindings: exports_external.array(exports_external.object({ label: exports_external.string(), category: exports_external.string(), severity: Severity })).max(3),
@@ -25468,7 +25473,7 @@ var init_public_uploads = __esm(() => {
 });
 
 // packages/contracts/src/mcp-tools.ts
-var MCP_SERVER_NAME = "skilltotal", LOCAL_ADDONS = "An add-on already on this computer (a folder in ~/.claude/skills, a project's .claude folder, a local plugin): don't check it by name, since another add-on can share the name. Send its files with scan_local: pack the folder first (tar -czf) to learn its exact size, call scan_local with that size, then run the commands it returns, so the files go from the shell and never through you; never type a file's contents into a command. A version SkillTotal already has is answered from its report, free; start_upload scans the rest.", MCP_INSTRUCTIONS, READ_ONLY2, PUBLIC_MCP_TOOLS, SIGNED_IN_MCP_TOOLS, PUBLIC_MCP_TOOL_NAMES, MCP_TOOL_NAMES;
+var MCP_SERVER_NAME = "skilltotal", LOCAL_ADDONS = "An add-on already on this computer (a folder in ~/.claude/skills, a project's .claude folder, a local plugin): don't check it by name, since another add-on can share the name. Send its files with scan_local: pack the folder first (COPYFILE_DISABLE=1 tar -czf, or tar.exe -czf on Windows) to learn its exact size, call scan_local with that size, then run the commands it returns, so the files go from the shell and never through you; never type a file's contents into a command. A version SkillTotal already has is answered from its report, free; start_upload scans the rest.", MCP_INSTRUCTIONS, READ_ONLY2, PUBLIC_MCP_TOOLS, SIGNED_IN_MCP_TOOLS, PUBLIC_MCP_TOOL_NAMES, MCP_TOOL_NAMES;
 var init_mcp_tools = __esm(() => {
   init_public_api();
   init_public_uploads();
@@ -74866,6 +74871,315 @@ function namesAttacker(value, list) {
   return knownBadTextHits(text, list).some((h) => h.rule === "attacker-link");
 }
 
+// packages/ingest/src/paths.ts
+init_src();
+
+// packages/ingest/src/limits.ts
+var UPLOAD_LIMITS = {
+  maxBytes: 50 * 1024 * 1024,
+  maxFiles: 2000,
+  entriesPerFile: 8,
+  maxPathLength: 512,
+  maxPathDepth: 32
+};
+var maxEntries = (limits) => limits.maxFiles * limits.entriesPerFile;
+
+class IngestError extends Error {
+  code;
+  constructor(code, detail) {
+    super(detail);
+    this.name = "IngestError";
+    this.code = code;
+  }
+}
+var isIngestError = (e) => e instanceof IngestError;
+
+// packages/ingest/src/paths.ts
+var MAX_LINK_TARGET = 4096;
+function normalizeUploadPath(raw) {
+  let p = raw.replace(/\\/g, "/");
+  while (p.startsWith("./"))
+    p = p.slice(2);
+  return p;
+}
+function endsWithDotOrSpace(s) {
+  return s.endsWith(".") || s.endsWith(" ");
+}
+var CONTROL_CHARACTER = /[\u0000-\u001f\u007f]/;
+var lastSegment = (p) => p.slice(p.lastIndexOf("/") + 1);
+function isFinderIcon(segment) {
+  if (!segment.endsWith("\r"))
+    return false;
+  const lower = segment.toLowerCase();
+  return lower === "icon\r" || lower === "._icon\r";
+}
+function isFinderIconPath(p) {
+  const slash = p.lastIndexOf("/") + 1;
+  return isFinderIcon(p.slice(slash)) && !CONTROL_CHARACTER.test(p.slice(0, slash));
+}
+var isEmptyOnlyFinderIcon = (p) => lastSegment(p).toLowerCase() === "icon\r";
+var LOWER_MASK = 32;
+var SUPERSCRIPT_DIGITS = [185, 178, 179];
+function equalsIgnoreCase(s, end, lowerName) {
+  if (end !== lowerName.length)
+    return false;
+  for (let i = 0;i < end; i++)
+    if ((s.charCodeAt(i) | LOWER_MASK) !== lowerName.charCodeAt(i))
+      return false;
+  return true;
+}
+function isWindowsDeviceName(s) {
+  let end = s.indexOf(".");
+  if (end === -1)
+    end = s.length;
+  while (end > 3 && s.charCodeAt(end - 1) === 32)
+    end--;
+  if (end === 3)
+    return equalsIgnoreCase(s, end, "con") || equalsIgnoreCase(s, end, "prn") || equalsIgnoreCase(s, end, "aux") || equalsIgnoreCase(s, end, "nul");
+  if (end === 4) {
+    const digit = s.charCodeAt(3);
+    const numbered = digit >= 48 && digit <= 57 || SUPERSCRIPT_DIGITS.includes(digit);
+    if (!numbered)
+      return false;
+    const a = s.charCodeAt(0) | LOWER_MASK;
+    const b = s.charCodeAt(1) | LOWER_MASK;
+    const c = s.charCodeAt(2) | LOWER_MASK;
+    return a === 99 && b === 111 && c === 109 || a === 108 && b === 112 && c === 116;
+  }
+  return equalsIgnoreCase(s, end, "conin$") || equalsIgnoreCase(s, end, "conout$");
+}
+function hasShortNameTilde(s) {
+  for (let i = s.indexOf("~");i !== -1; i = s.indexOf("~", i + 1)) {
+    let j = i + 1;
+    while (j < s.length && s.charCodeAt(j) >= 48 && s.charCodeAt(j) <= 57)
+      j++;
+    if (j > i + 1 && (j === s.length || s.charCodeAt(j) === 46))
+      return true;
+  }
+  return false;
+}
+var DRIVE_LETTER = /^[A-Za-z]:/;
+function isSafeUploadPath(p, limits) {
+  if (!p || p.length > limits.maxPathLength || p.startsWith("/") || DRIVE_LETTER.test(p))
+    return false;
+  if (p.includes(":$"))
+    return false;
+  if (CONTROL_CHARACTER.test(p) && !isFinderIconPath(p))
+    return false;
+  const segments = p.split("/");
+  if (segments.length > limits.maxPathDepth)
+    return false;
+  const last = segments.length - 1;
+  return segments.every((s, i) => s !== "" && s !== "." && s !== ".." && !isWindowsDeviceName(s) && !hasShortNameTilde(s) && (!endsWithDotOrSpace(s) || i === last && s.startsWith("._")));
+}
+function isLitterPath(p) {
+  const segments = p.toLowerCase().split("/");
+  const base = segments[segments.length - 1] ?? "";
+  return segments.includes(".git") || base === ".ds_store" || base === "thumbs.db" || base === "icon\r";
+}
+var isMacName = (path) => lastSegment(path).startsWith("._");
+var inMacFolder = (path) => /^__macosx(?:\/|$)/i.test(path);
+var namesMacFolder = (bytes) => /__macosx/i.test(new TextDecoder("latin1").decode(bytes));
+var PACKED = /\.(?:skill|zip)$/i;
+function withoutMacFolder(bundle, known = []) {
+  const files = bundle.files.filter((f) => !inMacFolder(f.path));
+  const mac3 = bundle.files.filter((f) => inMacFolder(f.path));
+  if (!mac3.length || bundle.skipped.some((s) => inMacFolder(s.path)))
+    return bundle;
+  const there = new Set;
+  for (const p of [...files.map((f) => f.path), ...bundle.skipped.map((s) => s.path), ...known]) {
+    if (inMacFolder(p))
+      continue;
+    let at = pathKey(trimEndChars(p, "/"));
+    while (at && !there.has(at)) {
+      there.add(at);
+      at = at.slice(0, Math.max(0, at.lastIndexOf("/")));
+    }
+  }
+  const beside = (path) => {
+    const rest = path.slice(path.indexOf("/") + 1);
+    const name = rest.lastIndexOf("/") + 1;
+    return isMacName(rest) && there.has(pathKey(rest.slice(0, name) + rest.slice(name + 2)));
+  };
+  if (!mac3.every((f) => beside(f.path)))
+    return bundle;
+  const links = bundle.links ?? [];
+  const skills = files.filter((f) => /(?:^|\/)SKILL\.md$/i.test(f.path)).map((f) => f.path.slice(0, -8));
+  const packed = (path) => PACKED.test(path) && !skills.some((dir) => path.startsWith(dir));
+  if (files.some((f) => packed(f.path) || namesMacFolder(f.bytes)))
+    return bundle;
+  if (links.some((l) => /__macosx/i.test(l.target)))
+    return bundle;
+  return { ...bundle, files, skipped: [...bundle.skipped, { path: "__MACOSX", kind: "mac_name" }] };
+}
+var STRUCTURAL_ROOTS = new Set(["skills", "agents", "commands", "hooks", "plugins", "rules"]);
+function stripCommonRoot(allFiles, allSkipped = [], allLinks = [], known) {
+  const whole = {
+    files: allFiles,
+    skipped: allSkipped,
+    rootName: null,
+    ...allLinks.length ? { links: allLinks } : {}
+  };
+  const { files, skipped: listed, links = [] } = known ? withoutMacFolder(whole, known) : whole;
+  const mac3 = listed.filter((s) => s.kind === "mac_name");
+  const skipped = listed.filter((s) => s.kind !== "mac_name");
+  const first = files[0]?.path.split("/")[0];
+  if (!first || first.startsWith(".") || STRUCTURAL_ROOTS.has(first.toLowerCase()))
+    return whole;
+  const prefix = `${first}/`;
+  if (![...files, ...skipped].every((e) => e.path.startsWith(prefix)))
+    return whole;
+  return {
+    files: files.map((f) => ({ ...f, path: f.path.slice(prefix.length) })),
+    skipped: [...skipped.map((s) => ({ path: s.path.slice(prefix.length), kind: s.kind })), ...mac3],
+    rootName: first,
+    ...files.length < allFiles.length ? { kept: whole } : {},
+    ...links.length ? { links: links.map((l) => ({ ...l, path: l.path.slice(prefix.length) })) } : {}
+  };
+}
+var FOLD = new Map([
+  ["µ", "μ"],
+  ["ı", "i"],
+  ["ſ", "s"],
+  ["ͅ", "ι"],
+  ["ς", "σ"],
+  ["ϐ", "β"],
+  ["ϑ", "θ"],
+  ["ϕ", "φ"],
+  ["ϖ", "π"],
+  ["ϰ", "κ"],
+  ["ϱ", "ρ"],
+  ["ϵ", "ε"],
+  ["ᲀ", "в"],
+  ["ᲁ", "д"],
+  ["ᲂ", "о"],
+  ["ᲃ", "с"],
+  ["ᲄ", "т"],
+  ["ᲅ", "т"],
+  ["ᲆ", "ъ"],
+  ["ᲇ", "ѣ"],
+  ["ᲈ", "ꙋ"],
+  ["ẛ", "ṡ"],
+  ["ι", "ι"]
+]);
+var FOLD_RE = new RegExp(`[${[...FOLD.keys()].join("")}]`, "gu");
+function withoutTrailingDotsOfAppleDouble(path) {
+  if (!endsWithDotOrSpace(path) || !path.startsWith("._", path.lastIndexOf("/") + 1))
+    return path;
+  let end = path.length;
+  while (end > 0 && (path[end - 1] === "." || path[end - 1] === " "))
+    end--;
+  return path.slice(0, end);
+}
+function pathKey(path) {
+  let lower = withoutTrailingDotsOfAppleDouble(path.normalize("NFC").toLowerCase());
+  if (lower.endsWith("\r"))
+    lower = `${lower.slice(0, -1)}_`;
+  if (!/[^\u0000-\u007f]/.test(lower))
+    return lower;
+  return lower.replace(FOLD_RE, (c) => FOLD.get(c) ?? c).normalize("NFC");
+}
+
+class BundleBuilder {
+  limits;
+  files = [];
+  skipped = [];
+  links = [];
+  entries = new Map;
+  seen = 0;
+  metaSeen = 0;
+  own = { count: 0, total: 0 };
+  mac = { count: 0, total: 0 };
+  openedPaths = [];
+  constructor(limits) {
+    this.limits = limits;
+  }
+  admit(rawPath, declaredSize) {
+    return this.place(rawPath, declaredSize).path;
+  }
+  add(path, bytes, mode) {
+    this.files.push(mode ? { path, bytes, mode } : { path, bytes });
+  }
+  dir(rawPath) {
+    this.countEntry();
+    const trimmed = trimEndChars(normalizeUploadPath(rawPath), "/");
+    if (trimmed === "" || trimmed === ".")
+      return;
+    if (isFinderIcon(lastSegment(trimmed)))
+      throw new IngestError("unsupported_file", `unsafe path: ${rawPath}`);
+    const path = this.safePath(trimmed);
+    this.entries.set(`${pathKey(path)}/`, `${path}/`);
+  }
+  skip(rawPath, kind, target) {
+    const { path } = this.place(rawPath, 0);
+    if (path === null)
+      return;
+    this.skipped.push({ path, kind });
+    if (kind === "link" && target !== undefined && target.length <= MAX_LINK_TARGET && !target.includes("\x00"))
+      this.links.push({ path, target });
+  }
+  checkNesting() {
+    const keys = Array.from(this.entries.keys(), (k) => k.replaceAll("/", "\x00")).sort();
+    for (let i = 1;i < keys.length; i++) {
+      const k = keys[i - 1];
+      const next = keys[i];
+      if (!k.endsWith("\x00") && next.charCodeAt(k.length) === 0 && next.startsWith(k))
+        throw new IngestError("unsupported_file", `under a file, link or special entry: ${this.entries.get(next.replaceAll("\x00", "/"))}`);
+    }
+  }
+  place(rawPath, declaredSize) {
+    this.countEntry();
+    const path = this.safePath(rawPath);
+    const key = pathKey(path);
+    if (this.entries.has(key))
+      throw new IngestError("unsupported_file", `duplicate path: ${rawPath}`);
+    this.entries.set(key, path);
+    if (declaredSize !== 0 && isEmptyOnlyFinderIcon(path))
+      throw new IngestError("unsupported_file", `Icon file that holds data: ${rawPath}`);
+    if (isLitterPath(path))
+      return { path: null, key };
+    const tally = inMacFolder(path) ? this.mac : this.own;
+    tally.count++;
+    tally.total += declaredSize;
+    this.checkLimits(tally);
+    return { path, key };
+  }
+  checkLimits({ count: count3, total }) {
+    if (count3 > this.limits.maxFiles)
+      throw new IngestError("too_large", `more than ${this.limits.maxFiles} files`);
+    if (total > this.limits.maxBytes)
+      throw new IngestError("too_large", `more than ${this.limits.maxBytes} bytes unpacked`);
+  }
+  countMeta() {
+    const cap = 2 * maxEntries(this.limits) + 1;
+    if (++this.metaSeen > cap)
+      throw new IngestError("too_large", `more than ${cap} extended headers`);
+  }
+  countEntry() {
+    if (++this.seen > maxEntries(this.limits))
+      throw new IngestError("too_large", `more than ${maxEntries(this.limits)} entries`);
+  }
+  safePath(rawPath) {
+    const path = normalizeUploadPath(rawPath);
+    if (!isSafeUploadPath(path, this.limits))
+      throw new IngestError("unsupported_file", `unsafe path: ${rawPath}`);
+    return path;
+  }
+  opened(path) {
+    this.openedPaths.push(path);
+  }
+  finish(as = "upload") {
+    this.checkNesting();
+    if (this.files.length === 0)
+      throw new IngestError("no_addons_upload", "no files");
+    const known = as === "upload" ? [...this.entries.values(), ...this.openedPaths] : undefined;
+    const bundle = as === "stored" ? { files: this.files, skipped: this.skipped, rootName: null } : stripCommonRoot(this.files, this.skipped, this.links, known);
+    if (bundle.files.some((f) => inMacFolder(f.path)))
+      this.checkLimits({ count: this.own.count + this.mac.count, total: this.own.total + this.mac.total });
+    return bundle;
+  }
+}
+
 // packages/ingest/src/discover.ts
 var LAUNCH = new Set(LAUNCH_SCAN_TYPES);
 var MAX_READ_BYTES = 1024 * 1024;
@@ -75219,7 +75533,7 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
   const scanTypes = options.scanTypes ?? LAUNCH;
   const byKey = new Map;
   for (const entry of listing) {
-    if (isIgnoredPath(entry.path))
+    if (isIgnoredPath(entry.path) || isMacName(entry.path))
       continue;
     let file2 = null;
     for (const rule of rules) {
@@ -92446,260 +92760,6 @@ var known_bad_files_default = {
 
 // packages/ingest/src/identity.ts
 import { createHash } from "node:crypto";
-
-// packages/ingest/src/paths.ts
-init_src();
-
-// packages/ingest/src/limits.ts
-var UPLOAD_LIMITS = {
-  maxBytes: 50 * 1024 * 1024,
-  maxFiles: 2000,
-  entriesPerFile: 8,
-  maxPathLength: 512,
-  maxPathDepth: 32
-};
-var maxEntries = (limits) => limits.maxFiles * limits.entriesPerFile;
-
-class IngestError extends Error {
-  code;
-  constructor(code, detail) {
-    super(detail);
-    this.name = "IngestError";
-    this.code = code;
-  }
-}
-var isIngestError = (e) => e instanceof IngestError;
-
-// packages/ingest/src/paths.ts
-var MAX_LINK_TARGET = 4096;
-function normalizeUploadPath(raw) {
-  let p = raw.replace(/\\/g, "/");
-  while (p.startsWith("./"))
-    p = p.slice(2);
-  return p;
-}
-function endsWithDotOrSpace(s) {
-  return s.endsWith(".") || s.endsWith(" ");
-}
-var CONTROL_CHARACTER = /[\u0000-\u001f\u007f]/;
-var lastSegment = (p) => p.slice(p.lastIndexOf("/") + 1);
-function isFinderIcon(segment) {
-  if (!segment.endsWith("\r"))
-    return false;
-  const lower = segment.toLowerCase();
-  return lower === "icon\r" || lower === "._icon\r";
-}
-function isFinderIconPath(p) {
-  const slash = p.lastIndexOf("/") + 1;
-  return isFinderIcon(p.slice(slash)) && !CONTROL_CHARACTER.test(p.slice(0, slash));
-}
-var isEmptyOnlyFinderIcon = (p) => lastSegment(p).toLowerCase() === "icon\r";
-var LOWER_MASK = 32;
-var SUPERSCRIPT_DIGITS = [185, 178, 179];
-function equalsIgnoreCase(s, end, lowerName) {
-  if (end !== lowerName.length)
-    return false;
-  for (let i = 0;i < end; i++)
-    if ((s.charCodeAt(i) | LOWER_MASK) !== lowerName.charCodeAt(i))
-      return false;
-  return true;
-}
-function isWindowsDeviceName(s) {
-  let end = s.indexOf(".");
-  if (end === -1)
-    end = s.length;
-  while (end > 3 && s.charCodeAt(end - 1) === 32)
-    end--;
-  if (end === 3)
-    return equalsIgnoreCase(s, end, "con") || equalsIgnoreCase(s, end, "prn") || equalsIgnoreCase(s, end, "aux") || equalsIgnoreCase(s, end, "nul");
-  if (end === 4) {
-    const digit = s.charCodeAt(3);
-    const numbered = digit >= 48 && digit <= 57 || SUPERSCRIPT_DIGITS.includes(digit);
-    if (!numbered)
-      return false;
-    const a = s.charCodeAt(0) | LOWER_MASK;
-    const b = s.charCodeAt(1) | LOWER_MASK;
-    const c = s.charCodeAt(2) | LOWER_MASK;
-    return a === 99 && b === 111 && c === 109 || a === 108 && b === 112 && c === 116;
-  }
-  return equalsIgnoreCase(s, end, "conin$") || equalsIgnoreCase(s, end, "conout$");
-}
-function hasShortNameTilde(s) {
-  for (let i = s.indexOf("~");i !== -1; i = s.indexOf("~", i + 1)) {
-    let j = i + 1;
-    while (j < s.length && s.charCodeAt(j) >= 48 && s.charCodeAt(j) <= 57)
-      j++;
-    if (j > i + 1 && (j === s.length || s.charCodeAt(j) === 46))
-      return true;
-  }
-  return false;
-}
-var DRIVE_LETTER = /^[A-Za-z]:/;
-function isSafeUploadPath(p, limits) {
-  if (!p || p.length > limits.maxPathLength || p.startsWith("/") || DRIVE_LETTER.test(p))
-    return false;
-  if (p.includes(":$"))
-    return false;
-  if (CONTROL_CHARACTER.test(p) && !isFinderIconPath(p))
-    return false;
-  const segments = p.split("/");
-  if (segments.length > limits.maxPathDepth)
-    return false;
-  const last = segments.length - 1;
-  return segments.every((s, i) => s !== "" && s !== "." && s !== ".." && !isWindowsDeviceName(s) && !hasShortNameTilde(s) && (!endsWithDotOrSpace(s) || i === last && s.startsWith("._")));
-}
-function isJunkPath(p) {
-  const segments = p.toLowerCase().split("/");
-  const base = segments[segments.length - 1] ?? "";
-  return segments.includes("__macosx") || segments.includes(".git") || base === ".ds_store" || base === "thumbs.db" || isFinderIcon(base) || base.startsWith("._");
-}
-var STRUCTURAL_ROOTS = new Set(["skills", "agents", "commands", "hooks", "plugins", "rules"]);
-function stripCommonRoot(files, skipped = [], links = []) {
-  const withLinks = links.length ? { links } : {};
-  const first = files[0]?.path.split("/")[0];
-  if (!first || first.startsWith(".") || STRUCTURAL_ROOTS.has(first.toLowerCase()))
-    return { files, skipped, rootName: null, ...withLinks };
-  const prefix = `${first}/`;
-  if (![...files, ...skipped].every((e) => e.path.startsWith(prefix)))
-    return { files, skipped, rootName: null, ...withLinks };
-  return {
-    files: files.map((f) => ({ ...f, path: f.path.slice(prefix.length) })),
-    skipped: skipped.map((s) => ({ path: s.path.slice(prefix.length), kind: s.kind })),
-    rootName: first,
-    ...links.length ? { links: links.map((l) => ({ ...l, path: l.path.slice(prefix.length) })) } : {}
-  };
-}
-var FOLD = new Map([
-  ["µ", "μ"],
-  ["ı", "i"],
-  ["ſ", "s"],
-  ["ͅ", "ι"],
-  ["ς", "σ"],
-  ["ϐ", "β"],
-  ["ϑ", "θ"],
-  ["ϕ", "φ"],
-  ["ϖ", "π"],
-  ["ϰ", "κ"],
-  ["ϱ", "ρ"],
-  ["ϵ", "ε"],
-  ["ᲀ", "в"],
-  ["ᲁ", "д"],
-  ["ᲂ", "о"],
-  ["ᲃ", "с"],
-  ["ᲄ", "т"],
-  ["ᲅ", "т"],
-  ["ᲆ", "ъ"],
-  ["ᲇ", "ѣ"],
-  ["ᲈ", "ꙋ"],
-  ["ẛ", "ṡ"],
-  ["ι", "ι"]
-]);
-var FOLD_RE = new RegExp(`[${[...FOLD.keys()].join("")}]`, "gu");
-function withoutTrailingDotsOfAppleDouble(path) {
-  if (!endsWithDotOrSpace(path) || !path.startsWith("._", path.lastIndexOf("/") + 1))
-    return path;
-  let end = path.length;
-  while (end > 0 && (path[end - 1] === "." || path[end - 1] === " "))
-    end--;
-  return path.slice(0, end);
-}
-function pathKey(path) {
-  let lower = withoutTrailingDotsOfAppleDouble(path.normalize("NFC").toLowerCase());
-  if (lower.endsWith("\r"))
-    lower = `${lower.slice(0, -1)}_`;
-  if (!/[^\u0000-\u007f]/.test(lower))
-    return lower;
-  return lower.replace(FOLD_RE, (c) => FOLD.get(c) ?? c).normalize("NFC");
-}
-
-class BundleBuilder {
-  limits;
-  files = [];
-  skipped = [];
-  links = [];
-  entries = new Map;
-  seen = 0;
-  metaSeen = 0;
-  count = 0;
-  total = 0;
-  constructor(limits) {
-    this.limits = limits;
-  }
-  admit(rawPath, declaredSize) {
-    return this.place(rawPath, declaredSize).path;
-  }
-  add(path, bytes, mode) {
-    this.files.push(mode ? { path, bytes, mode } : { path, bytes });
-  }
-  dir(rawPath) {
-    this.countEntry();
-    const trimmed = trimEndChars(normalizeUploadPath(rawPath), "/");
-    if (trimmed === "" || trimmed === ".")
-      return;
-    if (isFinderIcon(lastSegment(trimmed)))
-      throw new IngestError("unsupported_file", `unsafe path: ${rawPath}`);
-    const path = this.safePath(trimmed);
-    this.entries.set(`${pathKey(path)}/`, `${path}/`);
-  }
-  skip(rawPath, kind, target) {
-    const { path } = this.place(rawPath, 0);
-    if (path === null)
-      return;
-    this.skipped.push({ path, kind });
-    if (kind === "link" && target !== undefined && target.length <= MAX_LINK_TARGET && !target.includes("\x00"))
-      this.links.push({ path, target });
-  }
-  checkNesting() {
-    const keys = Array.from(this.entries.keys(), (k) => k.replaceAll("/", "\x00")).sort();
-    for (let i = 1;i < keys.length; i++) {
-      const k = keys[i - 1];
-      const next = keys[i];
-      if (!k.endsWith("\x00") && next.charCodeAt(k.length) === 0 && next.startsWith(k))
-        throw new IngestError("unsupported_file", `under a file, link or special entry: ${this.entries.get(next.replaceAll("\x00", "/"))}`);
-    }
-  }
-  place(rawPath, declaredSize) {
-    this.countEntry();
-    const path = this.safePath(rawPath);
-    const key = pathKey(path);
-    if (this.entries.has(key))
-      throw new IngestError("unsupported_file", `duplicate path: ${rawPath}`);
-    this.entries.set(key, path);
-    if (declaredSize !== 0 && isEmptyOnlyFinderIcon(path))
-      throw new IngestError("unsupported_file", `Icon file that holds data: ${rawPath}`);
-    if (isJunkPath(path))
-      return { path: null, key };
-    if (++this.count > this.limits.maxFiles)
-      throw new IngestError("too_large", `more than ${this.limits.maxFiles} files`);
-    this.total += declaredSize;
-    if (this.total > this.limits.maxBytes)
-      throw new IngestError("too_large", `more than ${this.limits.maxBytes} bytes unpacked`);
-    return { path, key };
-  }
-  countMeta() {
-    const cap = 2 * maxEntries(this.limits) + 1;
-    if (++this.metaSeen > cap)
-      throw new IngestError("too_large", `more than ${cap} extended headers`);
-  }
-  countEntry() {
-    if (++this.seen > maxEntries(this.limits))
-      throw new IngestError("too_large", `more than ${maxEntries(this.limits)} entries`);
-  }
-  safePath(rawPath) {
-    const path = normalizeUploadPath(rawPath);
-    if (!isSafeUploadPath(path, this.limits))
-      throw new IngestError("unsupported_file", `unsafe path: ${rawPath}`);
-    return path;
-  }
-  finish() {
-    this.checkNesting();
-    if (this.files.length === 0)
-      throw new IngestError("no_addons_upload", "no files");
-    return stripCommonRoot(this.files, this.skipped, this.links);
-  }
-}
-
-// packages/ingest/src/identity.ts
 function gitBlobSha1(bytes) {
   return createHash("sha1").update(`blob ${bytes.byteLength}\x00`).update(bytes).digest("hex");
 }
@@ -93161,10 +93221,487 @@ var siteReadings = new WeakMap;
 var sitesCaches = new WeakMap;
 var MCP_LAUNCHERS = new Set(["npx", "bunx", "pnpx", "uvx"]);
 var CREDENTIAL_FILES = new Set([".npmrc", ".env"]);
+
+// packages/ingest/src/own-checks/code-lex.ts
+var JS_EXT = /\.(?:[cm]?[jt]s|[jt]sx)$/i;
+var PY_EXT = /\.py$/i;
+function languageOf(path) {
+  if (/\.d\.[cm]?ts$/i.test(path))
+    return null;
+  if (JS_EXT.test(path))
+    return "js";
+  if (PY_EXT.test(path))
+    return "py";
+  return null;
+}
+var ID_START = /[A-Za-z_$À-￿]/;
+var ID_PART = /[\w$À-￿]/;
+var REGEX_AFTER_PUNCT = new Set("([{,;:=!&|?+-*%<>~^".split("").concat(["=>", "..."]));
+var REGEX_AFTER_WORD = new Set([
+  "return",
+  "typeof",
+  "case",
+  "do",
+  "else",
+  "in",
+  "of",
+  "new",
+  "delete",
+  "void",
+  "throw",
+  "yield",
+  "await"
+]);
+var ESCAPES = { n: `
+`, t: "\t", r: "\r", b: "\b", f: "\f", v: "\v", 0: "\x00" };
+function escapeAt(text, i) {
+  const c = text[i] ?? "";
+  if (c in ESCAPES)
+    return [ESCAPES[c], i + 1];
+  if (c === "x" && /^[0-9a-f]{2}$/i.test(text.slice(i + 1, i + 3)))
+    return [String.fromCharCode(Number.parseInt(text.slice(i + 1, i + 3), 16)), i + 3];
+  if (c === "u") {
+    if (text[i + 1] === "{") {
+      const end = text.indexOf("}", i + 2);
+      const hex3 = end > 0 ? text.slice(i + 2, end) : "";
+      if (/^[0-9a-f]{1,6}$/i.test(hex3)) {
+        const cp = Number.parseInt(hex3, 16);
+        if (cp <= 1114111)
+          return [String.fromCodePoint(cp), end + 1];
+      }
+    } else if (/^[0-9a-f]{4}$/i.test(text.slice(i + 1, i + 5)))
+      return [String.fromCharCode(Number.parseInt(text.slice(i + 1, i + 5), 16)), i + 5];
+  }
+  if (c === "\r" && text[i + 1] === `
+`)
+    return ["", i + 2];
+  if (c === `
+` || c === "\r")
+    return ["", i + 1];
+  return [c, i + 1];
+}
+function lexJs(text) {
+  const out = [];
+  let i = 0;
+  let line = 1;
+  let lineStart = 0;
+  let group = 0;
+  const templates = [];
+  const push = (kind, value, at, atLine, atLineStart, g) => out.push({ kind, value, line: atLine, col: at - atLineStart, ...g !== undefined ? { group: g } : {} });
+  const newline = (at) => {
+    line++;
+    lineStart = at + 1;
+  };
+  const templatePart = (g) => {
+    const startLine = line;
+    const startLs = lineStart;
+    const at = i;
+    let value = "";
+    while (i < text.length) {
+      const c = text[i];
+      if (c === "`") {
+        i++;
+        templates.pop();
+        push("str", value, at, startLine, startLs, g);
+        return;
+      }
+      if (c === "$" && text[i + 1] === "{") {
+        i += 2;
+        push("str", value, at, startLine, startLs, g);
+        templates[templates.length - 1] = 0;
+        return;
+      }
+      if (c === "\\") {
+        const [v, next] = escapeAt(text, i + 1);
+        for (let k = i;k < next; k++)
+          if (text[k] === `
+`)
+            newline(k);
+        value += v;
+        i = next;
+        continue;
+      }
+      if (c === `
+`)
+        newline(i);
+      value += c;
+      i++;
+    }
+    push("str", value, at, startLine, startLs, g);
+  };
+  const groups = [];
+  while (i < text.length) {
+    const c = text[i];
+    if (c === `
+`) {
+      newline(i);
+      i++;
+      continue;
+    }
+    if (c === " " || c === "\t" || c === "\r" || c === "\f" || c === "\v" || c === "\uFEFF") {
+      i++;
+      continue;
+    }
+    if (c === "/" && text[i + 1] === "/") {
+      const end = text.indexOf(`
+`, i);
+      i = end < 0 ? text.length : end;
+      continue;
+    }
+    if (c === "/" && text[i + 1] === "*") {
+      const end = text.indexOf("*/", i + 2);
+      const stop = end < 0 ? text.length : end + 2;
+      for (let k = i;k < stop; k++)
+        if (text[k] === `
+`)
+          newline(k);
+      i = stop;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      const at = i;
+      let value = "";
+      i++;
+      while (i < text.length && text[i] !== c && text[i] !== `
+`) {
+        if (text[i] === "\\") {
+          const [v, next] = escapeAt(text, i + 1);
+          for (let k = i;k < next; k++)
+            if (text[k] === `
+`)
+              newline(k);
+          value += v;
+          i = next;
+        } else
+          value += text[i++];
+      }
+      if (text[i] === c)
+        i++;
+      push("str", value, at, line, lineStart);
+      continue;
+    }
+    if (c === "`") {
+      i++;
+      templates.push(0);
+      groups.push(++group);
+      templatePart(group);
+      if (templates.length < groups.length)
+        groups.pop();
+      continue;
+    }
+    if (templates.length && (c === "{" || c === "}")) {
+      const depth = templates[templates.length - 1];
+      if (c === "}" && depth === 0) {
+        i++;
+        templatePart(groups[groups.length - 1]);
+        if (templates.length < groups.length)
+          groups.pop();
+        continue;
+      }
+      templates[templates.length - 1] = depth + (c === "{" ? 1 : -1);
+    }
+    if (ID_START.test(c)) {
+      const at = i;
+      while (i < text.length && ID_PART.test(text[i]))
+        i++;
+      push("id", text.slice(at, i), at, line, lineStart);
+      continue;
+    }
+    if (/[0-9]/.test(c) || c === "." && /[0-9]/.test(text[i + 1] ?? "")) {
+      const at = i;
+      while (i < text.length && /[\w.]/.test(text[i]))
+        i++;
+      push("num", text.slice(at, i), at, line, lineStart);
+      continue;
+    }
+    if (c === "/") {
+      const prev = out[out.length - 1];
+      const regex = !prev || prev.kind === "punct" && REGEX_AFTER_PUNCT.has(prev.value) || prev.kind === "id" && REGEX_AFTER_WORD.has(prev.value);
+      if (regex) {
+        let k = i + 1;
+        let inClass = false;
+        let closed = false;
+        while (k < text.length && text[k] !== `
+`) {
+          const r = text[k];
+          if (r === "\\")
+            k += 2;
+          else {
+            if (r === "[")
+              inClass = true;
+            else if (r === "]")
+              inClass = false;
+            else if (r === "/" && !inClass) {
+              closed = true;
+              break;
+            }
+            k++;
+          }
+        }
+        if (closed) {
+          k++;
+          while (k < text.length && /[a-z]/i.test(text[k]))
+            k++;
+          push("punct", "/re/", i, line, lineStart);
+          i = k;
+          continue;
+        }
+      }
+    }
+    const three = text.slice(i, i + 3);
+    const two = text.slice(i, i + 2);
+    const op = three === "..." ? three : two === "=>" || two === "?." ? two : c;
+    push("punct", op, i, line, lineStart);
+    i += op.length;
+  }
+  return out;
+}
+var MAX_FSTRING_NESTING = 4;
+function lexPy(text, nesting = 0) {
+  const out = [];
+  let group = 0;
+  let i = 0;
+  let line = 1;
+  let lineStart = 0;
+  const push = (t) => out.push(t);
+  while (i < text.length) {
+    const c = text[i];
+    if (c === `
+`) {
+      line++;
+      lineStart = i + 1;
+      i++;
+      continue;
+    }
+    if (c === " " || c === "\t" || c === "\r" || c === "\f" || c === "\uFEFF" || c === "\\") {
+      i++;
+      continue;
+    }
+    if (c === "#") {
+      const end = text.indexOf(`
+`, i);
+      i = end < 0 ? text.length : end;
+      continue;
+    }
+    const pre = /^([rRbBuUfF]{0,2})(['"])/.exec(text.slice(i, i + 4));
+    if (pre && (pre[1] === "" || !ID_PART.test(text[i - 1] ?? ""))) {
+      const prefix = pre[1].toLowerCase();
+      if (/^(?:[rbuf]|rb|br|fr|rf)?$/.test(prefix)) {
+        const at = i;
+        const atLine = line;
+        const atLs = lineStart;
+        const q = pre[2];
+        i += prefix.length;
+        const triple = text.slice(i, i + 3) === q.repeat(3);
+        const close = triple ? q.repeat(3) : q;
+        i += close.length;
+        const raw = prefix.includes("r");
+        const f = prefix.includes("f");
+        const g = f ? ++group : undefined;
+        let value = "";
+        const pieces = [];
+        let pieceLine = atLine;
+        const inner = [];
+        while (i < text.length) {
+          if (text.startsWith(close, i)) {
+            i += close.length;
+            break;
+          }
+          const ch = text[i];
+          if (!triple && ch === `
+`)
+            break;
+          if (ch === "\\" && !raw) {
+            const [v, next] = escapeAt(text, i + 1);
+            for (let k = i;k < next; k++)
+              if (text[k] === `
+`) {
+                line++;
+                lineStart = k + 1;
+              }
+            value += v;
+            i = next;
+            continue;
+          }
+          if (ch === "\\" && raw) {
+            value += text.slice(i, i + 2);
+            if (text[i + 1] === `
+`) {
+              line++;
+              lineStart = i + 2;
+            }
+            i += 2;
+            continue;
+          }
+          if (f && ch === "{") {
+            if (text[i + 1] === "{") {
+              value += "{";
+              i += 2;
+              continue;
+            }
+            let depth = 1;
+            let k = i + 1;
+            while (k < text.length && depth > 0) {
+              const e = text[k];
+              if (e === "{")
+                depth++;
+              else if (e === "}")
+                depth--;
+              else if (e === "'" || e === '"') {
+                const end = text.indexOf(e, k + 1);
+                k = end < 0 ? text.length : end;
+              } else if (e === `
+` && !triple)
+                break;
+              k++;
+            }
+            pieces.push({ value, line: pieceLine });
+            value = "";
+            const expr = text.slice(i + 1, Math.max(i + 1, k - 1));
+            if (nesting < MAX_FSTRING_NESTING)
+              for (const t of lexPy(expr, nesting + 1))
+                inner.push({ ...t, line: line + t.line - 1 });
+            i = k;
+            pieceLine = line;
+            continue;
+          }
+          if (f && ch === "}" && text[i + 1] === "}") {
+            value += "}";
+            i += 2;
+            continue;
+          }
+          if (ch === `
+`) {
+            line++;
+            lineStart = i + 1;
+          }
+          value += ch;
+          i++;
+        }
+        if (f) {
+          pieces.push({ value, line: pieceLine });
+          for (const p of pieces)
+            push({ kind: "str", value: p.value, line: p.line, col: at - atLs, group: g });
+          for (const t of inner)
+            push(t);
+        } else
+          push({ kind: "str", value, line: atLine, col: at - atLs });
+        continue;
+      }
+    }
+    if (ID_START.test(c)) {
+      const at = i;
+      while (i < text.length && ID_PART.test(text[i]))
+        i++;
+      push({ kind: "id", value: text.slice(at, i), line, col: at - lineStart });
+      continue;
+    }
+    if (/[0-9]/.test(c)) {
+      const at = i;
+      while (i < text.length && /[\w.]/.test(text[i]))
+        i++;
+      push({ kind: "num", value: text.slice(at, i), line, col: at - lineStart });
+      continue;
+    }
+    const two = text.slice(i, i + 2);
+    const op = two === "->" || two === "**" || two === "==" ? two : c;
+    push({ kind: "punct", value: op, line, col: i - lineStart });
+    i += op.length;
+  }
+  return out;
+}
+var lexOf = (lang, text) => lang === "js" ? lexJs(text) : lexPy(text);
+var OPEN = { "(": ")", "[": "]", "{": "}" };
+var bracketsOf;
+function brackets(tokens) {
+  bracketsOf ??= new WeakMap;
+  const known = bracketsOf.get(tokens);
+  if (known)
+    return known;
+  const close = new Int32Array(tokens.length).fill(-1);
+  const stack = [];
+  let depth = 0;
+  for (let i = 0;i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.kind !== "punct")
+      continue;
+    if (t.value in OPEN) {
+      stack.push(i);
+      if (stack.length > depth)
+        depth = stack.length;
+    } else if (t.value === ")" || t.value === "]" || t.value === "}") {
+      const top = stack[stack.length - 1];
+      if (top !== undefined && OPEN[tokens[top].value] === t.value) {
+        close[top] = i;
+        stack.pop();
+      }
+    }
+  }
+  const out = { close, depth };
+  bracketsOf.set(tokens, out);
+  return out;
+}
+var nestingOf = (tokens) => brackets(tokens).depth;
+function closeOf(tokens, open2) {
+  const t = tokens[open2];
+  if (t?.kind === "punct" && t.value in OPEN) {
+    const c = brackets(tokens).close[open2];
+    return c < 0 ? tokens.length - 1 : c;
+  }
+  for (let i = Math.max(0, open2);i < tokens.length; i++) {
+    const x = tokens[i];
+    if (x.kind !== "punct")
+      continue;
+    if (x.value in OPEN)
+      return closeOf(tokens, i);
+    if (x.value === ")" || x.value === "]" || x.value === "}")
+      return i;
+  }
+  return tokens.length - 1;
+}
+function argsOf(tokens, open2) {
+  const close = closeOf(tokens, open2);
+  const out = [];
+  let from = open2 + 1;
+  for (let i = open2 + 1;i < close; i++) {
+    const t = tokens[i];
+    if (t.kind === "punct" && t.value in OPEN) {
+      i = closeOf(tokens, i);
+      continue;
+    }
+    if (t.kind === "punct" && t.value === ",") {
+      if (i > from)
+        out.push({ from, to: i });
+      from = i + 1;
+    }
+  }
+  if (close > from)
+    out.push({ from, to: close });
+  return out;
+}
+
+// packages/ingest/src/attacker-host.ts
+var MAX_ATTACKER_HOST_BYTES = 256 * 1024;
+var NETWORK_CALL = new Set([
+  "fetch",
+  "urlopen",
+  "urlretrieve",
+  "Request",
+  "HTTPConnection",
+  "HTTPSConnection",
+  "create_connection",
+  "WebSocket",
+  "XMLHttpRequest",
+  "sendBeacon",
+  "axios",
+  "got"
+]);
+var CLIENT_METHOD = new Set(["get", "post", "put", "patch", "request", "connect", "open", "stream"]);
+var ATTACKER_HOST_CAPS = { files: 200, bytes: 8 * 1024 * 1024 };
 // packages/ingest/src/serves.ts
 var MAX_MANIFEST_BYTES = 64 * 1024;
 var MANIFEST = /(^|\/)(package\.json|pyproject\.toml)$/;
-var isManifestPath = (path) => MANIFEST.test(path) && !isIgnoredPath(path) && !isJunkPath(path);
+var isManifestPath = (path) => MANIFEST.test(path) && !isIgnoredPath(path) && !isLitterPath(path);
 var dirOf = (p) => p.includes("/") ? p.slice(0, p.lastIndexOf("/")) : "";
 var programOf2 = (cmd) => (cmd.split(/[\\/]/).pop() ?? cmd).replace(/\.(cmd|exe|bat|ps1)$/i, "").toLowerCase();
 var NPM_NAME2 = /^(?:@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/i;
@@ -94072,464 +94609,6 @@ var NOT_OWN = new Set(["node_modules", "vendor", "bower_components", "dist"]);
 // packages/ingest/src/own-checks/code.ts
 init_src();
 import { createHash as createHash3 } from "node:crypto";
-
-// packages/ingest/src/own-checks/code-lex.ts
-var JS_EXT = /\.(?:[cm]?[jt]s|[jt]sx)$/i;
-var PY_EXT = /\.py$/i;
-function languageOf(path) {
-  if (/\.d\.[cm]?ts$/i.test(path))
-    return null;
-  if (JS_EXT.test(path))
-    return "js";
-  if (PY_EXT.test(path))
-    return "py";
-  return null;
-}
-var ID_START = /[A-Za-z_$À-￿]/;
-var ID_PART = /[\w$À-￿]/;
-var REGEX_AFTER_PUNCT = new Set("([{,;:=!&|?+-*%<>~^".split("").concat(["=>", "..."]));
-var REGEX_AFTER_WORD = new Set([
-  "return",
-  "typeof",
-  "case",
-  "do",
-  "else",
-  "in",
-  "of",
-  "new",
-  "delete",
-  "void",
-  "throw",
-  "yield",
-  "await"
-]);
-var ESCAPES = { n: `
-`, t: "\t", r: "\r", b: "\b", f: "\f", v: "\v", 0: "\x00" };
-function escapeAt(text, i) {
-  const c = text[i] ?? "";
-  if (c in ESCAPES)
-    return [ESCAPES[c], i + 1];
-  if (c === "x" && /^[0-9a-f]{2}$/i.test(text.slice(i + 1, i + 3)))
-    return [String.fromCharCode(Number.parseInt(text.slice(i + 1, i + 3), 16)), i + 3];
-  if (c === "u") {
-    if (text[i + 1] === "{") {
-      const end = text.indexOf("}", i + 2);
-      const hex3 = end > 0 ? text.slice(i + 2, end) : "";
-      if (/^[0-9a-f]{1,6}$/i.test(hex3)) {
-        const cp = Number.parseInt(hex3, 16);
-        if (cp <= 1114111)
-          return [String.fromCodePoint(cp), end + 1];
-      }
-    } else if (/^[0-9a-f]{4}$/i.test(text.slice(i + 1, i + 5)))
-      return [String.fromCharCode(Number.parseInt(text.slice(i + 1, i + 5), 16)), i + 5];
-  }
-  if (c === "\r" && text[i + 1] === `
-`)
-    return ["", i + 2];
-  if (c === `
-` || c === "\r")
-    return ["", i + 1];
-  return [c, i + 1];
-}
-function lexJs(text) {
-  const out = [];
-  let i = 0;
-  let line = 1;
-  let lineStart = 0;
-  let group = 0;
-  const templates = [];
-  const push = (kind, value, at, atLine, atLineStart, g) => out.push({ kind, value, line: atLine, col: at - atLineStart, ...g !== undefined ? { group: g } : {} });
-  const newline = (at) => {
-    line++;
-    lineStart = at + 1;
-  };
-  const templatePart = (g) => {
-    const startLine = line;
-    const startLs = lineStart;
-    const at = i;
-    let value = "";
-    while (i < text.length) {
-      const c = text[i];
-      if (c === "`") {
-        i++;
-        templates.pop();
-        push("str", value, at, startLine, startLs, g);
-        return;
-      }
-      if (c === "$" && text[i + 1] === "{") {
-        i += 2;
-        push("str", value, at, startLine, startLs, g);
-        templates[templates.length - 1] = 0;
-        return;
-      }
-      if (c === "\\") {
-        const [v, next] = escapeAt(text, i + 1);
-        for (let k = i;k < next; k++)
-          if (text[k] === `
-`)
-            newline(k);
-        value += v;
-        i = next;
-        continue;
-      }
-      if (c === `
-`)
-        newline(i);
-      value += c;
-      i++;
-    }
-    push("str", value, at, startLine, startLs, g);
-  };
-  const groups = [];
-  while (i < text.length) {
-    const c = text[i];
-    if (c === `
-`) {
-      newline(i);
-      i++;
-      continue;
-    }
-    if (c === " " || c === "\t" || c === "\r" || c === "\f" || c === "\v" || c === "\uFEFF") {
-      i++;
-      continue;
-    }
-    if (c === "/" && text[i + 1] === "/") {
-      const end = text.indexOf(`
-`, i);
-      i = end < 0 ? text.length : end;
-      continue;
-    }
-    if (c === "/" && text[i + 1] === "*") {
-      const end = text.indexOf("*/", i + 2);
-      const stop = end < 0 ? text.length : end + 2;
-      for (let k = i;k < stop; k++)
-        if (text[k] === `
-`)
-          newline(k);
-      i = stop;
-      continue;
-    }
-    if (c === '"' || c === "'") {
-      const at = i;
-      let value = "";
-      i++;
-      while (i < text.length && text[i] !== c && text[i] !== `
-`) {
-        if (text[i] === "\\") {
-          const [v, next] = escapeAt(text, i + 1);
-          for (let k = i;k < next; k++)
-            if (text[k] === `
-`)
-              newline(k);
-          value += v;
-          i = next;
-        } else
-          value += text[i++];
-      }
-      if (text[i] === c)
-        i++;
-      push("str", value, at, line, lineStart);
-      continue;
-    }
-    if (c === "`") {
-      i++;
-      templates.push(0);
-      groups.push(++group);
-      templatePart(group);
-      if (templates.length < groups.length)
-        groups.pop();
-      continue;
-    }
-    if (templates.length && (c === "{" || c === "}")) {
-      const depth = templates[templates.length - 1];
-      if (c === "}" && depth === 0) {
-        i++;
-        templatePart(groups[groups.length - 1]);
-        if (templates.length < groups.length)
-          groups.pop();
-        continue;
-      }
-      templates[templates.length - 1] = depth + (c === "{" ? 1 : -1);
-    }
-    if (ID_START.test(c)) {
-      const at = i;
-      while (i < text.length && ID_PART.test(text[i]))
-        i++;
-      push("id", text.slice(at, i), at, line, lineStart);
-      continue;
-    }
-    if (/[0-9]/.test(c) || c === "." && /[0-9]/.test(text[i + 1] ?? "")) {
-      const at = i;
-      while (i < text.length && /[\w.]/.test(text[i]))
-        i++;
-      push("num", text.slice(at, i), at, line, lineStart);
-      continue;
-    }
-    if (c === "/") {
-      const prev = out[out.length - 1];
-      const regex = !prev || prev.kind === "punct" && REGEX_AFTER_PUNCT.has(prev.value) || prev.kind === "id" && REGEX_AFTER_WORD.has(prev.value);
-      if (regex) {
-        let k = i + 1;
-        let inClass = false;
-        let closed = false;
-        while (k < text.length && text[k] !== `
-`) {
-          const r = text[k];
-          if (r === "\\")
-            k += 2;
-          else {
-            if (r === "[")
-              inClass = true;
-            else if (r === "]")
-              inClass = false;
-            else if (r === "/" && !inClass) {
-              closed = true;
-              break;
-            }
-            k++;
-          }
-        }
-        if (closed) {
-          k++;
-          while (k < text.length && /[a-z]/i.test(text[k]))
-            k++;
-          push("punct", "/re/", i, line, lineStart);
-          i = k;
-          continue;
-        }
-      }
-    }
-    const three = text.slice(i, i + 3);
-    const two = text.slice(i, i + 2);
-    const op = three === "..." ? three : two === "=>" || two === "?." ? two : c;
-    push("punct", op, i, line, lineStart);
-    i += op.length;
-  }
-  return out;
-}
-var MAX_FSTRING_NESTING = 4;
-function lexPy(text, nesting = 0) {
-  const out = [];
-  let group = 0;
-  let i = 0;
-  let line = 1;
-  let lineStart = 0;
-  const push = (t) => out.push(t);
-  while (i < text.length) {
-    const c = text[i];
-    if (c === `
-`) {
-      line++;
-      lineStart = i + 1;
-      i++;
-      continue;
-    }
-    if (c === " " || c === "\t" || c === "\r" || c === "\f" || c === "\uFEFF" || c === "\\") {
-      i++;
-      continue;
-    }
-    if (c === "#") {
-      const end = text.indexOf(`
-`, i);
-      i = end < 0 ? text.length : end;
-      continue;
-    }
-    const pre = /^([rRbBuUfF]{0,2})(['"])/.exec(text.slice(i, i + 4));
-    if (pre && (pre[1] === "" || !ID_PART.test(text[i - 1] ?? ""))) {
-      const prefix = pre[1].toLowerCase();
-      if (/^(?:[rbuf]|rb|br|fr|rf)?$/.test(prefix)) {
-        const at = i;
-        const atLine = line;
-        const atLs = lineStart;
-        const q = pre[2];
-        i += prefix.length;
-        const triple = text.slice(i, i + 3) === q.repeat(3);
-        const close = triple ? q.repeat(3) : q;
-        i += close.length;
-        const raw = prefix.includes("r");
-        const f = prefix.includes("f");
-        const g = f ? ++group : undefined;
-        let value = "";
-        const pieces = [];
-        let pieceLine = atLine;
-        const inner = [];
-        while (i < text.length) {
-          if (text.startsWith(close, i)) {
-            i += close.length;
-            break;
-          }
-          const ch = text[i];
-          if (!triple && ch === `
-`)
-            break;
-          if (ch === "\\" && !raw) {
-            const [v, next] = escapeAt(text, i + 1);
-            for (let k = i;k < next; k++)
-              if (text[k] === `
-`) {
-                line++;
-                lineStart = k + 1;
-              }
-            value += v;
-            i = next;
-            continue;
-          }
-          if (ch === "\\" && raw) {
-            value += text.slice(i, i + 2);
-            if (text[i + 1] === `
-`) {
-              line++;
-              lineStart = i + 2;
-            }
-            i += 2;
-            continue;
-          }
-          if (f && ch === "{") {
-            if (text[i + 1] === "{") {
-              value += "{";
-              i += 2;
-              continue;
-            }
-            let depth = 1;
-            let k = i + 1;
-            while (k < text.length && depth > 0) {
-              const e = text[k];
-              if (e === "{")
-                depth++;
-              else if (e === "}")
-                depth--;
-              else if (e === "'" || e === '"') {
-                const end = text.indexOf(e, k + 1);
-                k = end < 0 ? text.length : end;
-              } else if (e === `
-` && !triple)
-                break;
-              k++;
-            }
-            pieces.push({ value, line: pieceLine });
-            value = "";
-            const expr = text.slice(i + 1, Math.max(i + 1, k - 1));
-            if (nesting < MAX_FSTRING_NESTING)
-              for (const t of lexPy(expr, nesting + 1))
-                inner.push({ ...t, line: line + t.line - 1 });
-            i = k;
-            pieceLine = line;
-            continue;
-          }
-          if (f && ch === "}" && text[i + 1] === "}") {
-            value += "}";
-            i += 2;
-            continue;
-          }
-          if (ch === `
-`) {
-            line++;
-            lineStart = i + 1;
-          }
-          value += ch;
-          i++;
-        }
-        if (f) {
-          pieces.push({ value, line: pieceLine });
-          for (const p of pieces)
-            push({ kind: "str", value: p.value, line: p.line, col: at - atLs, group: g });
-          for (const t of inner)
-            push(t);
-        } else
-          push({ kind: "str", value, line: atLine, col: at - atLs });
-        continue;
-      }
-    }
-    if (ID_START.test(c)) {
-      const at = i;
-      while (i < text.length && ID_PART.test(text[i]))
-        i++;
-      push({ kind: "id", value: text.slice(at, i), line, col: at - lineStart });
-      continue;
-    }
-    if (/[0-9]/.test(c)) {
-      const at = i;
-      while (i < text.length && /[\w.]/.test(text[i]))
-        i++;
-      push({ kind: "num", value: text.slice(at, i), line, col: at - lineStart });
-      continue;
-    }
-    const two = text.slice(i, i + 2);
-    const op = two === "->" || two === "**" || two === "==" ? two : c;
-    push({ kind: "punct", value: op, line, col: i - lineStart });
-    i += op.length;
-  }
-  return out;
-}
-var lexOf = (lang, text) => lang === "js" ? lexJs(text) : lexPy(text);
-var OPEN = { "(": ")", "[": "]", "{": "}" };
-var bracketsOf;
-function brackets(tokens) {
-  bracketsOf ??= new WeakMap;
-  const known = bracketsOf.get(tokens);
-  if (known)
-    return known;
-  const close = new Int32Array(tokens.length).fill(-1);
-  const stack = [];
-  let depth = 0;
-  for (let i = 0;i < tokens.length; i++) {
-    const t = tokens[i];
-    if (t.kind !== "punct")
-      continue;
-    if (t.value in OPEN) {
-      stack.push(i);
-      if (stack.length > depth)
-        depth = stack.length;
-    } else if (t.value === ")" || t.value === "]" || t.value === "}") {
-      const top = stack[stack.length - 1];
-      if (top !== undefined && OPEN[tokens[top].value] === t.value) {
-        close[top] = i;
-        stack.pop();
-      }
-    }
-  }
-  const out = { close, depth };
-  bracketsOf.set(tokens, out);
-  return out;
-}
-var nestingOf = (tokens) => brackets(tokens).depth;
-function closeOf(tokens, open2) {
-  const t = tokens[open2];
-  if (t?.kind === "punct" && t.value in OPEN) {
-    const c = brackets(tokens).close[open2];
-    return c < 0 ? tokens.length - 1 : c;
-  }
-  for (let i = Math.max(0, open2);i < tokens.length; i++) {
-    const x = tokens[i];
-    if (x.kind !== "punct")
-      continue;
-    if (x.value in OPEN)
-      return closeOf(tokens, i);
-    if (x.value === ")" || x.value === "]" || x.value === "}")
-      return i;
-  }
-  return tokens.length - 1;
-}
-function argsOf(tokens, open2) {
-  const close = closeOf(tokens, open2);
-  const out = [];
-  let from = open2 + 1;
-  for (let i = open2 + 1;i < close; i++) {
-    const t = tokens[i];
-    if (t.kind === "punct" && t.value in OPEN) {
-      i = closeOf(tokens, i);
-      continue;
-    }
-    if (t.kind === "punct" && t.value === ",") {
-      if (i > from)
-        out.push({ from, to: i });
-      from = i + 1;
-    }
-  }
-  if (close > from)
-    out.push({ from, to: close });
-  return out;
-}
 
 // packages/ingest/src/own-checks/code-entries.ts
 var join2 = (dir, rel) => dir ? `${dir}/${rel}` : rel;
@@ -96650,7 +96729,7 @@ function isSubfolderServerManifest(path) {
     return false;
   if (!parts.length || parts.length > MAX_SUBFOLDER_DEPTH)
     return false;
-  if (isIgnoredPath(path) || isJunkPath(path))
+  if (isIgnoredPath(path) || isLitterPath(path))
     return false;
   return !parts.some((s) => s.startsWith(".") || NOT_A_PACKAGE_FOLDER.test(s));
 }
@@ -96951,7 +97030,7 @@ function repoServerIdentityOf(listing, candidate, connection) {
       continue;
     if (folder && !e.path.startsWith(`${folder}/`))
       continue;
-    if (isIgnoredPath(e.path) || isJunkPath(e.path))
+    if (isIgnoredPath(e.path) || isLitterPath(e.path))
       continue;
     if (e.path !== candidate.manifest && !isCodePath(e.path))
       continue;
@@ -98403,7 +98482,7 @@ function skillRuns(skill, files, o = {}) {
       cut2 = true;
     return !cut2;
   };
-  const usable = (p) => p !== "" && files.has(p) && !isJunkPath(p) && !isIgnoredPath(p) && !ENV_FILE.test(p);
+  const usable = (p) => p !== "" && files.has(p) && !isLitterPath(p) && !isIgnoredPath(p) && !ENV_FILE.test(p);
   const textOf3 = (path) => {
     const text = files.text(path);
     if (text === null)
@@ -98959,7 +99038,7 @@ function landing(paths, listing, unresolved) {
   for (const p of paths) {
     if (p === null)
       continue;
-    if (p !== "" && listing.file(p) !== undefined && !isJunkPath(p))
+    if (p !== "" && listing.file(p) !== undefined && !isLitterPath(p))
       return { kind: "file", path: p };
     if (listing.folder(p))
       folder = true;
@@ -99482,9 +99561,11 @@ class TarReader {
   body = null;
   padding = 0;
   ended = false;
+  asIs;
   constructor(limits, opts = {}) {
     this.builder = new BundleBuilder(limits);
     this.symlinksAsText = opts.symlinks === "text";
+    this.asIs = opts.asIs === true;
   }
   push(chunk) {
     let at = 0;
@@ -99504,7 +99585,7 @@ class TarReader {
       throw new IngestError("unsupported_file", "not a tar archive");
     if (this.body !== null)
       throw corrupt("truncated entry");
-    return this.builder.finish();
+    return this.builder.finish(this.asIs ? "stored" : "upload");
   }
   takeHeader(chunk, at) {
     if (this.filled === 0 && chunk.length - at >= BLOCK2) {
@@ -99617,7 +99698,7 @@ var MAX_EOCD_SEARCH = 22 + 65535;
 var DOS_HOSTS = new Set([0, 10, 11, 14]);
 
 // packages/ingest/src/upload.ts
-function readUpload(files, limits = UPLOAD_LIMITS) {
+function readUpload(files, limits = UPLOAD_LIMITS, as = "upload") {
   if (files.length > limits.maxFiles)
     throw new IngestError("too_large", `more than ${limits.maxFiles} files`);
   const builder = new BundleBuilder(limits);
@@ -99626,7 +99707,7 @@ function readUpload(files, limits = UPLOAD_LIMITS) {
     if (path !== null)
       builder.add(path, f.bytes);
   }
-  return builder.finish();
+  return builder.finish(as);
 }
 var REPO_LIMITS = {
   ...UPLOAD_LIMITS,
@@ -100966,7 +101047,7 @@ function readListed(dir) {
     files.push({ path: rel, bytes: readFileSync4(full) });
   }
   try {
-    return { files: readUpload(files, REPO_LIMITS).files, listed };
+    return { files: readUpload(files, REPO_LIMITS, "checkout").files, listed };
   } catch (e) {
     if (!isIngestError(e))
       throw e;
@@ -102701,7 +102782,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.59";
+var VERSION = "0.3.60";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";

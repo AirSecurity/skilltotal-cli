@@ -50,8 +50,12 @@ its name: a skill called `pdf` on your disk isn't someone else's `pdf`. Only the
 never uses a scan, and it works without a key. A version SkillTotal has no report for prints as not
 checked: never a pass, and never a same-named add-on's verdict.
 
+In a git checkout it reads the files git tracks and the ones git neither tracks nor ignores; elsewhere, every
+file outside `node_modules/` and `.git/`.
+
 `--scan` sends the add-ons SkillTotal has no report for, and only those: their own files, with MCP `env`
-and `headers` removed first, to `POST /v1/public/uploads` with `SKILLTOTAL_API_KEY`. It says how many of
+and `headers` removed first, to `POST /v1/public/uploads` with `SKILLTOTAL_API_KEY`. Outside a
+git checkout nothing says which files to leave out, so a `.env` in an add-on is sent with it. It says how many of
 your scans that can use, starts at once, then waits up to `--wait`
 seconds (default 300) for the verdicts. The reports are private to you. Past your plan's scans, the rest
 stay not checked. Exit codes are `check`'s; 2 also means `--scan` without a key.
