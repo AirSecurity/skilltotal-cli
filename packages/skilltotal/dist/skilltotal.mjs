@@ -94762,6 +94762,8 @@ function relativeTo(path, base) {
   return path.startsWith(`${base}/`) ? path.slice(base.length + 1) : null;
 }
 var UNREAD = new Set(["too_big", "dependency_folder", "lfs"]);
+// packages/ingest/src/hidden-program.ts
+var HIDDEN_PROGRAM_CAPS = { scripts: 200, dataFiles: 40, fileBytes: 1024 * 1024 };
 // packages/ingest/src/loader-heads.ts
 var KIT_FOLDERS = new Set([".github", "scripts", ".claude", ".vscode", "prep"]);
 var NOT_OWN = new Set(["node_modules", "vendor", "bower_components", "dist"]);
@@ -103743,7 +103745,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.63";
+var VERSION = "0.3.64";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
