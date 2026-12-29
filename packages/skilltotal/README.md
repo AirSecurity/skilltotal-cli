@@ -56,6 +56,24 @@ your scans that can use, starts at once, then waits up to `--wait`
 seconds (default 300) for the verdicts. The reports are private to you. Past your plan's scans, the rest
 stay not checked. Exit codes are `check`'s; 2 also means `--scan` without a key.
 
+In a git project it reads the files git tracks, and the untracked ones git doesn't ignore. In any other
+folder it reads every file but `.git` and `node_modules`, and for each repository in it leaves out what that
+one ignores (its `.gitignore`, its `.git/info/exclude`, your global gitignore). A file you committed is read
+whatever those say, with one exception: when git can't read a repository's index, its ignore files alone
+decide, and the CLI says so. Without `git` on PATH it can't know what a repository ignores: it reads every
+file and says so.
+
+The answer covers the files that were read. When git ignores others there, the answer ends with how many
+(`leftOut` with `--json`; `node_modules` isn't counted, and counting stops at 20,000): look at them yourself
+in an add-on you don't trust, since its own ignore files can name a file it runs. When some can't be counted,
+the answer says so (`leftOutPartial`). What git couldn't be asked is in `gitNote`.
+
+The CLI runs nothing from the folder it checks. A repository's own git config can name programs
+(`core.fsmonitor`, hooks, a fetch's ssh command): the CLI turns them off, and never uses a `git` from
+the folder or from the git repository around it. `npx` itself is another matter: started inside a folder, it runs that folder's own copy of a package if
+there is one. So check a folder you don't trust from outside it: `npx @air-security/skilltotal check ./that-folder`
+from its parent, not `check .` from inside.
+
 ## `skilltotal init`: SkillTotal in every agent on this machine
 
 ```sh
@@ -117,7 +135,8 @@ organization.
 ### What it does
 
 1. Reads the folder: the files `git ls-files` lists when it is a git checkout (tracked, and untracked
-   that git doesn't ignore), else every file except `.git` and `node_modules`. Links are never read.
+   that git doesn't ignore), else every file except `.git`, `node_modules` and what a clone in the folder
+   ignores. Links are never read.
 2. Finds the add-ons in it with the same discovery the SkillTotal App uses, and works out each
    version's **identity** (a SHA-256 over the add-on's own files, with every MCP server's `env` and
    `headers` removed first). The same files give the same identity wherever they live.
