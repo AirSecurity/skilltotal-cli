@@ -67,8 +67,23 @@ whatever those say, with one exception: when git can't read a repository's index
 decide, and the CLI says so. Without `git` on PATH it can't know what a repository ignores: it reads every
 file and says so.
 
+A `.env` file (any name that starts with `.env`) is sent only when it is in the last commit and unchanged. Any
+other one, in a folder with no git, untracked, staged or edited since, is read here and never sent. The answer
+lists them (`envLeftOut` counts them with `--json`). An add-on that holds one, or is seen to use one, isn't a
+plain Safe: its verdict has a `*` and its decision is `unknown`, unless SkillTotal has a report of exactly those
+files. SkillTotal's own checks still read them on this computer.
+
+Files left out by their name everywhere (`.DS_Store`, `Thumbs.db`, `.git/`), and a `node_modules` that git doesn't
+track, are in no hash. An add-on seen to use one, or with a `.DS_Store` that isn't Finder's, gets the same `*`
+(`litter` counts them with `--json`). What an add-on uses is read from its commands and code: one that builds a
+name from pieces can use a file unseen.
+
+It never reads a file outside the folder: not a link, nor a file behind one, whatever the repository lists. Those
+are counted (`notRead` with `--json`). When a file or folder can't be read, there is no answer (exit 2): it would
+be about the rest alone.
+
 The answer covers the files that were read. When git ignores others there, the answer ends with how many
-(`leftOut` with `--json`; `node_modules` isn't counted, and counting stops at 20,000): look at them yourself
+(`leftOut` with `--json`; ignored `node_modules` aren't counted, and counting stops at 20,000): look at them yourself
 in an add-on you don't trust, since its own ignore files can name a file it runs. When some can't be counted,
 the answer says so (`leftOutPartial`). What git couldn't be asked is in `gitNote`.
 
