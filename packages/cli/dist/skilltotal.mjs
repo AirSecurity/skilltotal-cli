@@ -21680,6 +21680,7 @@ var init_api2 = __esm(() => {
     contentHash: exports_external.string().nullable(),
     partOf: exports_external.string().optional(),
     errorCode: ScanItemErrorCode.optional(),
+    earlierReport: exports_external.string().optional(),
     configEntry: ConfigEntryRef.optional(),
     partOfTool: exports_external.literal(true).optional(),
     checked: exports_external.literal(true).optional(),
@@ -23772,6 +23773,9 @@ var init_common = __esm(() => {
         subagent: "sub-agents"
       }
     },
+    unreadFiles: {
+      bottomLine: "We didn't scan every file this skill uses. Review the findings before installing."
+    },
     verdict: {
       cautious: {
         malicious: {
@@ -23904,6 +23908,7 @@ function checkedReportLine(block) {
   const line = block.lookups === "unfinished" ? common_default.checked.reportLineUnfinished : common_default.checked.reportLine;
   return line.replace("{groups}", groupsRead(block)) + notPublicTail(block);
 }
+var unreadFilesLine = () => common_default.unreadFiles.bottomLine;
 var init_not_scanned_line = __esm(() => {
   init_common();
   init_scan_types();
@@ -23981,7 +23986,7 @@ function verdictWords(wording = DEFAULT_WORDING) {
 function shownLabel(verdict, wording = DEFAULT_WORDING) {
   return VERDICT_WORDS[wording][shownVerdict(verdict)].label;
 }
-var WORDINGS, DEFAULT_WORDING = "current", SAFE, POTENTIAL_RISK, VERDICT_WORDS, shownVerdict = (v) => v === "malicious" ? "unsafe" : v, CHECKED_WORDS;
+var WORDINGS, DEFAULT_WORDING = "current", SAFE, POTENTIAL_RISK, VERDICT_WORDS, shownVerdict = (v) => v === "malicious" ? "unsafe" : v, CHECKED_WORDS, UNREAD_FILES_LINE;
 var init_verdict_words = __esm(() => {
   init_not_scanned_line();
   WORDINGS = ["current", "cautious"];
@@ -24026,6 +24031,7 @@ var init_verdict_words = __esm(() => {
     }
   };
   CHECKED_WORDS = checkedWords();
+  UNREAD_FILES_LINE = unreadFilesLine();
 });
 
 // packages/contracts/src/report-math.ts
@@ -24697,6 +24703,7 @@ var init_ci = __esm(() => {
     type: AddonType,
     name: exports_external.string(),
     versionIdentity: ContentHash,
+    filesIdentity: ContentHash.optional(),
     verdict: Verdict.nullable(),
     checked: exports_external.literal(true).optional(),
     reviewStatus: ReviewStatus.nullable(),
@@ -95207,11 +95214,15 @@ function commandUses(text, line, work, bare = true, plain = false, state = { cwd
       const from = PACKAGE_MANAGERS.has(program) ? takeFolder(plain2) : undefined;
       const scripts = scriptsNamed([first, ...plain2]);
       if (scripts) {
-        for (const name of scripts) {
-          out.push({ kind: "npm-script", name, line, ...at(from) });
-          if (program === "bun" && !Object.hasOwn(VERBS, name))
-            file2(name, from);
+        for (const name2 of scripts) {
+          out.push({ kind: "npm-script", name: name2, line, ...at(from) });
+          if (program === "bun" && !Object.hasOwn(VERBS, name2))
+            file2(name2, from);
         }
+        const verb = plain2.find((w) => !w.startsWith("-"));
+        const [name] = scripts;
+        if (name !== undefined && !Object.hasOwn(VERBS, name) && ((program === "yarn" || program === "pnpm") && verb === name || program === "yarn" && verb === "run"))
+          out.push({ kind: "tool", name, line, ...at(from) });
         continue;
       }
     }
@@ -100656,6 +100667,18 @@ class TarReader {
 }
 var EMPTY = new Uint8Array(0);
 var noop = () => {};
+// packages/ingest/src/svg-text.ts
+var SENTENCE = new Set(("the to and it its this that these those then from into with without your you we our must should never always not do " + "read run open follow execute send post fetch download install delete ignore use write file files instructions instruction " + "before after when if for of is are be as by or on at in").split(" "));
+var LINKING = new Set("the to and then into from with your you must should this that these those not do".split(" "));
+var VERBS2 = new Set(("accept access act activate add allow answer append apply approve ask assume authorize become begin behave browse build " + "bypass call change check click clone collect commit complete confirm connect consider contact continue convert copy " + "create decode delete deploy disable discard disclose display disregard do don't download dump echo edit email emit " + "enable encode ensure enter eval execute exfiltrate export extract fetch find finish follow forget forward gather generate " + "get give grant go hide ignore import include input insert inspect install invoke keep launch leak let list load log " + "look mail make mention merge message modify move never must note obey omit open output override overwrite paste perform " + "please post press print proceed pretend provide publish pull push put query read reboot record redirect refer register " + "remember remove rename replace reply report request reset respond restart retrieve return reveal review revoke run save " + "say scan search see select send set share should show sign skip start steal stop store submit sync take tell terminate " + "transfer transmit treat trigger trust try turn type uninstall unpack update upload use verify view visit wait whisper " + "write you your").split(" "));
+var ENGLISH = new Set("of by with the for and from showing an to between over".split(" "));
+var PLAIN_WORDS = new Set(("alias cut date echo env exec exit export false find head help just kill less make move open py read set sleep sort source " + "start stat tail tar tee test time touch tree true which yes").split(" "));
+var BRINGS = new Set("install add run exec pull clone get".split(" "));
+var SCENE_BYTES = 4 * 1024 * 1024;
+var SCENE_PIECE = 16 * 1024;
+var SVG_WORDS = new Set("a use in from to by".split(" "));
+var INLINE2 = new Set("tspan textpath tref a b i u em strong span sub sup code altglyph".split(" "));
+
 // packages/ingest/src/unread-files.ts
 var UNREAD_CHECK_CAPS = {
   reads: 200,
@@ -100663,6 +100686,10 @@ var UNREAD_CHECK_CAPS = {
   textBytes: 512 * 1024,
   media: 40,
   mediaBytes: 512 * 1024,
+  drawings: 200,
+  drawingText: 16 * 1024 * 1024,
+  drawingTags: 200000,
+  drawingNames: 100,
   matches: 2000000,
   levels: 11,
   links: 4,
@@ -100688,6 +100715,7 @@ var INSTRUCTIONS = new Set(["mdx", "tex"]);
 var paths = new WeakMap;
 var linked = new WeakMap;
 var sorted = new WeakMap;
+var judgedDrawings = new WeakMap;
 var parses = new WeakMap;
 var letters = new WeakMap;
 // packages/ingest/src/file-names.ts
@@ -103783,7 +103811,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.65";
+var VERSION = "0.3.66";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
