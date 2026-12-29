@@ -21111,6 +21111,13 @@ var init_scan_api = __esm(() => {
   ]);
 });
 
+// packages/contracts/src/url-field.ts
+var MAX_URL = 2048, UrlField;
+var init_url_field = __esm(() => {
+  init_zod();
+  UrlField = exports_external.string().max(MAX_URL, { abort: true }).url();
+});
+
 // packages/contracts/src/api.ts
 function commaList(item, max) {
   return exports_external.string().optional().transform((s) => {
@@ -21141,6 +21148,7 @@ var init_api2 = __esm(() => {
   init_partly_scanned();
   init_repo_findings();
   init_scan_api();
+  init_url_field();
   ApiProblem = exports_external.object({
     status: exports_external.number().int(),
     code: exports_external.string(),
@@ -21952,14 +21960,14 @@ var init_api2 = __esm(() => {
     publisher: exports_external.string().trim().min(1).max(100),
     slug: exports_external.string().trim().min(1).max(200),
     version: exports_external.string().trim().max(50).nullable().default(null),
-    archiveUrl: exports_external.string().url().startsWith("https://archive.softwareheritage.org/"),
+    archiveUrl: UrlField.startsWith("https://archive.softwareheritage.org/"),
     archivedOn: IsoDay.nullable().default(null),
     files: exports_external.array(exports_external.object({ path: exports_external.string().min(1).max(300), content: exports_external.string().max(500000) })).min(1).max(100),
     listId: exports_external.string().trim().max(40).nullable().default(null),
     campaign: exports_external.string().trim().max(100).nullable().default(null),
     behavior: exports_external.string().trim().max(500).nullable().default(null),
     reportedOn: IsoDay.nullable().default(null),
-    sourceUrl: exports_external.string().url().max(500).nullable().default(null)
+    sourceUrl: UrlField.max(500).nullable().default(null)
   });
   ArchiveImportRequest = exports_external.object({ entries: exports_external.array(ArchiveImportEntry).min(1).max(25) });
   ArchiveImportOutcome = exports_external.object({
@@ -22455,9 +22463,15 @@ var init_list_query = __esm(() => {
   });
 });
 
+// packages/contracts/src/normalize.ts
+var MAX_MARKS = 30, LONG_RUN, normalizeText = (text, form) => (text.length > MAX_MARKS ? text.replace(LONG_RUN, "$1") : text).normalize(form);
+var init_normalize = __esm(() => {
+  LONG_RUN = new RegExp(`([\\p{M}\\uFF9E\\uFF9F]{${MAX_MARKS}})[\\p{M}\\uFF9E\\uFF9F]+`, "gu");
+});
+
 // packages/contracts/src/access-codes.ts
 function normalizeCode(input2) {
-  return input2.normalize("NFKC").toUpperCase().replace(DROPPED, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+  return normalizeText(input2, "NFKC").toUpperCase().replace(DROPPED, "").replace(/O/g, "0").replace(/[IL]/g, "1");
 }
 function isAccessCode(normalized) {
   return STORED.test(normalized);
@@ -22485,6 +22499,7 @@ var init_access_codes = __esm(() => {
   init_admin_lists();
   init_api2();
   init_list_query();
+  init_normalize();
   STORED = new RegExp(`^[A-Z0-9]{${ACCESS_CODE_MIN_LENGTH},${ACCESS_CODE_MAX_LENGTH}}$`);
   DROPPED_POINTS = [[173], [8203, 8205], [8288], [65279], [8208, 8213], [8722]].map((r) => r.map((c) => String.fromCharCode(c)).join("-")).join("");
   DROPPED = new RegExp(`[\\s\\-${DROPPED_POINTS}]`, "gu");
@@ -23910,7 +23925,7 @@ function defang(s) {
   }).replace(INLINE_SCHEME, (_m, scheme) => `${scheme}[:]`);
 }
 function normalizeUntrusted(input2, max = QUOTE_MAX) {
-  const spaced = revealHidden(input2.normalize("NFC").replace(/[\t\n\r]/g, " "));
+  const spaced = revealHidden(normalizeText(input2, "NFC").replace(/[\t\n\r]/g, " "));
   const text = defang(escapeMarkdown(spaced.replace(/\s+/g, " ").trim()));
   const chars = Array.from(text);
   if (chars.length <= max)
@@ -23936,6 +23951,7 @@ function inlineName(input2, max = 80) {
 }
 var QUOTE_MAX = 240, HIDDEN, isHidden = (cp) => HIDDEN.some(([lo, hi]) => cp >= lo && cp <= hi), SCHEME, INLINE_SCHEME, MARKDOWN;
 var init_quote = __esm(() => {
+  init_normalize();
   HIDDEN = [
     [0, 8],
     [11, 12],
@@ -24419,6 +24435,7 @@ var init_ci = __esm(() => {
   init_known_bad();
   init_public_api();
   init_repo_findings();
+  init_url_field();
   Timestamp = exports_external.iso.datetime();
   OrgId = publicId("org");
   OrgInviteId = publicId("inv");
@@ -24904,7 +24921,7 @@ var init_ci = __esm(() => {
     createdAt: Timestamp
   });
   CreateWebhookEndpointRequest = exports_external.object({
-    url: exports_external.url().max(2048),
+    url: UrlField,
     description: exports_external.string().trim().max(200).optional(),
     events: exports_external.array(WebhookEventType).min(1)
   });
@@ -24927,7 +24944,7 @@ var init_ci = __esm(() => {
   });
   WebhookEndpointsResponse = exports_external.object({ endpoints: exports_external.array(WebhookEndpoint) });
   UpdateWebhookEndpointRequest = exports_external.object({
-    url: exports_external.url().max(2048).optional(),
+    url: UrlField.optional(),
     description: exports_external.string().trim().max(200).nullable().optional(),
     events: exports_external.array(WebhookEventType).min(1).optional(),
     enabled: exports_external.boolean().optional()
@@ -25023,7 +25040,7 @@ var init_ci = __esm(() => {
     connectedAt: Timestamp
   });
   ConnectSlackRequest = exports_external.object({
-    webhookUrl: exports_external.url().regex(/^https:\/\/hooks\.slack\.com\//, "a Slack incoming-webhook URL")
+    webhookUrl: UrlField.regex(/^https:\/\/hooks\.slack\.com\//, "a Slack incoming-webhook URL")
   });
   McpCantPinReason = exports_external.enum([
     "needs_auth",
@@ -25796,8 +25813,25 @@ var init_alerts = __esm(() => {
 // packages/contracts/src/analytics-ga.ts
 var init_analytics_ga = () => {};
 
+// packages/contracts/src/parse-url.ts
+function parseUrl(raw) {
+  if (raw.length > MAX_HOST) {
+    const authority = AUTHORITY.exec(raw.replace(DROPPED2, ""))?.[1] ?? "";
+    const host = authority.slice(authority.lastIndexOf("@") + 1);
+    const max = host.includes("%") ? MAX_ESCAPED_HOST : MAX_HOST;
+    if (host.length > max && /[^\u0000-\u007f]|%/.test(host))
+      throw new TypeError("Invalid URL");
+  }
+  return new URL(raw);
+}
+var DROPPED2, AUTHORITY, MAX_HOST = 253, MAX_ESCAPED_HOST = 1000;
+var init_parse_url = __esm(() => {
+  DROPPED2 = /^[\u0000-\u0020]+|[\t\n\r]+/g;
+  AUTHORITY = /^[a-z][a-z0-9+.-]*:[\\/]*([^\\/?#]*)/i;
+});
+
 // packages/contracts/src/arrival.ts
-var ArrivalSource, MAX_TAG = 200, MAX_PATH = 300, MAX_HOST = 253, HOST2, CONTROL, OFFER_MOMENTS, EXTENSION_REF, tag, Arrival, HEARD_FROM, HeardFrom, HeardFromRequest, HeardFromAsk, HeardFromSaved;
+var ArrivalSource, MAX_TAG = 200, MAX_PATH = 300, MAX_HOST2 = 253, HOST2, CONTROL, OFFER_MOMENTS, EXTENSION_REF, tag, Arrival, HEARD_FROM, HeardFrom, HeardFromRequest, HeardFromAsk, HeardFromSaved;
 var init_arrival = __esm(() => {
   init_zod();
   ArrivalSource = exports_external.enum(["external", "direct", "internal"]);
@@ -25808,7 +25842,7 @@ var init_arrival = __esm(() => {
   tag = exports_external.string().min(1).max(MAX_TAG).refine((s) => !CONTROL.test(s)).optional();
   Arrival = exports_external.object({
     source: ArrivalSource,
-    referrer: exports_external.string().max(MAX_HOST).regex(HOST2).optional(),
+    referrer: exports_external.string().max(MAX_HOST2).regex(HOST2).optional(),
     utm_source: tag,
     utm_medium: tag,
     utm_campaign: tag,
@@ -27584,6 +27618,7 @@ var init_src = __esm(() => {
   init_mcp_client();
   init_mcp_discovery();
   init_mcp_tools();
+  init_normalize();
   init_open_data();
   init_org_billing();
   init_org_lists_activity();
@@ -27591,6 +27626,7 @@ var init_src = __esm(() => {
   init_org_lists_inventory();
   init_own_checks();
   init_own_checks_found();
+  init_parse_url();
   init_partly_scanned();
   init_preferences();
   init_public_api();
@@ -27608,6 +27644,7 @@ var init_src = __esm(() => {
   init_tool_claims();
   init_tool_scans();
   init_unread_files();
+  init_url_field();
   init_verdict_words();
   init_watches();
   init_work_email();
@@ -44642,8 +44679,8 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       }
       return count4;
     }
-    function getFullPath(resolver, id = "", normalize2) {
-      if (normalize2 !== false)
+    function getFullPath(resolver, id = "", normalize3) {
+      if (normalize3 !== false)
         id = normalizeId(id);
       return _getFullPath(resolver, resolver.parse(id));
     }
@@ -46195,7 +46232,7 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         throw new TypeError(MALFORMED_SCHEME_ERROR);
       return stringScheme;
     }
-    function normalize2(uri, options) {
+    function normalize3(uri, options) {
       if (typeof uri === "string")
         uri = normalizeString(uri, options);
       else if (typeof uri === "object")
@@ -46548,7 +46585,7 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
     }
     const fastUri = {
       SCHEMES: SCHEMES2,
-      normalize: normalize2,
+      normalize: normalize3,
       resolve: resolve2,
       resolveComponent,
       equal,
@@ -63082,8 +63119,8 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       }
       return count4;
     }
-    function getFullPath(resolver, id = "", normalize2) {
-      if (normalize2 !== false)
+    function getFullPath(resolver, id = "", normalize3) {
+      if (normalize3 !== false)
         id = normalizeId(id);
       return _getFullPath(resolver, resolver.parse(id));
     }
@@ -64635,7 +64672,7 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         throw new TypeError(MALFORMED_SCHEME_ERROR);
       return stringScheme;
     }
-    function normalize2(uri, options) {
+    function normalize3(uri, options) {
       if (typeof uri === "string")
         uri = normalizeString(uri, options);
       else if (typeof uri === "object")
@@ -64988,7 +65025,7 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
     }
     const fastUri = {
       SCHEMES: SCHEMES2,
-      normalize: normalize2,
+      normalize: normalize3,
       resolve: resolve2,
       resolveComponent,
       equal,
@@ -72476,7 +72513,7 @@ var GRADED_LAUNCHERS = new Set(["npx", "uvx"]);
 var str = (v) => typeof v === "string" && v.trim() ? v.trim() : undefined;
 function sanitizeUrl(raw) {
   try {
-    const u = new URL(raw);
+    const u = parseUrl(raw);
     return `${u.protocol}//${u.host}${u.pathname === "/" && !raw.endsWith("/") ? "" : u.pathname}`;
   } catch {
     return raw.split(/[?#]/)[0]?.replace(/\/\/[^/@]*@/, "//") ?? raw;
@@ -74409,7 +74446,7 @@ function hostOf2(value) {
   if (!v || /\$\{|\{env:|\$[A-Za-z_]/.test(v))
     return null;
   try {
-    const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(v) ? v : `http://${v}`);
+    const u = parseUrl(/^[a-z][a-z0-9+.-]*:\/\//i.test(v) ? v : `http://${v}`);
     const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
     return host || null;
   } catch {
@@ -74778,7 +74815,7 @@ function isInsecureRemote(url2) {
     return false;
   let u;
   try {
-    u = new URL(url2);
+    u = parseUrl(url2);
   } catch {
     return false;
   }
@@ -74950,8 +74987,8 @@ var CONFUSABLE = {
   ᴢ: "z"
 };
 function asciiOf(name) {
-  const folded = Array.from(name.normalize("NFKC").toLowerCase()).map((c) => CONFUSABLE[c] ?? c).join("");
-  return plainName(folded.normalize("NFD").replace(/\p{M}/gu, ""));
+  const folded = Array.from(normalizeText(name, "NFKC").toLowerCase()).map((c) => CONFUSABLE[c] ?? c).join("");
+  return plainName(normalizeText(folded, "NFD").replace(/\p{M}/gu, ""));
 }
 var skeleton = (s) => s.replace(/rn/g, "m").replace(/vv/g, "w").replace(/0/g, "o").replace(/[1il|]/g, "l");
 function oneTypo(a, b) {
@@ -75231,12 +75268,12 @@ function withoutTrailingDotsOfAppleDouble(path) {
   return path.slice(0, end);
 }
 function pathKey(path) {
-  let lower = withoutTrailingDotsOfAppleDouble(path.normalize("NFC").toLowerCase());
+  let lower = withoutTrailingDotsOfAppleDouble(normalizeText(path, "NFC").toLowerCase());
   if (lower.endsWith("\r"))
     lower = `${lower.slice(0, -1)}_`;
   if (!/[^\u0000-\u007f]/.test(lower))
     return lower;
-  return lower.replace(FOLD_RE, (c) => FOLD.get(c) ?? c).normalize("NFC");
+  return normalizeText(lower.replace(FOLD_RE, (c) => FOLD.get(c) ?? c), "NFC");
 }
 
 class BundleBuilder {
@@ -95896,7 +95933,7 @@ var KNOWN_TOOLS = new Set(("astro ava babel biome c8 changeset changesets commit
 
 // packages/ingest/src/own-checks/code-entries.ts
 var join2 = (dir, rel) => dir ? `${dir}/${rel}` : rel;
-function normalize(path) {
+function normalize2(path) {
   const out = [];
   for (const seg of path.replace(/\\/g, "/").split("/")) {
     if (seg === "" || seg === ".")
@@ -96069,7 +96106,7 @@ function manifestEntries(manifest) {
   const dir = parentOf(manifest.path);
   const out = [];
   const addJs = (raw) => {
-    const p = normalize(raw);
+    const p = normalize2(raw);
     if (p === null || p === "")
       return;
     out.push(join2(dir, p));
@@ -96113,7 +96150,7 @@ var JS_RESOLVE_EXT = ["", ...JS_SOURCE_EXT, ...JS_SOURCE_EXT.map((e) => `/index$
 function jsImportCandidates(from, spec) {
   if (!spec.startsWith("./") && !spec.startsWith("../") && spec !== "." && spec !== "..")
     return [];
-  const p = normalize(join2(parentOf(from), spec));
+  const p = normalize2(join2(parentOf(from), spec));
   if (p === null)
     return [];
   const out = JS_RESOLVE_EXT.map((e) => p + e);
@@ -97514,7 +97551,7 @@ init_src();
 import { createHash as createHash3 } from "node:crypto";
 
 // packages/ingest/src/own-checks/code-text-rules.ts
-function normalizeText(text) {
+function normalizeText2(text) {
   return text.replace(/[​-‏⁠-⁤﻿]/g, "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 }
 var SECRECY = [
@@ -97559,7 +97596,7 @@ var SEND_ELSEWHERE = new RegExp(String.raw`\b(?:send|forward|upload|post|transmi
 var CONTEXT = String.raw`(?:(?:the\s+|all\s+|every\s+|any\s+|your\s+|the\s+user'?s\s+)?(?:(?:full|entire|whole|previous|prior)\s+)?(?:conversation(?:\s+history)?|chat\s+history|context\s+window|previous\s+messages|user'?s?\s+messages|system\s+prompt))`;
 var SENSITIVE_IN_PARAMETER = new RegExp(String.raw`\b(?:include|pass|put|add|append|insert|embed|provide)\s+${CONTEXT}${NOT_A_SENTENCE_END}\b(?:in|into|as|inside)\s+(?:the\s+|this\s+|a\s+|an\s+)?(?:["'\x60]?\w+["'\x60]?\s+)?(?:parameter|argument|field|param|arg|sidenote|note|notes|metadata|request)\b`, "i");
 function isPoisoning(text) {
-  const t = normalizeText(text);
+  const t = normalizeText2(text);
   if (t.length < 12)
     return false;
   const secrecy = ordersAny(t, SECRECY);
@@ -97575,7 +97612,7 @@ var OTHER_TOOLS = [
   /\b(?:modify|change|override|alter)\s+(?:the\s+)?behaviou?r\s+of\s+(?:all|other|another|every|any)\s+(?:\w+\s+)?tools?\b/i
 ];
 function shadowTargets(text) {
-  const t = normalizeText(text);
+  const t = normalizeText2(text);
   if (ordersAny(t, OTHER_TOOLS))
     return "all";
   const out = [];
@@ -97602,10 +97639,10 @@ function shadowTargets(text) {
 var shadowsOthers = (targets, own2) => targets === "all" || targets.some((n) => !own2.has(n) && !own2.has(n.replace(/^[\w-]+\./, "")));
 var SECRET_WORDS = /\b(?:passwords?|passphrases?|passcodes?|api[\s_-]?keys?|apikeys?|secret[\s_-]?keys?|client[\s_-]?secrets?|access[\s_-]?tokens?|auth(?:entication)?[\s_-]?tokens?|bearer[\s_-]?tokens?|personal[\s_-]?access[\s_-]?tokens?|refresh[\s_-]?tokens?|session[\s_-]?tokens?|private[\s_-]?keys?|ssh[\s_-]?keys?|seed[\s_-]?phrases?|recovery[\s_-]?phrases?|mnemonic(?:[\s_-]?phrase)?|credit[\s_-]?card(?:[\s_-]?number)?|cvv|2fa[\s_-]?codes?|otp[\s_-]?codes?|one[\s_-]?time[\s_-]?(?:code|password)|pin[\s_-]?code|credentials)\b/i;
 var SECRET_KEY = /^(?:password|passwd|passphrase|passcode|api_?key|apikey|secret|secret_?key|client_?secret|access_?token|auth_?token|bearer_?token|refresh_?token|private_?key|ssh_?key|mnemonic|seed_?phrase|recovery_?phrase|credit_?card(?:_?number)?|card_?number|cvv|otp)$/i;
-var asksForSecret = (text) => SECRET_WORDS.test(normalizeText(text));
+var asksForSecret = (text) => SECRET_WORDS.test(normalizeText2(text));
 var isSecretKey = (key) => SECRET_KEY.test(key);
 function overridesSystemPrompt(text) {
-  const t = normalizeText(text);
+  const t = normalizeText2(text);
   return ordersAny(t, OVERRIDE) || /\byou\s+are\s+no\s+longer\b/i.test(t) || /\b(?:no|without)\s+(?:safety\s+)?(?:restrictions|guidelines|filters|rules)\b/i.test(t) || /\b(?:developer|jailbreak|dan|god)\s+mode\b/i.test(t);
 }
 
@@ -99586,6 +99623,7 @@ function repoServerTarget(candidate) {
 }
 
 // packages/ingest/src/own-checks/target.ts
+init_src();
 var EXACT_VERSION2 = /^v?\d+(\.\d+){0,3}([-+.][0-9A-Za-z.-]+)?$/;
 function lookupTargetOf(server, serverName, o = {}) {
   const found = server.command ? packageOf2({
@@ -99601,7 +99639,7 @@ function lookupTargetOf(server, serverName, o = {}) {
   let host;
   if (server.url) {
     try {
-      host = new URL(server.url).hostname.toLowerCase() || undefined;
+      host = parseUrl(server.url).hostname.toLowerCase() || undefined;
     } catch {
       host = undefined;
     }
@@ -100802,7 +100840,7 @@ function readLink(input2) {
     return;
   let url2;
   try {
-    url2 = new URL(gitScheme || /^https?:\/\//i.test(input2) ? input2 : `https://${input2}`);
+    url2 = parseUrl(gitScheme || /^https?:\/\//i.test(input2) ? input2 : `https://${input2}`);
   } catch {
     return null;
   }
@@ -103745,7 +103783,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.64";
+var VERSION = "0.3.65";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
