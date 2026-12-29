@@ -71357,6 +71357,189 @@ var $visitAsync = visit2.visitAsync;
 // packages/ingest/src/discover.ts
 init_src();
 
+// packages/ingest/src/mac-metadata.ts
+var MAX_MAC_METADATA_BYTES = 4096;
+var FREE_BYTES = 8 + 8 + 5;
+var FREE_TEXT = 5;
+var latin1 = (b) => Array.from(b, (c) => String.fromCharCode(c)).join("");
+var bytesOf = (s) => Uint8Array.from(s, (c) => c.charCodeAt(0));
+var ACTS = /@|![\x20-\x7e]|```/;
+var FORBIDDEN_IN_TEXT = /[\t\n\r`!@$<{]/;
+var APPS = [
+  "",
+  "AirDrop",
+  "Arc",
+  "Archive\\x20Utility",
+  "Brave\\x20Browser",
+  "Chromium",
+  "Discord",
+  "Feishu",
+  "Finder",
+  "Firefox",
+  "Google\\x20Chrome",
+  "Homebrew\\x20Cask",
+  "Lark",
+  "Mail",
+  "Messages",
+  "Microsoft\\x20Edge",
+  "Microsoft\\x20Outlook",
+  "Microsoft\\x20Teams",
+  "Opera",
+  "Safari",
+  "Slack",
+  "Telegram",
+  "Vivaldi",
+  "WeChat",
+  "WhatsApp",
+  "sharingd"
+].map((a) => a.replaceAll("\\", "\\\\"));
+var QUARANTINE = new RegExp(`^(?:q/)?[0-9a-f]{4};[0-9a-f]{8};(?:${APPS.join("|")});(?:[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12})?\\0?$`);
+var ENCODINGS = [
+  "utf-8;134217984",
+  "UTF-8;134217984",
+  "utf-16;256",
+  "UTF-16;256",
+  "us-ascii;1536",
+  "US-ASCII;1536",
+  "iso-8859-1;513",
+  "ISO-8859-1;513",
+  "windows-1252;1280",
+  "macintosh;0",
+  "MACINTOSH;0"
+];
+var uint322 = (b, at) => new DataView(b.buffer, b.byteOffset, b.byteLength).getUint32(at, true);
+var isDate = (seconds) => seconds > 978307200 && seconds < 4102444800;
+var ATTRIBUTES = {
+  "com.apple.quarantine": (v) => QUARANTINE.test(latin1(v)),
+  "com.apple.provenance": (v) => v.length === 11 && v[0] === 1 && v[1] === 2 && v[2] === 0,
+  "com.apple.TextEncoding": (v) => ENCODINGS.includes(latin1(v)),
+  "com.apple.lastuseddate#PS": (v) => v.length === 16 && isDate(uint322(v, 0)) && uint322(v, 4) === 0 && uint322(v, 8) < 1e9 && uint322(v, 12) === 0
+};
+var TEXT_VALUES = new Set(["com.apple.quarantine", "com.apple.TextEncoding"]);
+var TYPES = ["\x00\x00\x00\x00", "TEXT", "utxt"];
+var CREATORS = ["\x00\x00\x00\x00", "ttxt", "MACS", "sfri", "MSWD"];
+var COLOURS = [0, 2, 4, 6, 8, 14];
+var isFinderInfo = (b) => TYPES.includes(latin1(b.subarray(0, 4))) && CREATORS.includes(latin1(b.subarray(4, 8))) && b[8] === 0 && COLOURS.includes(b[9]) && b.subarray(10).every((c) => c === 0);
+var FORK_WORDS = "This resource fork intentionally left blank   ";
+var FORK_HEADER = "\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x1E";
+var BLANK_FORK = bytesOf(`${FORK_HEADER}${FORK_WORDS.padEnd(240, "\x00")}${FORK_HEADER}${"\x00".repeat(8)}\x00\x1C\x00\x1Eÿÿ`);
+var FILLER = "Mac OS X        ";
+var FINDER_AT = 50;
+var HEADER_AT = 84;
+var FIRST_AT = 120;
+var DISK_BYTES = 4096;
+var roundUp = (n) => n + 3 & ~3;
+function written(finder, attributes, fork, disk) {
+  const sizeOf = ([name]) => roundUp(11 + name.length + 1);
+  const data = FIRST_AT + attributes.reduce((n, a) => n + sizeOf(a), 0);
+  const dataBytes = attributes.reduce((n, [, v2]) => n + v2.length, 0);
+  const forkAt = disk ? DISK_BYTES - fork.length : data + dataBytes;
+  const b = new Uint8Array(forkAt + fork.length);
+  const v = new DataView(b.buffer);
+  v.setUint32(0, 333319);
+  v.setUint32(4, 131072);
+  b.set(bytesOf(FILLER), 8);
+  v.setUint16(24, 2);
+  for (const [i, n] of [9, FINDER_AT, forkAt - FINDER_AT, 2, forkAt, fork.length].entries())
+    v.setUint32(26 + i * 4, n);
+  b.set(finder, FINDER_AT);
+  b.set(bytesOf("ATTR"), HEADER_AT);
+  v.setUint32(HEADER_AT + 8, forkAt);
+  v.setUint32(HEADER_AT + 12, data);
+  v.setUint32(HEADER_AT + 16, dataBytes);
+  v.setUint16(HEADER_AT + 34, attributes.length);
+  let at = FIRST_AT;
+  let to = data;
+  for (const a of attributes) {
+    const [name, value] = a;
+    v.setUint32(at, to);
+    v.setUint32(at + 4, value.length);
+    b[at + 10] = name.length + 1;
+    b.set(bytesOf(name), at + 11);
+    b.set(value, to);
+    at += sizeOf(a);
+    to += value.length;
+  }
+  b.set(fork, forkAt);
+  return b;
+}
+function isMacMetadata(b) {
+  if (b.length === 0)
+    return true;
+  if (b.length < FIRST_AT || b.length > MAX_MAC_METADATA_BYTES)
+    return false;
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const finder = b.subarray(FINDER_AT, FINDER_AT + 32);
+  if (!isFinderInfo(finder))
+    return false;
+  const count3 = v.getUint16(HEADER_AT + 34);
+  if (count3 > Object.keys(ATTRIBUTES).length)
+    return false;
+  const attributes = [];
+  const left = new Set;
+  let at = FIRST_AT;
+  for (let n = 0;n < count3; n++) {
+    if (at + 11 > b.length)
+      return false;
+    const nameEnd = at + 11 + b[at + 10];
+    const from = v.getUint32(at);
+    const size = v.getUint32(at + 4);
+    if (nameEnd > b.length || from + size > b.length)
+      return false;
+    const name = latin1(b.subarray(at + 11, nameEnd - 1));
+    const value = b.subarray(from, from + size);
+    const shape = Object.hasOwn(ATTRIBUTES, name) ? ATTRIBUTES[name] : undefined;
+    if (!shape?.(value) || TEXT_VALUES.has(name) && FORBIDDEN_IN_TEXT.test(latin1(value)) || attributes.some(([other]) => other === name))
+      return false;
+    attributes.push([name, value]);
+    at = roundUp(nameEnd);
+    for (let i = nameEnd;i < at; i++)
+      left.add(i);
+  }
+  const disk = b.length === DISK_BYTES;
+  const fork = v.getUint32(46) === 0 ? new Uint8Array : BLANK_FORK;
+  if (disk && fork.length === 0)
+    return false;
+  const same = written(finder, attributes, fork, disk);
+  if (same.length !== b.length)
+    return false;
+  const isLeft = (c) => c === 0 || /[0-9A-Za-z.;\\-]/.test(String.fromCharCode(c));
+  if (!b.every((c, i) => c === same[i] || disk && left.has(i) && isLeft(c)))
+    return false;
+  return saysNothing(b) && !readsAsText(attributes);
+}
+var EXPECTED = [
+  FORK_WORDS,
+  ...ENCODINGS,
+  ...Object.keys(ATTRIBUTES),
+  FILLER,
+  "TEXT",
+  "utxt",
+  "ATTR",
+  ...CREATORS.slice(1)
+].map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length);
+var EXPECTED_TEXT = new RegExp(`${QUARANTINE.source.slice(1, -"\\0?$".length)}|${EXPECTED.join("|")}`, "g");
+var READABLE = /(?:[\x20-\x7e]|[\xce-\xdb][\x80-\xbf]|[\xe0-\xed][\x80-\xbf]{2})+/g;
+var PROVENANCE = "com.apple.provenance";
+var LAST_USED = "com.apple.lastuseddate#PS";
+function readsAsText(attributes) {
+  const readable = (s) => (s.match(READABLE) ?? []).reduce((n, run) => n + run.length, 0);
+  let together = "";
+  for (const [name, value] of attributes) {
+    together = name === PROVENANCE || name === LAST_USED ? together + latin1(value) : "";
+    if (readable(together) > FREE_TEXT)
+      return true;
+  }
+  return false;
+}
+function saysNothing(b) {
+  const said = latin1(b);
+  if (ACTS.test(said))
+    return false;
+  const runs = said.match(READABLE) ?? [];
+  return runs.every((run) => run.length <= FREE_TEXT || run.replace(EXPECTED_TEXT, "").length <= FREE_TEXT);
+}
+
 // packages/ingest/src/mcp.ts
 init_src();
 
@@ -75737,6 +75920,15 @@ var DISCOVERY_RULES = [
   }
 ];
 var isIgnoredPath = (path) => path.split("/").some((s) => IGNORED_SEGMENTS.has(s));
+function macMetadataOf(entry) {
+  if (entry.notMacMetadata || entry.size > MAX_MAC_METADATA_BYTES)
+    return false;
+  try {
+    return entry.read ? isMacMetadata(entry.read()) : null;
+  } catch {
+    return null;
+  }
+}
 function toMatched(entry, rootName, knownBad2) {
   const dir = parentOf(entry.path);
   let text;
@@ -75843,7 +76035,10 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
   const scanTypes = options.scanTypes ?? LAUNCH;
   const byKey = new Map;
   for (const entry of listing) {
-    if (isIgnoredPath(entry.path) || isMacName(entry.path))
+    if (isIgnoredPath(entry.path))
+      continue;
+    const hidden = isMacName(entry.path);
+    if (hidden && macMetadataOf(entry))
       continue;
     let file2 = null;
     for (const rule of rules) {
@@ -75863,6 +76058,7 @@ function discoverAddons(listing, options = {}, rules = DISCOVERY_RULES) {
           name: f.name,
           type: rule.type,
           scannable: isScannable(scanTypes, rule.type, f.mcp?.shape),
+          ...hidden && f.path === entry.path ? { hiddenName: true } : {},
           ...f.mcp ? { mcp: f.mcp } : {},
           ...f.ownConfig ? { ownConfig: f.ownConfig } : {},
           ...f.components ? { components: f.components } : {}
@@ -93485,8 +93681,8 @@ function parseGitignore(text) {
   }
   return out;
 }
-function parsePattern(written) {
-  let line = written;
+function parsePattern(written2) {
+  let line = written2;
   const inclusion = line.startsWith("!");
   if (inclusion)
     line = line.slice(1);
@@ -105040,10 +105236,10 @@ function sceneSays(payload, labels) {
   };
   return said(scene, "", 0);
 }
-var bytesOf = (binary) => Uint8Array.from(binary, (c) => c.charCodeAt(0));
-var binaryToText = (binary) => new TextDecoder().decode(bytesOf(binary));
+var bytesOf2 = (binary) => Uint8Array.from(binary, (c) => c.charCodeAt(0));
+var binaryToText = (binary) => new TextDecoder().decode(bytesOf2(binary));
 function inflated(binary) {
-  const data = bytesOf(binary);
+  const data = bytesOf2(binary);
   const parts = [];
   let size = 0;
   const stream = new (data[0] === 120 ? Unzlib : Inflate)((chunk) => {
@@ -108377,9 +108573,9 @@ function envFindings(files, env, addons, its, list) {
     size: f.bytes.byteLength,
     ...f.mode ? { mode: f.mode } : {}
   }));
-  const bytesOf2 = new Map(files.map((f) => [f.path, f.bytes]));
+  const bytesOf3 = new Map(files.map((f) => [f.path, f.bytes]));
   const text = (p) => {
-    const b = bytesOf2.get(p);
+    const b = bytesOf3.get(p);
     return b ? agentText(b) : null;
   };
   const run2 = (listing) => {
@@ -110752,7 +110948,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION2 = "0.3.67";
+var VERSION2 = "0.3.68";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
