@@ -20573,6 +20573,7 @@ var init_domain = __esm(() => {
     reason: exports_external.string(),
     evidence: exports_external.array(Evidence).default([]),
     table: FactTable.optional(),
+    knownInstaller: exports_external.object({ vendors: exports_external.array(exports_external.string()).min(1), scannerSeverity: Severity }).optional(),
     unreadFiles: UnreadFiles.optional()
   });
   InventoryKey = exports_external.enum(["external_urls", "supply_chain", "tools", "local_paths"]);
@@ -103630,7 +103631,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION = "0.3.61";
+var VERSION = "0.3.62";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
