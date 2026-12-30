@@ -21357,7 +21357,11 @@ var init_api2 = __esm(() => {
     limit: exports_external.number().int(),
     period: exports_external.enum(["day", "month"]).default("day")
   });
-  StartedOutcome = exports_external.object({ kind: exports_external.literal("started"), scanId: exports_external.string() });
+  StartedOutcome = exports_external.object({
+    kind: exports_external.literal("started"),
+    scanId: exports_external.string(),
+    already: exports_external.literal(true).optional()
+  });
   NoAddonsNearby = exports_external.object({
     repoReport: exports_external.object({ path: exports_external.string(), scannedAt: exports_external.string() }).optional(),
     ownerReports: exports_external.number().int().positive().optional()
@@ -24434,7 +24438,8 @@ var init_public_api = __esm(() => {
       scanId: exports_external.string(),
       statusUrl: exports_external.string(),
       scanUrl: exports_external.string(),
-      scansUsed: exports_external.number().int()
+      scansUsed: exports_external.number().int(),
+      already: exports_external.literal(true).optional()
     }),
     exports_external.object({
       status: exports_external.literal("existing"),
@@ -25627,6 +25632,7 @@ var init_public_uploads = __esm(() => {
     decision: Decision,
     guidance: Guidance,
     scansUsed: exports_external.number().int(),
+    already: exports_external.literal(true).optional(),
     scansLeft: exports_external.number().int(),
     ownFindings: UploadOwnFindings.optional(),
     summary: exports_external.string()
@@ -112947,7 +112953,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION2 = "0.3.69";
+var VERSION2 = "0.3.70";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
