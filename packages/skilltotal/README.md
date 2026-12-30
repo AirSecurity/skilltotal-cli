@@ -55,7 +55,7 @@ file outside `node_modules/` and `.git/`.
 
 `--scan` sends the add-ons SkillTotal has no report for, and only those: their own files, with MCP `env`
 and `headers` removed first, to `POST /v1/public/uploads` with `SKILLTOTAL_API_KEY`. Outside a
-git checkout nothing says which files to leave out, so a `.env` in an add-on is sent with it. It says how many of
+git checkout nothing says which files to leave out, but a `.env` is never sent. It says how many of
 your scans that can use, starts at once, then waits up to `--wait`
 seconds (default 300) for the verdicts. The reports are private to you. Past your plan's scans, the rest
 stay not checked. Exit codes are `check`'s; 2 also means `--scan` without a key.
@@ -77,6 +77,17 @@ Files left out by their name everywhere (`.DS_Store`, `Thumbs.db`, `.git/`), and
 track, are in no hash. An add-on seen to use one, or with a `.DS_Store` that isn't Finder's, gets the same `*`
 (`litter` counts them with `--json`). What an add-on uses is read from its commands and code: one that builds a
 name from pieces can use a file unseen.
+
+**What goes with an add-on from outside its own files.** A command, a hook, a sub-agent or an MCP server can name a
+script that isn't its own. Such a script goes with it only when all of this holds: it is a script; it is as your last
+commit has it, in the add-on's own git repository, or, where there is no git, it is in the same plugin's folder; its name
+and folder aren't ones that settings, keys, sign-ins or histories go by; and nothing in it looks like a secret. The CLI
+prints each one that goes. When one may not go, the add-on isn't sent at all: it stays not checked, and the CLI says
+which file and why (`kept` with `--json`). An add-on isn't sent either when its own folder is your home folder or an
+agent's settings folder (`.claude`, `.codex`, `.cursor`, ..., where a variable such as `CLAUDE_CONFIG_DIR` points, or a
+folder in one that isn't for skills, plugins, agents or commands), or
+holds an agent's sign-in, its chats or other git repositories. Without git nothing tells a folder of projects from one add-on, so the
+CLI says how many files it sends, and from which folders, before it does.
 
 It never reads a file outside the folder: not a link, nor a file behind one, whatever the repository lists. Those
 are counted (`notRead` with `--json`). When a file or folder can't be read, there is no answer (exit 2): it would
@@ -170,14 +181,20 @@ to change the org's starting mode) and the same add-on fails the job.
 
 #### What leaves the machine
 
-- **By default, only identities, add-on types, paths and names.** No file's content.
+- **Always: identities, add-on types, paths and names.**
 - **An add-on SkillTotal has no report for**: when your policy says `unknown: scan`, the answer asks for
-  that add-on's files, and the CLI sends them: only that add-on's own files, with MCP `env` and
-  `headers` already removed, up to 16 MB. SkillTotal scans them on your organization's plan (one new
+  that add-on's files, and the CLI sends them: that add-on's own files, and the scripts it uses from
+  outside them ("What goes with an add-on" above), with MCP `env` and `headers` already removed, up to 16 MB. SkillTotal scans them on your organization's plan (one new
   scan each) and the CLI waits for the verdict (`--wait`, five minutes by default). The scan is private
-  to your organization. `--no-upload` sends no file: the add-on stays `UNKNOWN` and warns.
-- **On GitHub Actions no file leaves unless you pass `--upload`**: there the App reads the repo and
-  scans what it has no report for. Nothing a GitHub repo holds leaves GitHub except through the App.
+  to your organization. `--no-upload` sends no add-on's files: the add-on stays `UNKNOWN` and warns.
+- **Files for the repository checks go in every git checkout, with `--no-upload` too**: workflows,
+  `package.json` and build files, editor tasks, agents' project settings (such as `.claude/settings.json`),
+  and scripts that one of them runs. Only files as your last commit has them. A script with a private
+  name, or with something in it that looks like a secret, doesn't go: the check that wanted it then reads
+  Not checked. The files a check reads for their kind go whatever is in them, so a key that you committed in
+  `.claude/settings.json` or a workflow goes too.
+- **On GitHub Actions no add-on's files leave unless you pass `--upload`**: there the App reads the repo and
+  scans what it has no report for. The files for the repository checks go there too.
 - The CLI talks to the SkillTotal API (`--api-url`, `https://api.skilltotal.com` by default) and
   nowhere else. Allow that one host in a network-restricted runner. The key is never printed.
 
@@ -198,7 +215,7 @@ and counts nothing. Past the limit the run ends **neutral**, saying so: never a 
 | `--json` | Print the answer as JSON instead of the table. |
 | `--sarif <file>` | Also write SARIF 2.1.0: one result per add-on that needs a look, with a stable fingerprint. Not written when the run judged nothing (paused, plan limit, scanner down). |
 | `--markdown <file>` | Also write the summary as Markdown (the one the Action puts in the job summary). |
-| `--no-upload` / `--upload` | Never send a file / send files even on GitHub Actions. |
+| `--no-upload` / `--upload` | Never send an add-on's files / send them even on GitHub Actions. |
 | `--wait <seconds>` | How long to wait for scans of new add-ons (default 300, at most 1800). |
 | `--fail-on-neutral` | Exit 3 when SkillTotal couldn't gate: checks paused, plan limit, scanner down. |
 | `--name <name>` | What scans are labelled with (default: the folder's name). |

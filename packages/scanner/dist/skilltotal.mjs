@@ -20548,6 +20548,7 @@ var init_unread_files = __esm(() => {
   UnreadCause = exports_external.enum([
     "outside",
     "secret",
+    "key_lines",
     "no_room"
   ]);
   UnreadUse = exports_external.enum(["runs", "reads", "none"]);
@@ -39593,7 +39594,7 @@ function build() {
   };
 }
 function buildSchemas2026() {
-  return memo2 ??= build();
+  return memo3 ??= build();
 }
 function isCacheableResultMethod(method) {
   return CACHEABLE_RESULT_METHODS.includes(method);
@@ -39909,21 +39910,21 @@ function scanXMcpHeaderDeclarations(inputSchema) {
   const declarations = [];
   const seenLower = /* @__PURE__ */ new Map;
   let numberFault;
-  const visit3 = (node2, path7, reachable) => {
+  const visit3 = (node2, path8, reachable) => {
     if (node2 === null || typeof node2 !== "object")
       return;
     const schema = node2;
     if (X_MCP_HEADER_KEY in schema) {
-      if (!reachable || path7.length === 0)
-        return `${pathName(path7)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
+      if (!reachable || path8.length === 0)
+        return `${pathName(path8)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
       const raw = schema[X_MCP_HEADER_KEY];
       if (typeof raw !== "string" || raw.length === 0)
-        return `${pathName(path7)}: x-mcp-header MUST be a non-empty string`;
+        return `${pathName(path8)}: x-mcp-header MUST be a non-empty string`;
       if (!RFC9110_TOKEN.test(raw))
-        return `${pathName(path7)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
+        return `${pathName(path8)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
       const type = typeof schema.type === "string" ? schema.type : undefined;
       if (type === undefined || !PERMITTED_X_MCP_HEADER_TYPES.has(type)) {
-        const fault$1 = `${pathName(path7)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
+        const fault$1 = `${pathName(path8)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
         if (type !== "number")
           return fault$1;
         numberFault ??= fault$1;
@@ -39934,7 +39935,7 @@ function scanXMcpHeaderDeclarations(inputSchema) {
         return `x-mcp-header '${raw}' is not case-insensitively unique (also declared as '${prior}')`;
       seenLower.set(lower2, raw);
       declarations.push({
-        path: path7,
+        path: path8,
         headerName: raw,
         type
       });
@@ -39942,7 +39943,7 @@ function scanXMcpHeaderDeclarations(inputSchema) {
     const properties = schema.properties;
     if (properties !== null && typeof properties === "object")
       for (const [key, child] of Object.entries(properties)) {
-        const fault$1 = visit3(child, [...path7, key], reachable);
+        const fault$1 = visit3(child, [...path8, key], reachable);
         if (fault$1 !== undefined)
           return fault$1;
       }
@@ -39952,7 +39953,7 @@ function scanXMcpHeaderDeclarations(inputSchema) {
         continue;
       const branches = Array.isArray(sub) ? sub : sub !== null && typeof sub === "object" && OBJECT_VALUED_SUBSCHEMA_KEYWORDS.has(k) ? Object.values(sub) : [sub];
       for (const branch of branches) {
-        const fault$1 = visit3(branch, [...path7, `<${k}>`], false);
+        const fault$1 = visit3(branch, [...path8, `<${k}>`], false);
         if (fault$1 !== undefined)
           return fault$1;
       }
@@ -39973,8 +39974,8 @@ function scanXMcpHeaderDeclarations(inputSchema) {
     declarations
   };
 }
-function pathName(path7) {
-  return path7.length === 0 ? "<root>" : path7.join(".");
+function pathName(path8) {
+  return path8.length === 0 ? "<root>" : path8.join(".");
 }
 function mcpParamPrimitiveToString(value) {
   if (typeof value === "string")
@@ -40014,9 +40015,9 @@ function utf8ToBase64(s) {
 function encodeMcpParamValue(value) {
   return needsBase64(value) ? `${BASE64_SENTINEL_PREFIX}${utf8ToBase64(value)}${BASE64_SENTINEL_SUFFIX}` : value;
 }
-function valueAtPath(root, path7) {
+function valueAtPath(root, path8) {
   let node2 = root;
-  for (const key of path7) {
+  for (const key of path8) {
     if (node2 === null || typeof node2 !== "object")
       return;
     node2 = node2[key];
@@ -40371,8 +40372,8 @@ function setProtocolInstrumentation(instance, instrumentation) {
 function isPlainObject$1(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
-function mergeCapabilities(base2, additional) {
-  const result = { ...base2 };
+function mergeCapabilities(base3, additional) {
+  const result = { ...base3 };
   for (const key in additional) {
     const k = key;
     const addValue = additional[k];
@@ -40805,7 +40806,7 @@ function unfollowedRedirect(url2, response) {
   }
   return `Redirect to ${target.href} not followed; use that URL as the endpoint if it is the intended server`;
 }
-var import_api10, BRANDS, OAuthErrorCode, OAuthError, SdkErrorCode, SdkError, SdkHttpError, FIRST_MODERN_PROTOCOL_VERSION = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS, MAX_ISSUES2 = 10, TOOL_RESULT_FOREIGN_FAMILY_KEYS, memo$1, MAX_LENGTH = 8192, REF_REWRITE_DATA_POSITION_KEYS, REF_REWRITE_NAME_MAP_KEYS, requestMethodKeys$1, notificationMethodKeys$1, resultMethodKeys, maps$1, rev2025RequestMethods, rev2025NotificationMethods, NOT_IN_ERA$1, rev2025Codec, memo2, CACHEABLE_RESULT_METHODS, RESULT_CACHE_HINT_FALLBACK, ProtocolErrorCode, ProtocolError, ResourceNotFoundError, UrlElicitationRequiredError, UnsupportedProtocolVersionError, MissingRequiredClientCapabilityError, DEFAULT_CACHE_TTL_MS = 0, DEFAULT_CACHE_SCOPE = "private", EXTENDED_RESULT_TYPE_METHODS, INPUT_REQUEST_METHODS_2026, maps, requestMethodKeys, notificationMethodKeys, rev2026RequestMethods, rev2026NotificationMethods, NOT_IN_ERA, REQUIRED_ENVELOPE_KEYS, rev2026Codec, wireResultSchemasMemo, MODERN_WIRE_REVISION = "2026-07-28", methodsOf = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived, ALL_CODECS, states, schemas_exports, isJSONRPCRequest = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", isInitializeRequest = (value) => InitializeRequestSchema.safeParse(value).success, isInitializedNotification = (value) => InitializedNotificationSchema.safeParse(value).success, MCP_PARAM_HEADER_PREFIX = "Mcp-Param-", X_MCP_HEADER_KEY = "x-mcp-header", RFC9110_TOKEN, PERMITTED_X_MCP_HEADER_TYPES, NON_REACHABLE_SUBSCHEMA_KEYWORDS, OBJECT_VALUED_SUBSCHEMA_KEYWORDS, BASE64_SENTINEL_PREFIX = "=?base64?", BASE64_SENTINEL_SUFFIX = "?=", HEADER_MISMATCH_ERROR_CODE = -32020, LADDER_ERROR_HTTP_STATUS, MCP_NAME_HEADER_SOURCE, DEFAULT_INPUT_REQUIRED_AUTO_FULFILL = true, DEFAULT_INPUT_REQUIRED_MAX_ROUNDS = 10, REQUEST_STATE_ONLY_LEG_PACING_MS = 250, SPEC_SCHEMA_KEYS, authSchemas, isSpecType, TRACE_CONTEXT_META_KEYS, DEFAULT_REQUEST_TIMEOUT_MSEC = 60000, RESERVED_ENVELOPE_META_KEYS, RETRY_PARAMS_KEYS, noHandlerErrors, noHandlerResponses, addExtensionMiddleware, NO_REQUEST_STATE, writeNegotiatedProtocolVersion, writeInstrumentation, Protocol, LOGGER, require_content_type, import_content_type, DURATION_BUCKETS, NOT_RECEIVER_ERRORS, INVALID_PARAMS2 = -32602, RESOURCE_URI_METHODS, SKIPPED_METHODS, KNOWN_PROTOCOL_VERSIONS, STANDARD_ERROR_NAMES, METRIC_ATTRIBUTES, metaGetter, STDIO_DEFAULT_MAX_BUFFER_SIZE, REDIRECT_STATUSES, MAX_REDIRECTS = 5, leftToFetch;
+var import_api10, BRANDS, OAuthErrorCode, OAuthError, SdkErrorCode, SdkError, SdkHttpError, FIRST_MODERN_PROTOCOL_VERSION = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS, MAX_ISSUES2 = 10, TOOL_RESULT_FOREIGN_FAMILY_KEYS, memo$1, MAX_LENGTH = 8192, REF_REWRITE_DATA_POSITION_KEYS, REF_REWRITE_NAME_MAP_KEYS, requestMethodKeys$1, notificationMethodKeys$1, resultMethodKeys, maps$1, rev2025RequestMethods, rev2025NotificationMethods, NOT_IN_ERA$1, rev2025Codec, memo3, CACHEABLE_RESULT_METHODS, RESULT_CACHE_HINT_FALLBACK, ProtocolErrorCode, ProtocolError, ResourceNotFoundError, UrlElicitationRequiredError, UnsupportedProtocolVersionError, MissingRequiredClientCapabilityError, DEFAULT_CACHE_TTL_MS = 0, DEFAULT_CACHE_SCOPE = "private", EXTENDED_RESULT_TYPE_METHODS, INPUT_REQUEST_METHODS_2026, maps, requestMethodKeys, notificationMethodKeys, rev2026RequestMethods, rev2026NotificationMethods, NOT_IN_ERA, REQUIRED_ENVELOPE_KEYS, rev2026Codec, wireResultSchemasMemo, MODERN_WIRE_REVISION = "2026-07-28", methodsOf = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived, ALL_CODECS, states, schemas_exports, isJSONRPCRequest = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", isInitializeRequest = (value) => InitializeRequestSchema.safeParse(value).success, isInitializedNotification = (value) => InitializedNotificationSchema.safeParse(value).success, MCP_PARAM_HEADER_PREFIX = "Mcp-Param-", X_MCP_HEADER_KEY = "x-mcp-header", RFC9110_TOKEN, PERMITTED_X_MCP_HEADER_TYPES, NON_REACHABLE_SUBSCHEMA_KEYWORDS, OBJECT_VALUED_SUBSCHEMA_KEYWORDS, BASE64_SENTINEL_PREFIX = "=?base64?", BASE64_SENTINEL_SUFFIX = "?=", HEADER_MISMATCH_ERROR_CODE = -32020, LADDER_ERROR_HTTP_STATUS, MCP_NAME_HEADER_SOURCE, DEFAULT_INPUT_REQUIRED_AUTO_FULFILL = true, DEFAULT_INPUT_REQUIRED_MAX_ROUNDS = 10, REQUEST_STATE_ONLY_LEG_PACING_MS = 250, SPEC_SCHEMA_KEYS, authSchemas, isSpecType, TRACE_CONTEXT_META_KEYS, DEFAULT_REQUEST_TIMEOUT_MSEC = 60000, RESERVED_ENVELOPE_META_KEYS, RETRY_PARAMS_KEYS, noHandlerErrors, noHandlerResponses, addExtensionMiddleware, NO_REQUEST_STATE, writeNegotiatedProtocolVersion, writeInstrumentation, Protocol, LOGGER, require_content_type, import_content_type, DURATION_BUCKETS, NOT_RECEIVER_ERRORS, INVALID_PARAMS2 = -32602, RESOURCE_URI_METHODS, SKIPPED_METHODS, KNOWN_PROTOCOL_VERSIONS, STANDARD_ERROR_NAMES, METRIC_ATTRIBUTES, metaGetter, STDIO_DEFAULT_MAX_BUFFER_SIZE, REDIRECT_STATUSES, MAX_REDIRECTS = 5, leftToFetch;
 var init_src_CwK0oHtt = __esm(() => {
   init_chunk_B737_N5l();
   init_dialects_DoMkEqmR();
@@ -41252,9 +41253,9 @@ var init_src_CwK0oHtt = __esm(() => {
       const parsed4 = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(meta3);
       if (!parsed4.success)
         for (const issue2 of parsed4.error.issues) {
-          const path7 = issue2.path.map(String);
-          const key = path7.length > 0 ? path7.join(".") : "_meta";
-          if (path7.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing"))
+          const path8 = issue2.path.map(String);
+          const key = path8.length > 0 ? path8.join(".") : "_meta";
+          if (path8.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing"))
             continue;
           issues.push({
             key,
@@ -42534,10 +42535,10 @@ var init_src_CwK0oHtt = __esm(() => {
       return typeof resultType === "string" && accepted.has(resultType);
     }
     _resolveRequestHandler(method) {
-      const base2 = this._requestHandlers.get(method) ?? this.fallbackRequestHandler;
+      const base3 = this._requestHandlers.get(method) ?? this.fallbackRequestHandler;
       if (this._middlewareFor(method).length === 0)
-        return base2;
-      return this._withMiddleware(method, base2 ?? (async () => {
+        return base3;
+      return this._withMiddleware(method, base3 ?? (async () => {
         const error62 = new ProtocolError(ProtocolErrorCode.MethodNotFound, "Method not found");
         noHandlerErrors.add(error62);
         throw error62;
@@ -45926,8 +45927,8 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
           ind++;
       return ind;
     }
-    function removeDotSegments(path7) {
-      let input2 = path7;
+    function removeDotSegments(path8) {
+      let input2 = path8;
       const output2 = [];
       let nextSlash = -1;
       let len = 0;
@@ -45999,10 +46000,10 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       }
       return output2.join("");
     }
-    function removeDotSegmentsRelative(path7) {
-      if (path7 === "" || path7[0] === "/")
-        return removeDotSegments(path7);
-      const segments2 = path7.split("/");
+    function removeDotSegmentsRelative(path8) {
+      if (path8 === "" || path8[0] === "/")
+        return removeDotSegments(path8);
+      const segments2 = path8.split("/");
       const last = segments2.length - 1;
       const output2 = [];
       let trailingDirectory = false;
@@ -46335,8 +46336,8 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path7 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path7 && path7 !== "/" ? path7 : undefined;
+        const path8 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path8 && path8 !== "/" ? path8 : undefined;
         wsComponent.query = queryIndex === -1 ? undefined : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = undefined;
       }
@@ -46482,10 +46483,10 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       schemelessOptions.skipEscape = true;
       return serialize(resolved5, schemelessOptions);
     }
-    function resolveComponent(base2, relative, options, skipNormalization) {
+    function resolveComponent(base3, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
-        base2 = parse7(serialize(base2, options), options);
+        base3 = parse7(serialize(base3, options), options);
         relative = parse7(serialize(relative, options), options);
       }
       options = options || {};
@@ -46505,31 +46506,31 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
           target.query = relative.query;
         } else {
           if (!relative.path) {
-            target.path = base2.path;
+            target.path = base3.path;
             if (relative.query !== undefined)
               target.query = relative.query;
             else
-              target.query = base2.query;
+              target.query = base3.query;
           } else {
             if (relative.path[0] === "/")
               target.path = removeDotSegments(relative.path);
             else {
-              const baseHasAuthority = base2.userinfo !== undefined || base2.host !== undefined || base2.port !== undefined;
-              if (baseHasAuthority && !base2.path)
+              const baseHasAuthority = base3.userinfo !== undefined || base3.host !== undefined || base3.port !== undefined;
+              if (baseHasAuthority && !base3.path)
                 target.path = "/" + relative.path;
-              else if (!base2.path)
+              else if (!base3.path)
                 target.path = relative.path;
               else
-                target.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative.path;
-              target.path = base2.scheme === undefined && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
+                target.path = base3.path.slice(0, base3.path.lastIndexOf("/") + 1) + relative.path;
+              target.path = base3.scheme === undefined && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
             target.query = relative.query;
           }
-          target.userinfo = base2.userinfo;
-          target.host = base2.host;
-          target.port = base2.port;
+          target.userinfo = base3.userinfo;
+          target.host = base3.host;
+          target.port = base3.port;
         }
-        target.scheme = base2.scheme;
+        target.scheme = base3.scheme;
       }
       target.fragment = relative.fragment;
       return target;
@@ -58134,7 +58135,7 @@ function build2() {
   };
 }
 function buildSchemas20262() {
-  return memo3 ??= build2();
+  return memo4 ??= build2();
 }
 function isCacheableResultMethod2(method) {
   return CACHEABLE_RESULT_METHODS2.includes(method);
@@ -58510,21 +58511,21 @@ function scanXMcpHeaderDeclarations2(inputSchema) {
   const declarations = [];
   const seenLower = /* @__PURE__ */ new Map;
   let numberFault;
-  const visit3 = (node2, path7, reachable) => {
+  const visit3 = (node2, path8, reachable) => {
     if (node2 === null || typeof node2 !== "object")
       return;
     const schema = node2;
     if (X_MCP_HEADER_KEY2 in schema) {
-      if (!reachable || path7.length === 0)
-        return `${pathName2(path7)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
+      if (!reachable || path8.length === 0)
+        return `${pathName2(path8)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
       const raw = schema[X_MCP_HEADER_KEY2];
       if (typeof raw !== "string" || raw.length === 0)
-        return `${pathName2(path7)}: x-mcp-header MUST be a non-empty string`;
+        return `${pathName2(path8)}: x-mcp-header MUST be a non-empty string`;
       if (!RFC9110_TOKEN2.test(raw))
-        return `${pathName2(path7)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
+        return `${pathName2(path8)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
       const type = typeof schema.type === "string" ? schema.type : undefined;
       if (type === undefined || !PERMITTED_X_MCP_HEADER_TYPES2.has(type)) {
-        const fault$1 = `${pathName2(path7)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
+        const fault$1 = `${pathName2(path8)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
         if (type !== "number")
           return fault$1;
         numberFault ??= fault$1;
@@ -58535,7 +58536,7 @@ function scanXMcpHeaderDeclarations2(inputSchema) {
         return `x-mcp-header '${raw}' is not case-insensitively unique (also declared as '${prior}')`;
       seenLower.set(lower2, raw);
       declarations.push({
-        path: path7,
+        path: path8,
         headerName: raw,
         type
       });
@@ -58543,7 +58544,7 @@ function scanXMcpHeaderDeclarations2(inputSchema) {
     const properties = schema.properties;
     if (properties !== null && typeof properties === "object")
       for (const [key, child] of Object.entries(properties)) {
-        const fault$1 = visit3(child, [...path7, key], reachable);
+        const fault$1 = visit3(child, [...path8, key], reachable);
         if (fault$1 !== undefined)
           return fault$1;
       }
@@ -58553,7 +58554,7 @@ function scanXMcpHeaderDeclarations2(inputSchema) {
         continue;
       const branches = Array.isArray(sub) ? sub : sub !== null && typeof sub === "object" && OBJECT_VALUED_SUBSCHEMA_KEYWORDS2.has(k) ? Object.values(sub) : [sub];
       for (const branch of branches) {
-        const fault$1 = visit3(branch, [...path7, `<${k}>`], false);
+        const fault$1 = visit3(branch, [...path8, `<${k}>`], false);
         if (fault$1 !== undefined)
           return fault$1;
       }
@@ -58574,8 +58575,8 @@ function scanXMcpHeaderDeclarations2(inputSchema) {
     declarations
   };
 }
-function pathName2(path7) {
-  return path7.length === 0 ? "<root>" : path7.join(".");
+function pathName2(path8) {
+  return path8.length === 0 ? "<root>" : path8.join(".");
 }
 function rejection(rung, cell2, httpStatus, error62, settled) {
   return {
@@ -58935,8 +58936,8 @@ function setProtocolInstrumentation2(instance, instrumentation) {
 function isPlainObject$12(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
-function mergeCapabilities2(base2, additional) {
-  const result = { ...base2 };
+function mergeCapabilities2(base3, additional) {
+  const result = { ...base3 };
   for (const key in additional) {
     const k = key;
     const addValue = additional[k];
@@ -59281,7 +59282,7 @@ function normalizeRawShapeSchema(schema) {
     throw new TypeError("inputSchema/outputSchema/argsSchema must be a Standard Schema (e.g. z.object({...})) or a raw Zod shape ({ field: z.string() }).");
   return schema;
 }
-var import_api11, BRANDS2, OAuthError3, SdkErrorCode2, SdkError2, SdkHttpError2, FIRST_MODERN_PROTOCOL_VERSION2 = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS2, MAX_ISSUES3 = 10, TOOL_RESULT_FOREIGN_FAMILY_KEYS2, memo$12, MAX_LENGTH2 = 8192, REF_REWRITE_DATA_POSITION_KEYS2, REF_REWRITE_NAME_MAP_KEYS2, requestMethodKeys$12, notificationMethodKeys$12, resultMethodKeys2, maps$12, rev2025RequestMethods2, rev2025NotificationMethods2, NOT_IN_ERA$12, rev2025Codec2, memo3, CACHEABLE_RESULT_METHODS2, RESULT_CACHE_HINT_FALLBACK2, ProtocolErrorCode2, ProtocolError3, ResourceNotFoundError2, UrlElicitationRequiredError2, UnsupportedProtocolVersionError2, MissingRequiredClientCapabilityError2, DEFAULT_CACHE_TTL_MS2 = 0, DEFAULT_CACHE_SCOPE2 = "private", EXTENDED_RESULT_TYPE_METHODS2, INPUT_REQUEST_METHODS_20262, maps2, requestMethodKeys2, notificationMethodKeys2, rev2026RequestMethods2, rev2026NotificationMethods2, NOT_IN_ERA2, REQUIRED_ENVELOPE_KEYS2, rev2026Codec2, wireResultSchemasMemo2, MODERN_WIRE_REVISION2 = "2026-07-28", methodsOf2 = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived2, ALL_CODECS2, states2, isJSONRPCRequest2 = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification2 = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse2 = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse2 = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult2 = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", X_MCP_HEADER_KEY2 = "x-mcp-header", RFC9110_TOKEN2, PERMITTED_X_MCP_HEADER_TYPES2, NON_REACHABLE_SUBSCHEMA_KEYWORDS2, OBJECT_VALUED_SUBSCHEMA_KEYWORDS2, HEADER_MISMATCH_ERROR_CODE2 = -32020, LADDER_ERROR_HTTP_STATUS2, warnedZodFallback = false, JSON_SCHEMA_CONVERSION_TARGET = "draft-2020-12", LOCAL_DEFINITION_REF, ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS, REQUEST_STATE_ONLY_LEG_PACING_MS2 = 250, TRACE_CONTEXT_META_KEYS2, DEFAULT_REQUEST_TIMEOUT_MSEC2 = 60000, RESERVED_ENVELOPE_META_KEYS2, RETRY_PARAMS_KEYS2, noHandlerErrors2, noHandlerResponses2, addExtensionMiddleware2, NO_REQUEST_STATE2, writeNegotiatedProtocolVersion2, writeInstrumentation2, Protocol2, LOGGER2, require_content_type2, import_content_type2, DURATION_BUCKETS2, NOT_RECEIVER_ERRORS2, INVALID_PARAMS3 = -32602, RESOURCE_URI_METHODS2, SKIPPED_METHODS2, KNOWN_PROTOCOL_VERSIONS2, STANDARD_ERROR_NAMES2, METRIC_ATTRIBUTES2, metaGetter2, STDIO_DEFAULT_MAX_BUFFER_SIZE2, ReadBuffer2 = class {
+var import_api11, BRANDS2, OAuthError3, SdkErrorCode2, SdkError2, SdkHttpError2, FIRST_MODERN_PROTOCOL_VERSION2 = "2026-07-28", SUPPORTED_MODERN_PROTOCOL_VERSIONS2, MAX_ISSUES3 = 10, TOOL_RESULT_FOREIGN_FAMILY_KEYS2, memo$12, MAX_LENGTH2 = 8192, REF_REWRITE_DATA_POSITION_KEYS2, REF_REWRITE_NAME_MAP_KEYS2, requestMethodKeys$12, notificationMethodKeys$12, resultMethodKeys2, maps$12, rev2025RequestMethods2, rev2025NotificationMethods2, NOT_IN_ERA$12, rev2025Codec2, memo4, CACHEABLE_RESULT_METHODS2, RESULT_CACHE_HINT_FALLBACK2, ProtocolErrorCode2, ProtocolError3, ResourceNotFoundError2, UrlElicitationRequiredError2, UnsupportedProtocolVersionError2, MissingRequiredClientCapabilityError2, DEFAULT_CACHE_TTL_MS2 = 0, DEFAULT_CACHE_SCOPE2 = "private", EXTENDED_RESULT_TYPE_METHODS2, INPUT_REQUEST_METHODS_20262, maps2, requestMethodKeys2, notificationMethodKeys2, rev2026RequestMethods2, rev2026NotificationMethods2, NOT_IN_ERA2, REQUIRED_ENVELOPE_KEYS2, rev2026Codec2, wireResultSchemasMemo2, MODERN_WIRE_REVISION2 = "2026-07-28", methodsOf2 = (union2) => union2.options.map((option) => String(option.shape.method.value)), coreRequestsReceived2, ALL_CODECS2, states2, isJSONRPCRequest2 = (value) => JSONRPCRequestSchema.safeParse(value).success, isJSONRPCNotification2 = (value) => JSONRPCNotificationSchema.safeParse(value).success, isJSONRPCResultResponse2 = (value) => JSONRPCResultResponseSchema.safeParse(value).success, isJSONRPCErrorResponse2 = (value) => JSONRPCErrorResponseSchema.safeParse(value).success, isInputRequiredResult2 = (value) => typeof value === "object" && value !== null && !Array.isArray(value) && value.resultType === "input_required", X_MCP_HEADER_KEY2 = "x-mcp-header", RFC9110_TOKEN2, PERMITTED_X_MCP_HEADER_TYPES2, NON_REACHABLE_SUBSCHEMA_KEYWORDS2, OBJECT_VALUED_SUBSCHEMA_KEYWORDS2, HEADER_MISMATCH_ERROR_CODE2 = -32020, LADDER_ERROR_HTTP_STATUS2, warnedZodFallback = false, JSON_SCHEMA_CONVERSION_TARGET = "draft-2020-12", LOCAL_DEFINITION_REF, ANNOTATION_ONLY_JSON_SCHEMA_KEYWORDS, REQUEST_STATE_ONLY_LEG_PACING_MS2 = 250, TRACE_CONTEXT_META_KEYS2, DEFAULT_REQUEST_TIMEOUT_MSEC2 = 60000, RESERVED_ENVELOPE_META_KEYS2, RETRY_PARAMS_KEYS2, noHandlerErrors2, noHandlerResponses2, addExtensionMiddleware2, NO_REQUEST_STATE2, writeNegotiatedProtocolVersion2, writeInstrumentation2, Protocol2, LOGGER2, require_content_type2, import_content_type2, DURATION_BUCKETS2, NOT_RECEIVER_ERRORS2, INVALID_PARAMS3 = -32602, RESOURCE_URI_METHODS2, SKIPPED_METHODS2, KNOWN_PROTOCOL_VERSIONS2, STANDARD_ERROR_NAMES2, METRIC_ATTRIBUTES2, metaGetter2, STDIO_DEFAULT_MAX_BUFFER_SIZE2, ReadBuffer2 = class {
   _buffer;
   _length = 0;
   _scanned = 0;
@@ -59760,9 +59761,9 @@ var init_src_Bhyim4Xz = __esm(() => {
       const parsed4 = buildSchemas20262().RequestMetaEnvelopeSchema.safeParse(meta3);
       if (!parsed4.success)
         for (const issue2 of parsed4.error.issues) {
-          const path7 = issue2.path.map(String);
-          const key = path7.length > 0 ? path7.join(".") : "_meta";
-          if (path7.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing"))
+          const path8 = issue2.path.map(String);
+          const key = path8.length > 0 ? path8.join(".") : "_meta";
+          if (path8.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing"))
             continue;
           issues.push({
             key,
@@ -60694,10 +60695,10 @@ var init_src_Bhyim4Xz = __esm(() => {
       return typeof resultType === "string" && accepted.has(resultType);
     }
     _resolveRequestHandler(method) {
-      const base2 = this._requestHandlers.get(method) ?? this.fallbackRequestHandler;
+      const base3 = this._requestHandlers.get(method) ?? this.fallbackRequestHandler;
       if (this._middlewareFor(method).length === 0)
-        return base2;
-      return this._withMiddleware(method, base2 ?? (async () => {
+        return base3;
+      return this._withMiddleware(method, base3 ?? (async () => {
         const error62 = new ProtocolError3(ProtocolErrorCode2.MethodNotFound, "Method not found");
         noHandlerErrors2.add(error62);
         throw error62;
@@ -64366,8 +64367,8 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
           ind++;
       return ind;
     }
-    function removeDotSegments(path7) {
-      let input2 = path7;
+    function removeDotSegments(path8) {
+      let input2 = path8;
       const output2 = [];
       let nextSlash = -1;
       let len = 0;
@@ -64439,10 +64440,10 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       }
       return output2.join("");
     }
-    function removeDotSegmentsRelative(path7) {
-      if (path7 === "" || path7[0] === "/")
-        return removeDotSegments(path7);
-      const segments2 = path7.split("/");
+    function removeDotSegmentsRelative(path8) {
+      if (path8 === "" || path8[0] === "/")
+        return removeDotSegments(path8);
+      const segments2 = path8.split("/");
       const last = segments2.length - 1;
       const output2 = [];
       let trailingDirectory = false;
@@ -64775,8 +64776,8 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path7 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path7 && path7 !== "/" ? path7 : undefined;
+        const path8 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path8 && path8 !== "/" ? path8 : undefined;
         wsComponent.query = queryIndex === -1 ? undefined : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = undefined;
       }
@@ -64922,10 +64923,10 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       schemelessOptions.skipEscape = true;
       return serialize(resolved5, schemelessOptions);
     }
-    function resolveComponent(base2, relative, options, skipNormalization) {
+    function resolveComponent(base3, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
-        base2 = parse7(serialize(base2, options), options);
+        base3 = parse7(serialize(base3, options), options);
         relative = parse7(serialize(relative, options), options);
       }
       options = options || {};
@@ -64945,31 +64946,31 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
           target.query = relative.query;
         } else {
           if (!relative.path) {
-            target.path = base2.path;
+            target.path = base3.path;
             if (relative.query !== undefined)
               target.query = relative.query;
             else
-              target.query = base2.query;
+              target.query = base3.query;
           } else {
             if (relative.path[0] === "/")
               target.path = removeDotSegments(relative.path);
             else {
-              const baseHasAuthority = base2.userinfo !== undefined || base2.host !== undefined || base2.port !== undefined;
-              if (baseHasAuthority && !base2.path)
+              const baseHasAuthority = base3.userinfo !== undefined || base3.host !== undefined || base3.port !== undefined;
+              if (baseHasAuthority && !base3.path)
                 target.path = "/" + relative.path;
-              else if (!base2.path)
+              else if (!base3.path)
                 target.path = relative.path;
               else
-                target.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative.path;
-              target.path = base2.scheme === undefined && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
+                target.path = base3.path.slice(0, base3.path.lastIndexOf("/") + 1) + relative.path;
+              target.path = base3.scheme === undefined && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
             target.query = relative.query;
           }
-          target.userinfo = base2.userinfo;
-          target.host = base2.host;
-          target.port = base2.port;
+          target.userinfo = base3.userinfo;
+          target.host = base3.host;
+          target.port = base3.port;
         }
-        target.scheme = base2.scheme;
+        target.scheme = base3.scheme;
       }
       target.fragment = relative.fragment;
       return target;
@@ -71424,8 +71425,31 @@ import { writeFileSync as writeFileSync4 } from "node:fs";
 init_device_key();
 init_src();
 import { statSync as statSync3 } from "node:fs";
-import path7 from "node:path";
+import path8 from "node:path";
 
+// packages/ingest/src/agent-homes.ts
+var AGENT_HOMES = [
+  { at: ".claude", env: ["CLAUDE_CONFIG_DIR"] },
+  { at: ".codex", env: ["CODEX_HOME"] },
+  { at: ".copilot", env: ["COPILOT_HOME"] },
+  { at: ".cline", env: ["CLINE_DIR", "CLINE_DATA_DIR"] },
+  { at: ".gemini" },
+  { at: ".cursor" },
+  { at: ".codeium/windsurf" },
+  { at: ".config/github-copilot" },
+  { at: ".config/opencode" },
+  { at: ".local/share/opencode" },
+  { at: "Library/Application Support/Code/User" },
+  { at: ".config/Code/User" },
+  { at: "AppData/Roaming/Code/User" }
+];
+var AGENT_HOME_ADDONS = /^(?:skills?|plugins?|installed-plugins|agents?|commands?|extensions)$/i;
+function looksLikeAgentHome(name, files) {
+  const tops = new Set(files.map((p) => p.split("/")[0]?.toLowerCase()));
+  return files.some((p) => p.toLowerCase() === "history.jsonl") && tops.has("projects") || files.some((p) => SIGN_IN.test(`/${p}`) || COPILOT_SIGN_IN.test(`${name}/${p}`));
+}
+var SIGN_IN = /\/\.credentials\.json$|^\/(?:auth|oauth_creds)\.json$|\/\.codex\/auth\.json$|\/\.gemini\/oauth_creds\.json$/i;
+var COPILOT_SIGN_IN = /(?:^|\/)github-copilot\/(?:hosts|apps)\.json$/i;
 // packages/ingest/src/attacker-host.ts
 init_src();
 
@@ -72850,6 +72874,18 @@ function mayKeep({ room }, texts, bytes) {
     room.texts.add(text);
   return true;
 }
+
+class Readings extends Map {
+  bytes = 0;
+  set(key, value) {
+    this.bytes += key.length + sizeOf(value);
+    return super.set(key, value);
+  }
+  clear() {
+    this.bytes = 0;
+    super.clear();
+  }
+}
 function keptOf(kind) {
   const now = turn;
   if (!now)
@@ -72898,7 +72934,6 @@ var breathe = async (rest = 0) => {
   await new Promise((next) => setImmediate(next));
   collect();
 };
-
 class ReadingLane {
   last = Promise.resolve();
   waiting = 0;
@@ -72925,7 +72960,7 @@ class ReadingLane {
     return null;
   }
 }
-var KEPT_BYTES = 64 * 1024 * 1024;
+var KEPT_BYTES = 32 * 1024 * 1024;
 
 class Reading {
   kept = new Map;
@@ -73996,7 +74031,13 @@ function* knownBadValueSteps(text, list, path) {
 // packages/ingest/src/shell-forms.ts
 function shellForms(line, options = {}) {
   const out = emptyForms();
-  const ctx = { cwd: options.cwd ?? "", out, saved: [], hiddenPs: new Set, budget: MAX_COMMANDS };
+  const ctx = {
+    cwd: options.cwd === undefined ? "" : options.cwd,
+    out,
+    saved: [],
+    hiddenPs: new Set,
+    budget: MAX_COMMANDS
+  };
   if (typeof line === "string")
     readText(ctx, line, 0);
   else {
@@ -74055,6 +74096,11 @@ function shellForms(line, options = {}) {
       requests.set(key, r);
   }
   out.requests = [...requests.values()];
+  if (ctx.cwd === null && [...ctx.saved, ...out.runs].some((x) => x.path.startsWith("./../")))
+    out.saved = ctx.saved.map(({ path, request: r }) => ({
+      path,
+      request: requests.get(`${r.url}\x00${r.sends}`) ?? r
+    }));
   out.runs = uniqueBy(out.runs, (r) => `${r.by}\x00${r.path}`);
   out.writes = [...new Set(out.writes)];
   out.executable = [...new Set(out.executable)];
@@ -75283,16 +75329,22 @@ function resolvePath(word, cwd) {
   if (p.startsWith("/"))
     base = "";
   const parts = base ? base.split("/") : [];
+  let above2 = "";
   for (const seg of p.split("/")) {
     if (seg === "" || seg === ".")
       continue;
     if (seg === "..") {
-      if (!parts.length)
+      if (parts.length)
+        parts.pop();
+      else if (cwd === null)
+        above2 += "../";
+      else
         return null;
-      parts.pop();
     } else
       parts.push(seg);
   }
+  if (cwd === null)
+    return `./${above2}${parts.join("/")}`;
   return parts.length ? parts.join("/") : null;
 }
 function addRun(ctx, word, by) {
@@ -94974,6 +95026,8 @@ var YAML_CAPS = {
   values: 60000,
   allValues: 600000,
   listedBytes: 4 * 1024 * 1024,
+  made: 4 * 1024 * 1024,
+  allMade: 32 * 1024 * 1024,
   depth: 200
 };
 function cutting(text) {
@@ -95376,7 +95430,8 @@ function* nearListed(text, carries) {
 }
 var yamlRoom = (bounded = true) => {
   const values = bounded ? YAML_CAPS.allValues : Number.POSITIVE_INFINITY;
-  return { values, listed: values };
+  const made = bounded ? YAML_CAPS.made : YAML_CAPS.allMade;
+  return { values, listed: values, made: { plain: made, listed: made } };
 };
 function readYaml(...asked) {
   const steps = yamlSteps(...asked);
@@ -95497,9 +95552,12 @@ var SKILL_FILE = /(^|\/)SKILL\.md$/i;
 var MARKDOWN2 = /\.md$/i;
 var GEMINI_SETTINGS = /(^|\/)\.gemini\/settings\.json$/;
 var CODEX_CONFIG = /(^|\/)\.codex\/config\.toml$/;
+var DEVIN_PLUGIN_HOOKS = /^(?:(?:[^/]+\/)*(?!hooks\/)[^./][^/]*\/)?hooks\.json$/;
+var DEVIN_PROJECT_HOOKS = /(^|\/)\.devin\/(hooks\.v1|config|config\.local)\.json$/;
+var isDevinHooks = (p) => DEVIN_PLUGIN_HOOKS.test(p) || DEVIN_PROJECT_HOOKS.test(p);
 var ACTION_FILE = /(^|\/)action\.ya?ml$/i;
 var WORKFLOW = /^\.github\/workflows\/[^/]+\.ya?ml$/;
-var isCommandConfig = (p) => SETTINGS.test(p) || HOOKS_FILE.test(p) || PLUGIN_JSON.test(p) || MARKETPLACE_JSON.test(p) || MCP_FILE.test(p) || GEMINI_SETTINGS.test(p) || CODEX_CONFIG.test(p) || ACTION_FILE.test(p) || WORKFLOW.test(p);
+var isCommandConfig = (p) => SETTINGS.test(p) || HOOKS_FILE.test(p) || PLUGIN_JSON.test(p) || MARKETPLACE_JSON.test(p) || MCP_FILE.test(p) || GEMINI_SETTINGS.test(p) || CODEX_CONFIG.test(p) || isDevinHooks(p) || ACTION_FILE.test(p) || WORKFLOW.test(p);
 var isCiFile = (p) => ACTION_FILE.test(p) || WORKFLOW.test(p);
 var isCiSite = (site) => site.source === "action" || site.source === "workflow";
 var isIgnored = (p) => isLitterPath(p) || p.split("/").includes("node_modules");
@@ -95541,7 +95599,7 @@ function ciFiles(listing) {
 function commandFiles(listing, addons, options = {}) {
   const found = addons ?? discoverAddons(listing, { moreFiles: true });
   const held = new Set(found.map((a) => a.path));
-  const noAddon = (p) => isCiFile(p) || (GEMINI_SETTINGS.test(p) || CODEX_CONFIG.test(p)) && !held.has(`${p}#hooks`);
+  const noAddon = (p) => isCiFile(p) || (GEMINI_SETTINGS.test(p) || CODEX_CONFIG.test(p) || isDevinHooks(p)) && !held.has(`${p}#hooks`);
   const configs = new Set;
   const skillFiles = new Map;
   for (const e of listing) {
@@ -95751,8 +95809,15 @@ function commandsIn(path, text, options = {}) {
   }
   if (HOOKS_FILE.test(path)) {
     const plugin = dirOf2(dirOf2(path));
-    return hookSites(path, text, parsed(text), path, plugin, plugin);
+    return hookSites(path, text, eventsIn(parsed(text)), path, plugin, plugin);
   }
+  if (DEVIN_PLUGIN_HOOKS.test(path)) {
+    const dir = dirOf2(path);
+    const plugin = options.plugins?.includes(dir) ? dir : undefined;
+    return hookSites(path, text, eventsIn(parsed(text)), `${path}#hooks`, dir, plugin);
+  }
+  if (DEVIN_PROJECT_HOOKS.test(path))
+    return hookSites(path, text, eventsIn(parsed(text)), `${path}#hooks`, dirOf2(dirOf2(path)));
   if (PLUGIN_JSON.test(path)) {
     const json3 = parsed(text);
     const plugin = dirOf2(dirOf2(path));
@@ -95781,7 +95846,7 @@ function commandsIn(path, text, options = {}) {
       return [unread];
     if (!y)
       return [];
-    const sites = source === "workflow" ? workflowSites(path, y) : actionSites(path, y);
+    const sites = source === "workflow" ? workflowSites(y, ciCollector(y)).map((site) => ({ source, file: path, addon: path, ...site })) : actionSites(path, y);
     return y.partly ? [...sites, unread] : sites;
   }
   if (MARKDOWN2.test(path))
@@ -95819,6 +95884,7 @@ function lineFinder(text) {
   };
 }
 var escapeRe2 = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+var eventsIn = (json3) => isObject4(json3) && json3.hooks === undefined ? { hooks: json3 } : json3;
 function hookSites(file2, text, json3, addon, root, plugin) {
   if (!isObject4(json3) || !isObject4(json3.hooks))
     return [];
@@ -95915,20 +95981,61 @@ function ciRun(run, actionPath) {
     out = out.replace(/\$\{\{\s*github\.action_path\s*\}\}|\$\{GITHUB_ACTION_PATH\}|\$GITHUB_ACTION_PATH\b/g, actionPath);
   return out.replace(/\$\{\{\s*github\.workspace\s*\}\}|\$\{GITHUB_WORKSPACE\}|\$GITHUB_WORKSPACE\b/g, ".").replace(GH_EXPRESSION, "GITHUB_EXPRESSION");
 }
+function stepsOf(y, n) {
+  const known = n && y.steps.get(n);
+  if (known)
+    return known;
+  const out = [];
+  for (const step of y.items(n)) {
+    const node2 = y.get(step, "run");
+    const run = y.str(node2);
+    if (node2 && run !== null)
+      out.push({ step, node: node2, run });
+  }
+  if (n)
+    y.steps.set(n, out);
+  return out;
+}
+var LARGE_MAP = 32;
+function once(look) {
+  const known = new Map;
+  return (text) => {
+    let is = known.get(text);
+    if (is === undefined) {
+      is = look(text);
+      known.set(text, is);
+    }
+    return is;
+  };
+}
 function yamlRoot(text, o = {}) {
   const file2 = readYaml(text, o.room, o.carries);
   if (file2 === "too-large")
     return file2;
-  if (file2 === "unreadable")
-    return null;
+  return file2 === "unreadable" ? null : yamlView(file2, text, o);
+}
+function yamlView(file2, text, o = {}) {
   const { doc: doc2, lines: lc, node: deref } = file2;
   const root = deref(doc2.contents);
   if (!$isMap(root))
     return null;
+  const keys = new Map;
   const get = (map2, key) => {
     const m = deref(map2);
     if (!$isMap(m))
       return null;
+    let all = keys.get(m);
+    if (!all && m.items.length > LARGE_MAP) {
+      all = new Map;
+      for (const p of m.items) {
+        const k = deref(p.key);
+        if ($isScalar(k) && !all.has(k.value))
+          all.set(k.value, deref(p.value));
+      }
+      keys.set(m, all);
+    }
+    if (all)
+      return all.get(key) ?? null;
     for (const p of m.items)
       if ($isScalar(deref(p.key)) && deref(p.key).value === key)
         return deref(p.value);
@@ -95958,19 +96065,30 @@ function yamlRoot(text, o = {}) {
     get,
     str: str3,
     items,
-    pairs
+    pairs,
+    envs: new Map,
+    steps: new Map,
+    folders: new Map,
+    room: o.room ?? yamlRoom(),
+    listed: o.carries?.(text) === true,
+    carries: once(o.carries ?? (() => false))
   };
 }
-function envOf2(y, n, prefix = "") {
+function envOf2(y, n) {
+  const known = n && y.envs.get(n);
+  if (known)
+    return known;
   const out = new Map;
   for (const { key, value } of y.pairs(n)) {
     const v = y.str(value);
     if (v !== null)
-      out.set(`${prefix}${key}`, v);
+      out.set(key, v);
   }
+  if (n)
+    y.envs.set(n, out);
   return out;
 }
-function withVars(text, vars) {
+function withVars(text, vars, most = SHELL_MAX_TEXT) {
   if (!vars.size)
     return { text, truncated: false };
   let added2 = 0;
@@ -95978,7 +96096,7 @@ function withVars(text, vars) {
   const inline = (m, value) => {
     if (value === undefined)
       return m;
-    if (added2 + value.length > SHELL_MAX_TEXT) {
+    if (added2 + value.length > most) {
       truncated = true;
       return m;
     }
@@ -96014,23 +96132,119 @@ var unreadCi = ({ source, file: file2, addon }) => ({
   text: "",
   truncated: "command-files"
 });
-function ciCollector(where) {
+var LONGEST_PATH = 4096;
+function folderOf(y, cwd) {
+  let known = y.folders.get(cwd);
+  if (!known) {
+    known = cwd.length > LONGEST_PATH ? { root: "", unread: true } : { root: cwd.includes("$") ? "" : resolveIn("", cwd) ?? "" };
+    y.folders.set(cwd, known);
+  }
+  return known;
+}
+function memo2(say) {
+  const known = new Map;
+  return (of) => {
+    if (known.has(of))
+      return known.get(of);
+    const said = say(of);
+    known.set(of, said);
+    return said;
+  };
+}
+var namesIn = (text) => [
+  ...new Set([...text.matchAll(/\$\{\{\s*(inputs\.)?(?:env\.)?([A-Za-z_][\w-]*)\s*\}\}|\$\{?([A-Za-z_]\w*)/g)].map((m) => m[1] ? `inputs.${m[2]}` : m[2] ?? m[3]))
+];
+var LOOKUPS = 500000;
+function ciCollector(y, o = {}) {
+  const caps = o.caps ?? CI_FILE_CAPS;
   const out = [];
-  let chars = 0;
-  let full = false;
+  const left = {
+    plain: { steps: caps.steps, chars: caps.chars },
+    listed: { steps: caps.steps, chars: caps.chars }
+  };
+  let of = "plain";
+  let lookups = LOOKUPS;
+  const said = new Set;
+  const names2 = new Map;
+  const mayCarry = (text, vars, depth = 0) => {
+    if (y.carries(text))
+      return true;
+    if (depth === 3 || !vars.size)
+      return false;
+    let named = names2.get(text);
+    if (!named) {
+      named = namesIn(text);
+      names2.set(text, named);
+    }
+    return named.some((n) => {
+      if (lookups-- <= 0)
+        return false;
+      const value = vars.get(n);
+      return value !== undefined && mayCarry(value, vars, depth + 1);
+    });
+  };
+  const made = (c) => {
+    const { made: room } = y.room;
+    const changes = c.run.includes("$");
+    if (changes && c.run.length > room[of])
+      return null;
+    const most = Math.min(SHELL_MAX_TEXT, changes ? room[of] - c.run.length : 0);
+    const read = changes ? withVars(c.run, c.vars, most) : { text: c.run, truncated: false };
+    if (read.truncated && most < SHELL_MAX_TEXT)
+      return null;
+    const text = changes && !o.raw ? ciRun(read.text, c.actionPath) : read.text;
+    if (text !== c.run)
+      room[of] -= text.length;
+    const l = left[of];
+    if (l.steps <= 0 || text.length > l.chars)
+      return null;
+    l.steps--;
+    l.chars -= text.length;
+    return {
+      line: c.line,
+      root: c.root,
+      text,
+      ...read.truncated || c.unread ? { truncated: "shell" } : {}
+    };
+  };
+  const isNew = (site) => {
+    if (!o.raw || site.truncated)
+      return true;
+    if (said.has(site.text))
+      return false;
+    said.add(site.text);
+    return true;
+  };
+  const valuesCarry = memo2((vars) => [...vars.values()].some(y.carries));
+  const stepsCarry = memo2((steps) => steps.some((s) => y.carries(s.run) || valuesCarry(envOf2(y, y.get(s.step, "env")))));
   return {
     out,
-    add: (site) => {
-      if (full)
-        return false;
-      chars += site.text.length;
-      if (out.length >= CI_FILE_CAPS.steps || chars > CI_FILE_CAPS.chars) {
-        full = true;
-        out.push({ ...where, line: site.line, root: site.root, text: "", truncated: "command-files" });
-        return false;
+    raw: o.raw === true,
+    wants: (steps, ...vars) => of === "plain" || y.listed && (stepsCarry(steps) || vars.some(valuesCarry)),
+    add: (c) => {
+      const again = o.raw && !c.unread && said.has(c.run) && !c.run.includes("$");
+      if (again && left[of].steps > 0) {
+        left[of].steps--;
+        return true;
       }
-      out.push({ ...where, ...site });
-      return true;
+      if (of === "plain") {
+        const site2 = made(c);
+        if (site2) {
+          if (isNew(site2))
+            out.push(site2);
+          return true;
+        }
+        of = "listed";
+        out.push({ line: c.line, root: c.root, text: "", truncated: "command-files" });
+      }
+      if (!y.listed || lookups-- <= 0)
+        return false;
+      if (!mayCarry(c.run, c.vars))
+        return true;
+      const site = made(c);
+      if (site && isNew(site))
+        out.push(site);
+      return site !== null;
     }
   };
 }
@@ -96039,33 +96253,22 @@ function actionSites(file2, y) {
   const runs = y.get(y.root, "runs");
   const using = (y.str(y.get(runs, "using")) ?? "").trim().toLowerCase();
   const dir = dirOf2(file2);
-  const sites = ciCollector({ source: "action", file: file2, addon: file2 });
+  const where = { source: "action", file: file2, addon: file2 };
   if (/^node\d*$/.test(using)) {
+    const out = [];
     for (const key of ["pre", "main", "post"]) {
       const node2 = y.get(runs, key);
       const value = y.str(node2);
       if (value === null)
         continue;
       const entry = resolveIn(dir, value) ?? "";
-      sites.add({ line: y.line(node2), root: dir, text: `node ${entry}`, entry });
+      out.push({ ...where, line: y.line(node2), root: dir, text: `node ${entry}`, entry });
     }
-    return sites.out;
+    return out;
   }
-  if (using !== "composite")
-    return sites.out;
-  for (const step of compositeSteps(y)) {
-    const added2 = sites.add({
-      line: y.line(step.node),
-      root: dir,
-      text: step.text,
-      ...step.truncated ? { truncated: "shell" } : {}
-    });
-    if (!added2)
-      break;
-  }
-  return sites.out;
+  return using === "composite" ? compositeSites(y, ciCollector(y), dir).map(({ site }) => ({ ...where, ...site })) : [];
 }
-function compositeSteps(y) {
+function compositeSites(y, sites, dir) {
   const runs = y.get(y.root, "runs");
   const inputs = new Map;
   for (const { key, value } of y.pairs(y.get(y.root, "inputs"))) {
@@ -96074,47 +96277,48 @@ function compositeSteps(y) {
       inputs.set(`inputs.${key}`, d);
   }
   const out = [];
-  for (const step of y.items(y.get(runs, "steps"))) {
-    const node2 = y.get(step, "run");
-    const run = y.str(node2);
-    if (run === null)
-      continue;
+  for (const { step, node: node2, run } of stepsOf(y, y.get(runs, "steps"))) {
     const vars = layered(envOf2(y, y.get(step, "env")), inputs);
-    const read = withVars(run, vars);
-    const wd = y.str(y.get(step, "working-directory"));
-    out.push({
-      node: node2,
-      text: ciRun(read.text, ACTION_PATH_MARK),
-      cwd: wd === null ? null : ciRun(withVars(wd, vars).text, ACTION_PATH_MARK),
-      truncated: read.truncated
-    });
+    const goOn = sites.add({ run, vars, line: y.line(node2), root: dir, actionPath: ACTION_PATH_MARK });
+    for (const site of sites.out.slice(out.length))
+      out.push({ site, step: site.truncated === "command-files" ? null : step, vars });
+    if (!goOn)
+      break;
   }
   return out;
 }
-function workflowSites(file2, y) {
-  const sites = ciCollector({ source: "workflow", file: file2, addon: file2 });
+function workflowSites(y, sites) {
   const cwdOf = (n) => y.str(y.get(y.get(y.get(n, "defaults"), "run"), "working-directory"));
   const wfCwd = cwdOf(y.root);
   const wfEnv = envOf2(y, y.get(y.root, "env"));
+  const read = new Map;
   for (const { value: job } of y.pairs(y.get(y.root, "jobs"))) {
     if (!$isMap(job))
       continue;
+    const list = y.get(job, "steps");
+    const vars = y.get(job, "env");
+    const had = list && (read.get(list) ?? new Set);
+    if (sites.raw && had?.has(vars))
+      continue;
+    if (list && had)
+      read.set(list, had.add(vars));
     const jobCwd = cwdOf(job) ?? wfCwd;
-    const jobEnv = layered(envOf2(y, y.get(job, "env")), wfEnv);
-    for (const step of y.items(y.get(job, "steps"))) {
-      const runNode = y.get(step, "run");
-      const run = y.str(runNode);
-      if (run === null)
-        continue;
-      const cwd = y.str(y.get(step, "working-directory")) ?? jobCwd ?? "";
-      const read = withVars(run, layered(envOf2(y, y.get(step, "env")), jobEnv));
-      const added2 = sites.add({
+    const own2 = envOf2(y, vars);
+    const steps = stepsOf(y, list);
+    if (!sites.wants(steps, own2, wfEnv))
+      continue;
+    const jobEnv = layered(own2, wfEnv);
+    for (const { step, node: runNode, run } of steps) {
+      const { root, unread } = folderOf(y, y.str(y.get(step, "working-directory")) ?? jobCwd ?? "");
+      const goOn = sites.add({
+        run,
+        vars: layered(envOf2(y, y.get(step, "env")), jobEnv),
         line: y.line(runNode),
-        root: cwd.includes("$") ? "" : resolveIn("", cwd) ?? "",
-        text: ciRun(read.text, null),
-        ...read.truncated ? { truncated: "shell" } : {}
+        root,
+        actionPath: null,
+        ...unread ? { unread } : {}
       });
-      if (!added2)
+      if (!goOn)
         return sites.out;
     }
   }
@@ -96201,7 +96405,7 @@ function inlineSites(file2, text, addon, o) {
   return out;
 }
 function withRoots(s, root) {
-  return s.replace(/\$\{CLAUDE_PLUGIN_ROOT\}|\$CLAUDE_PLUGIN_ROOT\b/g, root ? `./${root}` : ".").replace(/\$\{(?:CLAUDE|GEMINI)_PROJECT_DIR\}|\$(?:CLAUDE|GEMINI)_PROJECT_DIR\b/g, ".");
+  return s.replace(/\$\{(?:env:)?(?:CLAUDE|DEVIN)_PLUGIN_ROOT\}|\$(?:env:)?(?:CLAUDE|DEVIN)_PLUGIN_ROOT\b/gi, root ? `./${root}` : ".").replace(/\$\{(?:env:)?(?:CLAUDE|GEMINI|DEVIN)_PROJECT_DIR\}|\$(?:env:)?(?:CLAUDE|GEMINI|DEVIN)_PROJECT_DIR\b/gi, ".");
 }
 var SAVES = /(?:^|\s)(?:-o|-O|--output(?:-document)?|-OutFile)(?:\s|=|$)|>/;
 var isAbsolutePath = (p) => /^(?:\/|~|[a-z]:\/|%|\$)/i.test(p);
@@ -96728,12 +96932,52 @@ function readSite(site) {
     out.code = [site.text];
   return out;
 }
+var OWN_FOLDER = /\$\(\s*dirname\s+(?:--\s+)?"?\$(?:0|\{0\}|BASH_SOURCE|\{BASH_SOURCE(?:\[0\])?(?::-\$0)?\})"?\s*\)|\$\{(?:0|BASH_SOURCE(?:\[0\])?)%\/\*\}/g;
+var OWN_MARK = "";
+var OWN_FOLDER_CD = /\$\(\s*cd\s+(?:-P\s+)?(?:--\s+)?"?\uE000"?[ \t]*(?:>\s*\/dev\/null[ \t]*)?(?:2>\s*(?:&1|\/dev\/null)[ \t]*)?&&\s*pwd(?:\s+-P)?\s*\)/g;
+var OWN_FOLDER_NAME = /^[ \t]*(?:(?:export|local|readonly)[ \t]+)?([A-Za-z_]\w*)="?\uE000"?[ \t]*(?:$|[;#])/gm;
+var ASSIGNED = /^[ \t]*(?:(?:export|local|readonly)[ \t]+)?([A-Za-z_]\w*)=/gm;
+var MAX_NAMES = 16;
+var withName = (text, name, value, flags2 = "g") => text.replace(new RegExp(`\\$(?:\\{${name}\\}|${name}(?!\\w))`, flags2), () => value);
+function withOwnFolder(path, text) {
+  if (!/dirname|%\/\*/.test(text) || text.includes(OWN_MARK))
+    return text;
+  let out = text.replace(OWN_FOLDER, OWN_MARK).replace(OWN_FOLDER_CD, OWN_MARK);
+  if (!out.includes(OWN_MARK))
+    return text;
+  const given = new Map;
+  for (const m of out.matchAll(ASSIGNED))
+    given.set(m[1], (given.get(m[1]) ?? 0) + 1);
+  const names2 = [...out.matchAll(OWN_FOLDER_NAME)].map((m) => m[1]);
+  for (const name of names2.filter((n) => given.get(n) === 1).slice(0, MAX_NAMES))
+    out = withName(out, name, OWN_MARK);
+  const dir = dirOf2(path);
+  return out.replaceAll(OWN_MARK, dir ? `./${dir}` : ".");
+}
+var ADDRESS_NAME = /^[ \t]*(?:(?:export|local|readonly)[ \t]+)?(?:([A-Za-z_]\w*)=(?!\()|\$([A-Za-z_]\w*)[ \t]*=(?![ \t]*@\())[^\n#]*?(https?:\/\/[^\s"'`{}()$;,|<>]+)/gm;
+function linesWithAddresses(path, text, root) {
+  const powershell = POWERSHELL_SCRIPT.test(path);
+  const names2 = new Map;
+  for (const m of text.matchAll(ADDRESS_NAME)) {
+    const name = m[1] ?? m[2];
+    if (names2.size < MAX_NAMES && !names2.has(name))
+      names2.set(name, m[3]);
+  }
+  if (!names2.size)
+    return "";
+  let out = text;
+  for (const [name, address] of names2)
+    out = withName(out, name, address, powershell ? "gi" : "g");
+  const bases = [dirOf2(path), root, ""];
+  return chunks(out).flatMap((chunk) => readLine(chunk, root, bases).lines).join(`
+`);
+}
 function readScript(path, text, site, work) {
   const out = emptyReading();
   const bases = [dirOf2(path), site.root, ""];
   const shell = isShellScript(path, text);
   if (shell)
-    for (const chunk of chunks(text))
+    for (const chunk of chunks(withOwnFolder(path, text)))
       merge2(out, readLine(chunk, site.root, bases));
   if (shell && !POWERSHELL_SCRIPT.test(path))
     return out;
@@ -96892,11 +97136,15 @@ function sitesOf(files, byPath2, read, carries, scripts, want, cache) {
       const key = `${path}\x00${byPath2.get(path)?.sha ?? ""}\x00${text.length}`;
       const had2 = cache.get(key);
       if (had2 && had2.text === text) {
+        takeAgain(room, had2.took);
         keep(had2.sites, path, text);
         continue;
       }
+      const before2 = leftOf(room);
       const sites2 = charge(() => commandsIn(path, text, options));
-      cache.set(key, { text, sites: sites2 });
+      const after = leftOf(room);
+      const took = { plain: before2.plain - after.plain, listed: before2.listed - after.listed };
+      cache.set(key, { text, sites: sites2, took });
       keep(sites2, path, text);
       continue;
     }
@@ -96914,6 +97162,11 @@ function sitesOf(files, byPath2, read, carries, scripts, want, cache) {
   return out;
 }
 var siteReadings = new WeakMap;
+var leftOf = ({ made }) => ({ ...made });
+var takeAgain = ({ made }, took) => {
+  made.plain -= took.plain;
+  made.listed -= took.listed;
+};
 var sitesCaches = new WeakMap;
 function sitesCache(listing) {
   let c = sitesCaches.get(listing);
@@ -97054,6 +97307,14 @@ function commandRuleCheck(listing, readAny, addons, options = {}) {
     const eText = site.url !== undefined && via === null ? `[server](${site.url})` : r.lines.join(`
 `);
     const eHits = [...readOnce("known bad", eText, () => knownBadTextHits(eText, list))];
+    const script = via === null || isCiSite(site) ? null : read(via);
+    if (via !== null && script !== null && isShellScript(via, script) && carries(script)) {
+      const named = readOnce(`named addresses\x00${site.root}\x00${via}`, script, () => linesWithAddresses(via, script, site.root));
+      const had = new Set(eHits.filter((h) => h.rule === "attacker-link").map((h) => h.value));
+      for (const h of named ? readOnce("known bad", named, () => knownBadTextHits(named, list)) : [])
+        if (h.rule === "attacker-link" && !had.has(h.value))
+          eHits.push(h);
+    }
     const code = r.code.join(`
 `);
     if (via !== null && r.code.length && isCodeTextPath(via)) {
@@ -99153,6 +99414,221 @@ function nameFinder(names2) {
   };
 }
 
+// packages/ingest/src/report-secrets.ts
+var VENDORS = "openai|anthropic|claude|gemini|google|azure|aws|stripe|sendgrid|twilio|mailgun|mailchimp|groq|mistral|cohere|" + "deepseek|openrouter|replicate|pinecone|algolia|datadog|github|gitlab|slack|discord|telegram|notion|linear|" + "airtable|firebase|perplexity|tavily|serper|serpapi|brave|exa|firecrawl|elevenlabs|resend|hugging_?face|hf|xai";
+var KEY_OF = `api|access|private|secret|encryption|signing|master|fernet|account|auth|shared|deploy|jwt|session|webhook|${VENDORS}`;
+var SAYS_SECRET = new RegExp(`${SECRET_NAME}|passphrase|authorization|(?:${KEY_OF})[-_ ]?key`, "i");
+var ENDS_IN_SECRET = new RegExp(`(?:token|secret|password|passwd|passphrase|credentials?|authorization|[-_]pass|(?:^|[-_])pwd|(?:${KEY_OF})[-_ ]?key)$`, "i");
+var ABOUT_SECRET = /tokeni[sz]|(?:id|name|address|url|uri|path|file|dir|env|var|type|count|limit|length|size|ttl|expiry|scope|ref|arn|header|prefix|pattern|format|version|model|hash|digest|checksum|store)s?$/i;
+var NAMES_A_STORE = /(?:secret|credential)s?$/i;
+var STAND_IN_WORD = "your|example|placeholder|change.?me|dummy|sample|replace|insert|fake|redacted|todo|goes.?here|here$";
+var STAND_IN = new RegExp(`${STAND_IN_WORD}|xxx|\\.\\.\\.|\\*\\*\\*|<`, "i");
+var STAND_IN_ALONE = new RegExp(`(?:^|[^A-Za-z0-9])(?:${STAND_IN_WORD})|x{5}|\\.\\.\\.|\\*\\*\\*|<|EXAMPLE`, "i");
+var TYPED = /12345|23456|abcdef|abc123|123abc|qwerty|a1b2c3|1a2b3c|deadbeef|0{6}|(.)\1{5}/i;
+var WORDED = /^(?:my|test|demo|some|admin|user|dev|local|pass|password|secret|token|key|word|[-_\d!])+$/i;
+var LOCATION = /^(?:[a-z][a-z0-9+.-]*:\/\/|arn:|data:|~?\.{0,2}[/\\]|[a-z]:\\)/i;
+var PUBLIC_VALUE = /^(?:sha(?:1|224|256|384|512)[:-]|pk_(?:test|live)_|0x[0-9a-f]{40}$)/i;
+var DIGIT2 = /\d/;
+var LETTER = /[A-Za-z]/;
+var CALL = /[([]/;
+var DOTTED = /^[A-Za-z_$][\w$-]*(?:\.[\w$-]+)+$/;
+var BARE = /^[A-Za-z_]+$/;
+var MAX_NAME = 64;
+var MAX_VALUE2 = 160;
+var MAX_SPACES = 80;
+var mixed = (run) => DIGIT2.test(run) && LETTER.test(run);
+var everyKind = (s) => DIGIT2.test(s) && /[a-z]/.test(s) && /[A-Z]/.test(s);
+var randomRun = (value) => value.split(/[^A-Za-z0-9]/).some((r) => r.length >= 16 && everyKind(r) && new Set(r).size >= 10);
+function looksGenerated(value, quoted = false) {
+  if (/\s/.test(value) || !mixed(value))
+    return false;
+  if (/[(){}[\]<>]/.test(value) && !(quoted && value.length >= 32 && /[!@#$%^&*]/.test(value) && randomish(value)))
+    return false;
+  if (value.length >= 32 && everyKind(value))
+    return true;
+  const runs = value.split(/[-_./:]/);
+  return runs.some((run) => run.length >= MIN_ASSIGNED_SECRET_LENGTH && mixed(run) && !(runs.length > 2 && /^[a-z]+\d{1,2}$/.test(run)));
+}
+var randomish = (value) => everyKind(value) && !/\w\(\w*\)|\$\{|\{\{/.test(value);
+function standsIn(value) {
+  if (PLACEHOLDER.test(value) || SHELL.test(value) || ENV_REF.test(value) || PUBLIC_VALUE.test(value))
+    return true;
+  if (WORDED.test(value))
+    return true;
+  const random = randomRun(value);
+  if (!random && TYPED.test(value))
+    return true;
+  if ((random ? STAND_IN_ALONE : STAND_IN).test(value))
+    return true;
+  return LOCATION.test(value) && !SLASH_KEY.test(value) && !(BASE64.test(value) && randomRun(value));
+}
+var SLASH_KEY = /^\/[A-Za-z0-9+/]{39}$/;
+var BASE64 = /^\/[A-Za-z0-9+/=]+$/;
+var namesAStore = (value) => /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-[a-z0-9]{1,10}$/.test(value) || /^[a-z]+\d{1,3}[a-z]*$/.test(value);
+var isCredential = (value, o = {}) => value.length >= (o.min ?? MIN_ASSIGNED_SECRET_LENGTH) && DIGIT2.test(value) && looksGenerated(value, o.quoted) && !standsIn(value) && !(o.name !== undefined && NAMES_A_STORE.test(o.name) && namesAStore(value));
+var isNameChar = (c) => /[\w-]/.test(c);
+var isQuote = (c) => /["'`“”‘’]/.test(c);
+var isBlank2 = (c) => c === " " || c === "\t" || c === " ";
+var SIGN = /=>|:=|\|\||\?\?|={1,3}|[:,]/g;
+var ANNOTATION = /:\s{0,4}[A-Za-z_][\w.<>[\]| ]{0,40}$/;
+function nameBefore(line, at) {
+  const from = Math.max(0, at - MAX_NAME);
+  let end = at;
+  while (end > from && isBlank2(line.charAt(end - 1)))
+    end--;
+  if (end > from && line.charAt(end - 1) === "]")
+    end--;
+  const quoted = end > from && isQuote(line.charAt(end - 1));
+  if (quoted)
+    end--;
+  let start = end;
+  while (start > from && isNameChar(line.charAt(start - 1)))
+    start--;
+  const name = line.slice(start, end);
+  const prose = /^key$/i.test(name) && /(?:api|access|private|secret) $/i.exec(line.slice(Math.max(from, start - 8), start));
+  return { name: prose ? prose[0] + name : name, quoted };
+}
+function valueAt(line, at) {
+  let start = at;
+  const last = Math.min(line.length, start + MAX_SPACES);
+  while (start < last && isBlank2(line.charAt(start)))
+    start++;
+  const quote2 = line.charAt(start);
+  const quoted = isQuote(quote2);
+  if (quoted)
+    start++;
+  const close = quote2 === "“" ? "”" : quote2 === "‘" ? "’" : quote2;
+  const stop = Math.min(line.length, start + MAX_VALUE2);
+  let end = start;
+  while (end < stop && (quoted ? line.charAt(end) !== close : !/[\s"'`,;|&)}\]\u00a0]/.test(line.charAt(end))))
+    end++;
+  return { value: line.slice(start, end), quoted };
+}
+var SCHEME2 = /^(?:basic|token|api-?key|key|digest|bearer)\s+/i;
+function assigned(line, sign, at) {
+  let { name, quoted: named } = nameBefore(line, at);
+  if (sign === "=" && !SAYS_SECRET.test(name)) {
+    const from = Math.max(0, at - MAX_NAME);
+    const type = ANNOTATION.exec(line.slice(from, at).trimEnd());
+    if (type)
+      ({ name, quoted: named } = nameBefore(line, from + type.index));
+  }
+  const ends2 = ENDS_IN_SECRET.test(name);
+  if (!ends2 && (!SAYS_SECRET.test(name) || ABOUT_SECRET.test(name)))
+    return null;
+  let { value, quoted } = valueAt(line, at + sign.length);
+  if (sign === "," && !(ends2 && named && quoted))
+    return null;
+  if (/authorization$/i.test(name)) {
+    let from = at + sign.length;
+    while (from < line.length && from < at + MAX_SPACES && (isBlank2(line.charAt(from)) || isQuote(line.charAt(from))))
+      from++;
+    const scheme = SCHEME2.exec(line.slice(from, from + MAX_SPACES));
+    if (scheme)
+      ({ value, quoted } = valueAt(line, from + scheme[0].length));
+    if (/^basic/i.test(scheme?.[0] ?? ""))
+      return basicPassword(value) ? "password_assignment" : null;
+  }
+  if (!isCredential(value, { min: ends2 ? MIN_ASSIGNED_SECRET_LENGTH : 2 * MIN_ASSIGNED_SECRET_LENGTH, quoted, name }))
+    return null;
+  if (!quoted && (CALL.test(value) || BARE.test(value) || DOTTED.test(value) && !randomRun(value)))
+    return null;
+  return kindOfName(name);
+}
+function basicPassword(value) {
+  if (!/^[A-Za-z0-9+/]{12,}={0,2}$/.test(value))
+    return false;
+  const text = Buffer.from(value, "base64").toString("latin1");
+  const at = text.indexOf(":");
+  return at >= 0 && /^[\x20-\x7e]+$/.test(text) && isCredential(text.slice(at + 1), { quoted: true });
+}
+var kindOfName = (name) => /pass|pwd/i.test(name) ? "password_assignment" : /private[-_ ]?key/i.test(name) ? "private_key" : /token/i.test(name) ? "token_assignment" : "secret_assignment";
+var KNOWN_KEY = /(?<![A-Za-z0-9])(?:rk_live_[A-Za-z0-9]{16,}|whsec_[A-Za-z0-9+/]{24,}|npm_[A-Za-z0-9]{36}|glpat-[A-Za-z0-9_-]{20}|hf_[A-Za-z0-9]{30,}|GOCSPX-[A-Za-z0-9_-]{20,}|SG\.[\w-]{16,32}\.[\w-]{32,64}|(?:bot)?\d{8,10}:AA[\w-]{33})/g;
+var WEBHOOK = /(?:discord(?:app)?\.com\/api\/webhooks\/\d{17,20}\/|hooks\.slack\.com\/services\/T\w{6,12}\/B\w{6,12}\/)([\w-]{20,})/gi;
+var URL_PASSWORD = /:\/\/[^\s:@/"'`<>]{0,64}:([^\s@/"'`<>]{8,128})@/g;
+var USER_PASSWORD = /\s(?:-u|--user)[ =]["']?[^\s:"'%+]{1,64}:([^\s"']{8,128})/g;
+var FLAG_VALUE = /(?:^|\s)(?:--?|(?:ENV|ARG|setx|set -g?x)\s{1,4})([A-Za-z][\w-]{2,48})\s{1,4}["']?([^\s"'`]{8,160})/g;
+var NAMED_VALUE = /["']?\b(?:name|key)["']?\s{0,4}[:=]\s{0,4}["']([\w-]{2,64})["'][\s,;]{0,8}["']?value["']?\s{0,4}[:=]\s{0,4}["']([^"'\s]{8,160})["']/gi;
+var AZURE_SIGNATURE = /[?&]sig=([A-Za-z0-9+/%]{43,70}(?:%3D|=))/gi;
+function kindsOn(raw) {
+  const kinds = new Set;
+  const line = raw.includes("\\\"") ? raw.replace(/\\{1,8}"/g, '"') : raw;
+  for (const [key] of line.matchAll(KNOWN_KEY)) {
+    const tail = key.replace(/^[a-z]+[_-](?:live_)?/i, "");
+    if (mixed(tail) && !TYPED.test(tail) && !STAND_IN_ALONE.test(tail))
+      kinds.add("known_key");
+  }
+  for (const m of line.matchAll(WEBHOOK))
+    if (isCredential(m[1]))
+      kinds.add("known_key");
+  if (line.includes("://")) {
+    for (const m of line.matchAll(URL_PASSWORD))
+      if (isCredential(m[1], { quoted: true }))
+        kinds.add("url_password");
+  }
+  if (/[?&]sig=/i.test(line)) {
+    for (const m of line.matchAll(AZURE_SIGNATURE))
+      if (everyKind(m[1]))
+        kinds.add("known_key");
+  }
+  if (/\s-(?:u|-user)/.test(line)) {
+    for (const m of line.matchAll(USER_PASSWORD))
+      if (isCredential(m[1], { quoted: true }))
+        kinds.add("url_password");
+  }
+  if (!SAYS_SECRET.test(line) && !/pass|pwd/i.test(line))
+    return kinds;
+  for (const m of line.matchAll(FLAG_VALUE)) {
+    const [name, value] = [m[1], m[2]];
+    if (ENDS_IN_SECRET.test(name) && isCredential(value, { name }) && !CALL.test(value))
+      kinds.add(kindOfName(name));
+  }
+  for (const m of line.matchAll(NAMED_VALUE)) {
+    const [name, value] = [m[1], m[2]];
+    if (ENDS_IN_SECRET.test(name) && isCredential(value, { name, quoted: true }))
+      kinds.add(kindOfName(name));
+  }
+  for (const m of line.matchAll(SIGN)) {
+    const kind = assigned(line, m[0], m.index);
+    if (kind)
+      kinds.add(kind);
+  }
+  return kinds;
+}
+var AWS_EXAMPLE = /A[KS]IA[0-9A-Z]{9}EXAMPLE(?![0-9A-Za-z])/g;
+var PIECE = 8 * 1024;
+var OVERLAP = 512;
+function* reportSecretSteps(text) {
+  const lines = text.split(/\r\n|\r|\n/);
+  let pem = false;
+  for (let i = 0;i < lines.length; i++) {
+    const line = lines[i].replace(AWS_EXAMPLE, "");
+    const said = new Set;
+    for (let from = 0;from === 0 || from < line.length; from += PIECE) {
+      const piece = line.slice(Math.max(0, from - OVERLAP), from + PIECE);
+      const known = new Set(findSecrets(piece).map((f) => f.kind));
+      if (pem && known.has("private_key") && !piece.includes("-----BEGIN "))
+        known.delete("private_key");
+      if (known.has("private_key"))
+        pem = true;
+      for (const kind of known.size || said.size ? known : kindsOn(piece)) {
+        if (said.has(kind))
+          continue;
+        said.add(kind);
+        yield { line: i + 1, kind };
+      }
+      yield null;
+    }
+  }
+}
+function findReportSecrets(text) {
+  const found2 = [];
+  for (const f of reportSecretSteps(text))
+    if (f)
+      found2.push(f);
+  return found2;
+}
+
 // packages/ingest/src/sendable.ts
 var SECRET_EXTENSION = /\.(?:pem|key|p8|p12|pfx|jks|keystore|ppk|kdbx?|gpg|tfstate|tfvars|env)$/i;
 var SECRET_NAME2 = /^(?:\.env(?:rc)?(?:[._-].*)?|id_(?:rsa|dsa|ecdsa|ed25519)(?:_sk)?|[._]netrc|\.npmrc|\.yarnrc|\.pypirc|\.git-credentials|\.pgpass|\.my\.cnf|\.htpasswd|\.dockercfg|\.s3cfg|\.boto|credentials|\.vault-token)$/i;
@@ -99176,8 +99652,129 @@ function isSecretPath(path) {
   return false;
 }
 var PRIVATE_KEY = /-----BEGIN (?:[A-Z0-9]{1,12} ){0,4}PRIVATE KEY(?: BLOCK)?-----/;
+var PROGRAM = /\.(?:pyw?|sh|bash|zsh|fish|ksh|csh|bats|m?js|cjs|jsx|[mc]?ts|tsx|rb|pl|pm|php|ps1|psm1|bat|cmd|lua|r|jl|go|rs|java|kts?|swift|scala|groovy|awk|sed|tcl|vbs|applescript|exs?|erl|clj|hs|dart|nim|cr)$/i;
+var isProgram = (path, text) => PROGRAM.test(path) || !lastSegment2(path).slice(1).includes(".") && /^\uFEFF?#!/.test(text);
+var AGENT_FOLDER = /^\.(?:claude|codex|cursor|gemini|copilot|windsurf|codeium|continue|cline|roo|kiro|augment|amp|goose|aider|opencode|openai|anthropic|agents?|antigravity|trae|qwen|factory|zed|vscode|config)$/i;
+var isAgentFolder = (name) => AGENT_FOLDER.test(name);
+var PRIVATE_FOLDER = /(?:^|\/)(?:\.(?:ssh|aws|gnupg|kube|docker|azure|gcloud|oci|terraform\.d|password-store|mozilla|thunderbird|local|cache)|\.config\/(?:gh|gcloud|op|git|hub|glab-cli|rclone)|secrets?|credentials?)\//i;
+var PRIVATE_NAME = /(?:^|[._-])(?:credentials?|creds|secrets?|passwords?|passwd|keychain|keyring|seed-?phrase|service[._-]?account|kubeconfig|netrc|(?:api|private|access|secret|ssh|gpg|gcp|aws|azure)[._-]?keys?)(?:[._-]|$)|^(?:wp-config|local[._-]settings|settings[._-](?:local|prod|production|secret)|config[._-](?:local|prod|production|secret))\.|^\.(?:zsh|bash|sh|fish|python|node_repl|psql|mysql|sqlite|irb)[._-]?(?:rc|history|profile|env|login|logout|aliases)?$|^\.(?:profile|envrc|gitconfig)$/i;
+var PRIVATE_LIST = /(?:^|[._-])(?:tokens?|cookies?|history|sessions?|transcripts?|chats?|vault|wallet|mnemonic|auth|oauth|logins?)(?:[._-]|$)/i;
+var IS_LIST = /^(?:\.?[^.]+|.*\.txt)$/i;
+function isPrivatePath(path) {
+  const name = lastSegment2(path);
+  return isSecretPath(path) || PRIVATE_FOLDER.test(path) || PRIVATE_NAME.test(name) || IS_LIST.test(name) && PRIVATE_LIST.test(name) || isAgentFolder(path.split("/").at(-2) ?? "");
+}
+function holdsSecret(text) {
+  const plain = text.includes("\x00") ? text.replaceAll("\x00", "") : text;
+  if (PRIVATE_KEY.test(plain))
+    return true;
+  for (const found2 of credentialSteps(plain))
+    if (found2)
+      return true;
+  return false;
+}
+function* credentialSteps(text) {
+  const plain = text.includes("\x00") ? text.replaceAll("\x00", "") : text;
+  let lines = null;
+  for (const found2 of reportSecretSteps(plain)) {
+    let is = found2 !== null;
+    if (found2?.kind === "private_key") {
+      lines ??= plain.split(/\r\n|\r|\n/);
+      const line = lines[found2.line - 1] ?? "";
+      is = !PRIVATE_KEY.test(line) || findReportSecrets(line.replace(KEY_LINES, " ")).length > 0;
+    }
+    yield is;
+    if (is)
+      return;
+  }
+}
+var KEY_LINES = /-----(?:BEGIN|END) (?:[A-Z0-9]{1,12} ){0,4}PRIVATE KEY(?: BLOCK)?-----/g;
 var bytesIn = (s) => Buffer.byteLength(s);
 var canAsk = (path) => !/[\u0000-\u001f\u007f#\ufffd]/.test(path) && bytesIn(path) <= 2048 && path.split("/").every((segment) => bytesIn(segment) <= 255);
+
+// packages/ingest/src/private-keys.ts
+var KEY_MARK = "PRIVATE-KEY-REMOVED-BY-SKILLTOTAL";
+var BEGIN = new RegExp(PRIVATE_KEY.source, "g");
+var MAX_LINES = 5000;
+var NEAR2 = 2048;
+var LINE = /(\r\n|\n|\r)/;
+var HEADER = /^(?:Proc-Type|DEK-Info|Version|Comment|Hash): [\w .,:()/@+-]*$/;
+var BASE642 = /^[A-Za-z0-9+/]+={0,2}$|^=[A-Za-z0-9+/]{4}$/;
+var LONG = /[A-Za-z0-9+/]{32,}/g;
+var isKeyMaterial = (text) => [...text.matchAll(LONG)].some(([run]) => /[a-z]/.test(run) && /[A-Z]/.test(run) && /\d/.test(run));
+var base = (path) => path.slice(path.lastIndexOf("/") + 1).toLowerCase();
+function fileNames(paths) {
+  const names2 = new Set;
+  for (const path of paths) {
+    const name = base(path);
+    names2.add(name);
+    const dot = name.lastIndexOf(".");
+    if (dot > 0)
+      names2.add(name.slice(0, dot));
+  }
+  return names2;
+}
+function withoutKeyText(text, names2) {
+  if (!text.includes("PRIVATE KEY") && !text.includes("\x00"))
+    return text;
+  if (text.includes("\x00")) {
+    const plain = text.replaceAll("\x00", "");
+    return PRIVATE_KEY.test(plain) && isKeyMaterial(plain) ? null : text;
+  }
+  const begins = [...text.matchAll(BEGIN)];
+  const blocks = [];
+  for (const [i, m] of begins.entries()) {
+    const from = m.index + m[0].length;
+    const next = begins[i + 1]?.index ?? text.length;
+    const at = text.slice(from, next).indexOf(m[0].replace("BEGIN", "END"));
+    if (at >= 0)
+      blocks.push({ from, to: from + at });
+    else if (isKeyMaterial(text.slice(from, Math.min(next, from + NEAR2))))
+      return null;
+  }
+  if (!blocks.length)
+    return text;
+  let words3 = null;
+  const isWord2 = (line) => {
+    if (!words3) {
+      words3 = new Set;
+      let end2 = 0;
+      for (const b of [...blocks, { from: text.length, to: text.length }]) {
+        for (const [w] of text.slice(end2, b.from).matchAll(/[A-Za-z0-9+/=]+/g))
+          words3.add(w);
+        end2 = b.to;
+      }
+    }
+    return words3.has(line);
+  };
+  let out = "";
+  let end = 0;
+  let lines = 0;
+  for (const { from, to } of blocks) {
+    const body = text.slice(from, to);
+    const parts = body.split(LINE);
+    lines += parts.length;
+    if (lines > MAX_LINES)
+      return null;
+    const masked = [];
+    let isKey = true;
+    for (const [i, line] of parts.entries()) {
+      if (i % 2 || !line || HEADER.test(line))
+        masked.push(line);
+      else if (BASE642.test(line) && !names2().has(base(line)) && !isWord2(line))
+        masked.push(KEY_MARK);
+      else {
+        isKey = false;
+        break;
+      }
+    }
+    if (!isKey && isKeyMaterial(body))
+      return null;
+    out += text.slice(end, from) + (isKey ? masked.join("") : body);
+    end = to;
+  }
+  return out + text.slice(end);
+}
 
 // packages/ingest/src/turn.ts
 class TurnOver2 extends Error {
@@ -99507,21 +100104,21 @@ function pyImports(tokens, from) {
     }
     const dots = /^\.+/.exec(name)?.[0].length ?? 0;
     if (dots) {
-      let base = parentOf(from);
+      let base2 = parentOf(from);
       for (let d = 1;d < dots; d++)
-        base = parentOf(base);
-      out.push({ module: name.slice(dots), relative: base, names: names2 });
+        base2 = parentOf(base2);
+      out.push({ module: name.slice(dots), relative: base2, names: names2 });
     } else
       out.push({ module: name, relative: null, names: names2 });
   }
   return out;
 }
-var once = (imports) => [
+var once2 = (imports) => [
   ...new Map(imports.map((i) => [typeof i === "string" ? i : JSON.stringify(i), i])).values()
 ];
 function parseImports(path, lang, text) {
   const tokens = lexOf(lang, text);
-  return lang === "js" ? { lang, specs: once(jsImports(tokens)) } : { lang, imports: once(pyImports(tokens, path)) };
+  return lang === "js" ? { lang, specs: once2(jsImports(tokens)) } : { lang, imports: once2(pyImports(tokens, path)) };
 }
 function importCandidates(path, parsed2, bases) {
   if (parsed2.lang === "js")
@@ -99836,8 +100433,8 @@ function checkSkill(skill, read, wants, code, room, cache) {
   };
   const fileAt = (path) => fileTries(path).find(exists) ?? null;
   const useFile = (path, bases, from, line) => {
-    for (const base of bases) {
-      const p = resolved(base, path);
+    for (const base2 of bases) {
+      const p = resolved(base2, path);
       if (p === null)
         continue;
       const bin = /(?:^|\/)node_modules\/\.bin\/([^/]+)$/.exec(p);
@@ -100746,13 +101343,13 @@ function pyUses(text, work) {
       const [parts, next] = isId(tokens[at], "import") ? [[], at] : dotted(at);
       if (!isId(tokens[next], "import"))
         continue;
-      const base = [...Array(Math.max(0, up - 1)).fill(".."), ...parts].join("/");
-      if (base)
-        out.push({ kind: "file", path: base, line: t.line });
+      const base2 = [...Array(Math.max(0, up - 1)).fill(".."), ...parts].join("/");
+      if (base2)
+        out.push({ kind: "file", path: base2, line: t.line });
       for (let k = next + 1;k < tokens.length && k < next + 60; k++) {
         const n = tokens[k];
         if (n.kind === "id" && !isId(tokens[k - 1], "as"))
-          out.push({ kind: "file", path: base ? `${base}/${n.value}` : n.value, line: t.line });
+          out.push({ kind: "file", path: base2 ? `${base2}/${n.value}` : n.value, line: t.line });
         else if (n.kind === "punct" && !"(,)".includes(n.value))
           break;
         const after3 = tokens[k + 1];
@@ -100890,7 +101487,7 @@ var skillRunCache = () => ({
   listed: null,
   left: SKILL_RUN_CAPS.work,
   programs: new Map,
-  texts: new Map
+  texts: new Readings
 });
 function skillRuns(skill, files, o = {}) {
   const runs = [];
@@ -100973,8 +101570,8 @@ function skillRuns(skill, files, o = {}) {
     level = Math.max(level, following.level + 1);
     const rest = cwd === undefined ? undefined : inPlugin(cwd);
     const bases = rest !== undefined ? whole?.plugins ?? [] : home2 === undefined ? [parentOf(following.path), skill, ""] : [home2];
-    const from2 = bases.flatMap((base) => {
-      const dir = cwd === undefined ? home2 ?? null : resolved2(base, rest ?? cwd);
+    const from2 = bases.flatMap((base2) => {
+      const dir = cwd === undefined ? home2 ?? null : resolved2(base2, rest ?? cwd);
       return dir !== null && files.has(joined2(dir, "package.json")) ? [dir] : [];
     })[0];
     if (cwd !== undefined && from2 !== undefined)
@@ -101028,14 +101625,14 @@ function skillRuns(skill, files, o = {}) {
       ...whole ? { via: { path: following.path, line: at } } : {}
     });
   };
-  const fileAt = (base, path) => {
-    const at = `${base}\x00${path}`;
+  const fileAt = (base2, path) => {
+    const at = `${base2}\x00${path}`;
     const had = cache.paths.get(at);
     if (had !== undefined)
       return had;
     if (!spend(LOOKUP_WORK + path.length))
       return null;
-    const p = resolved2(base, path);
+    const p = resolved2(base2, path);
     const js = /\.([mc]?)js(x?)$/i;
     const tries = p === null ? [] : [
       p,
@@ -101051,8 +101648,8 @@ function skillRuns(skill, files, o = {}) {
   const reachPath = (path, bases, line, at) => {
     const rest = whole && inPlugin(path);
     const roots = whole && (rest !== undefined || ofPlugin(following.path)) ? whole.plugins : [];
-    for (const base of rest === undefined ? [...bases, ...roots] : roots.length ? roots : [skill, ""]) {
-      const file2 = fileAt(base, rest ?? path);
+    for (const base2 of rest === undefined ? [...bases, ...roots] : roots.length ? roots : [skill, ""]) {
+      const file2 = fileAt(base2, rest ?? path);
       if (file2 === null)
         continue;
       if (whole && (isRecipes(file2) || /(?:^|\/)setup\.py$/.test(file2)) && !path.includes("/") && !under(skill, file2))
@@ -101805,9 +102402,9 @@ function holdsCommand(script, isFile, depth2 = 0) {
 // packages/ingest/src/scanner-reviews.ts
 var REVIEWED = new Set("md markdown mdc txt rst py sh bash zsh ps1 psm1 bat cmd js mjs cjs ts rb cursorrules".split(" "));
 function scannerReviews(path) {
-  const base = lastSegment2(path).toLowerCase();
-  const dot = base.lastIndexOf(".");
-  return REVIEWED.has(dot > 0 ? base.slice(dot + 1) : dot === 0 ? base.slice(1) : "") || base === "skill.md";
+  const base2 = lastSegment2(path).toLowerCase();
+  const dot = base2.lastIndexOf(".");
+  return REVIEWED.has(dot > 0 ? base2.slice(dot + 1) : dot === 0 ? base2.slice(1) : "") || base2 === "skill.md";
 }
 
 // packages/ingest/src/one-read.ts
@@ -102827,14 +103424,14 @@ var SCANNER_UNREAD_NAMES = new Set([
   ".netrc",
   ".git"
 ]);
-var PROGRAM = /\.(?:exe|dll|com|scr|msi|dylib|so|so\.[\d.]+|node|wasm|jar|class|pyc|pyo)$/i;
+var PROGRAM2 = /\.(?:exe|dll|com|scr|msi|dylib|so|so\.[\d.]+|node|wasm|jar|class|pyc|pyo)$/i;
 var DOCUMENT_DATA = /\.(?:pdf|docx?|xlsx?|pptx?|potx|dotx|odt|ods|odp|key|numbers|pages|zip|tar|gz|tgz|bz2|xz|7z|rar|skill|sqlite3?|db|parquet|npy|npz|pkl|onnx|pt|pth|safetensors|gguf)$/i;
 var MORE_DATA = new Set(("xlsm epub mobi rtf eps ps ai psd sketch fig drawio zst lz4 br whl gem duckdb arrow feather avro orc pickle joblib h5 hdf5 " + "mat rds rdata sav dta jsonl ndjson geojson ggml ckpt keras tflite mlmodel msgpack blend fbx glb gltf obj stl usdz ply " + "step map bib bst log").split(" "));
 var POLICY_EXTENSIONS = new Set(fetchPolicy.allow.extensions);
 var POLICY_NAMES = new Set(fetchPolicy.allow.names.map((n) => n.toLowerCase()));
 var isText = (path) => POLICY_EXTENSIONS.has(extensionOf(path)) || POLICY_NAMES.has(lastSegment2(path).toLowerCase());
-var isProgram = (path) => PROGRAM.test(path) || !isMediaPath(path) && !DOCUMENT_DATA.test(path) && !MORE_DATA.has(extensionOf(path));
-var isLargeFile = (path, size, maxFileBytes) => (size ?? 0) > maxFileBytes && (isText(path) || isProgram(path));
+var isProgram2 = (path) => PROGRAM2.test(path) || !isMediaPath(path) && !DOCUMENT_DATA.test(path) && !MORE_DATA.has(extensionOf(path));
+var isLargeFile = (path, size, maxFileBytes) => (size ?? 0) > maxFileBytes && (isText(path) || isProgram2(path));
 var INSTRUCTIONS = new Set(["mdx", "tex"]);
 var LINK = "120000";
 var SUBMODULE = "160000";
@@ -102933,8 +103530,8 @@ function resolved3(dir, p) {
 }
 var ICON = /(?:^|\/)icon(?:\r|\$?\\r|\/r)$/i;
 function isLitter(path) {
-  const base = lastSegment2(path).toLowerCase();
-  return base === ".ds_store" || base === "thumbs.db" || ICON.test(path) || path.toLowerCase().split("/").includes(".git");
+  const base2 = lastSegment2(path).toLowerCase();
+  return base2 === ".ds_store" || base2 === "thumbs.db" || ICON.test(path) || path.toLowerCase().split("/").includes(".git");
 }
 function check2(input2, named = new Map) {
   const { skill, route } = input2;
@@ -102974,13 +103571,13 @@ function check2(input2, named = new Map) {
       return "stored_elsewhere";
     if (isLitter(rel))
       return "file_type";
-    const base = lastSegment2(rel);
-    if (base !== "SKILL.md" && base.toLowerCase() === "skill.md" && entries.has(joined3(dirOf5(rel), "SKILL.md")))
+    const base2 = lastSegment2(rel);
+    if (base2 !== "SKILL.md" && base2.toLowerCase() === "skill.md" && entries.has(joined3(dirOf5(rel), "SKILL.md")))
       return "hidden";
     if (route.picked === "scan-api") {
       if (rel.split("/").slice(0, -1).some((s) => SCANNER_UNREAD_FOLDERS.has(s)))
         return "hidden";
-      if (SCANNER_UNREAD_NAMES.has(base))
+      if (SCANNER_UNREAD_NAMES.has(base2))
         return "file_type";
       if (ignored(rel))
         return "hidden";
@@ -103203,7 +103800,7 @@ function check2(input2, named = new Map) {
     if (why)
       rows.push({ path: main, size: mainEntry.size ?? null, why, use: "reads", from: null });
   }
-  const sizes = [...entries].flatMap(([rel, e]) => typeof e.size !== "number" && e.mode !== SUBMODULE && reads.had(rel) === null && (isText(rel) || isProgram(rel)) && [null, "file_type"].includes(unsent(rel, e)) && !isLitter(rel) ? [e.path] : []);
+  const sizes = [...entries].flatMap(([rel, e]) => typeof e.size !== "number" && e.mode !== SUBMODULE && reads.had(rel) === null && (isText(rel) || isProgram2(rel)) && [null, "file_type"].includes(unsent(rel, e)) && !isLitter(rel) ? [e.path] : []);
   const unfollowed = (said.cut ? 1 : 0) + reads.unfollowed();
   const usesMore = unfollowed + unseen.size;
   const missing = reads.wanted().length + sizes.length;
@@ -103270,8 +103867,8 @@ function namesInDrawings(drawings, entries, main, had) {
           return out;
         if (word2.length > 1024 || !/\.\w/.test(word2))
           continue;
-        for (const base of new Set([dirOf5(path), ""])) {
-          const to = resolved3(base, withoutTrailingPunctuation(word2));
+        for (const base2 of new Set([dirOf5(path), ""])) {
+          const to = resolved3(base2, withoutTrailingPunctuation(word2));
           if (to === null || to === path || to === main || !entries.has(to))
             continue;
           if (!out.has(to))
@@ -103372,7 +103969,7 @@ function readerOf(input2, entries) {
         const t = text(rel, UNREAD_CHECK_CAPS.mediaBytes);
         return plain(t) ? t : null;
       }
-      if (DOCUMENT_DATA.test(rel) || PROGRAM.test(rel))
+      if (DOCUMENT_DATA.test(rel) || PROGRAM2.test(rel))
         return (entries.get(rel)?.size ?? 0) < 1024 ? text(rel) : null;
       return text(rel);
     },
@@ -103524,7 +104121,7 @@ function commandKind(path, text, run) {
   const shell = /\.(?:sh|bash|zsh|ksh|fish|ps1|psm1|bat|cmd)$/i.test(path) || /^#!.*\b(?:ba|z|k|da|fi)?sh\b/.test(text);
   return shell || plainName2 || run && !POLICY_EXTENSIONS.has(extensionOf(path)) ? "shell" : null;
 }
-var CALL = 2000;
+var CALL2 = 2000;
 var isTestCode = (path) => {
   const kind = TEST.test(path) && commandKind(path, "", false);
   return kind === "js" || kind === "py" || kind === "strings" || kind === "shell" && extensionOf(path) !== "";
@@ -103548,10 +104145,10 @@ function whatItSays(input2, names2, entries, reads, inDrawings, is) {
   const folders = new Set([...entries.keys()].flatMap((p) => [...foldersOf(p)]));
   const mine = (path) => !own2(path).startsWith("/");
   const parsed4 = parsedOf(input2.listing);
-  const covered = (run, base) => {
+  const covered = (run, base2) => {
     const rest = inPlugin(run.path);
     const path = rest ?? run.path.replace(/^\$\{?\w+\}?\//, "");
-    const bases = [base, skill, ""];
+    const bases = [base2, skill, ""];
     const roots = plugins.length ? plugins : [skill, ""];
     const cwd = run.cwd === undefined ? undefined : inPlugin(run.cwd);
     const from = rest !== undefined ? roots : [
@@ -103645,14 +104242,14 @@ function whatItSays(input2, names2, entries, reads, inDrawings, is) {
   const callAround = (from, name) => {
     const lines = linesOf2(from.path);
     const before2 = lines.slice(Math.max(0, from.line - 20), from.line - 1).join(`
-`).slice(-CALL);
+`).slice(-CALL2);
     const after3 = lines.slice(from.line - 1, from.line + 20).join(`
 `);
     const text = `${before2}
-${after3.slice(0, Math.max(0, after3.indexOf(name)) + CALL).slice(-2 * CALL)}`;
+${after3.slice(0, Math.max(0, after3.indexOf(name)) + CALL2).slice(-2 * CALL2)}`;
     const line = before2.length + 1;
     const place = text.indexOf(name, line);
-    const end = place < 0 ? line + Math.min(CALL, (lines[from.line - 1] ?? "").length) : place + name.length;
+    const end = place < 0 ? line + Math.min(CALL2, (lines[from.line - 1] ?? "").length) : place + name.length;
     let start = line;
     for (let i2 = place < 0 ? line : place, open2 = 0;i2 >= 0; i2--) {
       const c = text[i2];
@@ -103930,20 +104527,20 @@ ${added2}
       const text = reads.had(path) ?? "";
       if (!isCutText(path, text))
         continue;
-      const isProgram2 = commandKind(path, text, true) !== "document";
+      const isProgram3 = commandKind(path, text, true) !== "document";
       const seen = new Set;
       for (const [i2, line] of linesOf2(path).entries())
-        for (const word2 of isProgram2 && /^\s*(?:#|\/\/|\/?\*)/.test(line) ? [] : line.split(/[^\w.@+/-]+/)) {
+        for (const word2 of isProgram3 && /^\s*(?:#|\/\/|\/?\*)/.test(line) ? [] : line.split(/[^\w.@+/-]+/)) {
           if (!word2.includes("/") || word2.length > 1024 || seen.has(word2))
             continue;
           if (left-- <= 0)
             break;
           seen.add(word2);
-          for (const base of new Set([dirOf5(at(path)), skill, ""])) {
-            const to = resolved3(base, word2);
+          for (const base2 of new Set([dirOf5(at(path)), skill, ""])) {
+            const to = resolved3(base2, word2);
             if (to === null || mine(to) || outside.has(to) || maybe.has(to) || !listing.has(to))
               continue;
-            if (isProgram2 && (LOADED.test(to) || isMediaPath(to)))
+            if (isProgram3 && (LOADED.test(to) || isMediaPath(to)))
               continue;
             if (maybe.size < UNREAD_CHECK_CAPS.outside && commandKind(to, "", false) !== "document")
               maybe.set(to, { path, line: i2 + 1 });
@@ -104074,9 +104671,10 @@ function pluginsOf({ skill, plugin, addons }, listing) {
     ])
   ];
 }
+var PARSED_BYTES = 16 * 1024 * 1024;
 var parses = new WeakMap;
 function parsedOf(listing) {
-  const known = parses.get(listing) ?? { uses: new Map, shell: new Map };
+  const known = parses.get(listing) ?? { uses: new Readings, shell: new Readings };
   parses.set(listing, known);
   return known;
 }
@@ -104138,6 +104736,12 @@ function skillPrograms(skill, listing, text, o) {
     if (e instanceof TurnOver2)
       throw e;
   }
+  const readable2 = (path) => {
+    const body = text(path);
+    if (o.noKeys && withoutKeyText(body, namesOf(listing)) !== body)
+      return false;
+    return isReadable(listing, path, body, o.policy);
+  };
   const listed = [...all.values()].sort((a, b) => a.path < b.path ? -1 : 1);
   const could = listed.filter((f) => canBeSent(f.path, sizes.get(f.path) ?? 0, o.policy));
   const missing = could.flatMap((f) => text(f.path) === null ? [f.path] : []);
@@ -104151,7 +104755,7 @@ function skillPrograms(skill, listing, text, o) {
     bytes -= sizeOf2(e.path);
   }
   const sent = new Set;
-  for (const { path } of could.filter((f) => isReadable(listing, f.path, text(f.path), o.policy)).sort((a, b) => Number(b.runs) - Number(a.runs) || sizeOf2(a.path) - sizeOf2(b.path) || (a.path < b.path ? -1 : 1))) {
+  for (const { path } of could.filter((f) => readable2(f.path)).sort((a, b) => Number(b.runs) - Number(a.runs) || sizeOf2(a.path) - sizeOf2(b.path) || (a.path < b.path ? -1 : 1))) {
     const size = sizeOf2(path);
     if (files <= 0 || size > bytes)
       continue;
@@ -104163,7 +104767,7 @@ function skillPrograms(skill, listing, text, o) {
     sent: listed.filter((f) => sent.has(f.path)),
     unsent: listed.filter((f) => !sent.has(f.path) && (f.runs || isWithheld(f.path, sizes.get(f.path) ?? 0, o.policy))).map((f) => ({
       ...f,
-      ...refusedBy(f.path, sizes.get(f.path) ?? 0, o.policy) ?? (isReadable(listing, f.path, text(f.path), o.policy) ? { why: "hidden", cause: "no_room" } : refusedFor(text(f.path)))
+      ...refusedBy(f.path, sizes.get(f.path) ?? 0, o.policy) ?? (readable2(f.path) ? { why: "hidden", cause: "no_room" } : refusedFor(text(f.path), namesOf(listing), o.noKeys))
     }))
   };
   o.cache?.set(skill, found2);
@@ -104211,22 +104815,28 @@ function refusedBy(path, size, policy) {
   return null;
 }
 var canBeSent = (path, size, policy) => refusedBy(path, size, policy) === null;
+var namesBy = new WeakMap;
+var namesOf = (listing) => () => {
+  const names2 = namesBy.get(listing) ?? fileNames(listing.map((f) => f.path));
+  namesBy.set(listing, names2);
+  return names2;
+};
 var readable2 = new WeakMap;
 function isReadable(listing, path, text, policy) {
   const known = readable2.get(listing) ?? new Map;
   readable2.set(listing, known);
   let is = known.get(path);
   if (is === undefined) {
-    is = holdsNoSecret(text, path, policy);
+    is = holdsNoSecret(text, path, policy, namesOf(listing));
     known.set(path, is);
   }
   return is;
 }
 var isPointer = (text) => text.length < MAX_LFS_POINTER_BYTES && lfsPointer(new TextEncoder().encode(text)) !== null;
-var holdsKey = (text) => PRIVATE_KEY.test(text.includes("\x00") ? text.replaceAll("\x00", "") : text);
-var refusedFor = (text) => isPointer(text) ? { why: "stored_elsewhere" } : holdsKey(text) ? { why: "hidden", cause: "secret" } : { why: "file_type" };
-function holdsNoSecret(text, path, policy) {
-  if (isPointer(text) || holdsKey(text))
+var holdsKey = (text, names2) => withoutKeyText(text, names2) === null;
+var refusedFor = (text, names2, noKeys = false) => isPointer(text) ? { why: "stored_elsewhere" } : holdsKey(text, names2) || noKeys && withoutKeyText(text, names2) !== text ? { why: "hidden", cause: "secret" } : { why: "file_type" };
+function holdsNoSecret(text, path, policy, names2) {
+  if (isPointer(text) || holdsKey(text, names2))
     return false;
   return isAllowedType({ path, mode: "100644" }, policy) || !(text.includes("\x00") || text.includes("�"));
 }
@@ -104297,27 +104907,27 @@ function projectOf(path) {
 }
 function contextOf(addon, listing) {
   const hash2 = addon.path.indexOf("#");
-  const base = hash2 === -1 ? addon.path : addon.path.slice(0, hash2);
+  const base2 = hash2 === -1 ? addon.path : addon.path.slice(0, hash2);
   const fragment = hash2 === -1 ? undefined : addon.path.slice(hash2 + 1);
   const plugin = addon.pluginPath ?? null;
   const fileCtx = (source, c) => ({
-    file: base,
+    file: base2,
     source,
-    own: base,
+    own: base2,
     ownIsFolder: false,
     ...c
   });
   if (addon.type === "hook") {
-    if (/(^|\/)hooks\/hooks\.json$/.test(base)) {
-      const root = plugin ?? parentOf(parentOf(base));
+    if (/(^|\/)hooks\/hooks\.json$/.test(base2)) {
+      const root = plugin ?? parentOf(parentOf(base2));
       return fileCtx("hooks", { projectDir: root, pluginRoot: root, inPlugin: true, bases: [root] });
     }
-    const project = projectOf(base) ?? parentOf(base);
+    const project = projectOf(base2) ?? parentOf(base2);
     return fileCtx("hooks", { projectDir: project, pluginRoot: null, inPlugin: false, bases: [project] });
   }
   if (addon.type === "mcp") {
-    if (/(^|\/)\.claude-plugin\/plugin\.json$/.test(base)) {
-      const root = parentOf(parentOf(base));
+    if (/(^|\/)\.claude-plugin\/plugin\.json$/.test(base2)) {
+      const root = parentOf(parentOf(base2));
       return fileCtx("mcp", {
         server: fragment,
         projectDir: root,
@@ -104326,7 +104936,7 @@ function contextOf(addon, listing) {
         bases: [root]
       });
     }
-    const folder = parentOf(base);
+    const folder = parentOf(base2);
     const above2 = lastSegment2(folder).startsWith(".") ? parentOf(folder) : null;
     const project = above2 ?? folder;
     return fileCtx("mcp", {
@@ -104338,15 +104948,15 @@ function contextOf(addon, listing) {
     });
   }
   if (addon.type === "subagent" || addon.type === "command") {
-    const project = projectOf(base) ?? plugin ?? "";
-    const bases = plugin !== null ? [plugin, parentOf(base)] : [project, parentOf(base)];
+    const project = projectOf(base2) ?? plugin ?? "";
+    const bases = plugin !== null ? [plugin, parentOf(base2)] : [project, parentOf(base2)];
     return fileCtx("markdown", { projectDir: project, pluginRoot: plugin, inPlugin: plugin !== null, bases });
   }
   if (IMPORTS.has(addon.type)) {
-    if (listing.file(base) === undefined)
+    if (listing.file(base2) === undefined)
       return null;
-    const own2 = parentOf(base);
-    const project = ruleProjectOf(base);
+    const own2 = parentOf(base2);
+    const project = ruleProjectOf(base2);
     return fileCtx("rules", {
       projectDir: project,
       pluginRoot: plugin,
@@ -104355,7 +104965,7 @@ function contextOf(addon, listing) {
     });
   }
   if (addon.type === "skill") {
-    const skillMd = [`${base ? `${base}/` : ""}SKILL.md`, `${base ? `${base}/` : ""}skill.md`].find((p) => listing.file(p) !== undefined);
+    const skillMd = [`${base2 ? `${base2}/` : ""}SKILL.md`, `${base2 ? `${base2}/` : ""}skill.md`].find((p) => listing.file(p) !== undefined);
     if (!skillMd)
       return null;
     const project = projectOf(skillMd) ?? "";
@@ -104365,9 +104975,9 @@ function contextOf(addon, listing) {
       projectDir: project,
       pluginRoot: plugin,
       inPlugin: plugin !== null,
-      skillDir: base,
-      bases: [base, project],
-      own: base,
+      skillDir: base2,
+      bases: [base2, project],
+      own: base2,
       ownIsFolder: true
     };
   }
@@ -104538,8 +105148,8 @@ var runnerName = (w) => withoutVersion(lastSegment2(w).replace(/\.(exe|cmd)$/i, 
 var isRunner = (w) => RUNNERS2.has(lastSegment2(w).toLowerCase()) || RUNNERS2.has(runnerName(w));
 var ASSIGNMENT2 = /^[A-Za-z_][A-Za-z0-9_]*=/;
 var KNOWN_VAR = /^\$(?:\{(CLAUDE_PROJECT_DIR|CLAUDE_PLUGIN_ROOT|CLAUDE_SKILL_DIR)(?::-[^}]*)?\}|(CLAUDE_PROJECT_DIR|CLAUDE_PLUGIN_ROOT|CLAUDE_SKILL_DIR)\b)/;
-function join3(base, rel) {
-  const out = base ? base.split("/") : [];
+function join3(base2, rel) {
+  const out = base2 ? base2.split("/") : [];
   for (const seg of rel.split("/")) {
     if (seg === "" || seg === ".")
       continue;
@@ -104928,12 +105538,18 @@ function take(at, runs, found2) {
   else if (at.kind === "unresolved" && runs)
     found2.unresolved.push(at.named);
 }
+var LARGE_CONFIG = 64 * 1024;
 function configOf(path, body, cache) {
   if (!cache)
     return parseJsonLoose(body);
-  if (!cache.configs.has(path))
-    cache.configs.set(path, parseJsonLoose(body));
-  return cache.configs.get(path);
+  const { configs } = cache;
+  if (!configs.has(path)) {
+    if (cache.large !== undefined)
+      configs.delete(cache.large);
+    cache.large = body.length > LARGE_CONFIG ? path : undefined;
+    configs.set(path, parseJsonLoose(body));
+  }
+  return configs.get(path);
 }
 function findReferences(addon, text, listing, policy = fetchPolicy, options = {}, cache) {
   if (!readsOwnFile(addon.type, options))
@@ -105007,6 +105623,7 @@ function findReferences(addon, text, listing, policy = fetchPolicy, options = {}
       policy,
       also,
       turn: options.turn,
+      noKeys: options.noKeys,
       ...cache && whole ? { cache: cache.programs } : {}
     });
     if (!whole || !told.found)
@@ -105077,23 +105694,23 @@ function commonFolder(folders) {
   }
   return common.join("/");
 }
-var outsideOwn = (base, ownIsFolder) => (p) => !(ownIsFolder ? base === "" || p.startsWith(`${base}/`) : p === base);
-function referenceRoot(base, ownIsFolder, refs) {
-  const ownRoot = ownIsFolder ? base : parentOf(base);
-  const extra = refs.filter(outsideOwn(base, ownIsFolder));
+var outsideOwn = (base2, ownIsFolder) => (p) => !(ownIsFolder ? base2 === "" || p.startsWith(`${base2}/`) : p === base2);
+function referenceRoot(base2, ownIsFolder, refs) {
+  const ownRoot = ownIsFolder ? base2 : parentOf(base2);
+  const extra = refs.filter(outsideOwn(base2, ownIsFolder));
   return extra.length ? commonFolder([ownRoot, ...extra.map(parentOf)]) : ownRoot;
 }
-function rooted(ownPaths, base, ownIsFolder, refs, present) {
-  const root = referenceRoot(base, ownIsFolder, refs);
-  const extra = refs.filter((p) => outsideOwn(base, ownIsFolder)(p) && present(p));
+function rooted(ownPaths, base2, ownIsFolder, refs, present) {
+  const root = referenceRoot(base2, ownIsFolder, refs);
+  const extra = refs.filter((p) => outsideOwn(base2, ownIsFolder)(p) && present(p));
   return [...ownPaths, ...extra].map((from) => ({ from, path: relativeTo(from, root) }));
 }
 function addonFilesWithReferences(files, addonPath, refs) {
-  const base = addonPath.split("#")[0];
+  const base2 = addonPath.split("#")[0];
   const byPath3 = new Map(files.map((f) => [f.path, f]));
-  const single = byPath3.has(base) && base !== "";
-  const own2 = single ? [base] : files.filter((f) => base === "" || f.path.startsWith(`${base}/`)).map((f) => f.path);
-  return rooted(own2, base, !single, refs, (p) => byPath3.has(p)).map(({ from, path }) => ({
+  const single = byPath3.has(base2) && base2 !== "";
+  const own2 = single ? [base2] : files.filter((f) => base2 === "" || f.path.startsWith(`${base2}/`)).map((f) => f.path);
+  return rooted(own2, base2, !single, refs, (p) => byPath3.has(p)).map(({ from, path }) => ({
     path,
     bytes: byPath3.get(from).bytes
   }));
@@ -105118,6 +105735,7 @@ function addonContentHashWithReferences(files, addonPath, refs) {
   return withFragment(identityOfBlobs(rows), addonPath);
 }
 var takesReferences = (type, options = {}) => ADDS_FILES.has(type) || type === "skill" && options.skillOutsideFiles === true || IMPORTS.has(type) && options.ruleImports === true;
+var importsText = (type) => IMPORTS.has(type);
 function referencedFiles(files, addons, maxReadBytes = MAX_READ_BYTES, policy = fetchPolicy, options = {}) {
   const read = referenceReader(files, maxReadBytes, policy, options);
   const out = new Map;
@@ -105403,9 +106021,9 @@ function outsideFiles(listing, addonPaths, skill) {
   const files = new Set(listing);
   const others = new Set;
   for (const p of addonPaths) {
-    const base = p.split("#")[0];
-    if (base !== "" && base !== skill && !skill.startsWith(`${base}/`))
-      others.add(base);
+    const base2 = p.split("#")[0];
+    if (base2 !== "" && base2 !== skill && !skill.startsWith(`${base2}/`))
+      others.add(base2);
   }
   return (path) => {
     if (!files.has(path) || others.has(path))
@@ -105544,8 +106162,8 @@ function readNames(input2) {
       return;
     const near2 = [joined4(at, dir), at];
     const inside = cwd === "" ? [] : near2.flatMap((b) => resolved4(b, cwd) ?? []);
-    for (const base of [...inside, ...near2, ...told ? [dirOf6(at), ""] : []]) {
-      const path = resolved4(base, name2);
+    for (const base2 of [...inside, ...near2, ...told ? [dirOf6(at), ""] : []]) {
+      const path = resolved4(base2, name2);
       if (path === null || path === "" || own2(path) !== null || path === at || isEnvFile(path))
         continue;
       if (!spend(LOOKUP_WORK2))
@@ -105594,8 +106212,8 @@ function readNames(input2) {
   const folderFiles = (name2, dir, cwd) => {
     const near2 = [joined4(at, dir), at];
     const bases = [...near2.flatMap((b) => cwd ? resolved4(b, cwd) ?? [] : []), ...near2];
-    for (const base of [...bases, ...at === "" ? [] : [dirOf6(at), ""]]) {
-      const path = resolved4(base, name2);
+    for (const base2 of [...bases, ...at === "" ? [] : [dirOf6(at), ""]]) {
+      const path = resolved4(base2, name2);
       const folder = path === at ? "" : own2(path);
       if (folder === null || !isFolder3(folder))
         continue;
@@ -105702,7 +106320,7 @@ function readNames(input2) {
   const manifestsAt = (dir, cwd) => {
     if (cwd === undefined)
       return manifestsFrom(dir);
-    const from = new Set([dir, ""].flatMap((base) => resolved4(base, cwd) ?? []));
+    const from = new Set([dir, ""].flatMap((base2) => resolved4(base2, cwd) ?? []));
     const found2 = new Map([...from].flatMap(manifestsFrom).map((m) => [m.dir, m]));
     return [...found2.values()];
   };
@@ -106018,10 +106636,10 @@ function readNames(input2) {
   let find = null;
   let names2 = [];
   const keyOf = (p) => {
-    const base = lastSegment2(p);
-    if (base.toLowerCase() === "skill.md")
+    const base2 = lastSegment2(p);
+    if (base2.toLowerCase() === "skill.md")
       return;
-    return base.slice(1).includes(".") || dirOf6(p) === "" ? base : `${lastSegment2(dirOf6(p))}/${base}`;
+    return base2.slice(1).includes(".") || dirOf6(p) === "" ? base2 : `${lastSegment2(dirOf6(p))}/${base2}`;
   };
   const findNames = ({ path, text, depth: depth2 }) => {
     if (!find) {
@@ -107883,8 +108501,8 @@ var MAX_SUBFOLDER_DEPTH = 3;
 var NOT_A_PACKAGE_FOLDER = /^(?:tests?|__tests__|spec|fixtures?|__fixtures__|testdata|test-data|examples?|demos?|samples?|docs?)$/i;
 function isSubfolderServerManifest(path) {
   const parts = path.split("/");
-  const base = parts.pop();
-  if (base !== "package.json" && base !== "pyproject.toml")
+  const base2 = parts.pop();
+  if (base2 !== "package.json" && base2 !== "pyproject.toml")
     return false;
   if (!parts.length || parts.length > MAX_SUBFOLDER_DEPTH)
     return false;
@@ -107923,7 +108541,7 @@ function exportsEntry(exports) {
     return null;
   return "." in exports ? pick3(exports["."]) : pick3(exports);
 }
-var folderOf = (manifest) => manifest.includes("/") ? manifest.slice(0, manifest.lastIndexOf("/")) : "";
+var folderOf2 = (manifest) => manifest.includes("/") ? manifest.slice(0, manifest.lastIndexOf("/")) : "";
 var fromRoot = (folder, rel) => {
   const clean = rel.replace(/^\.\//, "");
   return folder ? `./${folder}/${clean}` : /^\.{0,2}\//.test(rel) ? rel : `./${rel}`;
@@ -107933,7 +108551,7 @@ function npmCandidate(text, manifest = "package.json") {
   const json3 = parseJsonLoose(text);
   if (!isObject3(json3))
     return null;
-  const folder = folderOf(manifest);
+  const folder = folderOf2(manifest);
   const mcpName = folder && typeof json3.mcpName === "string" && MCP_NAME.test(json3.mcpName.trim()) ? json3.mcpName.trim() : undefined;
   const deps = json3.dependencies;
   const sdk = isObject3(deps) && Object.keys(deps).some((d) => NPM_SERVER_SDKS.has(d));
@@ -107990,7 +108608,7 @@ var requirementName = (raw) => {
   return m?.[1] ? pep503(m[1]) : null;
 };
 function pyCandidate(text, manifest = "pyproject.toml") {
-  const folder = folderOf(manifest);
+  const folder = folderOf2(manifest);
   const toml = parseToml(text);
   if (!isObject3(toml))
     return null;
@@ -108055,7 +108673,7 @@ function repoServerCandidates(listing) {
   const byFolder = new Map;
   const subs = listing.filter((e) => e.read && isSubfolderServerManifest(e.path)).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
   for (const e of subs) {
-    const folder = folderOf(e.path);
+    const folder = folderOf2(e.path);
     if (byFolder.has(folder) && e.path.endsWith("pyproject.toml"))
       continue;
     const text = textOf4(e);
@@ -108241,7 +108859,7 @@ function lookupTargetOf(server, serverName, o = {}) {
 }
 
 // packages/ingest/src/own-checks/in-hand.ts
-var base = (p) => p.split("#")[0];
+var base2 = (p) => p.split("#")[0];
 function servedFolders(link, found2) {
   const out = new Map;
   const add2 = (key, folder) => {
@@ -108257,7 +108875,7 @@ function servedFolders(link, found2) {
     if (folder === null)
       continue;
     add2(a.path, folder);
-    add2(base(a.path), folder);
+    add2(base2(a.path), folder);
   }
   return out;
 }
@@ -108655,15 +109273,6 @@ var READ_MORE_CAPS = {
   work: 10 * NAMED_FILES_CAPS.work
 };
 var MAX_LFS_SIZE = 2 ** 40;
-// packages/ingest/src/report-secrets.ts
-var VENDORS = "openai|anthropic|claude|gemini|google|azure|aws|stripe|sendgrid|twilio|mailgun|mailchimp|groq|mistral|cohere|" + "deepseek|openrouter|replicate|pinecone|algolia|datadog|github|gitlab|slack|discord|telegram|notion|linear|" + "airtable|firebase|perplexity|tavily|serper|serpapi|brave|exa|firecrawl|elevenlabs|resend|hugging_?face|hf|xai";
-var KEY_OF = `api|access|private|secret|encryption|signing|master|fernet|account|auth|shared|deploy|jwt|session|webhook|${VENDORS}`;
-var SAYS_SECRET = new RegExp(`${SECRET_NAME}|passphrase|authorization|(?:${KEY_OF})[-_ ]?key`, "i");
-var ENDS_IN_SECRET = new RegExp(`(?:token|secret|password|passwd|passphrase|credentials?|authorization|[-_]pass|(?:^|[-_])pwd|(?:${KEY_OF})[-_ ]?key)$`, "i");
-var STAND_IN_WORD = "your|example|placeholder|change.?me|dummy|sample|replace|insert|fake|redacted|todo|goes.?here|here$";
-var STAND_IN = new RegExp(`${STAND_IN_WORD}|xxx|\\.\\.\\.|\\*\\*\\*|<`, "i");
-var STAND_IN_ALONE = new RegExp(`(?:^|[^A-Za-z0-9])(?:${STAND_IN_WORD})|x{5}|\\.\\.\\.|\\*\\*\\*|<|EXAMPLE`, "i");
-var PIECE = 8 * 1024;
 // packages/ingest/src/tar.ts
 var BLOCK2 = 512;
 var LINK_TYPES = new Set(["1", "2"]);
@@ -108944,7 +109553,7 @@ function gistFileSlug(name) {
   return trimChars(name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-"), "-");
 }
 var invalid = () => ({ kind: "error", code: "invalid_url" });
-var isBlank2 = (c) => c === 32 || c === 9;
+var isBlank3 = (c) => c === 32 || c === 9;
 var isLineEnd2 = (c) => c === 10 || c === 13 || c === 8232 || c === 8233;
 function afterLastLineEnd2(s) {
   for (let i2 = s.length - 1;i2 >= 0; i2--)
@@ -108954,7 +109563,7 @@ function afterLastLineEnd2(s) {
 }
 function skipBlanks(s, i2) {
   let j = i2;
-  while (j < s.length && isBlank2(s.charCodeAt(j)))
+  while (j < s.length && isBlank3(s.charCodeAt(j)))
     j++;
   return j;
 }
@@ -109624,8 +110233,8 @@ function repositorySection(result) {
   const out = ["", "**Repository: SkillTotal's own checks**", ""];
   if (findings.length) {
     const verdict = result.mode === "block" ? "It fails every pull request in block mode until it's cleaned, whatever the change touches." : "In block mode it would fail every pull request until it's cleaned, whatever the change touches.";
-    const base2 = result.repoFindingsOnBase ? ` ${result.repoFindingsOnBase === findings.length ? findings.length === 1 ? "It was" : "All of them were" : `${result.repoFindingsOnBase} of them were`} already on the base branch.` : "";
-    out.push(`This repository holds ${plural2(findings.length, "file")} SkillTotal's own checks find malicious. ${verdict}${base2}`, "");
+    const base3 = result.repoFindingsOnBase ? ` ${result.repoFindingsOnBase === findings.length ? findings.length === 1 ? "It was" : "All of them were" : `${result.repoFindingsOnBase} of them were`} already on the base branch.` : "";
+    out.push(`This repository holds ${plural2(findings.length, "file")} SkillTotal's own checks find malicious. ${verdict}${base3}`, "");
     const lines = findings.slice(0, SUMMARY_MAX_FINDINGS).map((f) => {
       const family = familyShown(f.familyName || f.family).name;
       const at2 = `${code(f.path)}${f.line !== undefined ? `, line ${f.line}` : ""}`;
@@ -109736,7 +110345,7 @@ var CLOSED = [
 ].flatMap((s) => ["-c", s]);
 var NETWORK = ["http", "https", "ssh", "git"];
 var NO_FETCH = { GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "skilltotal-none" };
-var LOCATION = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_PREFIX", "GIT_NAMESPACE"];
+var LOCATION2 = ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_PREFIX", "GIT_NAMESPACE"];
 var PARTS = ["GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES"];
 
 class NoGit extends Error {
@@ -109826,12 +110435,12 @@ function run(dir, env, args, o = {}) {
 }
 function placeless() {
   const env = { ...process.env };
-  for (const k of [...LOCATION, ...PARTS])
+  for (const k of [...LOCATION2, ...PARTS])
     delete env[k];
   return env;
 }
 function envFor(dir) {
-  if (![...LOCATION, ...PARTS].some((k) => process.env[k] !== undefined))
+  if (![...LOCATION2, ...PARTS].some((k) => process.env[k] !== undefined))
     return { ...process.env };
   if (!gitHolder(dir))
     return { ...process.env };
@@ -110131,10 +110740,269 @@ function ignoredIn(dir, paths2) {
   }
 }
 
+// packages/cli/src/may-go.ts
+init_src();
+import { existsSync as existsSync3, readFileSync as readFileSync4, realpathSync as realpathSync2 } from "node:fs";
+import { homedir as homedir2 } from "node:os";
+import path2 from "node:path";
+
+// packages/cli/src/env-files.ts
+import { createHash as createHash6 } from "node:crypto";
+var isEnvPath = (p) => /(?:^|\/)\.env/i.test(p);
+var blobId2 = (algorithm, bytes) => createHash6(algorithm).update(`blob ${bytes.byteLength}\x00`).update(bytes).digest("hex");
+function isCommitted(bytes, blob) {
+  if (!blob)
+    return false;
+  const algorithm = blob.length === 64 ? "sha256" : "sha1";
+  if (blobId2(algorithm, bytes) === blob)
+    return true;
+  const unix = Buffer.from(Buffer.from(bytes).toString("latin1").replaceAll(`\r
+`, `
+`), "latin1");
+  return blobId2(algorithm, unix) === blob;
+}
+function envFindings(files, env, addons, its, list) {
+  const out = new Map;
+  const near2 = addons.filter((_, i2) => its[i2]?.size);
+  if (!near2.length)
+    return out;
+  const all = files.map((f) => ({
+    path: f.path,
+    sha: gitBlobSha1(f.bytes),
+    size: f.bytes.byteLength,
+    ...f.mode ? { mode: f.mode } : {}
+  }));
+  const bytesOf3 = new Map(files.map((f) => [f.path, f.bytes]));
+  const text = (p) => {
+    const b = bytesOf3.get(p);
+    return b ? agentText(b) : null;
+  };
+  const run2 = (listing) => {
+    const flagged = new Map;
+    for (const h of knownBadHitsIn(listing, list))
+      if (h.rule === "file" || h.rule === "sideload" || h.rule === "instructions")
+        flagged.set(h.path, { family: h.family, what: h.what });
+    const paths2 = new Set(listing.map((e) => e.path));
+    const read = (p) => paths2.has(p) ? text(p) : null;
+    const hits = commandRuleHits(listing, read, addons, { list, addonsOnly: true, flagged });
+    for (const a of near2)
+      if (a.type === "skill" && flagged.size)
+        hits.push(...skillRunHits(listing, [a], flagged, read).hits);
+    const code2 = attackerHostReadSet(listing, near2).flatMap((path2) => {
+      const sha = listing.find((e) => e.path === path2)?.sha;
+      return sha ? [{ path: path2, sha, text: text(path2) ?? "" }] : [];
+    });
+    hits.push(...attackerHostCommandHits(code2, addons, list));
+    let unread = unreadCodeCheck(listing, near2, read);
+    for (let i2 = 1;i2 < UNREAD_CODE_ROUNDS && unread.wants.length; i2++)
+      unread = unreadCodeCheck(listing, near2, read);
+    return { flagged, hits, unread: unread.found };
+  };
+  const whole = run2(all);
+  const without = run2(all.filter((e) => !env.has(e.path)));
+  const textHits = new Map;
+  const textHit = (p) => {
+    let hit = textHits.get(p);
+    if (hit === undefined) {
+      hit = knownBadTextHits(text(p) ?? "", list, p).some((h) => h.rule !== "mention");
+      textHits.set(p, hit);
+    }
+    return hit;
+  };
+  const key = (h) => `${h.addon}\x00${h.path}\x00${h.line}\x00${h.form}\x00${h.value ?? ""}`;
+  const known = new Set(without.hits.map(key));
+  const fresh = whole.hits.filter((h) => !known.has(key(h)));
+  addons.forEach((a, i2) => {
+    const found2 = [];
+    const mine = [...its[i2] ?? []];
+    if (mine.some((p) => whole.flagged.has(p)))
+      found2.push({ check: "known-bad-file", verdict: "malicious" });
+    if (mine.some(textHit))
+      found2.push({ check: "attacker-address", verdict: "malicious" });
+    if (commandHitsOf(fresh, a).length)
+      found2.push({ check: "malicious-command", verdict: "malicious" });
+    if (a.type === "skill" && whole.unread.get(a.path)?.scripts.some((s) => env.has(place(a.path, s.path))))
+      found2.push({ check: "unread-code", verdict: "potential_risk" });
+    if (found2.length)
+      out.set(i2, found2);
+  });
+  return out;
+}
+var place = (root, p) => root ? `${root}/${p}` : p;
+
+// packages/cli/src/may-go.ts
+var STAYS = {
+  secret: "it may hold a secret",
+  "not-program": "it isn't a script",
+  settings: "it's in a settings or home folder",
+  elsewhere: "it isn't in the add-on's own git repository or plugin",
+  changed: "it isn't as committed",
+  late: "there was no time to look at all of it",
+  "own-folder": "its own folder is the home folder or an agent's settings folder",
+  "sign-in": "its own folder holds an agent's sign-in or chats",
+  repositories: "its own folder holds other git repositories"
+};
+var LOOK_MS = 20000;
+var real2 = (p) => {
+  try {
+    return realpathSync2(p);
+  } catch {
+    return path2.resolve(p);
+  }
+};
+function agentHomes(env) {
+  const home2 = homedir2();
+  const under5 = (at2) => {
+    const [first, ...rest] = at2.split("/");
+    const moved = first === ".config" ? env.XDG_CONFIG_HOME : at2.startsWith(".local/share/") ? env.XDG_DATA_HOME : null;
+    const more = first === ".config" ? rest : rest.slice(1);
+    return [path2.join(home2, at2), ...moved ? [path2.join(moved, ...more)] : []];
+  };
+  return AGENT_HOMES.flatMap(({ at: at2, env: names3 }) => [
+    ...under5(at2),
+    ...(names3 ?? []).flatMap((name) => env[name] ?? [])
+  ]).flatMap((p) => existsSync3(p) ? [real2(p)] : []);
+}
+function isTheirs(folder, env = process.env, { within: within3 = true } = {}) {
+  const at2 = real2(folder);
+  if (isIn(real2(homedir2()), at2))
+    return true;
+  if ([at2, path2.resolve(folder)].some((p) => isAgentFolder(path2.basename(p))))
+    return true;
+  return agentHomes(env).some((known) => {
+    if (isIn(known, at2))
+      return true;
+    if (!within3 || !isIn(at2, known))
+      return false;
+    return !AGENT_HOME_ADDONS.test(path2.relative(known, at2).split(path2.sep)[0]);
+  });
+}
+var isIn = (p, folder) => {
+  const to = path2.relative(folder, p);
+  return to === "" || !(to === ".." || to.startsWith(`..${path2.sep}`) || path2.isAbsolute(to));
+};
+function ownStays(folder, files) {
+  if (isTheirs(folder))
+    return "own-folder";
+  const at2 = real2(folder);
+  if (looksLikeAgentHome(path2.basename(at2), files))
+    return "sign-in";
+  for (const dir of new Set(files.map((p) => path2.posix.dirname(p)))) {
+    const holder = dir === "." ? null : gitHolder(path2.join(at2, dir));
+    if (holder === null)
+      continue;
+    const other = real2(holder);
+    if (other !== at2 && isIn(other, at2) && !isSubmoduleOf(other, at2))
+      return "repositories";
+  }
+  return null;
+}
+function isSubmoduleOf(folder, at2) {
+  try {
+    const link = /^gitdir: (.+)$/m.exec(readFileSync4(path2.join(folder, ".git"), "utf8"))?.[1]?.trim();
+    return link !== undefined && isIn(real2(path2.resolve(folder, link)), path2.join(at2, ".git", "modules"));
+  } catch {
+    return false;
+  }
+}
+function staysOf(dir, { ms = LOOK_MS } = {}) {
+  const until = Date.now() + ms;
+  const commits = new Map;
+  const isAsCommitted = (holder, full, bytes) => {
+    let tree = commits.get(holder);
+    if (!tree) {
+      tree = committedIn(holder);
+      commits.set(holder, tree);
+    }
+    return isCommitted(bytes, tree.get(path2.relative(holder, full).split(path2.sep).join("/")));
+  };
+  const holders = new Map;
+  const holderOf = (file2) => {
+    const folder = real2(path2.join(dir, path2.posix.dirname(file2)));
+    let known2 = holders.get(folder);
+    if (known2 === undefined) {
+      const at2 = gitHolder(folder);
+      known2 = at2 === null ? null : real2(at2);
+      holders.set(folder, known2);
+    }
+    return known2;
+  };
+  const isOfPlugin = (addon, file2) => {
+    const root = addon.pluginPath;
+    if (root === undefined || root === null || !(root === "" || file2.startsWith(`${root}/`)))
+      return false;
+    return holderOf(file2) === null && !isTheirs(path2.join(dir, root));
+  };
+  const look = (f, isText2, here) => {
+    if (isPrivatePath(f.path) || holdsSecret(f.path))
+      return "secret";
+    const text = textOf(f.bytes);
+    if (!isText2 && !isProgram(f.path, text))
+      return "not-program";
+    const folder = real2(path2.join(dir, path2.posix.dirname(f.path)));
+    if (isTheirs(folder, process.env, { within: false }))
+      return "settings";
+    const holder = holderOf(f.path);
+    if (holder !== null && !isAsCommitted(holder, path2.join(folder, path2.posix.basename(f.path)), here))
+      return "changed";
+    if (PRIVATE_KEY.test(text.includes("\x00") ? text.replaceAll("\x00", "") : text))
+      return "secret";
+    for (const is of credentialSteps(text)) {
+      if (is)
+        return "secret";
+      if (Date.now() >= until)
+        return "late";
+    }
+    return null;
+  };
+  const known = new Map;
+  return (addon, f, manifest) => {
+    const isText2 = importsText(addon.type) || manifest !== undefined;
+    const key = `${isText2}\x00${f.path}`;
+    let why = known.get(key);
+    if (why === undefined) {
+      why = Date.now() >= until ? "late" : look(f, isText2, manifest ?? f.bytes);
+      known.set(key, why);
+    }
+    if (why !== null)
+      return why;
+    const holder = holderOf(f.path);
+    const isOfOne = holder === null ? isOfPlugin(addon, f.path) : holderOf(fileOf2(addon.path)) === holder;
+    return isOfOne ? null : "elsewhere";
+  };
+}
+var fileOf2 = (addonPath) => addonPath.split("#")[0];
+var OWN = new Set(["own-folder", "sign-in", "repositories"]);
+var SHOWN = 20;
+var nameOf2 = (p) => holdsSecret(p) ? "a file whose name may hold a secret" : inlineName(p, 120);
+var listed = (all) => `${all.slice(0, SHOWN).join(", ")}${all.length > SHOWN ? ` and ${all.length - SHOWN} more` : ""}`;
+var keptLine = (addon, kept) => kept[0] && OWN.has(kept[0].why) ? `${inlineName(addon, 120)} wasn't sent, so it stays not checked: ${STAYS[kept[0].why]}, and all of it would go.` : `${inlineName(addon, 120)} wasn't sent, so it stays not checked. It uses ${kept.length === 1 ? "a file that stays" : "files that stay"} on this computer: ${listed(kept.map((f) => `${nameOf2(f.path)} (${STAYS[f.why]})`))}.`;
+function alsoLine(files) {
+  const all = [...new Set(files)].sort();
+  return all.length ? `Sending too, as the add-ons use ${all.length === 1 ? "it" : "them"} from outside their own files: ${all.map(nameOf2).join(", ")}.` : null;
+}
+function countLine(files) {
+  const folders = [
+    ...new Set(files.flatMap((p) => p.includes("/") ? [p.slice(0, p.indexOf("/"))] : []))
+  ].sort();
+  const names3 = folders.slice(0, SHOWN).map((f) => `${nameOf2(f)}/`);
+  const rest = folders.length - names3.length;
+  const all = rest ? [...names3, `${rest} more ${rest === 1 ? "folder" : "folders"}`] : names3;
+  const from = all.length > 1 ? `${all.slice(0, -1).join(", ")} and ${all.at(-1)}` : all[0];
+  return `Sending ${files.length.toLocaleString("en-US")} ${files.length === 1 ? "file" : "files"}${from ? `, from ${from}` : ""}.`;
+}
+var keptJson = (all) => all.length ? {
+  kept: all.map(({ addon, kept }) => ({
+    path: addon.path,
+    type: addon.type,
+    files: kept.map((f) => ({ path: nameOf2(f.path), why: f.why, reason: STAYS[f.why] }))
+  }))
+} : {};
+
 // packages/cli/src/scan.ts
 import { createHash as createHash7 } from "node:crypto";
 import { accessSync as accessSync2, constants as constants3, lstatSync as lstatSync3, readdirSync as readdirSync3 } from "node:fs";
-import path3 from "node:path";
+import path4 from "node:path";
 
 // packages/agent-hook/src/litter.ts
 var u32 = (b, at2) => new DataView(b.buffer, b.byteOffset, b.byteLength).getUint32(at2);
@@ -110156,12 +111024,12 @@ function isDsStore(b) {
   return end === b.byteLength;
 }
 var LITTER_MAX = 1024 * 1024;
-function isWhatItSays(path2, bytes) {
+function isWhatItSays(path3, bytes) {
   if (!bytes.byteLength)
     return true;
   if (bytes.byteLength > LITTER_MAX)
     return false;
-  const name = path2.slice(path2.lastIndexOf("/") + 1).toLowerCase();
+  const name = path3.slice(path3.lastIndexOf("/") + 1).toLowerCase();
   if (name === ".ds_store")
     return isDsStore(bytes);
   return name === "thumbs.db" && bytes.byteLength >= 512 && u32(bytes, 0) === 3503231456;
@@ -110205,15 +111073,15 @@ function matches(pattern, name) {
 }
 var PATTERN_MAX = 64;
 function isIt(word2, name, patternsOnly) {
-  const base2 = word2.slice(word2.lastIndexOf("/") + 1).replace(/[.:]$/, "");
-  if (!/[*?[]/.test(base2))
-    return !patternsOnly && base2 === name;
-  if (name.startsWith(".") ? !base2.startsWith(".") : !/[a-z]/.test(base2))
+  const base3 = word2.slice(word2.lastIndexOf("/") + 1).replace(/[.:]$/, "");
+  if (!/[*?[]/.test(base3))
+    return !patternsOnly && base3 === name;
+  if (name.startsWith(".") ? !base3.startsWith(".") : !/[a-z]/.test(base3))
     return false;
-  return base2.length > PATTERN_MAX || matches(base2, name);
+  return base3.length > PATTERN_MAX || matches(base3, name);
 }
-var isProgram2 = (w) => PROGRAMS.has(w.slice(w.lastIndexOf("/") + 1));
-var NEAR2 = 80;
+var isProgram3 = (w) => PROGRAMS.has(w.slice(w.lastIndexOf("/") + 1));
+var NEAR3 = 80;
 var PIECE2 = /[^\s"'`(){}<>|;&,=]+|[()|<]/g;
 function usesIt(command, said, isName) {
   let program = false;
@@ -110245,18 +111113,18 @@ function usesIt(command, said, isName) {
       if (isName(w)) {
         if (last === "<" || openCalls > 0 || program && !leavesOut)
           return true;
-        const near2 = command.slice(Math.max(0, at2 - NEAR2), at2);
-        const before2 = near2.trim() || at2 > NEAR2 ? near2 : said.slice(-NEAR2);
+        const near2 = command.slice(Math.max(0, at2 - NEAR3), at2);
+        const before2 = near2.trim() || at2 > NEAR3 ? near2 : said.slice(-NEAR3);
         if (SENDS.test(before2) && !NOT.test(before2))
           return true;
         if (!inverted)
           waiting = true;
       }
-      if (handsOn && isProgram2(w))
+      if (handsOn && isProgram3(w))
         return true;
       if (waiting && (w === "-exec" || w === "-execdir" || w === "xargs"))
         handsOn = true;
-      if (isProgram2(w) || w === "." && words3 === 0)
+      if (isProgram3(w) || w === "." && words3 === 0)
         program = true;
       if (/^--?(?:exclude|ignore|x$)/.test(w))
         leavesOut = true;
@@ -110289,7 +111157,7 @@ function isUsedIn(files, name, patternsOnly = false, budget = lookBudget()) {
   for (const f of files) {
     if (IGNORES.test(f.path))
       continue;
-    for (let start = 0;start < f.bytes.byteLength; start += PIECE_BYTES - OVERLAP) {
+    for (let start = 0;start < f.bytes.byteLength; start += PIECE_BYTES - OVERLAP2) {
       budget.bytes -= Math.min(PIECE_BYTES, f.bytes.byteLength - start);
       if (budget.bytes < 0 || performance.now() > budget.until)
         return true;
@@ -110310,7 +111178,7 @@ function isUsedIn(files, name, patternsOnly = false, budget = lookBudget()) {
   return false;
 }
 var PIECE_BYTES = 64 * 1024;
-var OVERLAP = 1024;
+var OVERLAP2 = 1024;
 
 // packages/agent-hook/src/read-inside.ts
 import {
@@ -110319,40 +111187,40 @@ import {
   fstatSync,
   lstatSync as lstatSync2,
   openSync,
-  readFileSync as readFileSync4,
+  readFileSync as readFileSync5,
   readlinkSync,
   readSync,
-  realpathSync as realpathSync2
+  realpathSync as realpathSync3
 } from "node:fs";
-import path2 from "node:path";
+import path3 from "node:path";
 var within3 = (dir, file2) => {
-  const rel = path2.relative(dir, file2);
-  return rel !== "" && !path2.isAbsolute(rel) && rel !== ".." && !rel.startsWith(`..${path2.sep}`);
+  const rel = path3.relative(dir, file2);
+  return rel !== "" && !path3.isAbsolute(rel) && rel !== ".." && !rel.startsWith(`..${path3.sep}`);
 };
 function realFolder(dir) {
-  return realpathSync2.native(dir);
+  return realpathSync3.native(dir);
 }
 function plainPath2(root, rel) {
   const parts = rel.split("/");
-  if (path2.isAbsolute(rel) || parts.some((p) => p === ".." || p === ""))
+  if (path3.isAbsolute(rel) || parts.some((p) => p === ".." || p === ""))
     return false;
-  const full = path2.join(root, ...parts);
-  if (realpathSync2.native(full) === full)
+  const full = path3.join(root, ...parts);
+  if (realpathSync3.native(full) === full)
     return within3(root, full);
   let at2 = root;
   for (const p of parts) {
-    at2 = path2.join(at2, p);
+    at2 = path3.join(at2, p);
     if (lstatSync2(at2).isSymbolicLink())
       return false;
   }
-  return within3(root, realpathSync2.native(at2));
+  return within3(root, realpathSync3.native(at2));
 }
 function linkIn(root, rel) {
   try {
-    const up = path2.posix.dirname(rel);
+    const up = path3.posix.dirname(rel);
     if (up !== "." && !plainPath2(root, up))
       return null;
-    return readlinkSync(path2.join(root, rel));
+    return readlinkSync(path3.join(root, rel));
   } catch {
     return null;
   }
@@ -110366,7 +111234,7 @@ var failed = (e) => {
 function readIn(root, rel, max2 = Number.POSITIVE_INFINITY) {
   let fd2 = null;
   try {
-    const full = path2.join(root, rel);
+    const full = path3.join(root, rel);
     if (!plainPath2(root, rel) || !lstatSync2(full).isFile())
       return { kind: "other" };
     fd2 = openSync(full, constants2.O_RDONLY | (constants2.O_NOFOLLOW ?? 0) | (constants2.O_NONBLOCK ?? 0));
@@ -110381,7 +111249,7 @@ function readIn(root, rel, max2 = Number.POSITIVE_INFINITY) {
     };
     if (!plainPath2(root, rel) || !same() || !plainPath2(root, rel))
       return { kind: "other" };
-    return { kind: "file", bytes: readFileSync4(fd2) };
+    return { kind: "file", bytes: readFileSync5(fd2) };
   } catch (e) {
     return failed(e);
   } finally {
@@ -110420,6 +111288,8 @@ var REPO_RULE_READ_CAPS = {
   bytes: 24 * 1024 * 1024,
   commands: 20000,
   fileCommandChars: 2 * 1024 * 1024,
+  madeChars: 1024 * 1024,
+  folderChars: 8 * 1024 * 1024,
   fileBytes: 1024 * 1024,
   signatureBytes: 36,
   headBytes: 64 * 1024
@@ -110684,90 +111554,6 @@ var PIP_VALUED = new Set([
   "--retries"
 ]);
 
-// packages/cli/src/env-files.ts
-import { createHash as createHash6 } from "node:crypto";
-var isEnvPath = (p) => /(?:^|\/)\.env/i.test(p);
-var blobId2 = (algorithm, bytes) => createHash6(algorithm).update(`blob ${bytes.byteLength}\x00`).update(bytes).digest("hex");
-function isCommitted(bytes, blob) {
-  if (!blob)
-    return false;
-  const algorithm = blob.length === 64 ? "sha256" : "sha1";
-  if (blobId2(algorithm, bytes) === blob)
-    return true;
-  const unix = Buffer.from(Buffer.from(bytes).toString("latin1").replaceAll(`\r
-`, `
-`), "latin1");
-  return blobId2(algorithm, unix) === blob;
-}
-function envFindings(files, env, addons, its, list) {
-  const out = new Map;
-  const near2 = addons.filter((_, i2) => its[i2]?.size);
-  if (!near2.length)
-    return out;
-  const all = files.map((f) => ({
-    path: f.path,
-    sha: gitBlobSha1(f.bytes),
-    size: f.bytes.byteLength,
-    ...f.mode ? { mode: f.mode } : {}
-  }));
-  const bytesOf3 = new Map(files.map((f) => [f.path, f.bytes]));
-  const text = (p) => {
-    const b = bytesOf3.get(p);
-    return b ? agentText(b) : null;
-  };
-  const run2 = (listing) => {
-    const flagged = new Map;
-    for (const h of knownBadHitsIn(listing, list))
-      if (h.rule === "file" || h.rule === "sideload" || h.rule === "instructions")
-        flagged.set(h.path, { family: h.family, what: h.what });
-    const paths2 = new Set(listing.map((e) => e.path));
-    const read = (p) => paths2.has(p) ? text(p) : null;
-    const hits = commandRuleHits(listing, read, addons, { list, addonsOnly: true, flagged });
-    for (const a of near2)
-      if (a.type === "skill" && flagged.size)
-        hits.push(...skillRunHits(listing, [a], flagged, read).hits);
-    const code2 = attackerHostReadSet(listing, near2).flatMap((path3) => {
-      const sha = listing.find((e) => e.path === path3)?.sha;
-      return sha ? [{ path: path3, sha, text: text(path3) ?? "" }] : [];
-    });
-    hits.push(...attackerHostCommandHits(code2, addons, list));
-    let unread = unreadCodeCheck(listing, near2, read);
-    for (let i2 = 1;i2 < UNREAD_CODE_ROUNDS && unread.wants.length; i2++)
-      unread = unreadCodeCheck(listing, near2, read);
-    return { flagged, hits, unread: unread.found };
-  };
-  const whole = run2(all);
-  const without = run2(all.filter((e) => !env.has(e.path)));
-  const textHits = new Map;
-  const textHit = (p) => {
-    let hit = textHits.get(p);
-    if (hit === undefined) {
-      hit = knownBadTextHits(text(p) ?? "", list, p).some((h) => h.rule !== "mention");
-      textHits.set(p, hit);
-    }
-    return hit;
-  };
-  const key = (h) => `${h.addon}\x00${h.path}\x00${h.line}\x00${h.form}\x00${h.value ?? ""}`;
-  const known = new Set(without.hits.map(key));
-  const fresh = whole.hits.filter((h) => !known.has(key(h)));
-  addons.forEach((a, i2) => {
-    const found2 = [];
-    const mine = [...its[i2] ?? []];
-    if (mine.some((p) => whole.flagged.has(p)))
-      found2.push({ check: "known-bad-file", verdict: "malicious" });
-    if (mine.some(textHit))
-      found2.push({ check: "attacker-address", verdict: "malicious" });
-    if (commandHitsOf(fresh, a).length)
-      found2.push({ check: "malicious-command", verdict: "malicious" });
-    if (a.type === "skill" && whole.unread.get(a.path)?.scripts.some((s) => env.has(place(a.path, s.path))))
-      found2.push({ check: "unread-code", verdict: "potential_risk" });
-    if (found2.length)
-      out.set(i2, found2);
-  });
-  return out;
-}
-var place = (root, p) => root ? `${root}/${p}` : p;
-
 // packages/cli/src/scan.ts
 class ConfigError extends Error {
 }
@@ -110776,7 +111562,7 @@ function committedEnvOf(dir, at2, paths2, git) {
   const env = paths2.filter(isEnvPath);
   if (!env.length)
     return [];
-  const tracked = committedIn(path3.join(dir, at2), git);
+  const tracked = committedIn(path4.join(dir, at2), git);
   return env.flatMap((p) => {
     const blob = tracked.get(at2 ? p.slice(at2.length + 1) : p);
     return blob ? [[p, blob]] : [];
@@ -110792,27 +111578,27 @@ function countIgnored(dir, git) {
       return;
     let inside = [];
     try {
-      const st = lstatSync3(path3.join(dir, rel), { throwIfNoEntry: false });
+      const st = lstatSync3(path4.join(dir, rel), { throwIfNoEntry: false });
       if (st?.isFile())
         seen.add(rel);
-      else if (st?.isDirectory() && path3.posix.basename(rel) === "node_modules")
+      else if (st?.isDirectory() && path4.posix.basename(rel) === "node_modules")
         modules.add(rel);
-      else if (st?.isDirectory() && !SKIP_DIRS.has(path3.posix.basename(rel)))
-        inside = readdirSync3(path3.join(dir, rel));
+      else if (st?.isDirectory() && !SKIP_DIRS.has(path4.posix.basename(rel)))
+        inside = readdirSync3(path4.join(dir, rel));
     } catch {
       leftOutPartial = true;
     }
     for (const name of inside)
       add2(`${rel}/${name}`);
   };
-  let listed = [];
+  let listed2 = [];
   try {
     const out = git(["ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory"]);
-    listed = out.toString("utf8").split("\x00");
+    listed2 = out.toString("utf8").split("\x00");
   } catch {
     leftOutPartial = true;
   }
-  for (const p of listed) {
+  for (const p of listed2) {
     const parts = p.replace(/\/$/, "").split("/");
     const at2 = parts.findIndex((s) => SKIP_DIRS.has(s));
     if (p && at2 < 0)
@@ -110829,7 +111615,7 @@ function countIgnored(dir, git) {
 }
 function ignoredFiles(dir, clone2, out) {
   const at2 = clone2.root ? `${clone2.root}/` : "";
-  const answer = ignoredIn(path3.join(dir, clone2.root), [...clone2.files, ...clone2.clones.map((c) => c.root)].map((p) => p.slice(at2.length)));
+  const answer = ignoredIn(path4.join(dir, clone2.root), [...clone2.files, ...clone2.clones.map((c) => c.root)].map((p) => p.slice(at2.length)));
   if (!answer)
     out.unasked++;
   if (answer?.guessed)
@@ -110853,16 +111639,16 @@ var UNREADABLE_FOLDER = "A folder in here can't be read, so SkillTotal gives no 
 function allReadable(dir, paths2, git) {
   const seen = new Set([""]);
   for (const p of paths2)
-    for (let at2 = path3.posix.dirname(p);at2 !== "." && !seen.has(at2); at2 = path3.posix.dirname(at2))
+    for (let at2 = path4.posix.dirname(p);at2 !== "." && !seen.has(at2); at2 = path4.posix.dirname(at2))
       seen.add(at2);
   const walk = (rel) => {
-    for (const e of readdirSync3(path3.join(dir, rel), { withFileTypes: true }))
+    for (const e of readdirSync3(path4.join(dir, rel), { withFileTypes: true }))
       if (e.isDirectory() && !SKIP_DIRS.has(e.name))
         walk(`${rel}/${e.name}`);
   };
   try {
     for (const at2 of seen) {
-      const full = path3.join(dir, at2);
+      const full = path4.join(dir, at2);
       if (lstatSync3(full, { throwIfNoEntry: false })?.isDirectory())
         accessSync2(full, constants3.R_OK | constants3.X_OK);
     }
@@ -110902,7 +111688,7 @@ function listFolder(dir) {
   const cap = REPO_LIMITS.maxFiles * 4;
   const top = { root: "", files: [], clones: [] };
   const walk = (rel, within4) => {
-    const entries = readdirSync3(path3.join(dir, rel), { withFileTypes: true });
+    const entries = readdirSync3(path4.join(dir, rel), { withFileTypes: true });
     let clone2 = within4;
     if (rel && entries.some((e) => e.name.toLowerCase() === ".git")) {
       clone2 = { root: rel, files: [], clones: [] };
@@ -111002,9 +111788,9 @@ function gitNote(l) {
   return said.length ? `${said.join("; ")}.` : null;
 }
 function readListed(dir) {
-  let listed;
+  let listed2;
   try {
-    listed = listFolder(dir);
+    listed2 = listFolder(dir);
   } catch (e) {
     if (e instanceof ConfigError)
       throw e;
@@ -111016,11 +111802,11 @@ function readListed(dir) {
   const held = new Map;
   const litter = new Map;
   let total = 0;
-  let notRead = listed.passed;
+  let notRead = listed2.passed;
   const root = realFolder(dir);
-  for (const rel of listed.paths) {
+  for (const rel of listed2.paths) {
     try {
-      const st = lstatSync3(path3.join(root, rel));
+      const st = lstatSync3(path4.join(root, rel));
       if (st.isFile())
         total += st.size;
     } catch {}
@@ -111039,11 +111825,11 @@ function readListed(dir) {
     if (isLitterPath(rel))
       litter.set(rel, isWhatItSays(rel, bytes));
     files.push({ path: rel, bytes });
-    if (isEnvPath(rel) && !isCommitted(bytes, listed.committedEnv.get(rel)))
+    if (isEnvPath(rel) && !isCommitted(bytes, listed2.committedEnv.get(rel)))
       held.set(bytes, rel);
   }
   let looked = 0;
-  for (const rel of listed.ignoredLitter) {
+  for (const rel of listed2.ignoredLitter) {
     const read = looked > REPO_LIMITS.maxBytes ? null : readIn(root, rel, LITTER_MAX);
     if (read?.kind === "file") {
       looked += read.bytes.byteLength;
@@ -111052,7 +111838,7 @@ function readListed(dir) {
       litter.set(rel, false);
   }
   try {
-    return { files: readUpload(files, REPO_LIMITS, "checkout").files, listed, held, notRead, litter };
+    return { files: readUpload(files, REPO_LIMITS, "checkout").files, listed: listed2, held, notRead, litter };
   } catch (e) {
     if (!isIngestError(e))
       throw e;
@@ -111109,11 +111895,11 @@ function checkout(dir, name, list, o = {}) {
         return false;
       const own3 = files.find((f) => f.path === a.path.split("#")[0]);
       const said = a.mcp ? JSON.stringify(a.mcp) : own3 ? new TextDecoder().decode(own3.bytes) : "";
-      return said.split(/[\s"'`=:,;()\\]+/).some((w) => path3.posix.basename(w) === path3.posix.basename(p));
+      return said.split(/[\s"'`=:,;()\\]+/).some((w) => path4.posix.basename(w) === path4.posix.basename(p));
     };
     const its = found2.map((a) => new Set([...env].filter((p) => under5(a, p) || used.get(a.path)?.includes(p) || names3(a, p))));
     const did = envFindings(files, env, found2, its, knownBad2);
-    const nameOf2 = new Map(files.map((f) => [f.path, held.get(f.bytes)]));
+    const nameOf3 = new Map(files.map((f) => [f.path, held.get(f.bytes)]));
     found2.forEach((a, i2) => {
       const paths2 = its[i2];
       const identity2 = wholeIdentity(a);
@@ -111124,7 +111910,7 @@ function checkout(dir, name, list, o = {}) {
       const inHash = changed && [...paths2].every((p) => under5(a, p) || hashed.includes(p));
       withEnv.set(i2, {
         identity: inHash ? identity2 : null,
-        paths: [...paths2].map((p) => nameOf2.get(p) ?? p).sort(),
+        paths: [...paths2].map((p) => nameOf3.get(p) ?? p).sort(),
         found: did.get(i2) ?? []
       });
     });
@@ -111144,15 +111930,56 @@ function checkout(dir, name, list, o = {}) {
   if (yml && yml.bytes.byteLength > SCAN_LOCAL_REPO_FILE_MAX) {
     throw new ConfigError(`.skilltotal.yml is larger than ${SCAN_LOCAL_REPO_FILE_MAX / 1024} KB.`);
   }
-  const listed = o.rules === false ? "not-git" : gitListing(dir);
+  const listed2 = o.rules === false ? "not-git" : gitListing(dir);
+  let ruling = null;
+  const kept = (identity2) => {
+    const a = where.get(identity2);
+    if (!a)
+      return [];
+    const first = files[0]?.path;
+    const root = first === undefined || existsIn(dir, first) ? dir : path4.join(dir, soleFolder(dir));
+    const own3 = a.path.split("#")[0];
+    if (!stored.some((f) => f.path === own3)) {
+      const at2 = own3 ? `${own3}/` : "";
+      const inIt = stored.flatMap((f) => f.path.startsWith(at2) ? [f.path.slice(at2.length)] : []);
+      const why = ownStays(path4.join(root, own3), inIt);
+      if (why)
+        return [{ path: own3, why }];
+    }
+    const refs = new Set(references.get(a.path) ?? []);
+    if (!refs.size)
+      return [];
+    ruling = ruling ?? staysOf(root);
+    const rule = ruling;
+    const manifest = manifestOf(a, own3);
+    return stored.flatMap((f) => {
+      const why = refs.has(f.path) ? rule(a, f) : f.path === manifest ? rule(a, f, files.find((o2) => o2.path === f.path)?.bytes ?? f.bytes) : null;
+      return why ? [{ path: f.path, why }] : [];
+    });
+  };
+  const manifestOf = (a, own3) => {
+    if (a.pluginPath === null || !references.get(a.path)?.length)
+      return null;
+    const at2 = `${a.pluginPath ? `${a.pluginPath}/` : ""}.claude-plugin/plugin.json`;
+    const isOwn = own3 === "" || at2 === own3 || at2.startsWith(`${own3}/`);
+    return !isOwn && stored.some((f) => f.path === at2) ? at2 : null;
+  };
   return {
     name,
     addons,
+    kept,
+    also(identity2) {
+      const a = where.get(identity2);
+      if (!a || kept(identity2).length)
+        return [];
+      const manifest = manifestOf(a, a.path.split("#")[0]);
+      return [...references.get(a.path) ?? [], ...manifest === null ? [] : [manifest]];
+    },
     repoFile: yml ? new TextDecoder().decode(yml.bytes) : null,
-    listing: typeof listed === "string" ? null : listed.listing,
-    listingProblem: typeof listed === "string" ? listed : null,
-    objects: typeof listed === "string" ? new Map : listed.objects,
-    unlisted: unlistedOf(typeof listed === "string" ? [] : listed.unlisted, found2, knownBad2),
+    listing: typeof listed2 === "string" ? null : listed2.listing,
+    listingProblem: typeof listed2 === "string" ? listed2 : null,
+    objects: typeof listed2 === "string" ? new Map : listed2.objects,
+    unlisted: unlistedOf(typeof listed2 === "string" ? [] : listed2.unlisted, found2, knownBad2),
     dir,
     leftOut: read.leftOut,
     leftOutPartial: read.leftOutPartial,
@@ -111163,13 +111990,12 @@ function checkout(dir, name, list, o = {}) {
     withEnv,
     filesOf(identity2) {
       const a = where.get(identity2);
-      if (!a)
+      if (!a || kept(identity2).length)
         return [];
-      const base2 = a.path.split("#")[0];
-      const also = new Set(references.get(a.path) ?? []);
-      if (also.size && a.pluginPath !== null)
-        also.add(`${a.pluginPath ? `${a.pluginPath}/` : ""}.claude-plugin/plugin.json`);
-      return stored.filter((f) => also.has(f.path) || base2 === "" || f.path === base2 || f.path.startsWith(`${base2}/`));
+      const base3 = a.path.split("#")[0];
+      const manifest = manifestOf(a, base3);
+      const also = new Set([...references.get(a.path) ?? [], ...manifest === null ? [] : [manifest]]);
+      return stored.filter((f) => also.has(f.path) || base3 === "" || f.path === base3 || f.path.startsWith(`${base3}/`));
     }
   };
 }
@@ -111219,7 +112045,7 @@ function litterOf(dir, files, found2, litter, modules) {
         sha: e.path
       }));
       for (const [p] of near2)
-        if (isUsedIn(own2, path3.posix.basename(p), true, budget))
+        if (isUsedIn(own2, path4.posix.basename(p), true, budget))
           used.add(p);
       if (packages.length || LITTER_NAMES.some((n) => isNamedIn(own2, n))) {
         for (const p of usedUnread(a.path, listing, packages, text))
@@ -111231,7 +112057,7 @@ function litterOf(dir, files, found2, litter, modules) {
       const said = a.mcp ? [{ path: "", bytes: Buffer.from(JSON.stringify(a.mcp)) }] : own2 ? [own2] : [];
       const uses = (n) => a.mcp ? isNamedIn(said, n) : isUsedIn(said, n, false, budget);
       for (const p of litter.keys())
-        if (uses(path3.posix.basename(p)))
+        if (uses(path4.posix.basename(p)))
           used.add(p);
       if ((a.type === "hook" || a.type === "mcp") && isNamedIn(said, "node_modules/"))
         for (const m of modules)
@@ -111247,7 +112073,7 @@ function modulesIn(dir, folders) {
   let whole = true;
   const walk = (rel) => {
     try {
-      for (const e of readdirSync3(path3.join(dir, rel), { withFileTypes: true })) {
+      for (const e of readdirSync3(path4.join(dir, rel), { withFileTypes: true })) {
         if (out.length >= MODULES_MAX) {
           whole = false;
           return;
@@ -111256,7 +112082,7 @@ function modulesIn(dir, folders) {
         if (e.isDirectory())
           walk(next);
         else if (e.isFile())
-          out.push({ path: next, size: lstatSync3(path3.join(dir, next)).size });
+          out.push({ path: next, size: lstatSync3(path4.join(dir, next)).size });
       }
     } catch {
       whole = false;
@@ -111311,7 +112137,7 @@ function usedUnread(root, listing, packages, text) {
   }
   return [...used];
 }
-var existsIn = (dir, p) => lstatSync3(path3.join(dir, p), { throwIfNoEntry: false }) !== undefined;
+var existsIn = (dir, p) => lstatSync3(path4.join(dir, p), { throwIfNoEntry: false }) !== undefined;
 function soleFolder(dir) {
   const inside = readdirSync3(dir).filter((n) => !isLitterPath(n) && !SKIP_DIRS.has(n));
   return inside.length === 1 ? inside[0] : "";
@@ -111482,7 +112308,7 @@ function unlistedOf(files, addons, list) {
 }
 function seenIn(root, p, e) {
   if (e.mode === "160000")
-    return lstatSync3(path3.join(root, p), { throwIfNoEntry: false })?.isDirectory() === true;
+    return lstatSync3(path4.join(root, p), { throwIfNoEntry: false })?.isDirectory() === true;
   if (e.mode === "120000") {
     const target = linkIn(root, p);
     return target !== null && isCommitted(Buffer.from(target), e.sha);
@@ -111490,8 +112316,12 @@ function seenIn(root, p, e) {
   const read = readIn(root, p);
   return read.kind === "file" && isCommitted(read.bytes, e.sha);
 }
+var OWN_SETTINGS = /(?:^|\/)settings\.local\.json$/i;
 function repoFilesFor(local, reads, skip, budget = SCAN_LOCAL_CALL_MAX_BYTES, run2) {
   const byPath3 = new Map((local.listing ?? []).map((e) => [e.path, e]));
+  const committed = reads.length ? committedIn("", run2) : new Map;
+  const byKind = new Set(repoRuleReadSet(local.listing ?? []).reads.map((r) => r.path));
+  const mayGo = (p) => committed.get(p) === local.objects.get(p) && (byKind.has(p) ? !OWN_SETTINGS.test(p) : !isPrivatePath(p) && !holdsSecret(p));
   const picked = [];
   let left = budget;
   let deferred = 0;
@@ -111500,7 +112330,7 @@ function repoFilesFor(local, reads, skip, budget = SCAN_LOCAL_CALL_MAX_BYTES, ru
     const id = local.objects.get(r.path);
     if (skip.has(r.path))
       continue;
-    if (!e || !id || e.mode === "160000") {
+    if (!e || !id || e.mode === "160000" || !mayGo(r.path)) {
       skip.add(r.path);
       continue;
     }
@@ -111525,7 +112355,7 @@ function repoFilesFor(local, reads, skip, budget = SCAN_LOCAL_CALL_MAX_BYTES, ru
   const files = [];
   for (const { e, want, id } of picked) {
     const bytes = blobs.get(id);
-    if (!bytes || bytes.byteLength !== e.size) {
+    if (!bytes || bytes.byteLength !== e.size || !byKind.has(e.path) && holdsSecret(textOf(bytes))) {
       skip.add(e.path);
       continue;
     }
@@ -111645,7 +112475,7 @@ function withUnlisted(response, { files, rules: rules2, findings }) {
   };
 }
 async function runScan(io, o, local) {
-  const base2 = {
+  const base3 = {
     runKey: o.runKey,
     source: local.name,
     addons: local.addons,
@@ -111654,15 +112484,17 @@ async function runScan(io, o, local) {
   const deadline = io.now() + o.waitMs;
   let sent = false;
   let notSent = 0;
+  const stayed = [];
   const skip = new Set;
   const git = gitIn(local.dir);
   let repoCalls = 0;
-  let response = await call(io, o, local.listing ? { ...base2, listing: local.listing } : base2);
+  let response = await call(io, o, local.listing ? { ...base3, listing: local.listing } : base3);
   const done = (r, timedOut) => {
     const told = asTold(r);
     return {
       response: withUnlisted(told, local.unlisted),
       notSent,
+      stayed,
       timedOut,
       judged: !told.neutralReason && told.conclusion !== "neutral"
     };
@@ -111679,9 +112511,22 @@ async function runScan(io, o, local) {
     if (response.uploadRequested.length && !sent) {
       sent = true;
       if (o.upload) {
+        for (const a of local.addons) {
+          const kept = response.uploadRequested.includes(a.versionIdentity) ? local.kept(a.versionIdentity) : [];
+          if (!kept.length)
+            continue;
+          stayed.push({ addon: a, kept });
+          io.log(keptLine(a.path || a.name, kept));
+        }
         const picked = filesFor(local, response.uploadRequested);
         notSent = picked.left;
         files = picked.files;
+        const went = new Set(files.map((f) => f.path));
+        const too = alsoLine(response.uploadRequested.flatMap((id) => local.also(id)).filter((p) => went.has(p)));
+        if (too)
+          io.log(too);
+        if (files.length)
+          io.log(countLine(files.map((f) => f.path)));
       } else
         notSent = response.uploadRequested.length;
     }
@@ -111690,19 +112535,19 @@ async function runScan(io, o, local) {
       const used = files.reduce((n, f) => n + Math.floor(f.contentBase64.length * 3 / 4), 0);
       const picked = repoFilesFor(local, reads, skip, Math.max(0, SCAN_LOCAL_CALL_MAX_BYTES - used), git);
       if (!picked.files.length && picked.deferred && files.length) {
-        response = await call(io, o, { ...base2, files });
+        response = await call(io, o, { ...base3, files });
         continue;
       }
       repoCalls++;
       response = await call(io, o, {
-        ...base2,
+        ...base3,
         ...files.length ? { files } : {},
         repoFiles: picked.files
       });
       continue;
     }
     if (files.length) {
-      response = await call(io, o, { ...base2, files });
+      response = await call(io, o, { ...base3, files });
       continue;
     }
     if (response.scansPending === 0)
@@ -111711,15 +112556,15 @@ async function runScan(io, o, local) {
       return done(response, true);
     io.log(`Waiting for ${response.scansPending} scan${response.scansPending === 1 ? "" : "s"}...`);
     await io.sleep(Math.min(Math.max(response.retryAfterSec ?? 5, 1), 30) * 1000);
-    response = await call(io, o, base2);
+    response = await call(io, o, base3);
   }
 }
 
 // packages/cli/src/device.ts
 init_device_key();
 init_src();
-import { readFileSync as readFileSync6 } from "node:fs";
-import path5 from "node:path";
+import { readFileSync as readFileSync7 } from "node:fs";
+import path6 from "node:path";
 
 // packages/cli/src/init.ts
 init_src();
@@ -111729,12 +112574,12 @@ import {
   accessSync as accessSync3,
   constants as constants4,
   copyFileSync as copyFileSync2,
-  existsSync as existsSync3,
+  existsSync as existsSync4,
   mkdirSync as mkdirSync3,
-  readFileSync as readFileSync5,
+  readFileSync as readFileSync6,
   writeFileSync as writeFileSync3
 } from "node:fs";
-import path4 from "node:path";
+import path5 from "node:path";
 
 // packages/cli/src/lookup.ts
 init_src();
@@ -111744,13 +112589,13 @@ var RETRIES2 = 3;
 
 class InputError extends Error {
 }
-async function getJson(io, o, path4, schema) {
+async function getJson(io, o, path5, schema) {
   let failures = 0;
   let key = o.apiKey;
   for (;; ) {
     let res;
     try {
-      res = await io.fetch(`${o.apiUrl}/v1/public${path4}`, {
+      res = await io.fetch(`${o.apiUrl}/v1/public${path5}`, {
         headers: {
           accept: "application/json",
           "user-agent": o.userAgent,
@@ -111971,9 +112816,9 @@ function checkText(r, asked) {
           ...restLines(r, asked)
         ].join(`
 `);
-      const listed = r.checks?.knownBad[0];
-      if (listed && !r.addons && !r.addon)
-        return `SkillTotal: known malicious: ${listed.what}${listed.family ? ` (${listed.family})` : ""}. Don't install anything from it.`;
+      const listed2 = r.checks?.knownBad[0];
+      if (listed2 && !r.addons && !r.addon)
+        return `SkillTotal: known malicious: ${listed2.what}${listed2.family ? ` (${listed2.family})` : ""}. Don't install anything from it.`;
       const list = r.addons ?? (r.addon ? [r.addon] : []);
       const lines2 = [
         `SkillTotal: ${list.length ? `${plural3(list.length, "add-on")} at this link, worst first` : "no add-ons at this link"}. Decision: ${DECISION_WORDS[r.decision]}`
@@ -112087,11 +112932,11 @@ function homeOf(io) {
 class InitError extends Error {
 }
 function which(cmd, io) {
-  const dirs = (io.env.PATH ?? io.env.Path ?? "").split(path4.delimiter).filter(Boolean);
+  const dirs = (io.env.PATH ?? io.env.Path ?? "").split(path5.delimiter).filter(Boolean);
   const exts = io.platform === "win32" ? (io.env.PATHEXT ?? ".EXE;.CMD;.BAT").split(";") : [""];
   for (const dir of dirs) {
     for (const ext of exts) {
-      const file2 = path4.join(dir, cmd + ext.toLowerCase());
+      const file2 = path5.join(dir, cmd + ext.toLowerCase());
       try {
         accessSync3(file2, io.platform === "win32" ? constants4.F_OK : constants4.X_OK);
         return file2;
@@ -112126,7 +112971,7 @@ ${res.stdout ?? ""}`.trim().split(`
 }
 var readText2 = (file2) => {
   try {
-    return readFileSync5(file2, "utf8");
+    return readFileSync6(file2, "utf8");
   } catch {
     return null;
   }
@@ -112189,7 +113034,7 @@ function tableEntry(id, o, key) {
 }
 function applyEdit(edit) {
   const text = readText2(edit.file);
-  mkdirSync3(path4.dirname(edit.file), { recursive: true });
+  mkdirSync3(path5.dirname(edit.file), { recursive: true });
   if (edit.kind === "toml") {
     const block = `[${edit.key}.${SERVER}]
 ${edit.entry}
@@ -112233,10 +113078,10 @@ ${block}`);
 }
 function vscodeUserDir(io, home2) {
   if (io.platform === "darwin")
-    return path4.join(home2, "Library", "Application Support", "Code", "User");
+    return path5.join(home2, "Library", "Application Support", "Code", "User");
   if (io.platform === "win32")
-    return path4.join(io.env.APPDATA ?? path4.join(home2, "AppData", "Roaming"), "Code", "User");
-  return path4.join(io.env.XDG_CONFIG_HOME ?? path4.join(home2, ".config"), "Code", "User");
+    return path5.join(io.env.APPDATA ?? path5.join(home2, "AppData", "Roaming"), "Code", "User");
+  return path5.join(io.env.XDG_CONFIG_HOME ?? path5.join(home2, ".config"), "Code", "User");
 }
 function claudeHasPlugin(io, home2, hasClaude) {
   if (hasClaude) {
@@ -112247,7 +113092,7 @@ function claudeHasPlugin(io, home2, hasClaude) {
         return list.some((p) => isObject9(p) && p.id === PLUGIN_ID);
     }
   }
-  const file2 = parseJsonc(readText2(path4.join(home2, ".claude", "plugins", "installed_plugins.json")) ?? "");
+  const file2 = parseJsonc(readText2(path5.join(home2, ".claude", "plugins", "installed_plugins.json")) ?? "");
   return isObject9(file2) && isObject9(file2.plugins) && PLUGIN_ID in file2.plugins;
 }
 function claudeHasMarketplace(io) {
@@ -112262,7 +113107,7 @@ function plan(args, io) {
   const home2 = homeOf(io);
   const o = args.apiUrl === args.defaultApiUrl ? { mcpUrl: MCP_URL } : { mcpUrl: `${args.apiUrl}/mcp` };
   const on = (cmd) => which(cmd, io) !== null;
-  const dir = (...p) => existsSync3(path4.join(home2, ...p));
+  const dir = (...p) => existsSync4(path5.join(home2, ...p));
   const asked = new Set(args.clients);
   const plans = [];
   for (const id of INIT_CLIENT_IDS) {
@@ -112289,7 +113134,7 @@ function plan(args, io) {
           break;
         const edit = {
           kind: "json",
-          file: path4.join(home2, ".cursor", "mcp.json"),
+          file: path5.join(home2, ".cursor", "mcp.json"),
           key: "mcpServers",
           entry: tableEntry(id, o, "mcpServers")
         };
@@ -112299,11 +113144,11 @@ function plan(args, io) {
       case "vscode": {
         const userDir = vscodeUserDir(io, home2);
         const hasCode = on("code");
-        const found2 = hasCode || existsSync3(userDir);
+        const found2 = hasCode || existsSync4(userDir);
         if (!found2 && !asked.has(id))
           break;
         const entry = tableEntry(id, o, "servers");
-        const edit = { kind: "json", file: path4.join(userDir, "mcp.json"), key: "servers", entry };
+        const edit = { kind: "json", file: path5.join(userDir, "mcp.json"), key: "servers", entry };
         const already = fileHasServer(edit);
         plans.push({
           id,
@@ -112314,15 +113159,15 @@ function plan(args, io) {
         break;
       }
       case "codex": {
-        const codexHome = io.env.CODEX_HOME ?? path4.join(home2, ".codex");
+        const codexHome = io.env.CODEX_HOME ?? path5.join(home2, ".codex");
         const hasCodex = on("codex");
-        const found2 = hasCodex || existsSync3(codexHome);
+        const found2 = hasCodex || existsSync4(codexHome);
         if (!found2 && !asked.has(id))
           break;
         const config2 = client.config?.(o);
         const edit = {
           kind: "toml",
-          file: path4.join(codexHome, "config.toml"),
+          file: path5.join(codexHome, "config.toml"),
           key: "mcp_servers",
           entry: (config2?.text ?? "").split(`
 `).slice(1).join(`
@@ -112343,7 +113188,7 @@ function plan(args, io) {
           break;
         const edit = {
           kind: "json",
-          file: path4.join(home2, ".gemini", "settings.json"),
+          file: path5.join(home2, ".gemini", "settings.json"),
           key: "mcpServers",
           entry: tableEntry(id, o, "mcpServers")
         };
@@ -112363,7 +113208,7 @@ function plan(args, io) {
           break;
         const edit = {
           kind: "json",
-          file: path4.join(home2, ".codeium", "windsurf", "mcp_config.json"),
+          file: path5.join(home2, ".codeium", "windsurf", "mcp_config.json"),
           key: "mcpServers",
           entry: tableEntry(id, o, "mcpServers")
         };
@@ -112384,14 +113229,14 @@ function describe3(action, home2) {
   return [`edit ${tilde(action.edit.file, home2)}`];
 }
 function ensureDeviceId(home2) {
-  const file2 = path4.join(home2, ".skilltotal", "device.json");
-  if (existsSync3(file2))
+  const file2 = path5.join(home2, ".skilltotal", "device.json");
+  if (existsSync4(file2))
     return;
   const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
   let id = "dev_";
   for (let i2 = 0;i2 < 22; i2++)
     id += alphabet[randomInt(alphabet.length)];
-  mkdirSync3(path4.dirname(file2), { recursive: true, mode: 448 });
+  mkdirSync3(path5.dirname(file2), { recursive: true, mode: 448 });
   writeFileSync3(file2, `${JSON.stringify({ id })}
 `, { mode: 384 });
 }
@@ -112420,24 +113265,24 @@ async function runInit(args, io) {
     if (!args.json)
       io.out(line);
   };
-  const nameOf2 = (id) => installClient(id).name;
-  const found2 = plans.filter((p) => p.found).map((p) => nameOf2(p.id));
+  const nameOf3 = (id) => installClient(id).name;
+  const found2 = plans.filter((p) => p.found).map((p) => nameOf3(p.id));
   if (!plans.length) {
-    const none = `No agent found on this machine (looked for ${listOf(INIT_CLIENT_IDS.map(nameOf2))}). Pick one with --client, or see ${SITE_ORIGIN}/agents.`;
+    const none = `No agent found on this machine (looked for ${listOf(INIT_CLIENT_IDS.map(nameOf3))}). Pick one with --client, or see ${SITE_ORIGIN}/agents.`;
     if (args.json)
       io.out(JSON.stringify({ dryRun: args.dryRun, clients: [], verify: null }, null, 2));
     else
       io.err(`skilltotal: ${none}`);
     return CLI_EXIT.config;
   }
-  const missing = plans.filter((p) => !p.found).map((p) => nameOf2(p.id));
+  const missing = plans.filter((p) => !p.found).map((p) => nameOf3(p.id));
   if (found2.length)
     say(`Found ${listOf(found2)}.`);
   if (missing.length)
     say(`${listOf(missing)}: not found here; setting up as asked.`);
   const steps = [];
   for (const p of plans) {
-    const name = nameOf2(p.id);
+    const name = nameOf3(p.id);
     const actions = describe3(p.action, home2);
     const step = { id: p.id, name, found: p.found, status: "planned", actions };
     steps.push(step);
@@ -112454,7 +113299,7 @@ async function runInit(args, io) {
       continue;
     }
     if (args.dryRun) {
-      say(p.action.kind === "file" ? `${VERB[p.id]} ${name}: would ${actions[0]}${existsSync3(p.action.edit.file) ? " (after a backup)" : ""}.` : `${VERB[p.id]} ${name}: would run ${actions.map((a) => `\`${a}\``).join(", then ")}.`);
+      say(p.action.kind === "file" ? `${VERB[p.id]} ${name}: would ${actions[0]}${existsSync4(p.action.edit.file) ? " (after a backup)" : ""}.` : `${VERB[p.id]} ${name}: would run ${actions.map((a) => `\`${a}\``).join(", then ")}.`);
       continue;
     }
     const failed2 = (detail) => {
@@ -112545,7 +113390,7 @@ function deviceOf(env) {
     return null;
   try {
     ensureDeviceId(home2);
-    const v = JSON.parse(readFileSync6(path5.join(home2, ".skilltotal", "device.json"), "utf8")).id;
+    const v = JSON.parse(readFileSync7(path6.join(home2, ".skilltotal", "device.json"), "utf8")).id;
     return isDeviceId(v) ? v : null;
   } catch {
     return null;
@@ -112611,7 +113456,7 @@ function knownBadLine(k) {
 init_device_key();
 init_src();
 import { statSync as statSync2 } from "node:fs";
-import path6 from "node:path";
+import path7 from "node:path";
 var REQUEST_TIMEOUT_MS3 = 60000;
 var ScanProgress = PublicScanView.pick({ step: true, items: true, pollAfterSec: true, scanUrl: true });
 var RETRIES3 = 3;
@@ -112620,8 +113465,8 @@ function isLocalPath(arg) {
 }
 function resolveLocal(arg, cwd, home2) {
   if ((arg === "~" || /^~[\\/]/.test(arg)) && home2)
-    return path6.resolve(home2, arg.slice(2));
-  return path6.resolve(cwd, arg);
+    return path7.resolve(home2, arg.slice(2));
+  return path7.resolve(cwd, arg);
 }
 async function call2(io, o, pathname, init = {}) {
   let failures = 0;
@@ -112693,11 +113538,11 @@ async function lookupHashes(io, o, hashes, about) {
   return out;
 }
 function fromLookup(a, r) {
-  const base2 = { path: a.path, name: a.name, type: a.type, contentHash: a.versionIdentity };
+  const base3 = { path: a.path, name: a.name, type: a.type, contentHash: a.versionIdentity };
   const own2 = r?.addon && r.addon.id === a.versionIdentity ? r.addon : undefined;
   if (r?.status === "found" && own2?.verdict) {
     return {
-      ...base2,
+      ...base3,
       status: "known",
       verdict: own2.verdict,
       label: own2.label ?? null,
@@ -112708,7 +113553,7 @@ function fromLookup(a, r) {
   }
   const checked = r?.status === "checked" && own2?.checked === true;
   return {
-    ...base2,
+    ...base3,
     status: checked ? "checked" : r?.status === "not_scanned" || a.repoServer ? "not_scanned" : "not_checked",
     verdict: null,
     label: null,
@@ -112829,7 +113674,7 @@ async function runLocalCheck(args, io, o) {
   try {
     if (!statSync2(args.dir, { throwIfNoEntry: false })?.isDirectory())
       throw new ConfigError(`${inlineName(args.dir, 200)} isn't a folder. Point check at the folder that holds the add-on.`);
-    const name = inlineName(path6.basename(args.dir), 100).replace(/[\\/]/g, "") || "folder";
+    const name = inlineName(path7.basename(args.dir), 100).replace(/[\\/]/g, "") || "folder";
     const local = checkout(args.dir, name, o.knownBad, { rules: false });
     if (local.gitNote)
       io.err(`skilltotal: ${local.gitNote}`);
@@ -112876,15 +113721,27 @@ async function runLocalCheck(args, io, o) {
     }));
     const left = { ...local, envLeftOut: local.envLeftOut.filter((p) => !covered.has(p)) };
     let upload = null;
+    const stayed = [];
     if (args.scan) {
       const unknown2 = items.filter((i2) => i2.status === "not_checked" && local.filesOf(i2.contentHash).length);
       if (!args.apiKey)
         throw new ConfigError("--scan needs a key: set SKILLTOTAL_API_KEY to an API key (SkillTotal > API keys).");
+      for (const i2 of items) {
+        const kept = i2.status === "not_checked" ? local.kept(i2.contentHash) : [];
+        if (!kept.length)
+          continue;
+        stayed.push({ addon: i2, kept });
+        io.err(`skilltotal: ${keptLine(i2.path || i2.name, kept)}`);
+      }
       if (unknown2.length) {
         const scans = await scansLeftOf(io, opts);
-        const using = `${unknown2.length} add-on${unknown2.length === 1 ? " is" : "s are"} new to SkillTotal: scanning ${unknown2.length === 1 ? "it" : "them"} uses up to ${unknown2.length} of your scans${scans === null ? "" : ` (${scans} left)`}. Only their files are sent, with MCP env and headers removed; the reports are private to you.`;
+        const using = `${unknown2.length} add-on${unknown2.length === 1 ? " is" : "s are"} new to SkillTotal: scanning ${unknown2.length === 1 ? "it" : "them"} uses up to ${unknown2.length} of your scans${scans === null ? "" : ` (${scans} left)`}. ${unknown2.some((i2) => local.also(i2.contentHash).length) ? "Their files are sent, and those named below," : "Only their files are sent,"} with MCP env and headers removed; the reports are private to you.`;
         io.err(`skilltotal: ${using}`);
+        const too = alsoLine(unknown2.flatMap((i2) => local.also(i2.contentHash)));
+        if (too)
+          io.err(`skilltotal: ${too}`);
         const files = filesToSend(local, unknown2.map((i2) => i2.contentHash));
+        io.err(`skilltotal: ${countLine(files.map((f) => f.path))}`);
         const bytes = files.reduce((n, f) => n + f.bytes.byteLength, 0);
         if (bytes > PUBLIC_UPLOAD_MAX_BYTES)
           throw new ConfigError("These add-ons' files are larger than SkillTotal reads (50 MB). Point check at a smaller folder.");
@@ -112913,7 +113770,7 @@ async function runLocalCheck(args, io, o) {
           io.err("skilltotal: the scan was still running after the wait: those add-ons are not checked yet. Run check again later.");
       }
     }
-    return finish(args, io, notCovering(withOwnHits(items, hits), uncovered, litter), upload, left);
+    return finish(args, io, notCovering(withOwnHits(items, hits), uncovered, litter), upload, left, stayed);
   } catch (e) {
     if (e instanceof ConfigError) {
       io.err(`skilltotal: ${e.message}`);
@@ -112927,7 +113784,7 @@ async function runLocalCheck(args, io, o) {
     return CLI_EXIT.api;
   }
 }
-function finish(args, io, items, upload, notCovered) {
+function finish(args, io, items, upload, notCovered, stayed) {
   const decision2 = worst(items, upload?.ownFindings);
   const guidance = guidanceOf({ status: "found", decision: decision2 });
   if (args.json)
@@ -112937,7 +113794,8 @@ function finish(args, io, items, upload, notCovered) {
       decision: decision2,
       guidance,
       ...notReadJson(notCovered),
-      ...upload ? { upload } : {}
+      ...upload ? { upload } : {},
+      ...keptJson(stayed)
     }, null, 2));
   else
     io.out(localText(args.dir, items, upload?.ownFindings, notCovered));
@@ -113085,7 +113943,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION2 = "0.3.71";
+var VERSION2 = "0.3.72";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
@@ -113139,7 +113997,7 @@ scan
   --json               print the result as JSON instead of the table
   --sarif <file>       also write SARIF 2.1.0 to <file>
   --markdown <file>    also write the summary, as Markdown, to <file>
-  --no-upload          never send a file: an add-on SkillTotal has no report for stays unknown
+  --no-upload          never send an add-on's files: one SkillTotal has no report for stays unknown
   --upload             send files of unknown add-ons even on GitHub Actions (there, the App scans them)
   --wait <seconds>     how long to wait for scans of new add-ons (default ${DEFAULT_WAIT_SEC})
   --fail-on-neutral    exit 3 when SkillTotal couldn't gate (checks paused, plan limit, scanner down);
@@ -113359,7 +114217,7 @@ function parseArgs(argv, io) {
   const onGithub = io.env.GITHUB_ACTIONS === "true";
   return {
     command: "scan",
-    dir: path7.resolve(io.cwd(), rest[0] ?? "."),
+    dir: path8.resolve(io.cwd(), rest[0] ?? "."),
     apiUrl,
     apiKey,
     json: on.has("--json"),
@@ -113508,7 +114366,7 @@ async function runCli(argv, io) {
     }
     const knownBad2 = await currentKnownBad(io, args.apiUrl);
     io.log(knownBadLine(knownBad2));
-    const local = checkout(args.dir, inlineName(args.name ?? path7.basename(args.dir), 100) || "checkout", knownBad2.list);
+    const local = checkout(args.dir, inlineName(args.name ?? path8.basename(args.dir), 100) || "checkout", knownBad2.list);
     if (local.gitNote)
       io.err(`skilltotal: ${local.gitNote}`);
     if (local.listingProblem === "failed")
@@ -113540,6 +114398,7 @@ async function runCli(argv, io) {
       const shown = failed2 ? withListingFailed(none) : none;
       finish2(io, args, shown, {
         notSent: 0,
+        stayed: [],
         timedOut: false,
         knownBad: knownBad2.source,
         notRead: local,
@@ -113694,7 +114553,8 @@ function finish2(io, args, response, o) {
       timedOut: o.timedOut,
       notUploaded: o.notSent,
       knownBadList: o.knownBad,
-      ...notReadJson(o.notRead)
+      ...notReadJson(o.notRead),
+      ...keptJson(o.stayed)
     }, null, 2));
   } else {
     io.out(`SkillTotal: ${inlineName(result.summary, 200)}`);
