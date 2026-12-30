@@ -20542,7 +20542,8 @@ var init_unread_files = __esm(() => {
     "not_reviewed",
     "hidden",
     "stored_elsewhere",
-    "over_budget"
+    "over_budget",
+    "interrupted"
   ]);
   UnreadCause = exports_external.enum([
     "outside",
@@ -20564,7 +20565,8 @@ var init_unread_files = __esm(() => {
   UnreadFiles = exports_external.object({
     files: exports_external.array(UnreadFile).max(UNREAD_FILES_CAPS.files),
     more: exports_external.number().int().nonnegative(),
-    maxFileBytes: exports_external.number().int().positive()
+    maxFileBytes: exports_external.number().int().positive(),
+    notSkill: exports_external.literal(true).optional()
   });
   UnreadFilesStored = UnreadFiles.extend({
     moreIn: exports_external.record(Path, exports_external.number().int().positive()).optional(),
@@ -20572,7 +20574,8 @@ var init_unread_files = __esm(() => {
     usesMore: exports_external.number().int().nonnegative(),
     missed: exports_external.number().int().nonnegative(),
     programsUnread: exports_external.literal(true).optional(),
-    late: exports_external.literal(true).optional()
+    late: exports_external.literal(true).optional(),
+    fitsOneRead: exports_external.literal(true).optional()
   });
   USE_ORDER = ["runs", "reads", "none"];
   REASON_ORDER = [
@@ -20581,9 +20584,10 @@ var init_unread_files = __esm(() => {
     "file_type",
     "too_large",
     "not_reviewed",
-    "over_budget"
+    "over_budget",
+    "interrupted"
   ];
-  ReadWith = exports_external.enum(["unread-files", "outside-programs"]);
+  ReadWith = exports_external.enum(["unread-files", "outside-programs", "full-read"]);
   SKILLS_ALONE = new Set(["unread-files", "outside-programs"]);
 });
 
@@ -20800,6 +20804,7 @@ var init_domain = __esm(() => {
     inventory: exports_external.partialRecord(InventoryKey, exports_external.array(InventoryItem)).default({}),
     fetchedAtRun: FetchedAtRun.optional(),
     references: ReportReferences.optional(),
+    stillReading: exports_external.literal(true).optional(),
     reportedMalicious: ReportedMalicious.optional(),
     knownBad: exports_external.array(KnownBadHit).optional(),
     knownBadContext: exports_external.array(KnownBadHit).optional(),
@@ -20963,7 +20968,7 @@ var init_partly_scanned = __esm(() => {
 });
 
 // packages/contracts/src/scan-api.ts
-var AddonKind, ScanApiVerdict, GithubAddon, GithubAddonsResponse, GITHUB_SCAN_MAX_PATHS = 10, GithubScanRequest, ScanStatus, ScanCreatedResponse, GithubScansCreatedResponse, ScanEvidence, ScanFinding, UrlReference, PackageReference, McpServerReference, Capability, Footprint, ScanReference, ScanReferences, ContentSignatures, ScanResultResponse, ScanFact, JudgedFinding, ScanFactsResponse, ProseSpanFact, ScanErrorCode, ScanApiErrorBody, ToolScanRequest, ToolScanCreatedResponse, ToolCardRoute, ToolCardSource, ToolCapabilityEvidence, ToolCapability, ToolProvenance, ToolFinding, ToolUnreviewedItem, ToolChild, ToolDriftSource, ToolDrift, ToolCard, ToolScanResultResponse;
+var AddonKind, ScanApiVerdict, GithubAddon, GithubAddonsResponse, GITHUB_SCAN_MAX_PATHS = 10, GithubScanRequest, ScanStatus, ScanCreatedResponse, GithubScansCreatedResponse, ScanEvidence, ScanFinding, UrlReference, PackageReference, McpServerReference, Capability, Footprint, ScanReference, ScanReferences, ContentSignatures, ScanResultResponse, ScanFact, JudgedFinding, ScanFactsResponse, ProseSpanFact, FullReadRequest, FullReadUnread, FullReadReferences, FullReadCoverage, FullReadResult, FullReadResponse, ScanErrorCode, ScanApiErrorBody, ToolScanRequest, ToolScanCreatedResponse, ToolCardRoute, ToolCardSource, ToolCapabilityEvidence, ToolCapability, ToolProvenance, ToolFinding, ToolUnreviewedItem, ToolChild, ToolDriftSource, ToolDrift, ToolCard, ToolScanResultResponse;
 var init_scan_api = __esm(() => {
   init_zod();
   init_domain();
@@ -21100,6 +21105,29 @@ var init_scan_api = __esm(() => {
       region_type: exports_external.string().nullish()
     })
   });
+  FullReadRequest = exports_external.object({ main_file: exports_external.string().min(1).max(1024).optional() });
+  FullReadUnread = exports_external.object({ path: exports_external.string(), reason: exports_external.string() });
+  FullReadReferences = exports_external.object({
+    complete: exports_external.boolean(),
+    unread: exports_external.array(exports_external.object({ reference: exports_external.string(), kind: exports_external.string(), path: exports_external.string().nullable(), reason: exports_external.string() })),
+    dropped: exports_external.number().int().nonnegative()
+  });
+  FullReadCoverage = exports_external.object({
+    unread: exports_external.array(FullReadUnread),
+    dropped: exports_external.number().int().nonnegative(),
+    references: FullReadReferences.nullable()
+  });
+  FullReadResult = exports_external.object({
+    reviewed: exports_external.boolean(),
+    verdict: ScanApiVerdict,
+    findings: exports_external.array(ScanFinding),
+    coverage: FullReadCoverage.nullable()
+  });
+  FullReadResponse = exports_external.discriminatedUnion("status", [
+    exports_external.object({ status: exports_external.literal("running") }),
+    exports_external.object({ status: exports_external.literal("failed") }),
+    FullReadResult.extend({ status: exports_external.literal("done") })
+  ]);
   ScanErrorCode = exports_external.enum([
     "scanner_unavailable",
     "scan_incomplete",
@@ -22009,6 +22037,7 @@ var init_api2 = __esm(() => {
     checked: exports_external.literal(true).optional(),
     partlyScanned: PartlyScanned,
     review: ReviewStatus.nullable(),
+    stillReading: exports_external.literal(true).optional(),
     takenDown: TakedownNotice.nullable(),
     readablePath: exports_external.string().optional()
   });
@@ -22235,6 +22264,7 @@ var init_api2 = __esm(() => {
     "org_report",
     "repo_private",
     "not_scanned",
+    "still_reading",
     "secret_in_report",
     "too_large",
     "taken_down",
@@ -22290,6 +22320,7 @@ var init_api2 = __esm(() => {
     exports_external.object({ code: exports_external.literal(PublishRefusalCode.enum.org_report) }),
     exports_external.object({ code: exports_external.literal(PublishRefusalCode.enum.repo_private) }),
     exports_external.object({ code: exports_external.literal(PublishRefusalCode.enum.not_scanned) }),
+    exports_external.object({ code: exports_external.literal(PublishRefusalCode.enum.still_reading) }),
     exports_external.object({ code: exports_external.literal(PublishRefusalCode.enum.too_large) }),
     exports_external.object({ code: exports_external.literal(PublishRefusalCode.enum.taken_down) }),
     exports_external.object({ code: exports_external.literal(PublishRefusalCode.enum.shared_report) })
@@ -22326,7 +22357,8 @@ var init_api2 = __esm(() => {
   });
   PublishProblem = ApiProblem.extend({
     code: PublishRefusalCode,
-    secrets: exports_external.array(SecretLocation).optional()
+    secrets: exports_external.array(SecretLocation).optional(),
+    also: exports_external.array(PublishRefusalCode).min(1).optional()
   });
   UnpublishProblem = ApiProblem.extend({ code: UnpublishRefusalCode });
   UnpublishResult = exports_external.object({ status: exports_external.literal("private") });
@@ -23871,6 +23903,9 @@ var init_common = __esm(() => {
       copied: "Link copied",
       failed: "Couldn't copy the link",
       privateOnly: "Only you can open it."
+    },
+    stillReading: {
+      bottomLine: "We haven't finished scanning this add-on. Wait for its verdict before installing."
     },
     type: {
       label: {
@@ -26658,6 +26693,47 @@ var init_flags = __esm(() => {
   });
 });
 
+// packages/contracts/src/full-read.ts
+var FullReadNone, At, FullReadStored, FoundByFullRead, HeldFrom;
+var init_full_read = __esm(() => {
+  init_zod();
+  init_domain();
+  init_scan_api();
+  FullReadNone = exports_external.enum([
+    "off",
+    "refused",
+    "gave_up",
+    "unreadable",
+    "no_room",
+    "failed",
+    "fits"
+  ]);
+  At = exports_external.string();
+  FullReadStored = exports_external.object({
+    scan: exports_external.string(),
+    state: exports_external.enum(["waiting", "done", "none"]),
+    since: At,
+    triedAt: At.optional(),
+    askedAt: At.optional(),
+    asking: exports_external.literal(true).optional(),
+    scanDoneAt: At.optional(),
+    lost: exports_external.number().int().optional(),
+    why: FullReadNone.optional(),
+    result: FullReadResult.optional(),
+    ordinary: Verdict.optional(),
+    cleared: exports_external.literal(true).optional(),
+    rev: exports_external.number().int().default(0),
+    saved: exports_external.number().int().optional(),
+    followed: exports_external.number().int().optional(),
+    held: exports_external.literal(true).optional(),
+    endedAt: At.optional(),
+    tries: exports_external.number().int().optional(),
+    again: exports_external.object({ since: At, askedAt: At.optional() }).optional()
+  });
+  FoundByFullRead = exports_external.object({ verdict: Verdict, fingerprints: exports_external.array(exports_external.string()) });
+  HeldFrom = exports_external.object({ from: Verdict.nullable() });
+});
+
 // packages/contracts/src/guest.ts
 var GUEST_UPLOAD_TTL_DAYS = 7, GUEST_UPLOAD_TTL_MS;
 var init_guest = __esm(() => {
@@ -27752,6 +27828,7 @@ var init_src = __esm(() => {
   init_finding_reviews();
   init_flag_grants();
   init_flags();
+  init_full_read();
   init_guest();
   init_help();
   init_home();
@@ -101725,6 +101802,60 @@ function holdsCommand(script, isFile, depth2 = 0) {
   });
 }
 
+// packages/ingest/src/scanner-reviews.ts
+var REVIEWED = new Set("md markdown mdc txt rst py sh bash zsh ps1 psm1 bat cmd js mjs cjs ts rb cursorrules".split(" "));
+function scannerReviews(path) {
+  const base = lastSegment2(path).toLowerCase();
+  const dot = base.lastIndexOf(".");
+  return REVIEWED.has(dot > 0 ? base.slice(dot + 1) : dot === 0 ? base.slice(1) : "") || base === "skill.md";
+}
+
+// packages/ingest/src/one-read.ts
+var ROOM = 75000;
+var LINES_PER_FILE = 2000;
+var AROUND_FILE = 200;
+var READ_IN_FULL_ALONE = new Set(["adoc", "mdx", "jsx", "tsx", "php", "go", "pl"]);
+var LINE_ENDS = new Set([10, 11, 12, 13, 28, 29, 30, 133, 8232, 8233]);
+function lineCount(text) {
+  let n = 1;
+  for (let i = 0;i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (LINE_ENDS.has(c) && !(c === 10 && text.charCodeAt(i - 1) === 13))
+      n++;
+  }
+  return n;
+}
+var OTHERS_MAX = 200;
+function fitsOneRead(files) {
+  let room = ROOM;
+  const texts = [];
+  const others = [];
+  for (const { path, text } of files) {
+    if (!scannerReviews(path)) {
+      if (READ_IN_FULL_ALONE.has(extensionOf(path)) || others.length >= OTHERS_MAX)
+        return false;
+      others.push(path);
+      continue;
+    }
+    if (text == null || text.includes("�"))
+      return false;
+    const lines = lineCount(text);
+    if (lines > LINES_PER_FILE && lastSegment2(path) !== "SKILL.md")
+      return false;
+    const escaped = text.match(/["\\\t]/g)?.length ?? 0;
+    room -= AROUND_FILE + path.length + text.length + escaped + lines * (String(lines).length + 3);
+    if (room < 0)
+      return false;
+    texts.push(text.toLowerCase());
+  }
+  return !others.some((path) => {
+    const parts = path.toLowerCase().split("/");
+    const named = [parts.at(-1), ...parts.length > 1 ? [`${parts.at(-2)}/`] : []];
+    return texts.some((t) => named.some((n) => t.includes(n)));
+  });
+}
+var strict = new TextDecoder("utf-8", { fatal: true });
+
 // node_modules/fflate/esm/index.mjs
 import { createRequire as createRequire2 } from "module";
 var require2 = createRequire2("/");
@@ -102684,7 +102815,6 @@ var UNREAD_CHECK_CAPS = {
   outside: 1000
 };
 var UNREAD_FILES_ROUNDS = 14;
-var REVIEWED = new Set("md markdown mdc txt rst py sh bash zsh ps1 psm1 bat cmd js mjs cjs ts rb cursorrules".split(" "));
 var SCANNER_UNREAD_NAMES = new Set([
   ".orphaned_at",
   ".DS_Store",
@@ -102829,11 +102959,6 @@ function check2(input2, named = new Map) {
   const reads = readerOf(input2, entries);
   const ignored = ignoredOf(input2, entries, reads);
   const names2 = [...entries.keys()].filter((p) => !isLitter(p));
-  const reviewed = (rel) => {
-    const base = lastSegment2(rel).toLowerCase();
-    const dot = base.lastIndexOf(".");
-    return REVIEWED.has(dot > 0 ? base.slice(dot + 1) : dot === 0 ? base.slice(1) : "") || base === "skill.md";
-  };
   const isLarge = (rel, e) => isLargeFile(rel, e.size, maxFileBytes);
   const reasonOf = (kind) => {
     if (kind === "file_type" || kind.startsWith("mac_"))
@@ -102867,7 +102992,7 @@ function check2(input2, named = new Map) {
       return null;
     if (route.picked !== "scan-api")
       return "too_large";
-    return reviewed(rel) ? "over_budget" : "not_reviewed";
+    return scannerReviews(rel) ? "over_budget" : "not_reviewed";
   };
   const unreviewed = (path, text, at = joined3(skill, path)) => {
     if (pointerIn(text))
@@ -102875,7 +103000,7 @@ function check2(input2, named = new Map) {
     if (input2.namedReviewed)
       return null;
     const damaged = text?.includes(NOT_UTF8) && !(input2.isUtf8?.(at) ?? false);
-    return !reviewed(path) || damaged ? "not_reviewed" : null;
+    return !scannerReviews(path) || damaged ? "not_reviewed" : null;
   };
   const uses = new Map;
   const use = (rel, u) => {
@@ -103098,7 +103223,7 @@ function check2(input2, named = new Map) {
     }
     if (whole || !lost && isQuiet(rel))
       return;
-    const why = unsent(rel, e) ?? (input2.namedReviewed || reviewed(rel) ? null : "not_reviewed");
+    const why = unsent(rel, e) ?? (input2.namedReviewed || scannerReviews(rel) ? null : "not_reviewed");
     if (!why || chance.has(rel) && !counts(rel, { use: "reads", from: { path: rel, line: 1 } }, why))
       return;
     rows.push({ path: rel, size: e.size ?? null, why, use: "reads", from: null });
@@ -103113,6 +103238,7 @@ function check2(input2, named = new Map) {
       row(rel, e, "over_budget", u ?? { use: "reads", from: null });
     }
   }
+  const fits = () => ![...entries].some(([rel, e]) => e.mode === LINK && scannerReviews(rel)) && ![...given.values()].some((f) => f.reason === undefined && route.picked === "skilltotal") && fitsOneRead([...entries.keys()].map((path) => ({ path, text: scannerReviews(path) ? reads.whole(path) : null })));
   return {
     wants: reads.wanted(),
     drawings: reads.drawings(),
@@ -103123,7 +103249,8 @@ function check2(input2, named = new Map) {
       uses: [...uses].map(([path, u]) => ({ path, ...u })),
       usesMore,
       missed: missing + reads.drawings().length + broken,
-      maxFileBytes
+      maxFileBytes,
+      ...unfollowed === 0 && missing === 0 && broken === 0 && fits() ? { fitsOneRead: true } : {}
     }
   };
 }
@@ -103251,6 +103378,11 @@ function readerOf(input2, entries) {
     },
     text,
     had: (rel) => texts.get(rel) ?? drawn.get(rel) ?? null,
+    whole: (rel) => {
+      const t = texts.get(rel);
+      const size = entries.get(rel)?.size;
+      return t != null && (size == null || size <= UNREAD_CHECK_CAPS.textBytes) ? t : undefined;
+    },
     isPlain: (rel) => extensionOf(rel) !== "svg" && plain(texts.get(rel) ?? null),
     drawing(rel, isAlone = () => false) {
       const path = at(rel);
@@ -111704,8 +111836,8 @@ async function fullReport(io, o, found2, asked) {
   }
   return null;
 }
-function fails(guidance, strict) {
-  return guidance === "do_not_install" || strict && guidance !== "proceed";
+function fails(guidance, strict2) {
+  return guidance === "do_not_install" || strict2 && guidance !== "proceed";
 }
 var SEVERITIES = ["critical", "high", "medium", "low"];
 var word2 = (verdict, label, checked) => verdict ? inlineName(label ?? shownLabel(verdict), 40) : checked ? CHECKED_WORDS.label : inlineName(label ?? "Not scanned", 40);
@@ -112953,7 +113085,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION2 = "0.3.70";
+var VERSION2 = "0.3.71";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
