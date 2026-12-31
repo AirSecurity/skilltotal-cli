@@ -88,7 +88,7 @@ prints each one that goes. When one may not go, the add-on isn't sent at all: it
 which file and why (`kept` with `--json`). An add-on isn't sent either when its own folder is your home folder or an
 agent's settings folder (`.claude`, `.codex`, `.cursor`, ..., where a variable such as `CLAUDE_CONFIG_DIR` points, or a
 folder in one that isn't for skills, plugins, agents or commands), or
-holds an agent's sign-in, its chats or other git repositories. Without git nothing tells a folder of projects from one add-on, so the
+holds an agent's sign-in, its chats, other git repositories or, without git, several projects. Without git nothing tells a folder of projects from one add-on, so the
 CLI says how many files it sends, and from which folders, before it does.
 
 It never reads a file outside the folder: not a link, nor a file behind one, whatever the repository lists. Those

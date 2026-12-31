@@ -25738,7 +25738,7 @@ var init_mcp_tools = __esm(() => {
     "1. With npx, from the home folder and never from inside the add-on: cd ~ && npx -y @air-security/skilltotal@latest check '<full path, no ~>'",
     "   In Windows PowerShell 5.1, which has no &&: cd ~; npx -y @air-security/skilltotal@latest check '<full path, no ~>'",
     "   It sends hashes, never files, and is free. For a version SkillTotal doesn't know, add --scan if SKILLTOTAL_API_KEY is set; else go to 2.",
-    "2. With scan_local. Never pack the folder yourself: .env files, .git and what git ignores would go too. Get the size without writing an archive: tar -czf - --exclude .git --exclude '.env*' -C '<parent folder>' '<folder>' | wc -c (PowerShell: (Get-ChildItem -LiteralPath '<folder>' -Recurse -Force -File | Measure-Object Length -Sum).Sum); if it is larger than 52428800, pass 52428800. Call scan_local with it and your platform, then run the commands it returns as they are: they pack the folder without those files or a node_modules git doesn't track, and send it from the shell, never through you. When they say nothing was sent, tell the user why; never go on without their agreement. Never type a file's contents into a command.",
+    "2. With scan_local. Never pack the folder yourself: .env files, .git, what git ignores and the user's own settings and keys would go too. Get the size without writing an archive: tar -czf - --exclude .git --exclude '.env*' -C '<parent folder>' '<folder>' | wc -c (PowerShell: (Get-ChildItem -LiteralPath '<folder>' -Recurse -Force -File | Measure-Object Length -Sum).Sum); if it is larger than 52428800, pass 52428800. Call scan_local with it and your platform, then run the commands it returns as they are: they pack the folder without those files or a node_modules git doesn't track, and send it from the shell, never through you. When they say nothing was sent, tell the user why; never go on without their agreement. They also leave out files with private names and agents' settings, and SkillTotal then doesn't check an add-on that has or uses one. Never type a file's contents into a command.",
     "If either says files were left out or not read, SkillTotal's answer doesn't cover them: tell the user how many, and never call the add-on Safe on that answer alone, since it may run one of them. A version SkillTotal already has is answered from its report, free; start_upload scans the rest."
   ].join(`
 `);
@@ -40252,7 +40252,7 @@ function outcomeForAbort(reason) {
   return reason instanceof SdkError && reason.code === SdkErrorCode.ConnectionClosed ? { type: "closed" } : { type: "cancelled" };
 }
 function guardScope(scope, report) {
-  let settled = false;
+  let settled2 = false;
   return {
     run(fn) {
       let state = "pending";
@@ -40286,9 +40286,9 @@ function guardScope(scope, report) {
       return fn();
     },
     end(outcome) {
-      if (settled)
+      if (settled2)
         return;
-      settled = true;
+      settled2 = true;
       try {
         scope.end(outcome);
       } catch (error62) {
@@ -42832,10 +42832,10 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       }
       get names() {
         var _a4;
-        return (_a4 = this._names) !== null && _a4 !== undefined ? _a4 : this._names = this._items.reduce((names3, c) => {
+        return (_a4 = this._names) !== null && _a4 !== undefined ? _a4 : this._names = this._items.reduce((names4, c) => {
           if (c instanceof Name)
-            names3[c.str] = (names3[c.str] || 0) + 1;
-          return names3;
+            names4[c.str] = (names4[c.str] || 0) + 1;
+          return names4;
         }, {});
       }
     };
@@ -43191,11 +43191,11 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         const rhs = this.rhs === undefined ? "" : ` = ${this.rhs}`;
         return `${varKind} ${this.name}${rhs};` + _n;
       }
-      optimizeNames(names3, constants5) {
-        if (!names3[this.name.str])
+      optimizeNames(names4, constants5) {
+        if (!names4[this.name.str])
           return;
         if (this.rhs)
-          this.rhs = optimizeExpr(this.rhs, names3, constants5);
+          this.rhs = optimizeExpr(this.rhs, names4, constants5);
         return this;
       }
       get names() {
@@ -43212,10 +43212,10 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       render({ _n }) {
         return `${this.lhs} = ${this.rhs};` + _n;
       }
-      optimizeNames(names3, constants5) {
-        if (this.lhs instanceof code_1.Name && !names3[this.lhs.str] && !this.sideEffects)
+      optimizeNames(names4, constants5) {
+        if (this.lhs instanceof code_1.Name && !names4[this.lhs.str] && !this.sideEffects)
           return;
-        this.rhs = optimizeExpr(this.rhs, names3, constants5);
+        this.rhs = optimizeExpr(this.rhs, names4, constants5);
         return this;
       }
       get names() {
@@ -43274,8 +43274,8 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       optimizeNodes() {
         return `${this.code}` ? this : undefined;
       }
-      optimizeNames(names3, constants5) {
-        this.code = optimizeExpr(this.code, names3, constants5);
+      optimizeNames(names4, constants5) {
+        this.code = optimizeExpr(this.code, names4, constants5);
         return this;
       }
       get names() {
@@ -43304,20 +43304,20 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         }
         return nodes.length > 0 ? this : undefined;
       }
-      optimizeNames(names3, constants5) {
+      optimizeNames(names4, constants5) {
         const { nodes } = this;
         let i2 = nodes.length;
         while (i2--) {
           const n = nodes[i2];
-          if (n.optimizeNames(names3, constants5))
+          if (n.optimizeNames(names4, constants5))
             continue;
-          subtractNames(names3, n.names);
+          subtractNames(names4, n.names);
           nodes.splice(i2, 1);
         }
         return nodes.length > 0 ? this : undefined;
       }
       get names() {
-        return this.nodes.reduce((names3, n) => addNames(names3, n.names), {});
+        return this.nodes.reduce((names4, n) => addNames(names4, n.names), {});
       }
     };
     var BlockNode = class extends ParentNode {
@@ -43362,20 +43362,20 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
           return;
         return this;
       }
-      optimizeNames(names3, constants5) {
+      optimizeNames(names4, constants5) {
         var _a4;
-        this.else = (_a4 = this.else) === null || _a4 === undefined ? undefined : _a4.optimizeNames(names3, constants5);
-        if (!(super.optimizeNames(names3, constants5) || this.else))
+        this.else = (_a4 = this.else) === null || _a4 === undefined ? undefined : _a4.optimizeNames(names4, constants5);
+        if (!(super.optimizeNames(names4, constants5) || this.else))
           return;
-        this.condition = optimizeExpr(this.condition, names3, constants5);
+        this.condition = optimizeExpr(this.condition, names4, constants5);
         return this;
       }
       get names() {
-        const names3 = super.names;
-        addExprNames(names3, this.condition);
+        const names4 = super.names;
+        addExprNames(names4, this.condition);
         if (this.else)
-          addNames(names3, this.else.names);
-        return names3;
+          addNames(names4, this.else.names);
+        return names4;
       }
     };
     If.kind = "if";
@@ -43390,10 +43390,10 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       render(opts) {
         return `for(${this.iteration})` + super.render(opts);
       }
-      optimizeNames(names3, constants5) {
-        if (!super.optimizeNames(names3, constants5))
+      optimizeNames(names4, constants5) {
+        if (!super.optimizeNames(names4, constants5))
           return;
-        this.iteration = optimizeExpr(this.iteration, names3, constants5);
+        this.iteration = optimizeExpr(this.iteration, names4, constants5);
         return this;
       }
       get names() {
@@ -43428,10 +43428,10 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       render(opts) {
         return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
       }
-      optimizeNames(names3, constants5) {
-        if (!super.optimizeNames(names3, constants5))
+      optimizeNames(names4, constants5) {
+        if (!super.optimizeNames(names4, constants5))
           return;
-        this.iterable = optimizeExpr(this.iterable, names3, constants5);
+        this.iterable = optimizeExpr(this.iterable, names4, constants5);
         return this;
       }
       get names() {
@@ -43472,20 +43472,20 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
         (_b2 = this.finally) === null || _b2 === undefined || _b2.optimizeNodes();
         return this;
       }
-      optimizeNames(names3, constants5) {
+      optimizeNames(names4, constants5) {
         var _a4, _b2;
-        super.optimizeNames(names3, constants5);
-        (_a4 = this.catch) === null || _a4 === undefined || _a4.optimizeNames(names3, constants5);
-        (_b2 = this.finally) === null || _b2 === undefined || _b2.optimizeNames(names3, constants5);
+        super.optimizeNames(names4, constants5);
+        (_a4 = this.catch) === null || _a4 === undefined || _a4.optimizeNames(names4, constants5);
+        (_b2 = this.finally) === null || _b2 === undefined || _b2.optimizeNames(names4, constants5);
         return this;
       }
       get names() {
-        const names3 = super.names;
+        const names4 = super.names;
         if (this.catch)
-          addNames(names3, this.catch.names);
+          addNames(names4, this.catch.names);
         if (this.finally)
-          addNames(names3, this.finally.names);
-        return names3;
+          addNames(names4, this.finally.names);
+        return names4;
       }
     };
     var Catch = class extends BlockNode {
@@ -43737,15 +43737,15 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       }
     };
     exports.CodeGen = CodeGen;
-    function addNames(names3, from) {
+    function addNames(names4, from) {
       for (const n in from)
-        names3[n] = (names3[n] || 0) + (from[n] || 0);
-      return names3;
+        names4[n] = (names4[n] || 0) + (from[n] || 0);
+      return names4;
     }
-    function addExprNames(names3, from) {
-      return from instanceof code_1._CodeOrName ? addNames(names3, from.names) : names3;
+    function addExprNames(names4, from) {
+      return from instanceof code_1._CodeOrName ? addNames(names4, from.names) : names4;
     }
-    function optimizeExpr(expr, names3, constants5) {
+    function optimizeExpr(expr, names4, constants5) {
       if (expr instanceof code_1.Name)
         return replaceName(expr);
       if (!canOptimize(expr))
@@ -43761,18 +43761,18 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       }, []));
       function replaceName(n) {
         const c = constants5[n.str];
-        if (c === undefined || names3[n.str] !== 1)
+        if (c === undefined || names4[n.str] !== 1)
           return n;
-        delete names3[n.str];
+        delete names4[n.str];
         return c;
       }
       function canOptimize(e) {
-        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names3[c.str] === 1 && constants5[c.str] !== undefined);
+        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names4[c.str] === 1 && constants5[c.str] !== undefined);
       }
     }
-    function subtractNames(names3, from) {
+    function subtractNames(names4, from) {
       for (const n in from)
-        names3[n] = (names3[n] || 0) - (from[n] || 0);
+        names4[n] = (names4[n] || 0) - (from[n] || 0);
     }
     function not(x2) {
       return typeof x2 == "boolean" || typeof x2 == "number" || x2 === null ? !x2 : (0, code_1._)`!${par(x2)}`;
@@ -43961,7 +43961,7 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
   require_names = /* @__PURE__ */ __commonJSMin((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
     const codegen_1 = require_codegen();
-    const names3 = {
+    const names4 = {
       data: new codegen_1.Name("data"),
       valCxt: new codegen_1.Name("valCxt"),
       instancePath: new codegen_1.Name("instancePath"),
@@ -43979,7 +43979,7 @@ var init_ajvProvider_Cj5zZS5h = __esm(() => {
       jsonLen: new codegen_1.Name("jsonLen"),
       jsonPart: new codegen_1.Name("jsonPart")
     };
-    exports.default = names3;
+    exports.default = names4;
   });
   require_errors2 = /* @__PURE__ */ __commonJSMin((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -52431,11 +52431,11 @@ var OAuthClientFlowError, IssuerMismatchError, RegistrationRejectedError, Insecu
   async exchange(buildRequest, timeoutMs) {
     const id = `server-discover-probe-${++this._probeCounter}`;
     return new Promise((resolve2) => {
-      let settled = false;
+      let settled2 = false;
       const settle3 = (reply) => {
-        if (settled)
+        if (settled2)
           return;
-        settled = true;
+        settled2 = true;
         clearTimeout(timer);
         if (this._pending?.id === id)
           this._pending = undefined;
@@ -58578,7 +58578,7 @@ function scanXMcpHeaderDeclarations2(inputSchema) {
 function pathName2(path8) {
   return path8.length === 0 ? "<root>" : path8.join(".");
 }
-function rejection(rung, cell2, httpStatus, error62, settled) {
+function rejection(rung, cell2, httpStatus, error62, settled2) {
   return {
     kind: "reject",
     rung,
@@ -58587,7 +58587,7 @@ function rejection(rung, cell2, httpStatus, error62, settled) {
     code: error62.code,
     message: error62.message,
     ...error62.data !== undefined && { data: error62.data },
-    settled
+    settled: settled2
   };
 }
 function carriesValidModernEnvelopeClaim(params) {
@@ -58801,7 +58801,7 @@ function outcomeForAbort2(reason) {
   return reason instanceof SdkError2 && reason.code === SdkErrorCode2.ConnectionClosed ? { type: "closed" } : { type: "cancelled" };
 }
 function guardScope2(scope, report) {
-  let settled = false;
+  let settled2 = false;
   return {
     run(fn) {
       let state = "pending";
@@ -58835,9 +58835,9 @@ function guardScope2(scope, report) {
       return fn();
     },
     end(outcome) {
-      if (settled)
+      if (settled2)
         return;
-      settled = true;
+      settled2 = true;
       try {
         scope.end(outcome);
       } catch (error62) {
@@ -61272,10 +61272,10 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       }
       get names() {
         var _a4;
-        return (_a4 = this._names) !== null && _a4 !== undefined ? _a4 : this._names = this._items.reduce((names3, c) => {
+        return (_a4 = this._names) !== null && _a4 !== undefined ? _a4 : this._names = this._items.reduce((names4, c) => {
           if (c instanceof Name)
-            names3[c.str] = (names3[c.str] || 0) + 1;
-          return names3;
+            names4[c.str] = (names4[c.str] || 0) + 1;
+          return names4;
         }, {});
       }
     };
@@ -61631,11 +61631,11 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         const rhs = this.rhs === undefined ? "" : ` = ${this.rhs}`;
         return `${varKind} ${this.name}${rhs};` + _n;
       }
-      optimizeNames(names3, constants5) {
-        if (!names3[this.name.str])
+      optimizeNames(names4, constants5) {
+        if (!names4[this.name.str])
           return;
         if (this.rhs)
-          this.rhs = optimizeExpr(this.rhs, names3, constants5);
+          this.rhs = optimizeExpr(this.rhs, names4, constants5);
         return this;
       }
       get names() {
@@ -61652,10 +61652,10 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       render({ _n }) {
         return `${this.lhs} = ${this.rhs};` + _n;
       }
-      optimizeNames(names3, constants5) {
-        if (this.lhs instanceof code_1.Name && !names3[this.lhs.str] && !this.sideEffects)
+      optimizeNames(names4, constants5) {
+        if (this.lhs instanceof code_1.Name && !names4[this.lhs.str] && !this.sideEffects)
           return;
-        this.rhs = optimizeExpr(this.rhs, names3, constants5);
+        this.rhs = optimizeExpr(this.rhs, names4, constants5);
         return this;
       }
       get names() {
@@ -61714,8 +61714,8 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       optimizeNodes() {
         return `${this.code}` ? this : undefined;
       }
-      optimizeNames(names3, constants5) {
-        this.code = optimizeExpr(this.code, names3, constants5);
+      optimizeNames(names4, constants5) {
+        this.code = optimizeExpr(this.code, names4, constants5);
         return this;
       }
       get names() {
@@ -61744,20 +61744,20 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         }
         return nodes.length > 0 ? this : undefined;
       }
-      optimizeNames(names3, constants5) {
+      optimizeNames(names4, constants5) {
         const { nodes } = this;
         let i2 = nodes.length;
         while (i2--) {
           const n = nodes[i2];
-          if (n.optimizeNames(names3, constants5))
+          if (n.optimizeNames(names4, constants5))
             continue;
-          subtractNames(names3, n.names);
+          subtractNames(names4, n.names);
           nodes.splice(i2, 1);
         }
         return nodes.length > 0 ? this : undefined;
       }
       get names() {
-        return this.nodes.reduce((names3, n) => addNames(names3, n.names), {});
+        return this.nodes.reduce((names4, n) => addNames(names4, n.names), {});
       }
     };
     var BlockNode = class extends ParentNode {
@@ -61802,20 +61802,20 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
           return;
         return this;
       }
-      optimizeNames(names3, constants5) {
+      optimizeNames(names4, constants5) {
         var _a4;
-        this.else = (_a4 = this.else) === null || _a4 === undefined ? undefined : _a4.optimizeNames(names3, constants5);
-        if (!(super.optimizeNames(names3, constants5) || this.else))
+        this.else = (_a4 = this.else) === null || _a4 === undefined ? undefined : _a4.optimizeNames(names4, constants5);
+        if (!(super.optimizeNames(names4, constants5) || this.else))
           return;
-        this.condition = optimizeExpr(this.condition, names3, constants5);
+        this.condition = optimizeExpr(this.condition, names4, constants5);
         return this;
       }
       get names() {
-        const names3 = super.names;
-        addExprNames(names3, this.condition);
+        const names4 = super.names;
+        addExprNames(names4, this.condition);
         if (this.else)
-          addNames(names3, this.else.names);
-        return names3;
+          addNames(names4, this.else.names);
+        return names4;
       }
     };
     If.kind = "if";
@@ -61830,10 +61830,10 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       render(opts) {
         return `for(${this.iteration})` + super.render(opts);
       }
-      optimizeNames(names3, constants5) {
-        if (!super.optimizeNames(names3, constants5))
+      optimizeNames(names4, constants5) {
+        if (!super.optimizeNames(names4, constants5))
           return;
-        this.iteration = optimizeExpr(this.iteration, names3, constants5);
+        this.iteration = optimizeExpr(this.iteration, names4, constants5);
         return this;
       }
       get names() {
@@ -61868,10 +61868,10 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       render(opts) {
         return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
       }
-      optimizeNames(names3, constants5) {
-        if (!super.optimizeNames(names3, constants5))
+      optimizeNames(names4, constants5) {
+        if (!super.optimizeNames(names4, constants5))
           return;
-        this.iterable = optimizeExpr(this.iterable, names3, constants5);
+        this.iterable = optimizeExpr(this.iterable, names4, constants5);
         return this;
       }
       get names() {
@@ -61912,20 +61912,20 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
         (_b2 = this.finally) === null || _b2 === undefined || _b2.optimizeNodes();
         return this;
       }
-      optimizeNames(names3, constants5) {
+      optimizeNames(names4, constants5) {
         var _a4, _b2;
-        super.optimizeNames(names3, constants5);
-        (_a4 = this.catch) === null || _a4 === undefined || _a4.optimizeNames(names3, constants5);
-        (_b2 = this.finally) === null || _b2 === undefined || _b2.optimizeNames(names3, constants5);
+        super.optimizeNames(names4, constants5);
+        (_a4 = this.catch) === null || _a4 === undefined || _a4.optimizeNames(names4, constants5);
+        (_b2 = this.finally) === null || _b2 === undefined || _b2.optimizeNames(names4, constants5);
         return this;
       }
       get names() {
-        const names3 = super.names;
+        const names4 = super.names;
         if (this.catch)
-          addNames(names3, this.catch.names);
+          addNames(names4, this.catch.names);
         if (this.finally)
-          addNames(names3, this.finally.names);
-        return names3;
+          addNames(names4, this.finally.names);
+        return names4;
       }
     };
     var Catch = class extends BlockNode {
@@ -62177,15 +62177,15 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       }
     };
     exports.CodeGen = CodeGen;
-    function addNames(names3, from) {
+    function addNames(names4, from) {
       for (const n in from)
-        names3[n] = (names3[n] || 0) + (from[n] || 0);
-      return names3;
+        names4[n] = (names4[n] || 0) + (from[n] || 0);
+      return names4;
     }
-    function addExprNames(names3, from) {
-      return from instanceof code_1._CodeOrName ? addNames(names3, from.names) : names3;
+    function addExprNames(names4, from) {
+      return from instanceof code_1._CodeOrName ? addNames(names4, from.names) : names4;
     }
-    function optimizeExpr(expr, names3, constants5) {
+    function optimizeExpr(expr, names4, constants5) {
       if (expr instanceof code_1.Name)
         return replaceName(expr);
       if (!canOptimize(expr))
@@ -62201,18 +62201,18 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       }, []));
       function replaceName(n) {
         const c = constants5[n.str];
-        if (c === undefined || names3[n.str] !== 1)
+        if (c === undefined || names4[n.str] !== 1)
           return n;
-        delete names3[n.str];
+        delete names4[n.str];
         return c;
       }
       function canOptimize(e) {
-        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names3[c.str] === 1 && constants5[c.str] !== undefined);
+        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names4[c.str] === 1 && constants5[c.str] !== undefined);
       }
     }
-    function subtractNames(names3, from) {
+    function subtractNames(names4, from) {
       for (const n in from)
-        names3[n] = (names3[n] || 0) - (from[n] || 0);
+        names4[n] = (names4[n] || 0) - (from[n] || 0);
     }
     function not(x2) {
       return typeof x2 == "boolean" || typeof x2 == "number" || x2 === null ? !x2 : (0, code_1._)`!${par(x2)}`;
@@ -62401,7 +62401,7 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
   require_names2 = /* @__PURE__ */ __commonJSMin2((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
     const codegen_1 = require_codegen2();
-    const names3 = {
+    const names4 = {
       data: new codegen_1.Name("data"),
       valCxt: new codegen_1.Name("valCxt"),
       instancePath: new codegen_1.Name("instancePath"),
@@ -62419,7 +62419,7 @@ var init_ajvProvider_Dx1yqVkG = __esm(() => {
       jsonLen: new codegen_1.Name("jsonLen"),
       jsonPart: new codegen_1.Name("jsonPart")
     };
-    exports.default = names3;
+    exports.default = names4;
   });
   require_errors3 = /* @__PURE__ */ __commonJSMin2((exports) => {
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -71302,31 +71302,31 @@ var swallowsErrorsAfterClose, StdioServerTransport = class {
       return Promise.reject(/* @__PURE__ */ new Error("StdioServerTransport is closed"));
     return new Promise((resolve2, reject) => {
       const json4 = serializeMessage2(message);
-      let settled = false;
+      let settled2 = false;
       const onError = (error62) => {
-        if (settled)
+        if (settled2)
           return;
-        settled = true;
+        settled2 = true;
         this._stdout.off("error", onError);
         this._stdout.off("drain", onDrain);
         reject(error62);
       };
       const onDrain = () => {
-        if (settled)
+        if (settled2)
           return;
-        settled = true;
+        settled2 = true;
         this._stdout.off("error", onError);
         this._stdout.off("drain", onDrain);
         resolve2();
       };
       this._stdout.once("error", onError);
       if (this._stdout.write(json4)) {
-        if (settled)
+        if (settled2)
           return;
-        settled = true;
+        settled2 = true;
         this._stdout.off("error", onError);
         resolve2();
-      } else if (!settled)
+      } else if (!settled2)
         this._stdout.once("drain", onDrain);
     });
   }
@@ -71443,13 +71443,47 @@ var AGENT_HOMES = [
   { at: ".config/Code/User" },
   { at: "AppData/Roaming/Code/User" }
 ];
-var AGENT_HOME_ADDONS = /^(?:skills?|plugins?|installed-plugins|agents?|commands?|extensions)$/i;
+var AGENT_HOME_ADDONS = "^((skills?|agents?|commands?)(/|$)|(plugins?|installed-plugins|extensions|worktrees)/.|antigravity/(skills|builtin)(/|$))";
+var holdsAddons = new RegExp(AGENT_HOME_ADDONS, "i");
+var isTheirsIn = (path) => !holdsAddons.test(path);
+var AGENT_HOME_NAMES = AGENT_HOMES.flatMap(({ at }) => at.includes("/") ? [] : [at.slice(1)]);
+function inNamedHome(path) {
+  const parts = path.split("/");
+  const at = parts.findLastIndex((s) => AGENT_HOME_NAMES.some((name) => s.toLowerCase() === `.${name}`));
+  return at < 0 ? null : parts.slice(at + 1).join("/");
+}
 function looksLikeAgentHome(name, files) {
-  const tops = new Set(files.map((p) => p.split("/")[0]?.toLowerCase()));
-  return files.some((p) => p.toLowerCase() === "history.jsonl") && tops.has("projects") || files.some((p) => SIGN_IN.test(`/${p}`) || COPILOT_SIGN_IN.test(`${name}/${p}`));
+  const all = files.map((p) => p.toLowerCase());
+  const chats = new Set(all.flatMap((p) => /^((?:.*\/)?\.claude\/|)projects\//.exec(p)?.[1] ?? []));
+  return all.some((p) => {
+    const at = /^((?:.*\/)?\.claude\/|)history\.jsonl$/.exec(p)?.[1];
+    return at !== undefined && chats.has(at);
+  }) || files.some((p) => SIGN_IN.test(`/${p}`) || COPILOT_SIGN_IN.test(`${name}/${p}`));
 }
 var SIGN_IN = /\/\.credentials\.json$|^\/(?:auth|oauth_creds)\.json$|\/\.codex\/auth\.json$|\/\.gemini\/oauth_creds\.json$/i;
 var COPILOT_SIGN_IN = /(?:^|\/)github-copilot\/(?:hosts|apps)\.json$/i;
+var PROJECT_FILES = [
+  "package.json",
+  "pyproject.toml",
+  "setup.py",
+  "requirements.txt",
+  "go.mod",
+  "Cargo.toml",
+  "pom.xml",
+  "build.gradle",
+  "build.gradle.kts",
+  "Gemfile",
+  "composer.json",
+  "Package.swift"
+];
+function holdsProjects(files) {
+  const names2 = new Set(PROJECT_FILES);
+  const of = files.flatMap((p) => {
+    const [folder, name, more] = p.split("/");
+    return folder && name && more === undefined && names2.has(name) ? [folder] : [];
+  });
+  return new Set(of).size > 1;
+}
 // packages/ingest/src/attacker-host.ts
 init_src();
 
@@ -109265,6 +109299,27 @@ class PackageTarReader {
     this.startBody(size, "skip");
   }
 }
+// packages/ingest/src/private-names.ts
+var COPY2 = "(~|[._-](bak|backup|old|orig|original|save|saved|copy|local|prod|swp|tmp|[0-9]+))*";
+var WORDS = "(credentials?|creds|secrets?|passwords?|passwd|keychain|keyring|seed-?phrase|service[._-]?account|kubeconfig|netrc|(api|private|access|secret|ssh|gpg|gcp|aws|azure)[._-]?keys?)";
+var LISTS3 = "(tokens?|cookies?|history|sessions?|transcripts?|chats?|vault|wallet|mnemonic|auth|oauth|logins?)";
+var AGENTS = "\\.(claude|codex|cursor|gemini|copilot|windsurf|codeium|continue|cline|roo|kiro|augment|amp|goose|aider|opencode|openai|anthropic|agents?|antigravity|trae|qwen|factory|zed|config)";
+var PRIVATE_NAMES = [
+  "/(\\.(ssh|aws|gnupg|kube|docker|azure|gcloud|oci|terraform\\.d|password-store|mozilla|thunderbird|local|cache)|\\.config/(gh|gcloud|op|git|hub|glab-cli|rclone)|secrets?|credentials?)/",
+  `\\.(pem|key|p8|p12|pfx|jks|keystore|ppk|kdbx?|gpg|tfstate|tfvars|env)${COPY2}$`,
+  `/(id_(rsa|dsa|ecdsa|ed25519)(_sk)?|[._]netrc|\\.npmrc|\\.yarnrc|\\.pypirc|\\.git-credentials|\\.pgpass|\\.my\\.cnf|\\.htpasswd|\\.dockercfg|\\.s3cfg|\\.boto|\\.vault-token)${COPY2}$`,
+  `[/._-]${WORDS}([._-][^/]*)?$`,
+  `/${WORDS}~$`,
+  "/(wp-config|local[._-]settings|settings[._-](local|prod|production|secret)|config[._-](local|prod|production|secret))\\.[^/]*$",
+  "/\\.((zsh|bash|sh|fish|python|node_repl|psql|mysql|sqlite|irb)[._-]?(rc|history|profile|env|login|logout|aliases)?|profile|envrc|gitconfig)$",
+  `/\\.?([^/.]*[_-])?${LISTS3}([_-][^/.]*)?$`,
+  `[/._-]${LISTS3}([._-][^/]*)?\\.txt$`,
+  `/${AGENTS}/[^/]*$`
+].join("|");
+var PACKED_ANYWAY = "/(CLAUDE|AGENTS|GEMINI|SKILL)(\\.local)?\\.md$";
+var COMMITTED_SETTINGS = "/(\\.claude/settings\\.json|\\.codex/config\\.toml|\\.continue/config\\.(json|ya?ml))$";
+var AGENT_FOLDERS = `^${AGENTS}$`;
+var [names2, anyway, settled] = [PRIVATE_NAMES, PACKED_ANYWAY, COMMITTED_SETTINGS].map((p) => new RegExp(p, "i"));
 // packages/ingest/src/read-more.ts
 var READ_MORE_CAPS = {
   rounds: 3,
@@ -110400,9 +110455,9 @@ function safePath(dir, env) {
   return pathOf(env).split(path.delimiter).filter((entry) => path.isAbsolute(entry) && !/[\\/]node_modules[\\/]\.bin[\\/]*$/i.test(entry) && !theirs.some((at2) => reaches(at2, entry)));
 }
 function findGit(dir, env = process.env, platform = process.platform) {
-  const names2 = platform === "win32" ? ["git.exe", "git.com"] : ["git"];
+  const names3 = platform === "win32" ? ["git.exe", "git.com"] : ["git"];
   for (const entry of safePath(dir, env))
-    for (const name of names2) {
+    for (const name of names3) {
       const file2 = path.join(entry, name);
       try {
         accessSync(file2, constants.X_OK);
@@ -110551,7 +110606,7 @@ function isWorkTree(dir, run2 = gitIn(dir)) {
     return false;
   }
 }
-var names2 = (out) => out.toString("utf8").split("\x00").filter(Boolean);
+var names3 = (out) => out.toString("utf8").split("\x00").filter(Boolean);
 var lines = (paths2) => paths2.map((p) => `${p}\x00`).join("");
 function checkIgnore(a, paths2) {
   if (!paths2.length)
@@ -110561,7 +110616,7 @@ function checkIgnore(a, paths2) {
       input: lines(paths2.map((p) => `./${p}`)),
       settings: a.settings
     });
-    return new Set(names2(out).map((p) => p.slice(2)));
+    return new Set(names3(out).map((p) => p.slice(2)));
   } catch (e) {
     if (!(e instanceof GitFailed && e.status === 1))
       throw e;
@@ -110573,7 +110628,7 @@ function ignoredNames(a, paths2) {
   const odd = process.platform === "darwin" ? paths2.filter((p) => p.normalize("NFC") !== p) : [];
   if (!odd.length)
     return checkIgnore(a, paths2);
-  const tracked = new Set(names2(run(a.dir, a.env, ["ls-files", "-z", "--cached"], { settings: a.settings })).map((p) => p.normalize("NFC")));
+  const tracked = new Set(names3(run(a.dir, a.env, ["ls-files", "-z", "--cached"], { settings: a.settings })).map((p) => p.normalize("NFC")));
   const asked = new Set(odd);
   const both = checkIgnore(a, [...paths2, ...odd.map((p) => p.normalize("NFC"))]);
   return new Set(paths2.filter((p) => asked.has(p) ? !tracked.has(p.normalize("NFC")) && (both.has(p) || both.has(p.normalize("NFC"))) : both.has(p)));
@@ -110654,7 +110709,7 @@ function ownsGitDir(dir) {
 function committedIn(dir, git = gitIn(dir)) {
   const out = new Map;
   try {
-    for (const line of names2(git(["ls-tree", "-r", "-z", "HEAD"]))) {
+    for (const line of names3(git(["ls-tree", "-r", "-z", "HEAD"]))) {
       const tab = line.indexOf("\t");
       const [, type, sha] = line.slice(0, tab).split(" ");
       if (type === "blob" && sha)
@@ -110704,7 +110759,7 @@ function ignoredIn(dir, paths2) {
       } catch (e) {
         if (!(e instanceof GitFailed))
           throw e;
-        const entries = names2(run(a.dir, a.env, ["ls-files", "-z", "-s"], { settings: a.settings }));
+        const entries = names3(run(a.dir, a.env, ["ls-files", "-z", "-s"], { settings: a.settings }));
         const modules = entries.filter((l) => l.startsWith("160000 ")).map((l) => `${l.slice(l.indexOf("\t") + 1)}/`);
         const inside = new Set(paths2.filter((p) => modules.some((m) => p.startsWith(m))));
         if (!inside.size)
@@ -110840,12 +110895,13 @@ var STAYS = {
   late: "there was no time to look at all of it",
   "own-folder": "its own folder is the home folder or an agent's settings folder",
   "sign-in": "its own folder holds an agent's sign-in or chats",
-  repositories: "its own folder holds other git repositories"
+  repositories: "its own folder holds other git repositories",
+  projects: "its own folder holds several projects"
 };
 var LOOK_MS = 20000;
 var real2 = (p) => {
   try {
-    return realpathSync2(p);
+    return realpathSync2.native(p);
   } catch {
     return path2.resolve(p);
   }
@@ -110858,10 +110914,10 @@ function agentHomes(env) {
     const more = first === ".config" ? rest : rest.slice(1);
     return [path2.join(home2, at2), ...moved ? [path2.join(moved, ...more)] : []];
   };
-  return AGENT_HOMES.flatMap(({ at: at2, env: names3 }) => [
+  return AGENT_HOMES.flatMap(({ at: at2, env: names4 }) => [
     ...under5(at2),
-    ...(names3 ?? []).flatMap((name) => env[name] ?? [])
-  ]).flatMap((p) => existsSync3(p) ? [real2(p)] : []);
+    ...(names4 ?? []).flatMap((name) => env[name] ?? [])
+  ]).flatMap((p) => existsSync3(p) ? [real2(p)] : []).filter((p) => p !== path2.parse(p).root);
 }
 function isTheirs(folder, env = process.env, { within: within3 = true } = {}) {
   const at2 = real2(folder);
@@ -110869,13 +110925,11 @@ function isTheirs(folder, env = process.env, { within: within3 = true } = {}) {
     return true;
   if ([at2, path2.resolve(folder)].some((p) => isAgentFolder(path2.basename(p))))
     return true;
-  return agentHomes(env).some((known) => {
-    if (isIn(known, at2))
-      return true;
-    if (!within3 || !isIn(at2, known))
-      return false;
-    return !AGENT_HOME_ADDONS.test(path2.relative(known, at2).split(path2.sep)[0]);
-  });
+  const slashed = (p) => p.split(path2.sep).join("/");
+  const named = within3 ? inNamedHome(slashed(at2)) : null;
+  if (named !== null && isTheirsIn(named))
+    return true;
+  return agentHomes(env).some((known) => isIn(known, at2) || within3 && isIn(at2, known) && isTheirsIn(slashed(path2.relative(known, at2))));
 }
 var isIn = (p, folder) => {
   const to = path2.relative(folder, p);
@@ -110895,7 +110949,7 @@ function ownStays(folder, files) {
     if (other !== at2 && isIn(other, at2) && !isSubmoduleOf(other, at2))
       return "repositories";
   }
-  return null;
+  return gitHolder(at2) === null && holdsProjects(files) ? "projects" : null;
 }
 function isSubmoduleOf(folder, at2) {
   try {
@@ -110972,7 +111026,7 @@ function staysOf(dir, { ms = LOOK_MS } = {}) {
   };
 }
 var fileOf2 = (addonPath) => addonPath.split("#")[0];
-var OWN = new Set(["own-folder", "sign-in", "repositories"]);
+var OWN = new Set(["own-folder", "sign-in", "repositories", "projects"]);
 var SHOWN = 20;
 var nameOf2 = (p) => holdsSecret(p) ? "a file whose name may hold a secret" : inlineName(p, 120);
 var listed = (all) => `${all.slice(0, SHOWN).join(", ")}${all.length > SHOWN ? ` and ${all.length - SHOWN} more` : ""}`;
@@ -110985,9 +111039,9 @@ function countLine(files) {
   const folders = [
     ...new Set(files.flatMap((p) => p.includes("/") ? [p.slice(0, p.indexOf("/"))] : []))
   ].sort();
-  const names3 = folders.slice(0, SHOWN).map((f) => `${nameOf2(f)}/`);
-  const rest = folders.length - names3.length;
-  const all = rest ? [...names3, `${rest} more ${rest === 1 ? "folder" : "folders"}`] : names3;
+  const names4 = folders.slice(0, SHOWN).map((f) => `${nameOf2(f)}/`);
+  const rest = folders.length - names4.length;
+  const all = rest ? [...names4, `${rest} more ${rest === 1 ? "folder" : "folders"}`] : names4;
   const from = all.length > 1 ? `${all.slice(0, -1).join(", ")} and ${all.at(-1)}` : all[0];
   return `Sending ${files.length.toLocaleString("en-US")} ${files.length === 1 ? "file" : "files"}${from ? `, from ${from}` : ""}.`;
 }
@@ -111744,13 +111798,13 @@ function listFolder(dir) {
 var mb = (n) => Math.max(1, Math.round(n / (1024 * 1024))).toLocaleString("en-US");
 var tooLarge = () => new ConfigError(`This folder is larger than SkillTotal reads (${mb(REPO_LIMITS.maxBytes)} MB or ${REPO_LIMITS.maxFiles.toLocaleString("en-US")} files). Point the scan at the folder that holds the add-ons, e.g. \`skilltotal scan .claude\`.`);
 var count4 = (n, one, many) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
-function litterLine(litter, names3) {
+function litterLine(litter, names4) {
   const paths2 = [...new Set([...litter.values()].flat())];
   const n = paths2.length;
   if (!n)
     return null;
   const shown = paths2.slice(0, 5).map((p) => inlineName(p, 120));
-  const which = names3 ? ` (${shown.join(", ")}${n > shown.length ? " and more" : ""})` : "";
+  const which = names4 ? ` (${shown.join(", ")}${n > shown.length ? " and more" : ""})` : "";
   return `${count4(n, "file", "files")}${which} that every scan leaves out by ${n === 1 ? "its" : "their"} name, such as .DS_Store or node_modules: an add-on here uses ${n === 1 ? "it, or it isn't" : "them, or they aren't"} what the name says. SkillTotal's answer doesn't cover ${n === 1 ? "it" : "them"}, so that add-on is never a plain Safe.`;
 }
 var notReadLine = ({ notRead: n }) => n ? `${count4(n, "link, special file, node_modules folder or repository of its own here wasn't", "links, special files, node_modules folders or repositories of their own here weren't")} read: the answer doesn't cover ${n === 1 ? "it" : "them"}.` : null;
@@ -111760,12 +111814,12 @@ function leftOutLine({ leftOut: n, leftOutPartial }) {
   const least = leftOutPartial || n >= LEFT_OUT_MAX ? "At least " : "";
   return `${least}${count4(n, "file here that git ignores wasn't", "files here that git ignores weren't")} read: the answer doesn't cover ${n === 1 ? "it" : "them"}, and ${n === 1 ? "it is" : "they are"} never sent.`;
 }
-function envLine(paths2, names3) {
+function envLine(paths2, names4) {
   if (!paths2.length)
     return null;
   const n = paths2.length;
   const shown = paths2.slice(0, 5).map((p) => inlineName(p, 120));
-  const which = names3 ? ` (${shown.join(", ")}${n > shown.length ? ` and ${n - shown.length} more` : ""})` : "";
+  const which = names4 ? ` (${shown.join(", ")}${n > shown.length ? ` and ${n - shown.length} more` : ""})` : "";
   return `${count4(n, ".env file here", ".env files here")}${which} ${n === 1 ? "is" : "are"} never sent: ${n === 1 ? "it isn't" : "they aren't"} committed as ${n === 1 ? "it is" : "they are"}. SkillTotal's answer doesn't cover ${n === 1 ? "it" : "them"}, so an add-on that holds one is never a plain Safe.`;
 }
 var notReadJson = (o) => ({
@@ -111890,14 +111944,14 @@ function checkout(dir, name, list, o = {}) {
       skillOutsideFiles: true,
       ruleImports: true
     });
-    const names3 = (a, p) => {
+    const names4 = (a, p) => {
       if (a.type !== "mcp" && a.type !== "hook")
         return false;
       const own3 = files.find((f) => f.path === a.path.split("#")[0]);
       const said = a.mcp ? JSON.stringify(a.mcp) : own3 ? new TextDecoder().decode(own3.bytes) : "";
       return said.split(/[\s"'`=:,;()\\]+/).some((w) => path4.posix.basename(w) === path4.posix.basename(p));
     };
-    const its = found2.map((a) => new Set([...env].filter((p) => under5(a, p) || used.get(a.path)?.includes(p) || names3(a, p))));
+    const its = found2.map((a) => new Set([...env].filter((p) => under5(a, p) || used.get(a.path)?.includes(p) || names4(a, p))));
     const did = envFindings(files, env, found2, its, knownBad2);
     const nameOf3 = new Map(files.map((f) => [f.path, held.get(f.bytes)]));
     found2.forEach((a, i2) => {
@@ -112720,9 +112774,9 @@ function addonLines(a) {
   return lines2;
 }
 function rowLines(list) {
-  const names3 = list.map((a) => inlineName(a.name, 70));
-  const w = Math.max(4, ...names3.map((n) => n.length));
-  return list.map((a, i2) => `  ${addonWord(a, a.label).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${names3[i2].padEnd(w)}  ${link(a.reportUrl)}`);
+  const names4 = list.map((a) => inlineName(a.name, 70));
+  const w = Math.max(4, ...names4.map((n) => n.length));
+  return list.map((a, i2) => `  ${addonWord(a, a.label).toUpperCase().padEnd(14)}  ${a.type.padEnd(12)}  ${names4[i2].padEnd(w)}  ${link(a.reportUrl)}`);
 }
 var repoWord = (r, partlyAddon, label) => isPartlyScannedRepo(r) || r.verdict === "safe" && (r.counts.leftOut || partlyAddon) ? PARTLY_SCANNED_WORDS.label : word2(r.verdict, label, r.checked);
 var holdsPartlySafe = (r) => [...r.addons ?? [], ...r.addon ? [r.addon] : []].some(partlySafe);
@@ -113248,7 +113302,7 @@ var VERB = {
   "gemini-cli": "Adding the SkillTotal MCP server to",
   windsurf: "Adding the SkillTotal MCP server to"
 };
-var listOf = (names3) => names3.length <= 1 ? names3[0] ?? "" : `${names3.slice(0, -1).join(", ")} and ${names3.at(-1)}`;
+var listOf = (names4) => names4.length <= 1 ? names4[0] ?? "" : `${names4.slice(0, -1).join(", ")} and ${names4.at(-1)}`;
 async function runInit(args, io) {
   let home2;
   let plans;
@@ -113628,13 +113682,13 @@ function localText(dir, items, found2, notCovered) {
     return [`SkillTotal: no agent add-on found in ${inlineName(dir, 200)}.`, ...notRead].join(`
 `);
   const decision2 = worst(items, found2);
-  const names3 = items.map((i2) => inlineName(i2.path || i2.name, 80));
-  const w = Math.max(4, ...names3.map((n) => n.length));
+  const names4 = items.map((i2) => inlineName(i2.path || i2.name, 80));
+  const w = Math.max(4, ...names4.map((n) => n.length));
   const lines2 = [
     `SkillTotal: ${items.length} add-on${items.length === 1 ? "" : "s"} in ${inlineName(dir, 200)}, each checked by its content (this exact version). Decision: ${decision2}`,
     ...items.map((i2, n) => {
       const word3 = i2.verdict ? `${inlineName(i2.label ?? shownLabel(i2.verdict), 20).toUpperCase()}${i2.envLeftOut || i2.litter ? "*" : ""}` : STATUS_WORDS[i2.status];
-      return `  ${word3.padEnd(14)}  ${i2.type.padEnd(12)}  ${names3[n].padEnd(w)}  ${link2(i2.reportUrl)}`.trimEnd();
+      return `  ${word3.padEnd(14)}  ${i2.type.padEnd(12)}  ${names4[n].padEnd(w)}  ${link2(i2.reportUrl)}`.trimEnd();
     })
   ];
   const unchecked = items.filter((i2) => i2.verdict === null && (i2.status === "not_checked" || i2.status === "new")).length;
@@ -113943,7 +113997,7 @@ function repoLines(result) {
 }
 
 // packages/cli/src/version.ts
-var VERSION2 = "0.3.72";
+var VERSION2 = "0.3.73";
 
 // packages/cli/src/cli.ts
 var DEFAULT_API_URL = "https://api.skilltotal.com";
@@ -114110,7 +114164,7 @@ function parseArgs(argv, io) {
       throw new UsageError(`Unknown option ${name}. Try --help.`);
   }
   const [command, ...rest] = positional2;
-  const used = (names3) => names3.find((n) => flags2.has(n) || on.has(n));
+  const used = (names4) => names4.find((n) => flags2.has(n) || on.has(n));
   if (command === "init" || command === "mcp") {
     const other = used([
       ...SCAN_ONLY,
